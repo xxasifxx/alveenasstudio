@@ -1,0 +1,89 @@
+{
+  "timestamp": "2025-06-22T09:17:03.107Z",
+  "bundleAnalysis": {
+    "totalBundles": 15,
+    "totalSize": 501.98,
+    "totalGzipSize": 159.82999999999998,
+    "bundles": {
+      "forms-vendor-Cbd5_R6j": {
+        "size": 0.04,
+        "gzipSize": 0.06,
+        "filename": "forms-vendor-Cbd5_R6j"
+      },
+      "map-pin-D_20gYmS": {
+        "size": 0.42,
+        "gzipSize": 0.32,
+        "filename": "map-pin-D_20gYmS"
+      },
+      "card-BT0elXxS": {
+        "size": 1.06,
+        "gzipSize": 0.41,
+        "filename": "card-BT0elXxS"
+      },
+      "ClientSuccessStories-B4zg1lxJ": {
+        "size": 4.28,
+        "gzipSize": 1.57,
+        "filename": "ClientSuccessStories-B4zg1lxJ"
+      },
+      "ScrollTriggeredAbout-1NI66U3u": {
+        "size": 10.05,
+        "gzipSize": 2.66,
+        "filename": "ScrollTriggeredAbout-1NI66U3u"
+      },
+      "AdminDashboard-BlaFvCO6": {
+        "size": 10.38,
+        "gzipSize": 3.15,
+        "filename": "AdminDashboard-BlaFvCO6"
+      },
+      "EnhancedServicesSection-BQojSJSQ": {
+        "size": 14.97,
+        "gzipSize": 4.27,
+        "filename": "EnhancedServicesSection-BQojSJSQ"
+      },
+      "FilmReelPortfolio-CAhcWjkj": {
+        "size": 15.87,
+        "gzipSize": 5.56,
+        "filename": "FilmReelPortfolio-CAhcWjkj"
+      },
+      "ContactSection-DJf3q38w": {
+        "size": 23.17,
+        "gzipSize": 6.56,
+        "filename": "ContactSection-DJf3q38w"
+      },
+      "data-vendor-ClUzfJbk": {
+        "size": 25.58,
+        "gzipSize": 8.09,
+        "filename": "data-vendor-ClUzfJbk"
+      },
+      "ui-vendor-IYVIRjhL": {
+        "size": 77.72,
+        "gzipSize": 26.71,
+        "filename": "ui-vendor-IYVIRjhL"
+      },
+      "utils-vendor-UTxoR75m": {
+        "size": 115.12,
+        "gzipSize": 38.33,
+        "filename": "utils-vendor-UTxoR75m"
+      },
+      "index-Bs3fZ8fz": {
+        "size": 120.28,
+        "gzipSize": 33.12,
+        "filename": "index-Bs3fZ8fz"
+      },
+      "react-vendor-CgxdVmkh": {
+        "size": 161.76,
+        "gzipSize": 52.79,
+        "filename": "react-vendor-CgxdVmkh"
+      },
+      "charts-vendor-CXWVSesW": {
+        "size": 409.21,
+        "gzipSize": 109.91,
+        "filename": "charts-vendor-CXWVSesW"
+      }
+    }
+  },
+  "thresholdViolations": [],
+  "culturalViolations": [],
+  "status": "PASS",
+  "recommendations": []
+}

@@ -2,98 +2,79 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
+    --background: 0 0% 7%;
+    --foreground: 40 100% 92%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
+    --card: 0 0% 10%;
+    --card-foreground: 40 100% 92%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 40 100% 92%;
 
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
+    --primary: 51 100% 54%;
+    --primary-foreground: 0 0% 7%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 40 100% 92%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 40 20% 65%;
 
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 40 100% 92%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 51 100% 54%;
 
-    --radius: 0.75rem;
+    --radius: 0.5rem;
 
-    /* Custom design tokens */
-    --gradient-subtle: linear-gradient(135deg, hsl(var(--background)), hsl(210 40% 98%));
-    --shadow-soft: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --sidebar-background: 0 0% 7%;
+    --sidebar-foreground: 40 100% 92%;
+    --sidebar-primary: 51 100% 54%;
+    --sidebar-primary-foreground: 0 0% 7%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 40 100% 92%;
+    --sidebar-border: 0 0% 20%;
+    --sidebar-ring: 51 100% 54%;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 222.2 84% 4.9%;
-    --foreground: 210 40% 98%;
-
-    --card: 222.2 84% 4.9%;
-    --card-foreground: 210 40% 98%;
-
-    --popover: 222.2 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
-
-    --primary: 210 40% 98%;
-    --primary-foreground: 222.2 47.4% 11.2%;
-
-    --secondary: 217.2 32.6% 17.5%;
-    --secondary-foreground: 210 40% 98%;
-
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-
-    --accent: 217.2 32.6% 17.5%;
-    --accent-foreground: 210 40% 98%;
-
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 212.7 26.8% 83.9%;
-
-    /* Custom design tokens for dark mode */
-    --gradient-subtle: linear-gradient(135deg, hsl(var(--background)), hsl(217.2 32.6% 15%));
-    --shadow-soft: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
-
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 224.3 76.3% 48%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* ========================================
+     * SACRED MOMENTS BLACK & GOLD PALETTE
+     * Pakistani Wedding Inspired Colors
+     * ======================================== */
+    
+    /* Rich Blacks & Darks - Sophisticated, not harsh */
+    --rich-black: #0a0a0a;
+    --charcoal: #1a1a1a;
+    --warm-dark: #2a2a2a;
+    --deep-charcoal: #1f1f1f;
+    
+    /* Elegant Golds - Pakistani Jewelry Inspired */
+    --pure-gold: #d4af37;
+    --warm-gold: #f4d03f;
+    --champagne: #f7e7ce;
+    --bronze: #cd7f32;
+    --antique-gold: #b8941f;
+    --rose-gold: #e8b4a0;
+    
+    /* Supporting Neutrals - Warm undertones */
+    --cream: #faf8f3;
+    --warm-white: #fefefe;
+    --soft-gray: #8a8a8a;
+    --pearl: #f8f6f0;
+    
+    /* Gradient Combinations for Consistent Usage */
+    --gold-gradient-primary: linear-gradient(135deg, var(--warm-gold), var(--pure-gold));
+    --gold-gradient-secondary: linear-gradient(135deg, var(--champagne), var(--bronze));
+    --gold-gradient-accent: linear-gradient(135deg, var(--pure-gold), var(--antique-gold));
+    --black-gold-gradient: linear-gradient(135deg, var(--rich-black), var(--warm-dark), var(--pure-gold));
   }
 }
 
@@ -103,6 +84,718 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-inter;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-playfair;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .ornate-border {
+    position: relative;
+  }
+  
+  .ornate-border::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(45deg, #d4af37, #f6d598, #d4af37, #b8941f);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    transform: translate3d(0, 0, 0);
+    will-change: opacity;
+  }
+  
+  .ornate-border:hover::before {
+    opacity: 1;
+  }
+
+  /* Enhanced ornate border with more elaborate styling */
+  .ornate-border-deluxe {
+    position: relative;
+    background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(246, 213, 152, 0.1) 50%, rgba(212, 175, 55, 0.1) 100%);
+  }
+  
+  .ornate-border-deluxe::before {
+    content: '';
+    position: absolute;
+    top: -3px;
+    left: -3px;
+    right: -3px;
+    bottom: -3px;
+    background: linear-gradient(45deg, #d4af37, #f6d598, #d4af37, #b8941f, #d4af37);
+    border-radius: inherit;
+    z-index: -1;
+    opacity: 0;
+    transition: all 0.4s ease;
+    background-size: 300% 300%;
+    animation: ornate-shimmer 3s ease-in-out infinite;
+    transform: translate3d(0, 0, 0);
+    will-change: opacity, background-position;
+  }
+  
+  .ornate-border-deluxe:hover::before {
+    opacity: 1;
+  }
+
+  @keyframes ornate-shimmer {
+    0%, 100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Progressive Loading Animations - GPU Accelerated */
+  @keyframes shimmer {
+    0% {
+      transform: translate3d(-100%, 0, 0);
+    }
+    100% {
+      transform: translate3d(100%, 0, 0);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%, 100% {
+      opacity: 0.4;
+    }
+    50% {
+      opacity: 0.6;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+    }
+    to {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  @keyframes skeleton-loading {
+    0% {
+      background-position: -200px 0;
+    }
+    100% {
+      background-position: calc(200px + 100%) 0;
+    }
+  }
+
+  /* Progressive Loading Utility Classes - Performance Optimized */
+  .animate-shimmer {
+    animation: shimmer 2s infinite;
+    will-change: transform;
+  }
+
+  .animate-pulse-soft {
+    animation: pulse-soft 2s ease-in-out infinite;
+    will-change: opacity;
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+    will-change: opacity, transform;
+  }
+
+  /* Enhanced performance optimization classes */
+  .gpu-accelerated {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    perspective: 1000px;
+    will-change: transform;
+  }
+
+  .gpu-accelerated-hover {
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    transition: transform 0.2s ease-out;
+    will-change: transform;
+  }
+
+  .gpu-accelerated-hover:hover {
+    transform: translate3d(0, -2px, 0) scale(1.02);
+  }
+
+  .ornate-animation-optimized {
+    transform: translate3d(0, 0, 0);
+    will-change: opacity, transform;
+    backface-visibility: hidden;
+  }
+
+  .smooth-scroll {
+    scroll-behavior: smooth;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Reduced motion support for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-shimmer,
+    .animate-pulse-soft,
+    .animate-fade-in,
+    .gold-text-gradient,
+    .ornate-border::before,
+    .ornate-border-deluxe::before {
+      animation: none !important;
+      transition: none !important;
+    }
+    
+    .smooth-scroll {
+      scroll-behavior: auto;
+    }
+  }
+
+  .skeleton-loading {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+    background-size: 200px 100%;
+    animation: skeleton-loading 1.5s infinite;
+  }
+
+  /* Placeholder content styling */
+  .placeholder-item {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .placeholder-wrapper {
+    position: relative;
+  }
+
+  .placeholder-wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.05),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Content transition classes */
+  .content-replacer {
+    position: relative;
+  }
+
+  .placeholder-content,
+  .dynamic-content {
+    transition: opacity 0.3s ease-in-out;
+  }
+
+  /* Image loading states */
+  .placeholder-image {
+    filter: blur(2px) brightness(0.8);
+    transition: filter 0.3s ease;
+  }
+
+  .loaded-image {
+    filter: none;
+  }
+
+  /* Text skeleton styles */
+  .text-skeleton {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .text-skeleton > div {
+    height: 1.2em;
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+    background-size: 200px 100%;
+    animation: skeleton-loading 1.5s infinite;
+    border-radius: 0.25rem;
+  }
+
+  .gold-text-gradient {
+    background: linear-gradient(135deg, #f4d03f 0%, #f7dc6f 25%, #f4d03f 50%, #d4af37 75%, #f4d03f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    background-size: 200% 200%;
+    animation: gold-shimmer 4s ease-in-out infinite;
+    /* Enhanced GPU acceleration for smooth text gradient animation */
+    transform: translate3d(0, 0, 0);
+    will-change: background-position;
+    backface-visibility: hidden;
+    /* Fallback for better contrast when gradient fails */
+    color: #f4d03f;
+  }
+
+  @keyframes gold-shimmer {
+    0%, 100% {
+      background-position: 0% 50%;
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      background-position: 100% 50%;
+      transform: translate3d(0, 0, 0);
+    }
+  }
+
+  .gold-text-gradient-alt {
+    background: linear-gradient(45deg, #f6d598 0%, #d4af37 25%, #f0bc6c 50%, #d4af37 75%, #b8941f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .copper-text-gradient {
+    background: linear-gradient(135deg, #cd7f32 0%, #f6d598 30%, #d4af37 60%, #b8941f 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .warm-text-gradient {
+    background: linear-gradient(135deg, #ffd700 0%, #ffb347 25%, #d4af37 50%, #cd853f 75%, #b8860b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ========================================
+   * REFINED BLACK & GOLD GRADIENT CLASSES
+   * Pakistani Wedding Elegance
+   * ======================================== */
+  
+  .gold-gradient-primary {
+    background: var(--gold-gradient-primary);
+  }
+  
+  .gold-gradient-secondary {
+    background: var(--gold-gradient-secondary);
+  }
+  
+  .gold-gradient-accent {
+    background: var(--gold-gradient-accent);
+  }
+  
+  .black-gold-gradient {
+    background: var(--black-gold-gradient);
+  }
+  
+  /* Text gradients for refined gold variations */
+  .pure-gold-text {
+    background: linear-gradient(135deg, var(--pure-gold), var(--antique-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: var(--pure-gold); /* Fallback */
+  }
+  
+  .champagne-text {
+    background: linear-gradient(135deg, var(--champagne), var(--bronze));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: var(--champagne); /* Fallback */
+  }
+  
+  .bronze-text {
+    background: linear-gradient(135deg, var(--bronze), var(--antique-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: var(--bronze); /* Fallback */
+  }
+
+  .script-logo {
+    font-family: 'Dancing Script', 'Brush Script MT', cursive;
+    font-weight: 600;
+    font-style: italic;
+    letter-spacing: 1px;
+  }
+
+  .ballet-signature {
+    font-family: 'Ballet', 'Dancing Script', cursive;
+    font-weight: 400;
+    letter-spacing: 0.5px;
+  }
+
+  /* Special spacing for Ballet font to accommodate flourishes */
+  .font-ballet {
+    font-family: 'Ballet', 'Dancing Script', cursive;
+    line-height: 1.2;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    overflow: visible;
+    position: relative;
+    font-variation-settings: "opsz" 36;
+  }
+
+  /* For large Ballet text that needs extra space */
+  .ballet-large {
+    font-family: 'Ballet', 'Dancing Script', cursive;
+    line-height: 1.3;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    overflow: visible;
+    position: relative;
+    font-variation-settings: "opsz" 48;
+  }
+
+  /* For extra large Ballet text (6xl) */
+  .ballet-6xl {
+    font-family: 'Ballet', 'Dancing Script', cursive;
+    line-height: 1.4;
+    padding-top: 1.5rem;
+    padding-bottom: 1.5rem;
+    overflow: visible;
+    position: relative;
+    font-variation-settings: "opsz" 72;
+  }
+
+  /* Enhanced Animations */
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+
+  .animation-delay-200 {
+    animation-delay: 0.2s;
+    opacity: 0;
+  }
+
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  .animation-delay-1000 {
+    animation-delay: 1s;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Ornate decorative elements */
+  .decorative-flourish::before {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    top: 50%;
+    left: -120px;
+    transform: translateY(-50%);
+  }
+
+  .decorative-flourish::after {
+    content: '';
+    position: absolute;
+    width: 100px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+    top: 50%;
+    right: -120px;
+    transform: translateY(-50%);
+  }
+
+  /* Cultural pattern backgrounds */
+  .cultural-pattern {
+    background-image: 
+      radial-gradient(circle at 25% 25%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(212, 175, 55, 0.1) 0%, transparent 50%);
+    background-size: 100px 100px;
+  }
+
+  /* Enhanced interaction states (Visual Consistency + Performance) */
+  .ornate-hover {
+    position: relative;
+    transition: all 0.3s ease;
+    transform: translate3d(0, 0, 0); /* GPU acceleration */
+    will-change: transform, opacity;
+  }
+
+  .ornate-hover:hover {
+    transform: translate3d(0, -2px, 0); /* GPU accelerated transform */
+  }
+
+  .ornate-hover::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.3), transparent);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: xor;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .ornate-hover:hover::after {
+    opacity: 1;
+  }
+
+  /* Sacred moments specific styling (Visual Consistency Integration) */
+  .sacred-card {
+    background: linear-gradient(135deg, rgba(0, 0, 0, 0.9) 0%, rgba(31, 31, 31, 0.9) 50%, rgba(0, 0, 0, 0.9) 100%);
+    border: 1px solid rgba(212, 175, 55, 0.2);
+    position: relative;
+    overflow: hidden;
+    transform: translate3d(0, 0, 0); /* GPU acceleration */
+  }
+
+  .sacred-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+    transition: left 0.5s ease;
+    will-change: left;
+  }
+
+  .sacred-card:hover::before {
+    left: 100%;
+  }
+
+  /* Cultural celebration colors (Visual Consistency Integration) */
+  .mehndi-accent {
+    color: #d4af37;
+    text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+  }
+
+  .nikah-accent {
+    color: #f6d598;
+    text-shadow: 0 0 10px rgba(246, 213, 152, 0.3);
+  }
+
+  .walima-accent {
+    color: #b8941f;
+    text-shadow: 0 0 10px rgba(184, 148, 31, 0.3);
+  }
+
+  /* Enhanced focus states for accessibility (Visual Consistency Integration) */
+  .ornate-focus:focus-visible {
+    outline: 2px solid #f4d03f;
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Smooth transitions for all ornate elements */
+  .ornate-transition {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translate3d(0, 0, 0);
+    will-change: transform, opacity;
+  }
+
+  /* Loading shimmer for images */
+  .image-loading {
+    background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+    background-size: 200px 100%;
+    animation: skeleton-loading 1.5s infinite;
+  }
+
+  /* Cultural warmth gradient */
+  .warmth-gradient {
+    background: linear-gradient(135deg, 
+      rgba(212, 175, 55, 0.1) 0%, 
+      rgba(246, 213, 152, 0.05) 25%, 
+      rgba(184, 148, 31, 0.1) 50%, 
+      rgba(212, 175, 55, 0.05) 75%, 
+      rgba(246, 213, 152, 0.1) 100%
+    );
+  }
+
+  /* Sacred moments branding elements */
+  .brand-flourish::before,
+  .brand-flourish::after {
+    content: '✦';
+    color: rgba(212, 175, 55, 0.6);
+    font-size: 0.75rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: twinkle 2s ease-in-out infinite alternate;
+  }
+
+  .brand-flourish::before {
+    left: -1.5rem;
+  }
+
+  .brand-flourish::after {
+    right: -1.5rem;
+    animation-delay: 1s;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+  }
+
+  /* Responsive ornate elements */
+  @media (max-width: 768px) {
+    .ornate-border-deluxe::before {
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+    }
+    
+    .brand-flourish::before,
+    .brand-flourish::after {
+      display: none;
+    }
+  }
+
+  /* ========================================
+   * PHASE 1: Foundation CSS Accessibility Utilities
+   * Extracted from PR #32 - Sacred Moments Accessibility
+   * ======================================== */
+  
+  /* Screen reader only content */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* Skip link styling for keyboard navigation */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: #f4d03f;
+    color: #000;
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-weight: bold;
+    z-index: 1000;
+    transition: top 0.3s ease;
+  }
+  
+  .skip-link:focus {
+    top: 6px;
+  }
+  
+  /* Enhanced focus indicators that complement ornate design */
+  .accessible-focus {
+    outline: none;
+    position: relative;
+  }
+  
+  .accessible-focus:focus {
+    outline: 3px solid #f4d03f;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 1px rgba(244, 208, 63, 0.3), 0 0 8px rgba(244, 208, 63, 0.4);
+  }
+  
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    .gold-text-gradient {
+      background: #ffff00 !important;
+      -webkit-background-clip: unset !important;
+      -webkit-text-fill-color: unset !important;
+      background-clip: unset !important;
+      color: #ffff00 !important;
+    }
+    
+    .accessible-focus:focus,
+    .ornate-focus:focus {
+      outline: 3px solid #ffff00 !important;
+      box-shadow: none !important;
+    }
+  }
+
+  /* ========================================
+   * PHASE 2: Enhanced Focus Management & Visual Accessibility
+   * Extracted from PR #32 - Sacred Moments Accessibility
+   * ======================================== */
+  
+  /* Form validation styles with cultural warmth */
+  .form-error {
+    color: #ff6b6b;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .form-error::before {
+    content: "💝";
+    font-size: 1rem;
+  }
+  
+  .form-success {
+    color: #51cf66;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  
+  .form-success::before {
+    content: "✨";
+    font-size: 1rem;
+  }
+  
+  /* Enhanced button accessibility */
+  .accessible-button {
+    position: relative;
+    transition: all 0.3s ease;
+  }
+  
+  .accessible-button:focus {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(244, 208, 63, 0.3);
+  }
+  
+  .accessible-button:active {
+    transform: translateY(0);
   }
 }
