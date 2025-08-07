@@ -127,8 +127,6 @@ const Index = () => {
         <Suspense fallback={<ComponentSkeleton />}>
           <ContactSection 
             content={contactContent} 
-            leadCaptureContent={leadCaptureContent}
-            userJourneyType={userJourneyType}
           />
         </Suspense>
       </div>

@@ -8,6 +8,7 @@ interface OptimizedImageProps {
   placeholder?: string;
   priority?: boolean;
   onLoad?: () => void;
+  onError?: () => void;
   onClick?: () => void;
   draggable?: boolean;
 }
@@ -19,6 +20,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
   placeholder,
   priority = false,
   onLoad,
+  onError,
   onClick,
   draggable = false
 }) => {
@@ -99,6 +101,7 @@ const OptimizedImage: React.FC<OptimizedImageProps> = ({
 
   const handleImageError = () => {
     setHasError(true);
+    onError?.();
   };
 
   // Enhanced placeholder with sophisticated ornate styling

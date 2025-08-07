@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ProgressiveLoadingProvider, useProgressiveLoading, useProgressiveModule } from '@/providers/ProgressiveLoadingProvider';
 import { useConnectionQuality } from '@/hooks/useConnectionQuality';
 import ContentReplacer, { ImageReplacer, TextReplacer } from '@/core/ContentReplacer';

@@ -99,12 +99,5 @@ export interface StoryMetrics {
   culturalCelebrations: number;
 }
 
-export default {
-  HardcodedStory,
-  StoryIntegrationPoints,
-  StoryDisplayProps,
-  StoryGalleryProps,
-  StoryFilter,
-  StoryMetrics
-};
+// Export all types for module consumption
 

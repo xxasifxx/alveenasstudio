@@ -563,7 +563,7 @@ const EnhancedTouchImage: React.FC<EnhancedTouchImageProps> = ({ src, alt, class
   const [initialScale, setInitialScale] = useState(1);
 
   // Calculate distance between two touch points
-  const getDistance = (touches: TouchList) => {
+  const getDistance = (touches: React.TouchList) => {
     if (touches.length < 2) return 0;
     const touch1 = touches[0];
     const touch2 = touches[1];

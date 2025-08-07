@@ -77,8 +77,7 @@ export const ProgressiveLoadingProvider: React.FC<ProgressiveLoadingProviderProp
       try {
         // Update background manager with connection quality
         backgroundLoadingManager.updateUserContext({
-          connectionQuality: quality,
-          adaptiveStrategy
+          connectionQuality: quality
         });
 
         // Subscribe to loading queue changes

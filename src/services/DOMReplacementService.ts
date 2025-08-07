@@ -30,7 +30,7 @@ const DEFAULT_CONFIG: ReplacementConfig = {
 
 export class DOMReplacementService {
   private tasks: Map<string, ReplacementTask> = new Map();
-  private observers: Map<string, MutationObserver> = new Map();
+  private observers: Map<string, MutationObserver | IntersectionObserver> = new Map();
   private resizeObserver?: ResizeObserver;
 
   constructor() {
