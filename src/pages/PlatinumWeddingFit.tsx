@@ -355,9 +355,16 @@ const PlatinumWeddingFit = () => {
         <Suspense fallback={<ComponentSkeleton />}>
           <ContactSection 
             content={{
-              title: "Ready for Your Platinum Consultation?",
-              subtitle: "Let's discuss how we'll honor your family's most precious celebration",
-              description: "Join the families who've trusted us with their most significant investments in preserving sacred moments."
+              sectionTitle: "Ready for Your Platinum Consultation?",
+              subtitle: "Let's discuss how we'll honor your family's most precious celebration with the excellence your investment deserves",
+              contactMethods: [],
+              quickBookingTitle: "Schedule Platinum Consultation",
+              quickBookingDescription: "Join the families who've trusted us with their most significant investments in preserving sacred moments.",
+              whatsappButtonText: "WhatsApp for Platinum Consultation",
+              callButtonText: "Call for Platinum Discussion",
+              userLocation: "Gujranwala",
+              referralSource: "platinum-wedding-fit",
+              culturalContext: "Pakistani Wedding"
             }}
           />
         </Suspense>
@@ -367,4 +374,3 @@ const PlatinumWeddingFit = () => {
 };
 
 export default PlatinumWeddingFit;
-
