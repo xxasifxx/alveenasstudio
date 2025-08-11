@@ -23,6 +23,7 @@ const BronzeDignity = lazy(() => import("./pages/BronzeDignity"));
 const DoctorFamilies = lazy(() => import("./pages/DoctorFamilies"));
 const FamilyReturn = lazy(() => import("./pages/FamilyReturn"));
 const LadiesOnlyEvents = lazy(() => import("./pages/LadiesOnlyEvents"));
+const TimePressures = lazy(() => import("./pages/TimePressures"));
 
 const queryClient = new QueryClient();
 
@@ -49,6 +50,7 @@ const App = () => (
             <Route path="/doctor-families" element={<DoctorFamilies />} />
             <Route path="/family-return" element={<FamilyReturn />} />
             <Route path="/ladies-only-events" element={<LadiesOnlyEvents />} />
+            <Route path="/time-pressures" element={<TimePressures />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
           </Routes>
