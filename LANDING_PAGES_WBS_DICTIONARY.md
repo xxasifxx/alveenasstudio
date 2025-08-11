@@ -1,7 +1,304 @@
-# Focused Landing Pages Work Breakdown Structure Dictionary
-**Sacred Moments Photography - Single-Purpose Conversion Landing Pages**
+# Complete and Objective Work Breakdown Structure
+**Sacred Moments Photography - Focused Landing Pages System**
 
-## Project Overview
+This document provides a detailed, multi-level Work Breakdown Structure (WBS) that maps project deliverables to their corresponding file paths in the repository. The structure is based directly on the file and directory names to avoid functional assumptions and is exhaustive.
+
+## 1.0 Project Documentation
+
+### 1.1 Root Documentation
+- WBS_INDEX.md
+- WBS_INDEX_COMPREHENSIVE.md
+- LANDING_PAGES_WBS_DICTIONARY.md
+- WBS_AUTHENTIC_TRADITIONS.md
+- WBS_BRONZE_DIGNITY.md
+- WBS_BUDGET_CONSTRAINTS.md
+- WBS_DOCTOR_FAMILIES.md
+- WBS_DYNAMIC_REFERRAL_SYSTEM.md
+- WBS_ENTRY_TEMPLATE.md
+- WBS_FAMILY_APPROVAL.md
+- WBS_FAMILY_RETURN.md
+- WBS_ISLAMIC_VALUES.md
+- WBS_LADIES_ONLY_EVENTS.md
+- WBS_PLATINUM_WEDDING_FIT.md
+- WBS_PREMIUM_FAMILIES.md
+- WBS_SERVICE_COMPARISONS.md
+- WBS_TIME_PRESSURES.md
+- WBS_VENUE_CHALLENGES.md
+
+### 1.2 docs/ Directory
+
+#### 1.2.1 Strategy & Analysis:
+- docs/BUSINESS_CASE_ANALYSIS_2025.md
+- docs/PROJECT_CHARTER_ALVEENA_PHILOSOPHY.md
+- docs/SENIOR_COORDINATION_MASTER_DIRECTIVE.md
+- docs/USER_JOURNEY_ANALYSIS.md
+- docs/DEEP_USER_JOURNEY_ANALYSIS.md
+- docs/CLIENT_CONTEXT_AUDIT.md
+
+#### 1.2.2 Content & Design:
+- docs/COMPONENT_AND_CONTENT_AUDIT.md
+- docs/CONTENT_CATALOG.md
+- docs/THEME_GUIDE.md
+- docs/PHOTO_EVIDENCE_LOG.md
+
+#### 1.2.3 Case Studies & Stories:
+- docs/CASE_STUDY_CANDIDATES.md
+- docs/CUSTOMER_LOYALTY_CASESTUDY.md
+- docs/PROFESSIONAL_SUCCESS_CASESTUDY.md
+- docs/SENTIMENT_LENS_CASESTUDY.md
+- docs/BUSINESS_ACTIVITY_STORY.md
+
+#### 1.2.4 Miscellaneous Docs:
+- docs/COLLAGE_ANALYSIS_01.md
+- docs/COLLAGE_ANALYSIS_02.md
+- docs/COLLAGE_ANALYSIS_03.md
+- docs/COLLAGE_ANALYSIS_04.md
+- docs/COLLAGE_ANALYSIS_05.md
+- docs/COLLAGE_ANALYSIS_06.md
+- docs/COLLAGE_ANALYSIS_07.md
+- docs/COLLAGE_ANALYSIS_08.md
+- docs/COLLAGE_ANALYSIS_09.md
+- docs/CONTENT_SUPPRESSION_STRATEGY.md
+- docs/STEP_BY_STEP_PROGRESSION_PLANS.md
+- docs/README.md
+
+## 2.0 Application Source (./src/)
+
+### 2.1 Application Core
+#### 2.1.1 Entry Point: 
+- src/main.tsx
+#### 2.1.2 Root Component: 
+- src/App.tsx
+#### 2.1.3 Global Styles: 
+- src/App.css
+- src/index.css
+#### 2.1.4 Core Logic: 
+- src/core/ContentReplacer.tsx
+#### 2.1.5 Type Definitions: 
+- src/vite-env.d.ts
+
+### 2.2 Pages (./src/pages/)
+- src/pages/Index.tsx
+- src/pages/AdminDashboard.tsx
+- src/pages/BronzeDignity.tsx
+- src/pages/BudgetConscious.tsx
+- src/pages/DoctorFamilies.tsx
+- src/pages/FamilyLoyalty.tsx
+- src/pages/FamilyReturn.tsx
+- src/pages/PlatinumWeddingFit.tsx
+- src/pages/PremiumFamilies.tsx
+- src/pages/ProfessionalFamilies.tsx
+- src/pages/NotFound.tsx
+
+### 2.3 Components (./src/components/)
+
+#### 2.3.1 UI Primitives (./src/components/ui/):
+- src/components/ui/accordion.tsx
+- src/components/ui/alert-dialog.tsx
+- src/components/ui/alert.tsx
+- src/components/ui/aspect-ratio.tsx
+- src/components/ui/avatar.tsx
+- src/components/ui/badge.tsx
+- src/components/ui/breadcrumb.tsx
+- src/components/ui/button.tsx
+- src/components/ui/calendar.tsx
+- src/components/ui/card.tsx
+- src/components/ui/carousel.tsx
+- src/components/ui/chart.tsx
+- src/components/ui/checkbox.tsx
+- src/components/ui/collapsible.tsx
+- src/components/ui/command.tsx
+- src/components/ui/context-menu.tsx
+- src/components/ui/dialog.tsx
+- src/components/ui/drawer.tsx
+- src/components/ui/dropdown-menu.tsx
+- src/components/ui/form.tsx
+- src/components/ui/hover-card.tsx
+- src/components/ui/input-otp.tsx
+- src/components/ui/input.tsx
+- src/components/ui/label.tsx
+- src/components/ui/menubar.tsx
+- src/components/ui/navigation-menu.tsx
+- src/components/ui/pagination.tsx
+- src/components/ui/popover.tsx
+- src/components/ui/progress.tsx
+- src/components/ui/radio-group.tsx
+- src/components/ui/resizable.tsx
+- src/components/ui/scroll-area.tsx
+- src/components/ui/select.tsx
+- src/components/ui/separator.tsx
+- src/components/ui/sheet.tsx
+- src/components/ui/sidebar.tsx
+- src/components/ui/skeleton.tsx
+- src/components/ui/slider.tsx
+- src/components/ui/sonner.tsx
+- src/components/ui/switch.tsx
+- src/components/ui/table.tsx
+- src/components/ui/tabs.tsx
+- src/components/ui/textarea.tsx
+- src/components/ui/toast.tsx
+- src/components/ui/toaster.tsx
+- src/components/ui/toggle-group.tsx
+- src/components/ui/toggle.tsx
+- src/components/ui/tooltip.tsx
+- src/components/ui/use-toast.ts
+
+#### 2.3.2 Layouts (./src/components/layouts/):
+- src/components/layouts/CircularCarouselLayout.tsx
+- src/components/layouts/InfiniteLoopLayout.tsx
+- src/components/layouts/LayoutSelector.tsx
+- src/components/layouts/MasonryGridLayout.tsx
+- src/components/layouts/SplitScreenLayout.tsx
+
+#### 2.3.3 General Components (in ./src/components/):
+- src/components/AboutModal.tsx
+- src/components/AboutSection.tsx
+- src/components/AlbumSlide.tsx
+- src/components/AnalyticsDashboard.tsx
+- src/components/BookingSystem.tsx
+- src/components/ClientAcquisition.tsx
+- src/components/ClientSuccessStories.tsx
+- src/components/CommunityTestimonials.tsx
+- src/components/CompetitorIntelligence.tsx
+- src/components/ContactModal.tsx
+- src/components/ContactSection.tsx
+- src/components/ContinuousImageStrip.tsx
+- src/components/CulturalCredentials.tsx
+- src/components/CulturalSpecialization.tsx
+- src/components/DynamicResolutionSection.tsx
+- src/components/EmotionalBridge.tsx
+- src/components/EnhancedServicesSection.tsx
+- src/components/FeaturedWeddingAlbum.tsx
+- src/components/FilmReelPortfolio.tsx
+- src/components/Hero.tsx
+- src/components/HeroBubbles.tsx
+- src/components/HesitationDisambiguation.tsx
+- src/components/ImprovedHero.tsx
+- src/components/LastChanceComponent.tsx
+- src/components/LeadManagementDashboard.tsx
+- src/components/LoadingFallbacks.tsx
+- src/components/MobileModal.tsx
+- src/components/NarrativeOverlay.tsx
+- src/components/Navbar.tsx
+- src/components/OptimizedImage.tsx
+- src/components/PanAndNarrativeImage.tsx
+- src/components/PersonaDashboard.tsx
+- src/components/PersonalizedJourneyMessage.tsx
+- src/components/PhotographerStory.tsx
+- src/components/PlaceholderWrapper.tsx
+- src/components/PortfolioModal.tsx
+- src/components/PortfolioSection.tsx
+- src/components/PortfolioShowcase.tsx
+- src/components/ScrollAwareNavbar.tsx
+- src/components/ScrollTriggeredAbout.tsx
+- src/components/ServicesModal.tsx
+- src/components/ServicesSection.tsx
+- src/components/SmartLeadCapture.tsx
+- src/components/SocialIntegration.tsx
+- src/components/StoryBlurbCarousel.tsx
+- src/components/SystemStates.tsx
+- src/components/TrustIndicators.tsx
+
+### 2.4 Hooks, Services, and Content
+
+#### 2.4.1 Custom Hooks (./src/hooks/):
+- src/hooks/use-mobile.tsx
+- src/hooks/use-toast.ts
+- src/hooks/useConnectionQuality.ts
+- src/hooks/useFormValidation.ts
+- src/hooks/useIntersectionObserver.ts
+- src/hooks/useModal.ts
+- src/hooks/usePerformanceMonitor.ts
+- src/hooks/useProgressiveLoading.ts
+- src/hooks/useProgressiveLoadingService.ts
+- src/hooks/useScrollDetection.ts
+
+#### 2.4.2 Services (./src/services/):
+- src/services/BackgroundLoadingManager.ts
+- src/services/DOMReplacementService.ts
+- src/services/PerformanceMonitoringService.ts
+- src/services/ProgressiveLoadingService.ts
+
+#### 2.4.3 Content Files (./src/content/):
+- src/content/ContactContent.ts
+- src/content/HardcodedStories.ts
+- src/content/HeroContent.ts
+- src/content/LeadCaptureContent.ts
+- src/content/PortfolioContent.ts
+- src/content/ServicesContent.ts
+- src/content/StoryContent.ts
+- src/content/index.ts
+
+#### 2.4.4 Providers (./src/providers/):
+- src/providers/ProgressiveLoadingProvider.tsx
+
+#### 2.4.5 Placeholders & Examples:
+- src/placeholders/StaticContent.ts
+- src/examples/ProgressiveInfrastructureExample.tsx
+- src/examples/ProgressiveLoadingExample.tsx
+
+### 2.5 Integrations & Libraries
+
+#### 2.5.1 Supabase Integration (./src/integrations/supabase/):
+- src/integrations/supabase/client.ts
+- src/integrations/supabase/types.ts
+
+#### 2.5.2 Utility Libraries (./src/lib/):
+- src/lib/utils.ts
+- src/lib/icons.ts
+
+#### 2.5.3 Type Definitions (./src/types/):
+- src/types/StoryTypes.ts
+
+#### 2.5.4 Utility Functions (./src/utils/):
+- src/utils/dom.ts
+
+## 3.0 Project Configuration
+
+### 3.1 Root Configuration Files
+- package.json
+- package-lock.json
+- bun.lockb
+- vite.config.ts
+- tailwind.config.ts
+- postcss.config.js
+- tsconfig.json
+- tsconfig.app.json
+- tsconfig.node.json
+- eslint.config.js
+- .gitignore
+- index.html
+- components.json
+- business_analysis.csv
+- test-new-routes.html
+- test-routes.html
+
+### 3.2 Public Assets (./public/)
+- favicon.ico
+- robots.txt
+- placeholder.svg
+
+#### 3.2.1 Lovable Uploads (./public/lovable-uploads/):
+- public/lovable-uploads/35efef7e-ce55-45a5-9c8d-396f5358e171.png
+- public/lovable-uploads/480dcb34-4771-4507-bb69-a2b9767745cc.png
+- public/lovable-uploads/751de498-a06f-411c-abfd-6bf45d3607a7.png
+- public/lovable-uploads/7f94f308-0cae-4c12-8ee3-caa1e239f796.png
+- public/lovable-uploads/831c6006-f4df-47cc-a6ad-ce4822fe4c3e.png
+- public/lovable-uploads/9e4da62b-aea6-446e-b8d2-0f21610ace94.png
+- public/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png
+- public/lovable-uploads/b4eeb7cd-0564-427e-a74b-c8931625ff7d.png
+- public/lovable-uploads/bc0f3efa-2236-48ab-a4cc-6954b6644a76.png
+- public/lovable-uploads/ed03a55a-ad43-49c7-bc34-958f47a75848.png
+
+### 3.3 Scripts (./scripts/)
+- scripts/bundle-monitor.cjs
+
+### 3.4 Supabase (./supabase/)
+- supabase/config.toml
+
+---
+
+## Focused Landing Pages System Overview
 Create laser-focused, single-purpose landing pages that solve ONE specific customer hesitation or question. Each page addresses a distinct moment in the customer journey with minimal scrolling, maximum focus, and clear conversion paths.
 
 **COMPLETE SYSTEM**: 12 focused landing pages + 1 dynamic referral system addressing all major hesitations across 3 phases:
