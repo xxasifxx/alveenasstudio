@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { toast } from '@/hooks/use-toast';
 import BookingSystem from '@/components/BookingSystem';
-import { atiqaBronzeJourney } from '../content/HardcodedStories';
+import { atiqaSacredJourney } from '../content/HardcodedStories';
 
 const BudgetConstraints: React.FC = () => {
   const [showPaymentPlans, setShowPaymentPlans] = useState(false);
@@ -162,7 +162,7 @@ const BudgetConstraints: React.FC = () => {
                 <span className="text-yellow-400 font-semibold px-4 py-2">Budget Success Story</span>
               </div>
               <h2 className="text-4xl font-playfair text-yellow-400 mb-4">
-                {atiqaBronzeJourney.title}
+                {atiqaSacredJourney.title}
               </h2>
               <p className="text-gray-300 mb-6 leading-relaxed text-lg">
                 "We were worried about our ₨70K budget, but Alveena showed us that beautiful photography isn't about spending more - it's about investing wisely in memories that last forever."
@@ -445,4 +445,3 @@ const BudgetConstraints: React.FC = () => {
 };
 
 export default BudgetConstraints;
-

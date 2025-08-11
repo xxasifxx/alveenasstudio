@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle, ArrowRight, Heart, Shield, Crown } from 'lucide-react';
-import { atiqaBronzeJourney } from '../content/HardcodedStories';
+import { atiqaSacredJourney } from '../content/HardcodedStories';
 
 const BudgetConscious: React.FC = () => {
   const [showHesitationOptions, setShowHesitationOptions] = useState(false);
@@ -116,13 +116,13 @@ const BudgetConscious: React.FC = () => {
                 <span className="text-yellow-400 font-semibold px-4 py-2">Dignified Bronze Story</span>
               </div>
               <h2 className="text-4xl font-playfair text-yellow-400 mb-4">
-                {atiqaBronzeJourney.title}
+                {atiqaSacredJourney.title}
               </h2>
               <p className="text-gray-300 mb-6 leading-relaxed text-lg">
-                {atiqaBronzeJourney.narrativeDescription}
+                {atiqaSacredJourney.narrativeDescription}
               </p>
               <div className="space-y-3">
-                {atiqaBronzeJourney.familyMoments.slice(0, 3).map((moment, index) => (
+                {atiqaSacredJourney.familyMoments.slice(0, 3).map((moment, index) => (
                   <div key={index} className="flex items-start space-x-3">
                     <CheckCircle className="w-5 h-5 text-yellow-400 mt-1 flex-shrink-0" />
                     <p className="text-gray-400">{moment}</p>
@@ -408,4 +408,3 @@ const BudgetConscious: React.FC = () => {
 };
 
 export default BudgetConscious;
-
