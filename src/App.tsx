@@ -11,7 +11,13 @@ import { PageLoader } from "./components/LoadingFallbacks";
 // Lazy load heavy components
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
-// Lazy load focused landing pages
+// New focused landing pages with correct suppressive architecture
+const PremiumFamilies = lazy(() => import("./pages/PremiumFamilies"));
+const BudgetConscious = lazy(() => import("./pages/BudgetConscious"));
+const ProfessionalFamilies = lazy(() => import("./pages/ProfessionalFamilies"));
+const FamilyLoyalty = lazy(() => import("./pages/FamilyLoyalty"));
+
+// Legacy focused landing pages (keeping for backward compatibility)
 const PlatinumWeddingFit = lazy(() => import("./pages/PlatinumWeddingFit"));
 const BronzeDignity = lazy(() => import("./pages/BronzeDignity"));
 const DoctorFamilies = lazy(() => import("./pages/DoctorFamilies"));
@@ -30,7 +36,13 @@ const App = () => (
             <Route path="/" element={<Index />} />
             <Route path="/admin" element={<AdminDashboard />} />
             
-            {/* Focused Landing Pages - Single-Purpose Conversion Pages */}
+            {/* New Focused Landing Pages - Correct WBS URLs with Suppressive Architecture */}
+            <Route path="/premium-families" element={<PremiumFamilies />} />
+            <Route path="/budget-conscious" element={<BudgetConscious />} />
+            <Route path="/professional-families" element={<ProfessionalFamilies />} />
+            <Route path="/family-loyalty" element={<FamilyLoyalty />} />
+            
+            {/* Legacy Focused Landing Pages - Backward Compatibility */}
             <Route path="/platinum-wedding-fit" element={<PlatinumWeddingFit />} />
             <Route path="/bronze-dignity" element={<BronzeDignity />} />
             <Route path="/doctor-families" element={<DoctorFamilies />} />

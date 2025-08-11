@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Landing Pages Routes</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .route-link { display: block; margin: 10px 0; padding: 10px; background: #f0f0f0; text-decoration: none; color: #333; border-radius: 5px; }
+        .route-link:hover { background: #e0e0e0; }
+    </style>
+</head>
+<body>
+    <h1>Test Landing Pages Routes</h1>
+    <p>Click each link to test if the routes are working:</p>
+    
+    <a href="http://localhost:8080/" class="route-link">
+        🏠 Home Page (Index)
+    </a>
+    
+    <a href="http://localhost:8080/platinum-wedding-fit" class="route-link">
+        🏆 Platinum Wedding Fit - "Is Alveena Right for Our Platinum Wedding?"
+    </a>
+    
+    <a href="http://localhost:8080/bronze-dignity" class="route-link">
+        💎 Bronze Dignity - "Beautiful Bronze Weddings That Honor Tradition"
+    </a>
+    
+    <a href="http://localhost:8080/doctor-families" class="route-link">
+        👨‍⚕️ Doctor Families - "Doctor Families Trust Alveena - Here's Why"
+    </a>
+    
+    <a href="http://localhost:8080/family-return" class="route-link">
+        👨‍👩‍👧‍👦 Family Return - "Your Second Family Wedding with Alveena"
+    </a>
+    
+    <a href="http://localhost:8080/admin" class="route-link">
+        ⚙️ Admin Dashboard
+    </a>
+    
+    <a href="http://localhost:8080/nonexistent" class="route-link">
+        ❌ Test 404 Page (should show NotFound)
+    </a>
+    
+    <h2>Expected Behavior:</h2>
+    <ul>
+        <li>All pages should load without errors</li>
+        <li>Each page should maintain the black/gray/gold aesthetic</li>
+        <li>Scroll-triggered hesitation system should work on focused pages</li>
+        <li>ContactSection should render properly with page-specific content</li>
+        <li>All lazy-loaded components should load correctly</li>
+    </ul>
+</body>
+</html>
+
