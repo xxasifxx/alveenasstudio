@@ -385,9 +385,16 @@ const DoctorFamilies = () => {
         <Suspense fallback={<ComponentSkeleton />}>
           <ContactSection 
             content={{
-              title: "Ready for Your Professional Consultation?",
-              subtitle: "Let's discuss how we'll honor your professional status and cultural heritage",
-              description: "Join the medical professionals who've trusted us with their most precious celebrations."
+              sectionTitle: "Ready for Your Professional Consultation?",
+              subtitle: "Let's discuss how we'll honor your professional status and cultural heritage with the discretion you expect",
+              contactMethods: [],
+              quickBookingTitle: "Schedule Professional Consultation",
+              quickBookingDescription: "Join the medical professionals who've trusted us with their most precious celebrations.",
+              whatsappButtonText: "WhatsApp for Professional Consultation",
+              callButtonText: "Call for Professional Discussion",
+              userLocation: "Gujranwala",
+              referralSource: "doctor-families",
+              culturalContext: "Professional Pakistani Wedding"
             }}
           />
         </Suspense>
@@ -397,4 +404,3 @@ const DoctorFamilies = () => {
 };
 
 export default DoctorFamilies;
-

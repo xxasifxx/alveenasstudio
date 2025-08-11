@@ -370,9 +370,16 @@ const BronzeDignity = () => {
         <Suspense fallback={<ComponentSkeleton />}>
           <ContactSection 
             content={{
-              title: "Ready to Honor Your Bronze Celebration?",
-              subtitle: "Every family deserves dignity - let's create beautiful memories together",
-              description: "Join the families who've discovered that respect and beauty aren't determined by budget."
+              sectionTitle: "Ready to Honor Your Bronze Celebration?",
+              subtitle: "Every family deserves dignity - let's create beautiful memories together with the respect you deserve",
+              contactMethods: [],
+              quickBookingTitle: "Book Your Dignified Bronze Wedding",
+              quickBookingDescription: "Join the families who've discovered that respect and beauty aren't determined by budget.",
+              whatsappButtonText: "WhatsApp for Bronze Consultation",
+              callButtonText: "Call for Bronze Discussion",
+              userLocation: "Gujranwala",
+              referralSource: "bronze-dignity",
+              culturalContext: "Pakistani Wedding"
             }}
           />
         </Suspense>
@@ -382,4 +389,3 @@ const BronzeDignity = () => {
 };
 
 export default BronzeDignity;
-

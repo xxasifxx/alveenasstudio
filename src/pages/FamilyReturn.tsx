@@ -417,9 +417,16 @@ const FamilyReturn = () => {
         <Suspense fallback={<ComponentSkeleton />}>
           <ContactSection 
             content={{
-              title: "Ready for Your Next Family Celebration?",
-              subtitle: "Let's continue your family's beautiful story together",
-              description: "Join the families who've made us part of their ongoing legacy of love and tradition."
+              sectionTitle: "Ready for Your Next Family Celebration?",
+              subtitle: "Let's continue your family's beautiful story together with the same care and excellence you've come to trust",
+              contactMethods: [],
+              quickBookingTitle: "Book Your Next Family Celebration",
+              quickBookingDescription: "Join the families who've made us part of their ongoing legacy of love and tradition.",
+              whatsappButtonText: "WhatsApp for Family Celebration",
+              callButtonText: "Call for Family Discussion",
+              userLocation: "Gujranwala",
+              referralSource: "family-return",
+              culturalContext: "Returning Pakistani Family"
             }}
           />
         </Suspense>
@@ -429,4 +436,3 @@ const FamilyReturn = () => {
 };
 
 export default FamilyReturn;
-
