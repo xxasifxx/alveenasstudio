@@ -11,6 +11,9 @@ import { PageLoader } from "./components/LoadingFallbacks";
 // Lazy load heavy components
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
 
+// Package Builder Demo
+const PackageBuilderDemo = lazy(() => import("./pages/PackageBuilderDemo"));
+
 // New focused landing pages with correct suppressive architecture
 const PremiumFamilies = lazy(() => import("./pages/PremiumFamilies"));
 const BudgetConscious = lazy(() => import("./pages/BudgetConscious"));
@@ -37,6 +40,7 @@ const App = () => (
           <Routes>
             <Route path="/" element={<Index />} />
             <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/package-builder-demo" element={<PackageBuilderDemo />} />
             
             {/* New Focused Landing Pages - Correct WBS URLs with Suppressive Architecture */}
             <Route path="/premium-families" element={<PremiumFamilies />} />
