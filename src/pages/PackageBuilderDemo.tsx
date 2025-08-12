@@ -20,15 +20,28 @@ const PackageBuilderDemo: React.FC = () => {
 
   const handlePackageSelect = (packageData: PackageSelection) => {
     setSelectedPackage(packageData);
+    // Remove auto-contact form - let users choose their next step
+    // setShowContactForm(true);
+    
+    // Remove pushy auto-scroll behavior
+    // setTimeout(() => {
+    //   document.getElementById('contact')?.scrollIntoView({ 
+    //     behavior: 'smooth',
+    //     block: 'start'
+    //   });
+    // }, 500);
+  };
+
+  const handleConsultationRequest = () => {
     setShowContactForm(true);
     
-    // Smooth scroll to contact section
+    // Gentle scroll to contact section only when user chooses
     setTimeout(() => {
       document.getElementById('contact')?.scrollIntoView({ 
         behavior: 'smooth',
         block: 'start'
       });
-    }, 500);
+    }, 300);
   };
 
   const handleContactSubmit = (formData: any) => {
@@ -69,21 +82,41 @@ const PackageBuilderDemo: React.FC = () => {
         </div>
       </section>
 
-      {/* Scroll Indicator */}
-      {selectedPackage && (
+      {/* Consultation Invitation */}
+      {selectedPackage && !showContactForm && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="text-center py-8"
+          className="text-center py-12"
         >
-          <Button
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            variant="ghost"
-            className="text-yellow-400 hover:text-yellow-300"
-          >
-            <ArrowDown className="h-5 w-5 mr-2 animate-bounce" />
-            Continue to Contact Form
-          </Button>
+          <div className="max-w-2xl mx-auto mb-8">
+            <h3 className="text-2xl font-playfair text-white mb-4">
+              Take Your Time to Discuss
+            </h3>
+            <p className="text-gray-300 mb-6">
+              This is a beautiful celebration that deserves thoughtful planning. 
+              Share these details with your family, and when you're ready, 
+              we'd love to schedule a consultation to understand your vision.
+            </p>
+          </div>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Button
+              onClick={handleConsultationRequest}
+              className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-8 py-3 text-lg font-semibold"
+            >
+              <Sparkles className="mr-2 h-5 w-5" />
+              Schedule Consultation
+            </Button>
+            
+            <Button
+              variant="ghost"
+              className="text-gray-400 hover:text-yellow-400"
+              onClick={() => window.print()}
+            >
+              Save These Details
+            </Button>
+          </div>
         </motion.div>
       )}
 
@@ -161,4 +194,3 @@ const PackageBuilderDemo: React.FC = () => {
 };
 
 export default PackageBuilderDemo;
-
