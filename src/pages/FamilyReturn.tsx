@@ -217,6 +217,189 @@ const FamilyReturn: React.FC = () => {
         </div>
       </section>
 
+      {/* Alveena's Wedding Gallery Section */}
+      <section className="py-20 px-8 bg-gradient-to-br from-gray-900 to-black">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+          >
+            <div className="text-center mb-12">
+              <h2 className="text-4xl md:text-5xl font-ballet gold-text-gradient mb-6">
+                My Wedding Journey
+              </h2>
+              <div className="w-24 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mb-8"></div>
+              <p className="text-xl text-gray-300 font-playfair italic">
+                Every moment captured with the same love and care I want for you
+              </p>
+            </div>
+            
+            {/* Gallery Grid */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {/* Image 1 - Getting Ready */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.1 }}
+                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                  alt="Alveena getting ready on her wedding morning"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-white font-playfair italic text-lg mb-2">
+                    "The morning I became a bride..."
+                  </p>
+                  <p className="text-gray-300 text-sm">
+                    Every detail captured with patience and care
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Image 2 - Family Joy */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.2 }}
+                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1606836576983-8b458e75221d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                  alt="Alveena's family celebrating together"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-white font-playfair italic text-lg mb-2">
+                    "My family's joy was everything"
+                  </p>
+                  <p className="text-gray-300 text-sm">
+                    Candid moments of pure happiness
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Image 3 - Detail Shot */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.3 }}
+                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                  alt="Beautiful wedding jewelry and details"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-white font-playfair italic text-lg mb-2">
+                    "Every detail captured perfectly"
+                  </p>
+                  <p className="text-gray-300 text-sm">
+                    The artistry in every small moment
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Image 4 - Behind the Scenes */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.4 }}
+                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                  alt="Behind the scenes of Alveena's wedding photography"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-white font-playfair italic text-lg mb-2">
+                    "The photographer who understood my vision"
+                  </p>
+                  <p className="text-gray-300 text-sm">
+                    Professional expertise with personal touch
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Image 5 - Emotional Moment */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.5 }}
+                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                  alt="Emotional moment during Alveena's Nikah ceremony"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-white font-playfair italic text-lg mb-2">
+                    "Moments I'll treasure forever"
+                  </p>
+                  <p className="text-gray-300 text-sm">
+                    The emotions that make it all worthwhile
+                  </p>
+                </div>
+              </motion.div>
+
+              {/* Image 6 - Couple Portrait */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                transition={{ delay: 0.6 }}
+                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
+                  alt="Beautiful couple portrait from Alveena's Walima"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-white font-playfair italic text-lg mb-2">
+                    "This is the magic I want for you"
+                  </p>
+                  <p className="text-gray-300 text-sm">
+                    Timeless portraits that tell your story
+                  </p>
+                </div>
+              </motion.div>
+            </div>
+
+            {/* Call to Action */}
+            <div className="text-center mt-12">
+              <p className="text-xl text-gray-300 font-playfair italic mb-6">
+                "If this is how beautiful my own wedding photos turned out, imagine what we can create for yours."
+              </p>
+              <Button
+                onClick={() => setShowPackageBuilder(true)}
+                size="lg"
+                className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-8 py-4 text-lg font-semibold"
+              >
+                <Camera className="mr-2 h-5 w-5" />
+                Start Planning Your Celebration
+              </Button>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
       {/* Package Builder Section */}
       {showPackageBuilder && (
         <section className="py-16 px-8">

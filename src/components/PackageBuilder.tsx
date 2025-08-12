@@ -305,14 +305,14 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
         return "Professional families trust us with their most important moments.";
       case 'family-return':
         return "Welcome back! Let's capture your extended family's next chapter.";
+      case 'alveena-referral':
+        return "Based on what I learned from my own wedding, here's what I recommend for you.";
       case 'islamic-values':
         return "Respectful coverage that honors Islamic traditions and family values.";
       default:
         return "Build your perfect photography package with transparent pricing.";
     }
   };
-
-  const estimate = calculateEstimate();
 
   return (
     <div className="w-full max-w-4xl mx-auto p-6 bg-gradient-to-br from-black via-gray-900 to-black rounded-lg">
@@ -376,8 +376,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
               ))}
             </div>
           </motion.div>
-        </motion.div>
-      </div>
+        </div>
 
       {/* Tier Selection - Shows when event is selected */}
       {selectedEvent && (
@@ -443,8 +442,8 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
               ))}
             </div>
           </motion.div>
-        </motion.div>
-      </div>
+        </div>
+      )}
 
       {/* Customization - Shows when tier is selected */}
       {selectedTier && (
@@ -784,6 +783,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                 </Button>
               </div>
             </div>
+          </motion.div>
           )}
         </DialogContent>
       </Dialog>
