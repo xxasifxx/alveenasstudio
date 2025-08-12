@@ -4,7 +4,7 @@ import { Heart, Users, Camera, ArrowRight, Star, CheckCircle, MessageCircle, X, 
 import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import PackageBuilder from '../components/PackageBuilder';
 import EnhancedContactSection from '../components/EnhancedContactSection';
-import FilmReel from '../components/FilmReel';
+import FilmReel, { ReelImageItem } from '../components/FilmReel';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -23,7 +23,7 @@ interface PackageSelection {
 const FamilyReturn: React.FC = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageSelection | undefined>();
   const [showPackageBuilder, setShowPackageBuilder] = useState(false);
-  const [selectedStory, setSelectedStory] = useState<{title: string; content: string; image: string; alt: string} | null>(null);
+  const [modal, setModal] = useState<{ reel: 'nikah' | 'mehndi' | 'baraat'; index: number } | null>(null);
   const { toast } = useToast();
 
   // SEO: Title, meta description, canonical
