@@ -4,6 +4,7 @@ import { Heart, Users, Camera, ArrowRight, Star, CheckCircle, MessageCircle, X, 
 import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import PackageBuilder from '../components/PackageBuilder';
 import EnhancedContactSection from '../components/EnhancedContactSection';
+import FilmReel from '../components/FilmReel';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
