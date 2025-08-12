@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Users, Camera, ArrowRight, Star, CheckCircle, MessageCircle, X } from 'lucide-react';
+import { Heart, Users, Camera, ArrowRight, Star, CheckCircle, MessageCircle, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import PackageBuilder from '../components/PackageBuilder';
 import EnhancedContactSection from '../components/EnhancedContactSection';
@@ -55,6 +55,21 @@ const FamilyReturn: React.FC = () => {
       title: "Thank you for your trust! 💕",
       description: `I'll personally reach out within 24 hours to discuss your ${selectedPackage?.tier} package for ${selectedPackage?.eventType}.`,
     });
+  };
+
+  const navigateStory = (direction: 'prev' | 'next') => {
+    if (!selectedStory) return;
+    
+    const currentIndex = weddingStories.findIndex(story => story.title === selectedStory.title);
+    let newIndex;
+    
+    if (direction === 'prev') {
+      newIndex = currentIndex > 0 ? currentIndex - 1 : weddingStories.length - 1;
+    } else {
+      newIndex = currentIndex < weddingStories.length - 1 ? currentIndex + 1 : 0;
+    }
+    
+    setSelectedStory(weddingStories[newIndex]);
   };
 
   const weddingStories = [
@@ -319,14 +334,27 @@ const FamilyReturn: React.FC = () => {
               <p className="text-xl text-gray-300 font-playfair italic mb-6">
                 "If this is how beautiful my own wedding photos turned out, imagine what we can create for yours."
               </p>
-              <Button
-                onClick={() => setShowPackageBuilder(true)}
-                size="lg"
-                className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-8 py-4 text-lg font-semibold"
-              >
-                <Camera className="mr-2 h-5 w-5" />
-                Start Planning Your Celebration
-              </Button>
+              {!showPackageBuilder && !selectedPackage && (
+                <Button
+                  onClick={() => setShowPackageBuilder(true)}
+                  size="lg"
+                  className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-8 py-4 text-lg font-semibold"
+                >
+                  <Camera className="mr-2 h-5 w-5" />
+                  Start Planning Your Celebration
+                </Button>
+              )}
+              {!showPackageBuilder && selectedPackage && (
+                <Button
+                  onClick={() => setShowPackageBuilder(true)}
+                  size="lg"
+                  variant="outline"
+                  className="border-yellow-500 text-yellow-400 hover:bg-yellow-500/10 px-8 py-4 text-lg font-semibold"
+                >
+                  <Camera className="mr-2 h-5 w-5" />
+                  Browse Packages Again
+                </Button>
+              )}
             </div>
           </motion.div>
         </div>
@@ -336,6 +364,32 @@ const FamilyReturn: React.FC = () => {
       {showPackageBuilder && (
         <section className="py-16 px-8">
           <div className="max-w-6xl mx-auto">
+            {/* Progress Indicator */}
+            <div className="flex items-center justify-center mb-8">
+              <div className="flex items-center space-x-4">
+                <div className="flex items-center">
+                  <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-black font-semibold text-sm">
+                    ✓
+                  </div>
+                  <span className="ml-2 text-yellow-400 font-medium">Stories</span>
+                </div>
+                <div className="w-12 h-0.5 bg-yellow-400"></div>
+                <div className="flex items-center">
+                  <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-black font-semibold text-sm">
+                    2
+                  </div>
+                  <span className="ml-2 text-yellow-400 font-medium">Package</span>
+                </div>
+                <div className="w-12 h-0.5 bg-gray-600"></div>
+                <div className="flex items-center">
+                  <div className="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center text-gray-400 font-semibold text-sm">
+                    3
+                  </div>
+                  <span className="ml-2 text-gray-400 font-medium">Contact</span>
+                </div>
+              </div>
+            </div>
+            
             <div className="text-center mb-8">
               <h3 className="text-3xl font-playfair text-white mb-4">
                 Choose Your Celebration Package
@@ -414,6 +468,31 @@ const FamilyReturn: React.FC = () => {
               animate={{ opacity: 1, y: 0 }}
               className="mb-8"
             >
+              {/* Progress Indicator */}
+              <div className="flex items-center justify-center mb-8">
+                <div className="flex items-center space-x-4">
+                  <div className="flex items-center">
+                    <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-black font-semibold text-sm">
+                      ✓
+                    </div>
+                    <span className="ml-2 text-yellow-400 font-medium">Stories</span>
+                  </div>
+                  <div className="w-12 h-0.5 bg-yellow-400"></div>
+                  <div className="flex items-center">
+                    <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-black font-semibold text-sm">
+                      ✓
+                    </div>
+                    <span className="ml-2 text-yellow-400 font-medium">Package</span>
+                  </div>
+                  <div className="w-12 h-0.5 bg-yellow-400"></div>
+                  <div className="flex items-center">
+                    <div className="w-8 h-8 bg-yellow-400 rounded-full flex items-center justify-center text-black font-semibold text-sm">
+                      3
+                    </div>
+                    <span className="ml-2 text-yellow-400 font-medium">Contact</span>
+                  </div>
+                </div>
+              </div>
               <Badge className="bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 text-yellow-400 border-yellow-500/30 mb-4 px-4 py-2">
                 <CheckCircle className="h-4 w-4 mr-2" />
                 {selectedPackage.tier} Package Selected
@@ -479,32 +558,64 @@ const FamilyReturn: React.FC = () => {
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0, scale: 0.9 }}
-            className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+            className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto relative"
           >
-            <div className="relative">
-              <button
-                onClick={() => setSelectedStory(null)}
-                className="absolute top-4 right-4 text-white hover:text-yellow-400 z-10"
-              >
-                <X className="h-6 w-6" />
-              </button>
-              
-              <div className="p-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
-                  <div>
-                    <img
-                      src={selectedStory.image}
-                      alt={selectedStory.title}
-                      className="w-full h-64 md:h-80 object-cover rounded-lg"
-                    />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl md:text-3xl font-ballet gold-text-gradient mb-6">
-                      {selectedStory.title}
-                    </h3>
-                    <p className="text-gray-300 leading-relaxed font-playfair text-lg">
-                      {selectedStory.content}
-                    </p>
+            {/* Close Button */}
+            <button
+              onClick={() => setSelectedStory(null)}
+              className="absolute top-4 right-4 text-white hover:text-yellow-400 z-10"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            
+            {/* Navigation Arrows */}
+            <button
+              onClick={() => navigateStory('prev')}
+              className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-yellow-400 z-10 bg-black/50 rounded-full p-2"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+            
+            <button
+              onClick={() => navigateStory('next')}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-yellow-400 z-10 bg-black/50 rounded-full p-2"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+            
+            <div className="p-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                <div>
+                  <img
+                    src={selectedStory.image}
+                    alt={selectedStory.title}
+                    className="w-full h-64 md:h-80 object-cover rounded-lg"
+                  />
+                </div>
+                <div>
+                  <h3 className="text-2xl md:text-3xl font-ballet gold-text-gradient mb-6">
+                    {selectedStory.title}
+                  </h3>
+                  <p className="text-gray-300 leading-relaxed font-playfair text-lg">
+                    {selectedStory.content}
+                  </p>
+                  
+                  {/* Story Progress Indicator */}
+                  <div className="mt-6 flex items-center space-x-2">
+                    {weddingStories.map((_, index) => {
+                      const currentIndex = weddingStories.findIndex(story => story.title === selectedStory.title);
+                      return (
+                        <div
+                          key={index}
+                          className={`h-2 w-2 rounded-full ${
+                            index === currentIndex ? 'bg-yellow-400' : 'bg-gray-600'
+                          }`}
+                        />
+                      );
+                    })}
+                    <span className="text-gray-400 text-sm ml-2">
+                      {weddingStories.findIndex(story => story.title === selectedStory.title) + 1} of {weddingStories.length}
+                    </span>
                   </div>
                 </div>
               </div>
