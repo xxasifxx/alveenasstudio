@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Heart, Users, Camera, ArrowRight, Star, CheckCircle, MessageCircle } from 'lucide-react';
+import { Heart, Users, Camera, ArrowRight, Star, CheckCircle, MessageCircle, X } from 'lucide-react';
 import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import PackageBuilder from '../components/PackageBuilder';
 import EnhancedContactSection from '../components/EnhancedContactSection';
@@ -22,6 +22,7 @@ interface PackageSelection {
 const FamilyReturn: React.FC = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageSelection | undefined>();
   const [showPackageBuilder, setShowPackageBuilder] = useState(false);
+  const [selectedStory, setSelectedStory] = useState<{title: string, content: string, image: string} | null>(null);
   const { toast } = useToast();
 
   const handlePackageSelect = (packageData: PackageSelection) => {
@@ -40,6 +41,39 @@ const FamilyReturn: React.FC = () => {
     console.log('Alveena referral contact form submitted:', formData);
     console.log('Selected package:', selectedPackage);
   };
+
+  const weddingStories = [
+    {
+      title: "The morning I became a bride...",
+      image: "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+      content: "That morning was pure magic. As I sat in my bridal suite, surrounded by my closest friends and family, I felt this incredible mix of excitement and serenity. The soft morning light streaming through the windows, the gentle laughter of my bridesmaids, the careful attention to every detail - it was everything I had dreamed of. I remember thinking, 'This is exactly how every bride should feel on her wedding morning.' That's when I knew I wanted to create this same feeling of peace and joy for every bride I photograph."
+    },
+    {
+      title: "My family's joy was everything",
+      image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+      content: "Seeing my family's faces light up during the celebration was the most precious gift. My grandmother's tears of joy, my father's proud smile, my mother's emotional embrace - these weren't just moments, they were treasures. The photographer captured every single one of these fleeting expressions, and now I have them forever. This is why I focus so much on family dynamics in my work. I know how much these genuine moments of love and connection mean, because I lived it myself."
+    },
+    {
+      title: "Every detail captured perfectly",
+      image: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+      content: "From the intricate henna designs on my hands to the delicate embroidery on my lehenga, every detail told a story. The photographer understood that these weren't just decorative elements - they were symbols of tradition, love, and family heritage. The way the light caught the gold threads, the careful composition that showed both the artistry and the emotion - it was masterful. Now I bring that same attention to detail to every wedding I photograph, because I know how much these elements mean to families."
+    },
+    {
+      title: "The photographer who understood my vision",
+      image: "https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+      content: "Working with a photographer who truly understood our cultural traditions and family dynamics made all the difference. They knew when to step back and let moments unfold naturally, and when to gently guide us for the perfect shot. They respected our customs while bringing their artistic vision to life. This experience taught me that great wedding photography isn't just about technical skill - it's about cultural sensitivity, emotional intelligence, and genuine care for the families you're serving."
+    },
+    {
+      title: "Moments I'll treasure forever",
+      image: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+      content: "There's this one photo from our ceremony - a candid moment where my husband and I are looking at each other, completely lost in the moment, while our families watch with such love and joy. It wasn't posed, it wasn't planned, but it captured the essence of our entire celebration. Every time I look at it, I'm transported back to that exact feeling. This is what I strive to create for every couple - those authentic, emotional moments that become treasured memories for generations."
+    },
+    {
+      title: "This is the magic I want for you",
+      image: "https://images.unsplash.com/photo-1582139329536-e7284fece509?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+      content: "Looking back at our wedding photos, I see more than just beautiful images - I see the story of our love, our families coming together, our traditions being honored, and our future beginning. The photographer didn't just document our wedding; they created a visual legacy that we'll pass down to our children and grandchildren. This is the magic I want to create for you. When you look at your wedding photos years from now, I want you to feel that same overwhelming sense of love, joy, and gratitude that I feel when I look at mine."
+    }
+  ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
@@ -237,149 +271,32 @@ const FamilyReturn: React.FC = () => {
             
             {/* Gallery Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {/* Image 1 - Getting Ready */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
-                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                  alt="Alveena getting ready on her wedding morning"
+              {weddingStories.map((story, index) => (
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
+                  onClick={() => setSelectedStory(story)}
+                >
+                  <img
+                    src={story.image}
+                    alt={story.title}
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-white font-playfair italic text-lg mb-2">
-                    "The morning I became a bride..."
-                  </p>
-                  <p className="text-gray-300 text-sm">
-                    Every detail captured with patience and care
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Image 2 - Family Joy */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1606836576983-8b458e75221d?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                  alt="Alveena's family celebrating together"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-white font-playfair italic text-lg mb-2">
-                    "My family's joy was everything"
-                  </p>
-                  <p className="text-gray-300 text-sm">
-                    Candid moments of pure happiness
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Image 3 - Detail Shot */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                  alt="Beautiful wedding jewelry and details"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-white font-playfair italic text-lg mb-2">
-                    "Every detail captured perfectly"
-                  </p>
-                  <p className="text-gray-300 text-sm">
-                    The artistry in every small moment
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Image 4 - Behind the Scenes */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 }}
-                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                  alt="Behind the scenes of Alveena's wedding photography"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-white font-playfair italic text-lg mb-2">
-                    "The photographer who understood my vision"
-                  </p>
-                  <p className="text-gray-300 text-sm">
-                    Professional expertise with personal touch
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Image 5 - Emotional Moment */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5 }}
-                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                  alt="Emotional moment during Alveena's Nikah ceremony"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-white font-playfair italic text-lg mb-2">
-                    "Moments I'll treasure forever"
-                  </p>
-                  <p className="text-gray-300 text-sm">
-                    The emotions that make it all worthwhile
-                  </p>
-                </div>
-              </motion.div>
-
-              {/* Image 6 - Couple Portrait */}
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.6 }}
-                className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
-              >
-                <img
-                  src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                  alt="Beautiful couple portrait from Alveena's Walima"
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                <div className="absolute bottom-6 left-6 right-6">
-                  <p className="text-white font-playfair italic text-lg mb-2">
-                    "This is the magic I want for you"
-                  </p>
-                  <p className="text-gray-300 text-sm">
-                    Timeless portraits that tell your story
-                  </p>
-                </div>
-              </motion.div>
+                  <div className="absolute bottom-6 left-6 right-6">
+                    <p className="text-white font-playfair italic text-lg mb-2">
+                      "{story.title}"
+                    </p>
+                    <p className="text-gray-300 text-sm">
+                      Click to read my story
+                    </p>
+                  </div>
+                </motion.div>
+              ))}
             </div>
 
             {/* Call to Action */}
@@ -521,6 +438,47 @@ const FamilyReturn: React.FC = () => {
           </motion.div>
         </div>
       </section>
+
+      {/* Story Modal */}
+      {selectedStory && (
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg max-w-4xl w-full max-h-[90vh] overflow-y-auto"
+          >
+            <div className="relative">
+              <button
+                onClick={() => setSelectedStory(null)}
+                className="absolute top-4 right-4 text-white hover:text-yellow-400 z-10"
+              >
+                <X className="h-6 w-6" />
+              </button>
+              
+              <div className="p-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+                  <div>
+                    <img
+                      src={selectedStory.image}
+                      alt={selectedStory.title}
+                      className="w-full h-64 md:h-80 object-cover rounded-lg"
+                    />
+                  </div>
+                  <div>
+                    <h3 className="text-2xl md:text-3xl font-ballet gold-text-gradient mb-6">
+                      {selectedStory.title}
+                    </h3>
+                    <p className="text-gray-300 leading-relaxed font-playfair text-lg">
+                      {selectedStory.content}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
     </div>
   );
 };
