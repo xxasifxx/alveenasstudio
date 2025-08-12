@@ -442,7 +442,9 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                 size="lg"
                 className="bg-gradient-to-r from-green-500 to-green-600 hover:from-green-600 hover:to-green-700 text-white px-8 py-4 text-lg font-semibold"
                 onClick={() => {
-                  // This will be handled by the parent component to show contact form
+                  // Call the parent component's callback with the package selection
+                  onPackageSelect?.(estimate);
+                  
                   toast({
                     title: "Ready to Book! 🎉",
                     description: "Contact form will be pre-filled with your package details.",
@@ -461,4 +463,3 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
 };
 
 export default PackageBuilder;
-
