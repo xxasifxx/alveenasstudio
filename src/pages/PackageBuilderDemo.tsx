@@ -12,6 +12,11 @@ interface PackageSelection {
   services: string[];
   estimatedPrice: number;
   priceRange: { min: number; max: number };
+  breakdown?: {
+    basePrice: number;
+    addOnCost: number;
+    totalPrice: number;
+  };
 }
 
 const PackageBuilderDemo: React.FC = () => {

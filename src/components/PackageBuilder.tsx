@@ -9,45 +9,54 @@ import { useToast } from '@/hooks/use-toast';
 // Real business data from business_analysis.csv
 const PRICING_DATA = {
   Bronze: {
+    basePrice: 50000, // Base price per day
     range: { min: 35000, max: 210000 },
-    average: 141304,
-    median: 170000,
     bookings: 23,
     popularity: 'Most Popular',
     description: 'Unlimited photos • 1-2 photographers • Essential coverage',
     teamSize: '1-2 photographers',
-    features: ['Unlimited digital photos', 'Professional editing', 'Online gallery']
+    features: ['Unlimited digital photos', 'Professional editing', 'Online gallery'],
+    includedServices: ['Photography', 'Basic Editing', 'Online Gallery']
   },
   Silver: {
+    basePrice: 75000, // Base price per day
     range: { min: 80000, max: 220000 },
-    average: 168154,
-    median: 160000,
     bookings: 13,
     popularity: 'Great Value',
     description: 'Unlimited photos • 2-3 team members • Videography included',
     teamSize: '2-3 team members',
-    features: ['Everything in Bronze', 'Videography coverage', 'Same-day highlights', 'Premium editing']
+    features: ['Everything in Bronze', 'Videography coverage', 'Same-day highlights', 'Premium editing'],
+    includedServices: ['Photography', 'Videography', 'Basic Editing', 'Online Gallery', 'Same-day Highlights']
   },
   Gold: {
+    basePrice: 100000, // Base price per day
     range: { min: 120000, max: 245000 },
-    average: 197500,
-    median: 212500,
     bookings: 4,
     popularity: 'Premium',
     description: 'Unlimited photos • 3-4 team members • White glove service',
     teamSize: '3-4 team members',
-    features: ['Everything in Silver', 'Drone coverage', 'Extended hours', 'Priority editing', 'Dedicated coordinator']
+    features: ['Everything in Silver', 'Drone coverage', 'Extended hours', 'Priority editing', 'Dedicated coordinator'],
+    includedServices: ['Photography', 'Videography', 'Advanced Editing', 'Online Gallery', 'Same-day Highlights', 'Drone Coverage', 'Extended Coverage']
   },
   Platinum: {
+    basePrice: 150000, // Base price per day
     range: { min: 135000, max: 370000 },
-    average: 263750,
-    median: 275000,
     bookings: 4,
     popularity: 'Ultimate',
     description: 'Unlimited photos • 4+ team members • Complete luxury experience',
     teamSize: '4+ team members',
-    features: ['Everything in Gold', 'Multiple videographers', 'Premium album', 'Live streaming', '24/7 support']
+    features: ['Everything in Gold', 'Multiple videographers', 'Premium album', 'Live streaming', '24/7 support'],
+    includedServices: ['Photography', 'Videography', 'Advanced Editing', 'Online Gallery', 'Same-day Highlights', 'Drone Coverage', 'Extended Coverage', 'Premium Album', 'Multiple Videographers']
   }
+};
+
+// Add-on pricing (these are additional costs)
+const ADDON_PRICING = {
+  'Drone Coverage': 15000,
+  'Same-day Highlights': 10000,
+  'Premium Album': 25000,
+  'Extended Family Portraits': 8000,
+  'Bridal Preparation Coverage': 12000
 };
 
 const EVENT_PRICING = {
@@ -90,35 +99,40 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
     if (!selectedEvent || !selectedTier) return null;
 
     const tierData = PRICING_DATA[selectedTier as keyof typeof PRICING_DATA];
-    const eventData = EVENT_PRICING[selectedEvent as keyof typeof EVENT_PRICING];
     
-    // Base price calculation using tier median and event adjustment
-    let basePrice = tierData.median;
+    // Start with tier base price per day
+    let basePrice = tierData.basePrice * selectedDays;
     
-    // Adjust for event type
-    if (selectedEvent === 'Engagement') {
-      basePrice = Math.min(basePrice, eventData.average * 1.2);
-    } else if (selectedEvent === 'Nikkah') {
-      basePrice = Math.min(basePrice, eventData.average * 1.3);
-    } else if (selectedEvent === 'Anniversary') {
-      basePrice = Math.min(basePrice, eventData.average * 1.5);
-    }
+    // Event type adjustments (some events are more complex)
+    const eventMultipliers = {
+      'Wedding': 1.0,      // Full price - most complex
+      'Engagement': 0.7,   // Simpler event
+      'Nikkah': 0.8,       // Religious ceremony
+      'Anniversary': 0.6   // Usually smaller, intimate
+    };
+    
+    basePrice = basePrice * (eventMultipliers[selectedEvent as keyof typeof eventMultipliers] || 1.0);
 
-    // Adjust for days (3 days is baseline)
-    const dayMultiplier = selectedDays / 3;
-    basePrice = basePrice * dayMultiplier;
+    // Add cost for selected add-ons
+    let addOnCost = 0;
+    const availableAddOns = selectedServices.filter(service => 
+      ADDON_PRICING[service as keyof typeof ADDON_PRICING]
+    );
+    
+    availableAddOns.forEach(service => {
+      const serviceCost = ADDON_PRICING[service as keyof typeof ADDON_PRICING];
+      if (serviceCost) {
+        // Some services already included in higher tiers shouldn't be charged extra
+        const isIncluded = tierData.includedServices.includes(service);
+        if (!isIncluded) {
+          addOnCost += serviceCost;
+        }
+      }
+    });
 
-    // Service inclusions based on tier
-    const baseServices = ['Photography', 'Basic Editing'];
-    if (selectedTier !== 'Bronze') baseServices.push('Videography');
-    if (selectedTier === 'Gold' || selectedTier === 'Platinum') {
-      baseServices.push('Advanced Editing', 'Same-day Highlights');
-    }
-    if (selectedTier === 'Platinum') {
-      baseServices.push('Drone Coverage', 'Premium Album', 'Extended Coverage');
-    }
+    const totalPrice = basePrice + addOnCost;
 
-    // Round to respectful estimates (nearest 25k for amounts over 100k, nearest 10k for smaller amounts)
+    // Round to respectful estimates
     const roundToRespectfulEstimate = (price: number) => {
       if (price >= 100000) {
         return Math.round(price / 25000) * 25000;
@@ -129,17 +143,25 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
       }
     };
 
-    const roundedPrice = roundToRespectfulEstimate(basePrice);
+    const roundedPrice = roundToRespectfulEstimate(totalPrice);
+    
+    // All services included (tier services + selected add-ons)
+    const allServices = [...tierData.includedServices, ...selectedServices];
     
     return {
       eventType: selectedEvent,
       tier: selectedTier,
       days: selectedDays,
-      services: [...baseServices, ...selectedServices],
+      services: allServices,
       estimatedPrice: roundedPrice,
       priceRange: {
-        min: roundToRespectfulEstimate(basePrice * 0.85),
-        max: roundToRespectfulEstimate(basePrice * 1.15)
+        min: roundToRespectfulEstimate(totalPrice * 0.9),
+        max: roundToRespectfulEstimate(totalPrice * 1.1)
+      },
+      breakdown: {
+        basePrice: roundToRespectfulEstimate(basePrice),
+        addOnCost: roundToRespectfulEstimate(addOnCost),
+        totalPrice: roundedPrice
       }
     };
   };
@@ -427,33 +449,42 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                       service: 'Drone Coverage',
                       description: 'Breathtaking aerial perspectives',
                       image: 'https://images.unsplash.com/photo-1473968512647-3e447244af8f?w=400&h=300&fit=crop&crop=center',
-                      icon: <Video className="h-5 w-5" />
+                      icon: <Video className="h-5 w-5" />,
+                      price: ADDON_PRICING['Drone Coverage']
                     },
                     {
                       service: 'Same-day Highlights',
                       description: 'Share the magic immediately',
                       image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&h=300&fit=crop&crop=center',
-                      icon: <Star className="h-5 w-5" />
+                      icon: <Star className="h-5 w-5" />,
+                      price: ADDON_PRICING['Same-day Highlights']
                     },
                     {
                       service: 'Premium Album',
                       description: 'Luxury keepsake for generations',
                       image: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=400&h=300&fit=crop&crop=center',
-                      icon: <Heart className="h-5 w-5" />
+                      icon: <Heart className="h-5 w-5" />,
+                      price: ADDON_PRICING['Premium Album']
                     },
                     {
                       service: 'Extended Family Portraits',
                       description: 'Multi-generational memories',
                       image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=300&fit=crop&crop=center',
-                      icon: <Users className="h-5 w-5" />
+                      icon: <Users className="h-5 w-5" />,
+                      price: ADDON_PRICING['Extended Family Portraits']
                     },
                     {
                       service: 'Bridal Preparation Coverage',
                       description: 'Behind-the-scenes moments',
                       image: 'https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=400&h=300&fit=crop&crop=center',
-                      icon: <Camera className="h-5 w-5" />
+                      icon: <Camera className="h-5 w-5" />,
+                      price: ADDON_PRICING['Bridal Preparation Coverage']
                     }
-                  ].map((addon) => (
+                  ].map((addon) => {
+                    const tierData = PRICING_DATA[selectedTier as keyof typeof PRICING_DATA];
+                    const isIncluded = tierData?.includedServices.includes(addon.service);
+                    
+                    return (
                     <Card
                       key={addon.service}
                       className={`cursor-pointer transition-all duration-300 hover:scale-105 ${
@@ -482,16 +513,28 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                         )}
                       </div>
                       <CardContent className="p-4">
-                        <div className="flex items-center mb-2">
-                          <div className="text-yellow-500 mr-2">
-                            {addon.icon}
+                        <div className="flex items-center justify-between mb-2">
+                          <div className="flex items-center">
+                            <div className="text-yellow-500 mr-2">
+                              {addon.icon}
+                            </div>
+                            <h5 className="text-white font-semibold text-sm">{addon.service}</h5>
                           </div>
-                          <h5 className="text-white font-semibold text-sm">{addon.service}</h5>
+                          {isIncluded ? (
+                            <Badge className="bg-green-500/20 text-green-400 text-xs">
+                              Included
+                            </Badge>
+                          ) : (
+                            <span className="text-yellow-400 text-xs font-medium">
+                              +₨{addon.price?.toLocaleString()}
+                            </span>
+                          )}
                         </div>
                         <p className="text-gray-400 text-xs">{addon.description}</p>
                       </CardContent>
                     </Card>
-                  ))}
+                    );
+                  })}
                 </div>
               </div>
             </div>
@@ -538,22 +581,33 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div>
-                  <h5 className="text-white font-semibold mb-2">Package Details:</h5>
+                  <h5 className="text-white font-semibold mb-2">Celebration Details:</h5>
                   <ul className="text-gray-300 text-sm space-y-1">
                     <li>• {estimate.days} {estimate.days === 1 ? 'Day' : 'Days'} Coverage</li>
                     <li>• {estimate.tier} Tier Service</li>
                     <li>• {estimate.eventType} Specialist</li>
                   </ul>
+                  
+                  {estimate.breakdown && estimate.breakdown.addOnCost > 0 && (
+                    <div className="mt-4">
+                      <h5 className="text-white font-semibold mb-2">Investment Breakdown:</h5>
+                      <ul className="text-gray-300 text-sm space-y-1">
+                        <li>• Base celebration: ₨{estimate.breakdown.basePrice.toLocaleString()}</li>
+                        <li>• Additional services: ₨{estimate.breakdown.addOnCost.toLocaleString()}</li>
+                        <li className="text-yellow-400 font-medium">• Total: ₨{estimate.breakdown.totalPrice.toLocaleString()}</li>
+                      </ul>
+                    </div>
+                  )}
                 </div>
                 
                 <div>
                   <h5 className="text-white font-semibold mb-2">Included Services:</h5>
                   <ul className="text-gray-300 text-sm space-y-1">
-                    {estimate.services.slice(0, 4).map((service, index) => (
+                    {estimate.services.slice(0, 5).map((service, index) => (
                       <li key={index}>• {service}</li>
                     ))}
-                    {estimate.services.length > 4 && (
-                      <li>• +{estimate.services.length - 4} more services</li>
+                    {estimate.services.length > 5 && (
+                      <li>• +{estimate.services.length - 5} more services</li>
                     )}
                   </ul>
                 </div>
