@@ -79,6 +79,8 @@ interface PackageSelection {
   days: number;
   services: string[];
   estimatedPrice: number;
+  originalPrice: number;
+  discount: { type: string; percentage: number; savings: number };
   priceRange: { min: number; max: number };
 }
 

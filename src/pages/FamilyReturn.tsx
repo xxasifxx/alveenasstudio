@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Users, Camera, ArrowRight, Star, CheckCircle, MessageCircle, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
@@ -22,8 +22,33 @@ interface PackageSelection {
 const FamilyReturn: React.FC = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageSelection | undefined>();
   const [showPackageBuilder, setShowPackageBuilder] = useState(false);
-  const [selectedStory, setSelectedStory] = useState<{title: string, content: string, image: string} | null>(null);
+  const [selectedStory, setSelectedStory] = useState<{title: string; content: string; image: string; alt: string} | null>(null);
   const { toast } = useToast();
+
+  // SEO: Title, meta description, canonical
+  useEffect(() => {
+    document.title = "Alveena's Nikah Story Gallery | Family Return";
+    const description = "Authentic Nikah photos and personal stories by Alveena — Pakistani wedding traditions captured with heart.";
+    let meta = document.querySelector('meta[name="description"]');
+    if (meta) {
+      meta.setAttribute('content', description);
+    } else {
+      meta = document.createElement('meta');
+      meta.setAttribute('name', 'description');
+      meta.setAttribute('content', description);
+      document.head.appendChild(meta);
+    }
+    const href = `${window.location.origin}/family-return`;
+    const canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (canonical) {
+      canonical.href = href;
+    } else {
+      const link = document.createElement('link');
+      link.rel = 'canonical';
+      link.href = href;
+      document.head.appendChild(link);
+    }
+  }, []);
 
   const handlePackageSelect = (packageData: PackageSelection) => {
     setSelectedPackage(packageData);
@@ -74,34 +99,52 @@ const FamilyReturn: React.FC = () => {
 
   const weddingStories = [
     {
-      title: "The morning I became a bride...",
-      image: "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      content: "That morning was pure magic. As I sat in my bridal suite, surrounded by my closest friends and family, I felt this incredible mix of excitement and serenity. The soft morning light streaming through the windows, the gentle laughter of my bridesmaids, the careful attention to every detail - it was everything I had dreamed of. I remember thinking, 'This is exactly how every bride should feel on her wedding morning.' That's when I knew I wanted to create this same feeling of peace and joy for every bride I photograph."
+      title: "Chandelier light, quiet prayer",
+      image: "/lovable-uploads/1120b572-8095-4055-90ae-7b16ccbaab69.png",
+      alt: "Bride in ivory and gold under crystal chandelier during Nikah day portrait",
+      content: "Under the chandelier’s warm glow, I paused to breathe and center my heart for the Nikah. I kept the light soft and respectful—this is how I guide bridal portraits: composed, luminous, and true to our tradition."
     },
     {
-      title: "My family's joy was everything",
-      image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      content: "Seeing my family's faces light up during the celebration was the most precious gift. My grandmother's tears of joy, my father's proud smile, my mother's emotional embrace - these weren't just moments, they were treasures. The photographer captured every single one of these fleeting expressions, and now I have them forever. This is why I focus so much on family dynamics in my work. I know how much these genuine moments of love and connection mean, because I lived it myself."
+      title: "Heritage room, timeless pose",
+      image: "/lovable-uploads/6fbe2a12-38fd-4aa1-a350-1b177f1128e2.png",
+      alt: "Bride seated in vintage room with chandeliers, gramophone and carved furniture, ivory‑gold lehnga",
+      content: "This set felt like stepping into family history. I chose a calm, regal pose so the embroidery, heirloom jewelry, and textures could tell their story without a single word."
     },
     {
-      title: "Every detail captured perfectly",
-      image: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      content: "From the intricate henna designs on my hands to the delicate embroidery on my lehenga, every detail told a story. The photographer understood that these weren't just decorative elements - they were symbols of tradition, love, and family heritage. The way the light caught the gold threads, the careful composition that showed both the artistry and the emotion - it was masterful. Now I bring that same attention to detail to every wedding I photograph, because I know how much these elements mean to families."
+      title: "Signing the Nikah Nama",
+      image: "/lovable-uploads/464ab3a0-6c28-423c-9773-8b56f56c1688.png",
+      alt: "Bride signing Nikah Nama surrounded by family witnesses",
+      content: "The most sacred lines are sometimes written on paper. I work quietly here—respecting space, framing the witnesses, and preserving the tenderness of a life‑defining moment."
     },
     {
-      title: "The photographer who understood my vision",
-      image: "https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      content: "Working with a photographer who truly understood our cultural traditions and family dynamics made all the difference. They knew when to step back and let moments unfold naturally, and when to gently guide us for the perfect shot. They respected our customs while bringing their artistic vision to life. This experience taught me that great wedding photography isn't just about technical skill - it's about cultural sensitivity, emotional intelligence, and genuine care for the families you're serving."
+      title: "His turn to sign",
+      image: "/lovable-uploads/8323d76c-5fc0-4470-9e58-60f0e38d3d2c.png",
+      alt: "Groom signing Nikah documents with family present",
+      content: "Two signatures, one promise. I waited for the small smile and steady hands—details that say more than any pose ever could."
     },
     {
-      title: "Moments I'll treasure forever",
-      image: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      content: "There's this one photo from our ceremony - a candid moment where my husband and I are looking at each other, completely lost in the moment, while our families watch with such love and joy. It wasn't posed, it wasn't planned, but it captured the essence of our entire celebration. Every time I look at it, I'm transported back to that exact feeling. This is what I strive to create for every couple - those authentic, emotional moments that become treasured memories for generations."
+      title: "Under the phoolon ki chadar",
+      image: "/lovable-uploads/00b5b710-897e-4a17-9e54-1c3f38c1b6ea.png",
+      alt: "Couple beneath floral canopy after Nikah, hands clasped with family nearby",
+      content: "Right after the Nikah, our family gathered with a phoolon ki chadar. I watch for the gentle handholds and shy smiles—moments that feel like home."
     },
     {
-      title: "This is the magic I want for you",
-      image: "https://images.unsplash.com/photo-1582139329536-e7284fece509?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
-      content: "Looking back at our wedding photos, I see more than just beautiful images - I see the story of our love, our families coming together, our traditions being honored, and our future beginning. The photographer didn't just document our wedding; they created a visual legacy that we'll pass down to our children and grandchildren. This is the magic I want to create for you. When you look at your wedding photos years from now, I want you to feel that same overwhelming sense of love, joy, and gratitude that I feel when I look at mine."
+      title: "Calm after the vows",
+      image: "/lovable-uploads/0a1dfd8a-67d2-4a1a-b363-4d5a8e57af6d.png",
+      alt: "Formal couple portrait at green‑and‑gold venue with chandeliers",
+      content: "When the hall quieted, we took a simple, elegant portrait. I let the warm lights breathe so skin tones stay soft and the jewelry glows, just like we remember it."
+    },
+    {
+      title: "Classic post‑Nikah portrait",
+      image: "/lovable-uploads/67cc87f6-958a-4f84-a5da-5918c5651ecd.png",
+      alt: "Seated groom and standing bride, classic post‑Nikah pose",
+      content: "This is our timeless frame—seated groom, standing bride, hands resting with ease. I guide gently, keeping posture graceful while the connection stays natural."
+    },
+    {
+      title: "Groom’s quiet confidence",
+      image: "/lovable-uploads/c4b482b0-893c-4fae-a938-271d845339ff.png",
+      alt: "Groom solo portrait seated on pink chair at reception venue",
+      content: "A calm, confident portrait finishes the story. Clean lines, warm light, and a relaxed pose—because grooms deserve editorial moments too."
     }
   ];
 
@@ -144,13 +187,14 @@ const FamilyReturn: React.FC = () => {
                 className="relative overflow-hidden rounded-lg aspect-[4/3]"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                  alt="Alveena's Mehndi celebration"
+                  src="/lovable-uploads/1120b572-8095-4055-90ae-7b16ccbaab69.png"
+                  alt="Bride in ivory and gold under chandelier, Nikah day portrait"
                   className="w-full h-full object-cover"
+                  loading="lazy" decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                 <div className="absolute bottom-4 left-4 text-white">
-                  <p className="text-sm font-semibold">My Mehndi Day</p>
+                  <p className="text-sm font-semibold">My Nikah Portrait</p>
                 </div>
               </motion.div>
               
@@ -161,9 +205,10 @@ const FamilyReturn: React.FC = () => {
                 className="relative overflow-hidden rounded-lg aspect-[4/3]"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                  alt="Alveena's Nikah ceremony"
+                  src="/lovable-uploads/6fbe2a12-38fd-4aa1-a350-1b177f1128e2.png"
+                  alt="Bride seated in vintage décor room with chandeliers and gramophone"
                   className="w-full h-full object-cover"
+                  loading="lazy" decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                 <div className="absolute bottom-4 left-4 text-white">
@@ -178,9 +223,10 @@ const FamilyReturn: React.FC = () => {
                 className="relative overflow-hidden rounded-lg aspect-[4/3]"
               >
                 <img
-                  src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-                  alt="Alveena's Walima reception"
+                  src="/lovable-uploads/0a1dfd8a-67d2-4a1a-b363-4d5a8e57af6d.png"
+                  alt="Formal couple portrait at green‑and‑gold venue"
                   className="w-full h-full object-cover"
+                  loading="lazy" decoding="async"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent"></div>
                 <div className="absolute bottom-4 left-4 text-white">
@@ -236,9 +282,10 @@ const FamilyReturn: React.FC = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
                   <div>
                     <img
-                      src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"
-                      alt="Behind the scenes of Alveena's wedding"
+                      src="/lovable-uploads/8323d76c-5fc0-4470-9e58-60f0e38d3d2c.png"
+                      alt="Groom signing Nikah documents with witnesses present"
                       className="rounded-lg shadow-lg w-full h-64 object-cover"
+                      loading="lazy" decoding="async"
                     />
                   </div>
                   <div className="space-y-4">
@@ -313,9 +360,10 @@ const FamilyReturn: React.FC = () => {
                 >
                   <img
                     src={story.image}
-                    alt={story.title}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                />
+                    alt={story.alt}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    loading="lazy" decoding="async"
+                  />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
                   <div className="absolute bottom-6 left-6 right-6">
                     <p className="text-white font-playfair italic text-lg mb-2">
@@ -588,8 +636,9 @@ const FamilyReturn: React.FC = () => {
                 <div>
                   <img
                     src={selectedStory.image}
-                    alt={selectedStory.title}
+                    alt={selectedStory.alt}
                     className="w-full h-64 md:h-80 object-cover rounded-lg"
+                    loading="lazy" decoding="async"
                   />
                 </div>
                 <div>
