@@ -4,6 +4,7 @@ import { Camera, Video, Edit, Plus, Check, Star, Heart, Users, Calendar, Sparkle
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useToast } from '@/hooks/use-toast';
 
 // Real business data from business_analysis.csv
@@ -90,8 +91,8 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
   const [selectedTier, setSelectedTier] = useState<string>('');
   const [selectedDays, setSelectedDays] = useState<number>(3);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
-  const [showEstimate, setShowEstimate] = useState(false);
-  const [currentStep, setCurrentStep] = useState(1);
+  const [showEstimateModal, setShowEstimateModal] = useState(false);
+  const [showConsultationModal, setShowConsultationModal] = useState(false);
   const { toast } = useToast();
 
   // Calculate estimate based on selections
@@ -172,25 +173,42 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
 
   const handleEventSelect = (event: string) => {
     setSelectedEvent(event);
-    setCurrentStep(2);
   };
 
   const handleTierSelect = (tier: string) => {
     setSelectedTier(tier);
-    setCurrentStep(3);
   };
 
   const handleGetEstimate = () => {
     const estimate = calculateEstimate();
     if (estimate) {
-      setShowEstimate(true);
+      setShowEstimateModal(true);
       onPackageSelect?.(estimate);
-      
-      toast({
-        title: "Package Estimate Ready! 📋",
-        description: `${estimate.tier} ${estimate.eventType} package: ₨${estimate.estimatedPrice.toLocaleString()}`,
-      });
     }
+  };
+
+  const generateShareableLink = () => {
+    const estimate = calculateEstimate();
+    if (!estimate) return '';
+    
+    const params = new URLSearchParams({
+      event: selectedEvent,
+      tier: selectedTier,
+      days: selectedDays.toString(),
+      services: selectedServices.join(',')
+    });
+    
+    const shareableUrl = `${window.location.origin}${window.location.pathname}?${params.toString()}`;
+    
+    // Copy to clipboard
+    navigator.clipboard.writeText(shareableUrl);
+    
+    toast({
+      title: "Link Copied! 🔗",
+      description: "Your package configuration has been saved and copied to clipboard",
+    });
+    
+    return shareableUrl;
   };
   
   // Calculate tier comparisons for upselling
@@ -312,34 +330,15 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
         </p>
       </div>
 
-      {/* Progress Indicator */}
-      <div className="flex justify-center mb-8">
-        <div className="flex space-x-4">
-          {[1, 2, 3].map((step) => (
-            <div
-              key={step}
-              className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-300 ${
-                currentStep >= step
-                  ? 'bg-gradient-to-r from-yellow-500 to-yellow-600 text-black'
-                  : 'bg-gray-700 text-gray-400'
-              }`}
-            >
-              {step}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <AnimatePresence mode="wait">
-        {/* Step 1: Event Type Selection */}
-        {currentStep === 1 && (
-          <motion.div
-            key="step1"
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -20 }}
-            className="space-y-6"
-          >
+      {/* Event Type Selection */}
+      <div className="space-y-6 mb-8">
+        <motion.div
+          key="step1"
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          exit={{ opacity: 0, x: -20 }}
+          className="space-y-6"
+        >
             <h3 className="text-2xl font-playfair text-center text-white mb-6">
               What type of event are you planning?
             </h3>
@@ -377,10 +376,12 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
               ))}
             </div>
           </motion.div>
-        )}
+        </motion.div>
+      </div>
 
-        {/* Step 2: Tier Selection */}
-        {currentStep === 2 && (
+      {/* Tier Selection - Shows when event is selected */}
+      {selectedEvent && (
+        <div className="space-y-6 mb-8">
           <motion.div
             key="step2"
             initial={{ opacity: 0, x: 20 }}
@@ -442,10 +443,12 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
               ))}
             </div>
           </motion.div>
-        )}
+        </motion.div>
+      </div>
 
-        {/* Step 3: Customization */}
-        {currentStep === 3 && (
+      {/* Customization - Shows when tier is selected */}
+      {selectedTier && (
+        <div className="space-y-6 mb-8">
           <motion.div
             key="step3"
             initial={{ opacity: 0, x: 20 }}
@@ -637,12 +640,19 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
               </Button>
             </div>
           </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
 
-      {/* Estimate Display */}
-      <AnimatePresence>
-        {showEstimate && estimate && (
+      {/* Estimate Modal */}
+      <Dialog open={showEstimateModal} onOpenChange={setShowEstimateModal}>
+        <DialogContent className="max-w-4xl bg-gray-900 border-gray-700">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-playfair text-white">
+              Your Package Estimate
+            </DialogTitle>
+          </DialogHeader>
+          
+          {estimate && (
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -749,26 +759,83 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                 </div>
               </div>
 
+              {/* Modal Action Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 justify-center">
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-yellow-500 text-yellow-400 hover:bg-yellow-500/10"
+                  onClick={generateShareableLink}
+                >
+                  <Sparkles className="mr-2 h-5 w-5" />
+                  Save These Details
+                </Button>
+                
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black"
+                  onClick={() => {
+                    setShowEstimateModal(false);
+                    setShowConsultationModal(true);
+                  }}
+                >
+                  <Calendar className="mr-2 h-5 w-5" />
+                  Schedule Consultation
+                </Button>
+              </div>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Consultation Modal */}
+      <Dialog open={showConsultationModal} onOpenChange={setShowConsultationModal}>
+        <DialogContent className="max-w-2xl bg-gray-900 border-gray-700">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-playfair text-white">
+              Schedule Your Consultation
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-4">
+            <p className="text-gray-300">
+              Let's discuss your {estimate?.tier} {estimate?.eventType} package in detail.
+            </p>
+            
+            {/* Pre-filled form would go here */}
+            <div className="bg-gray-800 p-4 rounded-lg">
+              <p className="text-yellow-400 font-medium mb-2">Package Summary:</p>
+              {estimate && (
+                <ul className="text-gray-300 text-sm space-y-1">
+                  <li>• {estimate.tier} {estimate.eventType} Package</li>
+                  <li>• {estimate.days} Days Coverage</li>
+                  <li>• Investment: ₨{estimate.estimatedPrice.toLocaleString()}</li>
+                  {estimate.discount && (
+                    <li>• {estimate.discount.type}: {estimate.discount.percentage}% OFF</li>
+                  )}
+                </ul>
+              )}
+            </div>
+            
+            <div className="text-center">
               <Button
                 size="lg"
-                className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-8 py-4 text-lg font-semibold"
+                className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black"
                 onClick={() => {
-                  // Call the parent component's callback with the package selection
-                  onPackageSelect?.(estimate);
-                  
                   toast({
-                    title: "Package Details Saved ✨",
-                    description: "Take your time to discuss with family. We're here when you're ready.",
+                    title: "Consultation Scheduled! 📅",
+                    description: "We'll contact you within 24 hours to confirm your appointment.",
                   });
+                  setShowConsultationModal(false);
                 }}
               >
-                <Sparkles className="mr-2 h-5 w-5" />
-                Save These Details
+                <Calendar className="mr-2 h-5 w-5" />
+                Confirm Consultation Request
               </Button>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
