@@ -4,7 +4,7 @@ import { Heart, Users, Camera, ArrowRight, Star, CheckCircle, MessageCircle, X }
 import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import PackageBuilder from '../components/PackageBuilder';
 import EnhancedContactSection from '../components/EnhancedContactSection';
-import CommunityTestimonials from '../components/CommunityTestimonials';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -27,19 +27,34 @@ const FamilyReturn: React.FC = () => {
 
   const handlePackageSelect = (packageData: PackageSelection) => {
     setSelectedPackage(packageData);
+    setShowPackageBuilder(false);
     
-    // Smooth scroll to contact section
-    setTimeout(() => {
-      document.getElementById('contact')?.scrollIntoView({ 
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }, 500);
+    // Show contact modal instead of scrolling
+    toast({
+      title: "Package Selected! 📸",
+      description: `${packageData.tier} package for ${packageData.eventType}. Let's get your contact details to proceed.`,
+    });
   };
 
   const handleContactSubmit = (formData: any) => {
+    // Only proceed if we have actual contact information
+    if (!formData.name || !formData.phone || !formData.email) {
+      toast({
+        title: "Missing Information",
+        description: "Please provide your name, phone, and email to proceed.",
+        variant: "destructive"
+      });
+      return;
+    }
+
     console.log('Alveena referral contact form submitted:', formData);
     console.log('Selected package:', selectedPackage);
+    
+    // Now we can show success since we have real contact info
+    toast({
+      title: "Thank you for your trust! 💕",
+      description: `I'll personally reach out within 24 hours to discuss your ${selectedPackage?.tier} package for ${selectedPackage?.eventType}.`,
+    });
   };
 
   const weddingStories = [
@@ -390,17 +405,35 @@ const FamilyReturn: React.FC = () => {
         </div>
       </section>
 
-      {/* Community Testimonials */}
-      <section className="py-20">
-        <CommunityTestimonials />
-      </section>
-
-      {/* Enhanced Contact Section */}
-      <EnhancedContactSection
-        audience="alveena-referral"
-        packageSelection={selectedPackage}
-        onSubmit={handleContactSubmit}
-      />
+      {/* Enhanced Contact Section - Only show after package selection */}
+      {selectedPackage && (
+        <section className="py-16 px-8 bg-gradient-to-br from-gray-900 to-black">
+          <div className="max-w-4xl mx-auto text-center mb-8">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="mb-8"
+            >
+              <Badge className="bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 text-yellow-400 border-yellow-500/30 mb-4 px-4 py-2">
+                <CheckCircle className="h-4 w-4 mr-2" />
+                {selectedPackage.tier} Package Selected
+              </Badge>
+              <h3 className="text-3xl font-ballet gold-text-gradient mb-4">
+                Let's Make This Official! 
+              </h3>
+              <p className="text-gray-300 font-playfair italic">
+                I'm excited to capture your {selectedPackage.eventType}. Just need your details to get started.
+              </p>
+            </motion.div>
+          </div>
+          
+          <EnhancedContactSection
+            audience="alveena-referral"
+            packageSelection={selectedPackage}
+            onSubmit={handleContactSubmit}
+          />
+        </section>
+      )}
 
       {/* Personal Invitation Footer */}
       <section className="py-16 px-8 bg-gradient-to-r from-gray-900 to-black">
