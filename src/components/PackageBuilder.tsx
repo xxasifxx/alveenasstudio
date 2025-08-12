@@ -113,7 +113,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
     
     basePrice = basePrice * (eventMultipliers[selectedEvent as keyof typeof eventMultipliers] || 1.0);
 
-    // Add cost for selected add-ons
+    // Add cost for selected add-ons (but don't show the breakdown)
     let addOnCost = 0;
     const availableAddOns = selectedServices.filter(service => 
       ADDON_PRICING[service as keyof typeof ADDON_PRICING]
@@ -122,7 +122,6 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
     availableAddOns.forEach(service => {
       const serviceCost = ADDON_PRICING[service as keyof typeof ADDON_PRICING];
       if (serviceCost) {
-        // Some services already included in higher tiers shouldn't be charged extra
         const isIncluded = tierData.includedServices.includes(service);
         if (!isIncluded) {
           addOnCost += serviceCost;
@@ -131,6 +130,9 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
     });
 
     const totalPrice = basePrice + addOnCost;
+    
+    // Apply 10% referral discount automatically
+    const discountedPrice = totalPrice * 0.9;
 
     // Round to respectful estimates
     const roundToRespectfulEstimate = (price: number) => {
@@ -143,7 +145,8 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
       }
     };
 
-    const roundedPrice = roundToRespectfulEstimate(totalPrice);
+    const finalPrice = roundToRespectfulEstimate(discountedPrice);
+    const originalPrice = roundToRespectfulEstimate(totalPrice);
     
     // All services included (tier services + selected add-ons)
     const allServices = [...tierData.includedServices, ...selectedServices];
@@ -153,15 +156,16 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
       tier: selectedTier,
       days: selectedDays,
       services: allServices,
-      estimatedPrice: roundedPrice,
-      priceRange: {
-        min: roundToRespectfulEstimate(totalPrice * 0.9),
-        max: roundToRespectfulEstimate(totalPrice * 1.1)
+      estimatedPrice: finalPrice,
+      originalPrice: originalPrice,
+      discount: {
+        type: 'Referral Bonus',
+        percentage: 10,
+        savings: originalPrice - finalPrice
       },
-      breakdown: {
-        basePrice: roundToRespectfulEstimate(basePrice),
-        addOnCost: roundToRespectfulEstimate(addOnCost),
-        totalPrice: roundedPrice
+      priceRange: {
+        min: roundToRespectfulEstimate(discountedPrice * 0.95),
+        max: roundToRespectfulEstimate(discountedPrice * 1.05)
       }
     };
   };
@@ -188,6 +192,92 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
       });
     }
   };
+  
+  // Calculate tier comparisons for upselling
+  const getTierComparisons = () => {
+    if (!selectedTier || !selectedEvent) return null;
+    
+    const tiers = ['Bronze', 'Silver', 'Gold', 'Platinum'];
+    const currentIndex = tiers.indexOf(selectedTier);
+    
+    const comparisons = [];
+    
+    // Lower tier (if exists)
+    if (currentIndex > 0) {
+      const lowerTier = tiers[currentIndex - 1];
+      const lowerEstimate = calculateTierEstimate(lowerTier);
+      if (lowerEstimate) {
+        comparisons.push({
+          tier: lowerTier,
+          price: lowerEstimate.estimatedPrice,
+          originalPrice: lowerEstimate.originalPrice,
+          type: 'lower'
+        });
+      }
+    }
+    
+    // Higher tier (if exists)
+    if (currentIndex < tiers.length - 1) {
+      const higherTier = tiers[currentIndex + 1];
+      const higherEstimate = calculateTierEstimate(higherTier);
+      if (higherEstimate) {
+        comparisons.push({
+          tier: higherTier,
+          price: higherEstimate.estimatedPrice,
+          originalPrice: higherEstimate.originalPrice,
+          type: 'higher'
+        });
+      }
+    }
+    
+    return comparisons;
+  };
+  
+  const calculateTierEstimate = (tier: string) => {
+    const tierData = PRICING_DATA[tier as keyof typeof PRICING_DATA];
+    if (!tierData) return null;
+    
+    let basePrice = tierData.basePrice * selectedDays;
+    
+    const eventMultipliers = {
+      'Wedding': 1.0,
+      'Engagement': 0.7,
+      'Nikkah': 0.8,
+      'Anniversary': 0.6
+    };
+    
+    basePrice = basePrice * (eventMultipliers[selectedEvent as keyof typeof eventMultipliers] || 1.0);
+    
+    // Add-ons cost (simplified for comparison)
+    let addOnCost = 0;
+    selectedServices.forEach(service => {
+      const serviceCost = ADDON_PRICING[service as keyof typeof ADDON_PRICING];
+      if (serviceCost && !tierData.includedServices.includes(service)) {
+        addOnCost += serviceCost;
+      }
+    });
+    
+    const totalPrice = basePrice + addOnCost;
+    const discountedPrice = totalPrice * 0.9;
+    
+    const roundToRespectfulEstimate = (price: number) => {
+      if (price >= 100000) {
+        return Math.round(price / 25000) * 25000;
+      } else if (price >= 50000) {
+        return Math.round(price / 10000) * 10000;
+      } else {
+        return Math.round(price / 5000) * 5000;
+      }
+    };
+    
+    return {
+      estimatedPrice: roundToRespectfulEstimate(discountedPrice),
+      originalPrice: roundToRespectfulEstimate(totalPrice)
+    };
+  };
+  
+  const estimate = calculateEstimate();
+  const tierComparisons = getTierComparisons();
 
   const getAudienceMessage = () => {
     switch (audience) {
@@ -520,14 +610,10 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                             </div>
                             <h5 className="text-white font-semibold text-sm">{addon.service}</h5>
                           </div>
-                          {isIncluded ? (
+                          {isIncluded && (
                             <Badge className="bg-green-500/20 text-green-400 text-xs">
                               Included
                             </Badge>
-                          ) : (
-                            <span className="text-yellow-400 text-xs font-medium">
-                              +₨{addon.price?.toLocaleString()}
-                            </span>
                           )}
                         </div>
                         <p className="text-gray-400 text-xs">{addon.description}</p>
@@ -567,17 +653,78 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                 Your {estimate.tier} {estimate.eventType} Celebration
               </h4>
               
-              <div className="text-3xl font-bold gold-text-gradient mb-2">
-                Investment Range
-              </div>
+              {/* Discount Display */}
+              {estimate.discount && (
+                <div className="mb-4">
+                  <div className="inline-flex items-center bg-green-500/20 text-green-400 px-3 py-1 rounded-full text-sm mb-2">
+                    <Sparkles className="h-4 w-4 mr-1" />
+                    {estimate.discount.type} - {estimate.discount.percentage}% OFF
+                  </div>
+                  <div className="flex items-center justify-center gap-3">
+                    <span className="text-gray-400 line-through text-lg">
+                      ₨{estimate.originalPrice?.toLocaleString()}
+                    </span>
+                    <span className="text-3xl font-bold gold-text-gradient">
+                      ₨{estimate.estimatedPrice.toLocaleString()}
+                    </span>
+                  </div>
+                  <p className="text-green-400 text-sm mt-1">
+                    You save ₨{estimate.discount.savings.toLocaleString()}!
+                  </p>
+                </div>
+              )}
               
-              <div className="text-2xl text-white mb-4">
-                ₨{estimate.priceRange.min.toLocaleString()} - ₨{estimate.priceRange.max.toLocaleString()}
-              </div>
-              
-              <p className="text-gray-300 mb-4 italic">
+              <p className="text-gray-300 mb-6 italic">
                 Final investment determined during consultation based on your specific vision and requirements
               </p>
+
+              {/* Tier Comparison */}
+              {tierComparisons && tierComparisons.length > 0 && (
+                <div className="mb-6">
+                  <h5 className="text-white font-semibold mb-3 text-center">Compare Tiers</h5>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    {tierComparisons.map((comparison) => (
+                      <Card 
+                        key={comparison.tier}
+                        className={`bg-gray-800/50 border-gray-700 ${
+                          comparison.type === 'higher' ? 'ring-1 ring-yellow-500/30' : ''
+                        }`}
+                      >
+                        <CardContent className="p-4 text-center">
+                          <h6 className="text-white font-medium mb-1">{comparison.tier}</h6>
+                          <div className="flex items-center justify-center gap-2">
+                            <span className="text-gray-400 line-through text-sm">
+                              ₨{comparison.originalPrice?.toLocaleString()}
+                            </span>
+                            <span className="text-yellow-400 font-semibold">
+                              ₨{comparison.price.toLocaleString()}
+                            </span>
+                          </div>
+                          {comparison.type === 'higher' && (
+                            <p className="text-xs text-gray-400 mt-1">Upgrade available</p>
+                          )}
+                        </CardContent>
+                      </Card>
+                    ))}
+                    
+                    {/* Current Tier */}
+                    <Card className="bg-yellow-500/10 border-yellow-500 ring-2 ring-yellow-500">
+                      <CardContent className="p-4 text-center">
+                        <h6 className="text-yellow-400 font-medium mb-1">{estimate.tier} ⭐</h6>
+                        <div className="flex items-center justify-center gap-2">
+                          <span className="text-gray-400 line-through text-sm">
+                            ₨{estimate.originalPrice?.toLocaleString()}
+                          </span>
+                          <span className="text-yellow-400 font-semibold">
+                            ₨{estimate.estimatedPrice.toLocaleString()}
+                          </span>
+                        </div>
+                        <p className="text-xs text-yellow-400 mt-1">Your Selection</p>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                 <div>
@@ -587,17 +734,6 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                     <li>• {estimate.tier} Tier Service</li>
                     <li>• {estimate.eventType} Specialist</li>
                   </ul>
-                  
-                  {estimate.breakdown && estimate.breakdown.addOnCost > 0 && (
-                    <div className="mt-4">
-                      <h5 className="text-white font-semibold mb-2">Investment Breakdown:</h5>
-                      <ul className="text-gray-300 text-sm space-y-1">
-                        <li>• Base celebration: ₨{estimate.breakdown.basePrice.toLocaleString()}</li>
-                        <li>• Additional services: ₨{estimate.breakdown.addOnCost.toLocaleString()}</li>
-                        <li className="text-yellow-400 font-medium">• Total: ₨{estimate.breakdown.totalPrice.toLocaleString()}</li>
-                      </ul>
-                    </div>
-                  )}
                 </div>
                 
                 <div>

@@ -11,12 +11,13 @@ interface PackageSelection {
   days: number;
   services: string[];
   estimatedPrice: number;
-  priceRange: { min: number; max: number };
-  breakdown?: {
-    basePrice: number;
-    addOnCost: number;
-    totalPrice: number;
+  originalPrice?: number;
+  discount?: {
+    type: string;
+    percentage: number;
+    savings: number;
   };
+  priceRange: { min: number; max: number };
 }
 
 const PackageBuilderDemo: React.FC = () => {
