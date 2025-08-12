@@ -38,10 +38,10 @@ const FamilyReturn: React.FC = () => {
 
   const handleContactSubmit = (formData: any) => {
     // Only proceed if we have actual contact information
-    if (!formData.name || !formData.phone || !formData.email) {
+    if (!formData.name || (!formData.phone && !formData.email)) {
       toast({
         title: "Missing Information",
-        description: "Please provide your name, phone, and email to proceed.",
+        description: "Please provide your name and either phone or email to proceed.",
         variant: "destructive"
       });
       return;
