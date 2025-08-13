@@ -1,3 +1,4 @@
+
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
@@ -11,7 +12,7 @@ const Navbar = () => {
         </div>
         <div className="flex flex-col relative overflow-visible">
           <div className="relative">
-            <span className="navbar-logo gold-text-gradient group-hover:scale-105 transition-transform font-medium text-4xl block">
+            <span className="font-ballet gold-text-gradient group-hover:scale-105 transition-transform font-medium text-4xl block transform -ml-14 px-0">
               Alveena's
             </span>
           </div>
