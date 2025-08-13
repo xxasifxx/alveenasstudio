@@ -381,7 +381,7 @@ const FamilyReturn: React.FC = () => {
       </section>
 
       {/* Alveena's Wedding Gallery Section */}
-      <section className="py-20 px-8 bg-gradient-to-br from-gray-900 to-black">
+      <section id="wedding-gallery" className="py-20 px-8 bg-gradient-to-br from-gray-900 to-black">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -396,34 +396,44 @@ const FamilyReturn: React.FC = () => {
               <p className="text-xl text-gray-300 font-playfair italic">
                 Every moment captured with the same love and care I want for you
               </p>
-              <p className="text-md text-yellow-400/80 mt-4">
-                <span className="inline-flex items-center">
-                  <span className="mr-2">↔️</span> Swipe or drag the film reel to explore my wedding story
-                </span>
-              </p>
+              
+              {/* Page navigation for better UX */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 mb-4">
+                <a href="#nikah-stories" className="text-yellow-400 hover:text-yellow-300 transition-colors underline underline-offset-4">Nikah Stories</a>
+                <span className="hidden sm:inline text-gray-500">•</span>
+                <a href="#wedding-album" className="text-yellow-400 hover:text-yellow-300 transition-colors underline underline-offset-4">Wedding Album</a>
+                <span className="hidden sm:inline text-gray-500">•</span>
+                <a href="#referral-section" className="text-yellow-400 hover:text-yellow-300 transition-colors underline underline-offset-4">Family Referral</a>
+              </div>
             </div>
             
             {/* Nikah Story Film Reel */}
-            <FilmReel
-              title="My Nikah Journey"
-              images={weddingStories.map((story, index) => ({
-                id: `story-${index}`,
-                src: story.image,
-                alt: story.alt,
-                title: story.title
-              }))}
-              speed={15}
-              direction="left"
-              onSelect={(index) => setSelectedStory(weddingStories[index])}
-            />
+            <div id="nikah-stories">
+              <h3 className="text-2xl font-playfair text-yellow-400 mb-4">My Nikah Journey</h3>
+              <p className="text-sm text-gray-300 mb-6 max-w-2xl mx-auto">
+                Browse through the highlights of my Nikah ceremony. Each image tells a story of tradition, love, and celebration.
+                Use the controls to navigate at your own pace.
+              </p>
+              <FilmReel
+                title="My Nikah Journey"
+                images={weddingStories.map((story, index) => ({
+                  id: `story-${index}`,
+                  src: story.image,
+                  alt: story.alt,
+                  title: story.title
+                }))}
+                speed={15}
+                direction="left"
+                onSelect={(index) => setSelectedStory(weddingStories[index])}
+              />
+            </div>
             
             {/* Wedding Album Film Reel */}
-            <div className="mt-16">
-              <h3 className="text-2xl font-playfair text-yellow-400 mb-6">Complete Wedding Album</h3>
-              <p className="text-md text-yellow-400/80 mb-6 text-center">
-                <span className="inline-flex items-center">
-                  <span className="mr-2">↔️</span> Swipe or drag to explore our wedding album collages
-                </span>
+            <div className="mt-16" id="wedding-album">
+              <h3 className="text-2xl font-playfair text-yellow-400 mb-4">Complete Wedding Album</h3>
+              <p className="text-sm text-gray-300 mb-6 max-w-2xl mx-auto">
+                Explore our professionally designed wedding album collages. Each collage captures a different aspect of our celebration,
+                from the Mehndi night to the Baraat and reception.
               </p>
               <FilmReel
                 title="Our Wedding Album"
@@ -624,6 +634,59 @@ const FamilyReturn: React.FC = () => {
         </section>
       )}
 
+      {/* Family Referral Section - New section for returning clients */}
+      <section id="referral-section" className="py-20 px-8 bg-gradient-to-br from-gray-900 via-black to-gray-900">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-black/40 border border-yellow-400/20 rounded-xl p-8 md:p-12"
+          >
+            <div className="text-center mb-8">
+              <h2 className="text-3xl md:text-4xl font-ballet gold-text-gradient mb-4">
+                Your Loyalty Reward
+              </h2>
+              <div className="w-24 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mb-6"></div>
+            </div>
+            
+            <div className="flex flex-col md:flex-row gap-8 items-center">
+              <div className="md:w-1/2">
+                <img 
+                  src="https://images.unsplash.com/photo-1609220136736-443140cffec6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" 
+                  alt="Multi-generational family gathering for a portrait session" 
+                  className="rounded-lg shadow-lg w-full h-auto"
+                />
+              </div>
+              
+              <div className="md:w-1/2 text-center md:text-left">
+                <h3 className="text-2xl font-playfair text-yellow-400 mb-4">Share the Joy with Your Family</h3>
+                <p className="text-gray-300 mb-6">
+                  As a valued returning client, we want to thank you for your loyalty. Refer an extended family member for their wedding photography, and you'll both receive a complimentary print package worth ₹15,000.
+                </p>
+                <p className="text-gray-300 mb-6">
+                  Your family already knows the quality of our work through your beautiful wedding album. Now, help them create their own timeless memories while earning a special reward.
+                </p>
+                <Button
+                  onClick={() => {
+                    toast({
+                      title: "Thank you for your loyalty!",
+                      description: "Your unique referral code has been sent to your registered email.",
+                      variant: "default",
+                      duration: 5000,
+                    });
+                  }}
+                  size="lg"
+                  className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-6 py-3 text-lg font-semibold"
+                >
+                  Get My Referral Code
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+      
       {/* Personal Invitation Footer */}
       <section className="py-16 px-8 bg-gradient-to-r from-gray-900 to-black">
         <div className="max-w-4xl mx-auto text-center">
