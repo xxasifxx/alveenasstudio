@@ -39,7 +39,7 @@ const FilmReel: React.FC<FilmReelProps> = ({
   const max = images.length * TOTAL;
   const loop = [...images, ...images, ...images];
 
-  // Handle auto-scrolling animation
+  // Handle auto-scrolling animation with true infinite scrolling
   useEffect(() => {
     if (dragging || isPaused) return;
     
@@ -47,13 +47,20 @@ const FilmReel: React.FC<FilmReelProps> = ({
       setPos((p) => {
         const dir = direction === "left" ? 1 : -1;
         const n = p + currentSpeed * dir * 0.016;
-        if (dir > 0 && n >= max) return n - max;
-        if (dir < 0 && n <= -max) return n + max;
+        
+        // Ensure true infinite scrolling in both directions
+        if (dir > 0 && n >= max) {
+          return n - max;
+        } else if (dir < 0 && n <= 0) {
+          // For right-to-left scrolling, wrap around when reaching the start
+          return max + n;
+        }
         return n;
       });
       raf.current = requestAnimationFrame(tick);
     };
     
+    // Start animation immediately regardless of direction
     raf.current = requestAnimationFrame(tick);
     return () => raf.current && cancelAnimationFrame(raf.current);
   }, [dragging, currentSpeed, direction, max, isPaused]);
@@ -110,12 +117,17 @@ const FilmReel: React.FC<FilmReelProps> = ({
     if (!dragging) return;
     const dx = x - start.current.x;
     const n = start.current.pos - dx;
+    
+    // Improved infinite scrolling for manual dragging
     if (n >= max) {
+      // Wrap around when dragging past the end
       setPos(n - max);
       start.current = { x, pos: n - max };
-    } else if (n <= -max) {
-      setPos(n + max);
-      start.current = { x, pos: n + max };
+    } else if (n <= 0) {
+      // Wrap around when dragging past the beginning
+      // This ensures consistent behavior with the auto-scrolling
+      setPos(max + n);
+      start.current = { x, pos: max + n };
     } else {
       setPos(n);
     }
