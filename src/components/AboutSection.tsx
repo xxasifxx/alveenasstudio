@@ -15,7 +15,7 @@ const AboutSection = () => {
             About Alveena's Photography
           </h2>
           <div className="w-24 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mb-6"></div>
-          <p className="text-2xl text-gray-300 font-playfair italic max-w-3xl mx-auto">
+          <p className="text-2xl text-gray-300 font-cormorant italic max-w-3xl mx-auto">
             "Capturing love, one timeless frame at a time."
           </p>
         </div>
@@ -23,7 +23,7 @@ const AboutSection = () => {
         <div className="grid lg:grid-cols-2 gap-16 items-center mb-16">
           <div className="space-y-8">
             <div className="ornate-border-deluxe p-8 rounded-3xl bg-gradient-to-br from-yellow-400/10 to-yellow-600/10">
-              <h3 className="text-3xl font-playfair text-white mb-6">Our Journey</h3>
+              <h3 className="text-3xl font-cormorant text-white mb-6">Our Journey</h3>
               <p className="text-gray-300 leading-relaxed mb-4">
                 Beginning in 2016 as a freelance photographer, Alveena has crafted an eight-year journey deeply rooted in understanding South Asian wedding traditions. From early Mehndi ceremonies to grand Baraat processions, building a distinguished reputation throughout Gujranwala, Lahore, Sialkot, and Gujrat regions.
               </p>
@@ -39,25 +39,25 @@ const AboutSection = () => {
           <div className="grid grid-cols-2 gap-6">
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Camera className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
-              <h4 className="text-xl font-playfair text-white mb-2">2016-2023</h4>
+              <h4 className="text-xl font-cormorant text-white mb-2">2016-2023</h4>
               <p className="text-gray-400 text-sm">Eight Years of Growth</p>
             </div>
             
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Heart className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
-              <h4 className="text-xl font-playfair text-white mb-2">Peak Years</h4>
+              <h4 className="text-xl font-cormorant text-white mb-2">Peak Years</h4>
               <p className="text-gray-400 text-sm">Established Excellence</p>
             </div>
             
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Users className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
-              <h4 className="text-xl font-playfair text-white mb-2">Strategic</h4>
+              <h4 className="text-xl font-cormorant text-white mb-2">Strategic</h4>
               <p className="text-gray-400 text-sm">Planning Phase</p>
             </div>
             
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Star className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
-              <h4 className="text-xl font-playfair text-white mb-2">2026</h4>
+              <h4 className="text-xl font-cormorant text-white mb-2">2026</h4>
               <p className="text-gray-400 text-sm">Return Season</p>
             </div>
           </div>
@@ -67,7 +67,7 @@ const AboutSection = () => {
         <div className="bg-gradient-to-r from-yellow-400/10 to-yellow-600/10 p-12 rounded-3xl border border-yellow-400/20 mb-16">
           <div className="text-center mb-12">
             <h3 className="text-4xl font-ballet gold-text-gradient mb-6">Our Philosophy</h3>
-            <p className="text-xl text-gray-300 font-playfair italic max-w-3xl mx-auto">
+            <p className="text-xl text-gray-300 font-cormorant italic max-w-3xl mx-auto">
               "Every pause in artistry is preparation for greater excellence. Our strategic hiatus ensures that when we return, we bring not just experience, but evolved vision to every celebration we capture."
             </p>
           </div>
@@ -77,7 +77,7 @@ const AboutSection = () => {
               <div className="w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Heart className="w-8 h-8 text-black" />
               </div>
-              <h4 className="text-xl font-playfair text-white mb-3">Cultural Heritage Mastery</h4>
+              <h4 className="text-xl font-cormorant text-white mb-3">Cultural Heritage Mastery</h4>
               <p className="text-gray-400 text-sm">Eight years specializing in Nikah, Mehndi, Sangeet, Haldi, Baraat, and Walima ceremonies with profound respect for tradition</p>
             </div>
             
@@ -85,7 +85,7 @@ const AboutSection = () => {
               <div className="w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Award className="w-8 h-8 text-black" />
               </div>
-              <h4 className="text-xl font-playfair text-white mb-3">Proven Excellence</h4>
+              <h4 className="text-xl font-cormorant text-white mb-3">Proven Excellence</h4>
               <p className="text-gray-400 text-sm">From freelance beginnings to peak-capacity bookings through consistent artistic growth</p>
             </div>
             
@@ -93,7 +93,7 @@ const AboutSection = () => {
               <div className="w-16 h-16 bg-gradient-to-br from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="w-8 h-8 text-black" />
               </div>
-              <h4 className="text-xl font-playfair text-white mb-3">Strategic Vision</h4>
+              <h4 className="text-xl font-cormorant text-white mb-3">Strategic Vision</h4>
               <p className="text-gray-400 text-sm">Currently developing next-generation approaches for 2026 season return</p>
             </div>
           </div>
@@ -101,7 +101,7 @@ const AboutSection = () => {
 
         {/* Competitive Advantages */}
         <div className="max-w-4xl mx-auto">
-          <h3 className="text-3xl font-playfair text-white mb-8 text-center">Why Our Approach Matters</h3>
+          <h3 className="text-3xl font-cormorant text-white mb-8 text-center">Why Our Approach Matters</h3>
           <div className="space-y-6">
             <div className="flex items-start gap-4">
               <div className="w-2 h-2 bg-yellow-400 rounded-full mt-3 flex-shrink-0"></div>
