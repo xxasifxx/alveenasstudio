@@ -482,7 +482,7 @@ const FamilyReturn: React.FC = () => {
               <div className="bg-black/30 p-4 rounded-lg border border-yellow-400/20 mb-6">
                 <div className="flex items-center mb-3">
                   <div className="h-8 w-8 rounded-full bg-yellow-400/20 border border-yellow-400/40 flex items-center justify-center mr-3">
-                    <span className="text-yellow-400 font-ballet text-sm">A&S</span>
+                    <span className="text-yellow-400 font-ballet text-sm">A&A</span>
                   </div>
                   <p className="text-white font-medium italic">
                     "Our photographer captured not just how we looked, but how we felt in each moment."
@@ -1014,10 +1014,10 @@ const FamilyReturn: React.FC = () => {
                     
                     <div className="mt-6 flex items-center">
                       <div className="h-10 w-10 rounded-full bg-yellow-400/20 border border-yellow-400/40 flex items-center justify-center">
-                        <span className="text-yellow-400 font-ballet text-lg">A&S</span>
+                        <span className="text-yellow-400 font-ballet text-lg">A&A</span>
                       </div>
                       <div className="ml-3">
-                        <p className="text-white font-medium">Alveena & Saad</p>
+                        <p className="text-white font-medium">Alveena & Asif</p>
                         <p className="text-gray-400 text-sm">Married June 2023</p>
                       </div>
                     </div>
