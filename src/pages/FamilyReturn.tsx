@@ -259,17 +259,17 @@ const FamilyReturn: React.FC = () => {
             transition={{ duration: 0.8 }}
           >
             {/* Personal Message Badge */}
-            <Badge className="bg-gradient-to-r from-yellow-500/20 to-yellow-600/20 text-yellow-400 border-yellow-500/30 mb-6 px-4 py-2 text-lg">
-              <Heart className="h-4 w-4 mr-2" />
-              Hi, it's Alveena!
-            </Badge>
+            <div className="badge-note mb-6">
+              <Heart className="h-4 w-4 mr-2" aria-hidden="true" />
+              A note from Alveena
+            </div>
 
             <h1 className="text-5xl md:text-7xl font-ballet gold-text-gradient mb-6">
               Just Like My Own Wedding
             </h1>
             
-            <p className="text-xl md:text-2xl text-gray-300 font-playfair italic max-w-4xl mx-auto mb-8">
-              I trusted Alveena's Photography with my most precious days. Now I want to share that same magic with you.
+            <p className="text-xl md:text-2xl text-gray-300 font-cormorant italic max-w-4xl mx-auto mb-8">
+              I trusted Alveena's Photography with my most precious days—and we treat every family's story with the same care and professionalism.
             </p>
 
             {/* Alveena's wedding photos */}
@@ -366,8 +366,8 @@ const FamilyReturn: React.FC = () => {
                 My Wedding Experience
               </h2>
               <div className="w-24 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mb-8"></div>
-              <p className="text-xl text-gray-300 font-playfair italic">
-                As both the photographer AND the bride, I experienced our service firsthand
+              <p className="text-xl text-gray-300 font-cormorant italic">
+                I experienced this process both as a bride and as a professional—here’s what matters most.
               </p>
             </div>
             
@@ -383,8 +383,8 @@ const FamilyReturn: React.FC = () => {
                     />
                   </div>
                   <div className="space-y-4">
-                    <h3 className="text-2xl font-playfair text-yellow-400 mb-4">
-                      "I Know Exactly What You'll Experience"
+                    <h3 className="text-2xl font-cormorant text-yellow-400 mb-4">
+                      What You Can Expect
                     </h3>
                     <div className="space-y-3">
                       <div className="flex items-start space-x-3">
@@ -410,11 +410,10 @@ const FamilyReturn: React.FC = () => {
                 </div>
                 
                 <div className="mt-8 p-6 bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 border border-yellow-500/30 rounded-lg">
-                  <p className="text-lg text-gray-300 font-playfair italic text-center">
-                    "When I planned my own multiday celebration, I knew exactly what I wanted. Now I can personally guarantee 
-                    you'll receive the same level of care, attention, and artistry that made my wedding photos absolutely perfect."
+                  <p className="text-lg text-gray-300 font-cormorant italic text-center">
+                    When I planned my own multiday celebration, I learned how important steady coordination, cultural sensitivity, and calm guidance are. That’s the standard our team follows for every family.
                   </p>
-                  <p className="text-yellow-400 text-center mt-4 font-semibold">- Alveena</p>
+                  <p className="text-yellow-400 text-center mt-4 font-semibold">— Alveena</p>
                 </div>
               </CardContent>
             </Card>
@@ -453,8 +452,7 @@ const FamilyReturn: React.FC = () => {
             <div id="nikah-stories">
               <h3 className="text-2xl font-playfair text-yellow-400 mb-4">My Nikah Journey</h3>
               <p className="text-sm text-gray-300 mb-6 max-w-2xl mx-auto">
-                Browse through the highlights of my Nikah ceremony. Each image tells a story of tradition, love, and celebration.
-                Use the controls to navigate at your own pace.
+                Highlights from a Nikah ceremony—captured with respect for tradition and authentic emotion. Use the controls to navigate at your own pace.
               </p>
               <FilmReel
                 title="My Nikah Journey"
@@ -474,15 +472,13 @@ const FamilyReturn: React.FC = () => {
             <div className="mt-16" id="wedding-album">
               <h3 className="text-2xl font-playfair text-yellow-400 mb-4">Our Love Story in Pictures</h3>
               <p className="text-sm text-gray-300 mb-6 max-w-2xl mx-auto">
-                Each collage tells a chapter of our romance - from the nervous excitement of our Mehndi night, 
-                to the sacred Nikkah ceremony, the joyful Baraat, and the emotional Rukhsati. These moments capture 
-                not just our wedding, but the beginning of our journey together.
+                Each collage tells a chapter—from Mehndi to Nikah, Baraat to Rukhsati. The focus is always on honest emotion and family tradition.
               </p>
               
               <div className="bg-black/30 p-4 rounded-lg border border-yellow-400/20 mb-6">
                 <div className="flex items-center mb-3">
                   <div className="h-8 w-8 rounded-full bg-yellow-400/20 border border-yellow-400/40 flex items-center justify-center mr-3">
-                    <span className="text-yellow-400 font-ballet text-sm">A&A</span>
+                    <span className="text-yellow-400 font-ballet text-sm" aria-label="Alveena & Asif monogram">A&A</span>
                   </div>
                   <p className="text-white font-medium italic">
                     "Our photographer captured not just how we looked, but how we felt in each moment."
@@ -617,9 +613,9 @@ const FamilyReturn: React.FC = () => {
               <Card className="bg-gradient-to-br from-gray-800 to-gray-900 border-yellow-500/30">
                 <CardContent className="p-6 text-center">
                   <Star className="h-8 w-8 text-yellow-400 mb-4 mx-auto" />
-                  <h3 className="text-white font-semibold mb-2">Personal Guarantee</h3>
+                  <h3 className="text-white font-semibold mb-2">Senior Oversight</h3>
                   <p className="text-gray-300 text-sm">
-                    I'll personally oversee your celebration just like I did my own
+                    Alveena personally reviews timelines and key moments for every event
                   </p>
                 </CardContent>
               </Card>
@@ -637,9 +633,9 @@ const FamilyReturn: React.FC = () => {
               <Card className="bg-gradient-to-br from-gray-800 to-gray-900 border-yellow-500/30">
                 <CardContent className="p-6 text-center">
                   <MessageCircle className="h-8 w-8 text-yellow-400 mb-4 mx-auto" />
-                  <h3 className="text-white font-semibold mb-2">Direct Access</h3>
+                  <h3 className="text-white font-semibold mb-2">Direct Coordination</h3>
                   <p className="text-gray-300 text-sm">
-                    Text me directly - no need for formal consultations
+                    Priority response and a clear point of contact throughout planning
                   </p>
                 </CardContent>
               </Card>
@@ -693,8 +689,8 @@ const FamilyReturn: React.FC = () => {
               <h3 className="text-3xl font-ballet gold-text-gradient mb-4">
                 Let's Make This Official! 
               </h3>
-              <p className="text-gray-300 font-playfair italic">
-                I'm excited to capture your {selectedPackage.eventType}. Just need your details to get started.
+              <p className="text-gray-300 font-cormorant italic">
+                We’re excited to capture your {selectedPackage.eventType}. Share your details to begin.
               </p>
             </motion.div>
           </div>
@@ -735,10 +731,10 @@ const FamilyReturn: React.FC = () => {
               <div className="md:w-1/2 text-center md:text-left">
                 <h3 className="text-2xl font-playfair text-yellow-400 mb-4">Share the Joy with Your Family</h3>
                 <p className="text-gray-300 mb-6">
-                  As a valued returning client, we want to thank you for your loyalty. Refer an extended family member for their wedding photography, and you'll both receive a complimentary print package worth ₹15,000.
+                  As a returning client, thank you for your trust. Refer an extended family member and you’ll both receive a complimentary print package worth ₹15,000.
                 </p>
                 <p className="text-gray-300 mb-6">
-                  Your family already knows the quality of our work through your beautiful wedding album. Now, help them create their own timeless memories while earning a special reward.
+                  You already know our process and results. Share that confidence with your family and help them create their own timeless album.
                 </p>
                 <Button
                   onClick={() => {
@@ -772,7 +768,7 @@ const FamilyReturn: React.FC = () => {
               Let's Chat About Your Celebration
             </h3>
             <p className="text-gray-300 mb-6">
-              Friend to friend - I'm here to make your wedding as beautiful as mine was.
+              We’d be honored to plan your celebration with the same care we bring to every family.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button
@@ -784,13 +780,13 @@ const FamilyReturn: React.FC = () => {
                 Schedule Our Chat
               </Button>
               <Button
-                onClick={() => window.open('https://wa.me/923001234567?text=Hi Alveena! I saw your wedding photos and would love to chat about my celebration.', '_blank')}
+                onClick={() => window.open('https://wa.me/923001234567?text=Salaam! We'd like to discuss wedding photography options.', '_blank')}
                 size="lg"
                 variant="outline"
                 className="border-yellow-500 text-yellow-400 hover:bg-yellow-500/10 px-8 py-4 text-lg font-semibold"
               >
                 <MessageCircle className="mr-2 h-5 w-5" />
-                Text Me Directly
+                Chat on WhatsApp
               </Button>
             </div>
           </motion.div>

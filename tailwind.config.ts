@@ -1,4 +1,3 @@
-
 import type { Config } from "tailwindcss";
 
 export default {
@@ -20,9 +19,11 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				'ballet': ['Ballet', 'Dancing Script', 'cursive'],
+				'ballet': ['Ballet', 'Allura', 'cursive'],
+				'script': ['Allura', 'Ballet', 'cursive'],
 				'playfair': ['Playfair Display', 'serif'],
-				'inter': ['Inter', 'sans-serif'],
+				'cormorant': ['Cormorant Garamond', 'serif'],
+				'manrope': ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

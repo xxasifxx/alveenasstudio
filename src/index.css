@@ -100,11 +100,11 @@
   }
 
   body {
-    @apply bg-background text-foreground font-inter;
+    @apply bg-background text-foreground font-manrope;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-playfair;
+    @apply font-cormorant;
   }
 
   html {
@@ -518,6 +518,13 @@
   }
 
   @keyframes float {
+  /* Accessible badge variant for subtle note style */
+  .badge-note {
+    @apply inline-flex items-center rounded-full border border-yellow-400/40 bg-black/40 text-yellow-300 px-3 py-1 text-sm;
+  }
+  .badge-note:hover { @apply bg-yellow-400/10; }
+  .badge-note:focus-visible { @apply ring-2 ring-yellow-400/50 ring-offset-2 ring-offset-black; }
+
     0%, 100% {
       transform: translateY(0px);
     }
