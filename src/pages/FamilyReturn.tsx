@@ -24,7 +24,7 @@ const FamilyReturn: React.FC = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageSelection | undefined>();
   const [showPackageBuilder, setShowPackageBuilder] = useState(false);
   const [selectedStory, setSelectedStory] = useState<{title: string; content: string; image: string; alt: string} | null>(null);
-  const [modal, setModal] = useState<{ reel: 'nikah' | 'mehndi' | 'baraat'; index: number } | null>(null);
+  const [selectedCollage, setSelectedCollage] = useState<{title: string; image: string; alt: string} | null>(null);
   const { toast } = useToast();
 
   // SEO: Title, meta description, canonical
@@ -99,6 +99,7 @@ const FamilyReturn: React.FC = () => {
     setSelectedStory(weddingStories[newIndex]);
   };
 
+  // Wedding story images with full context
   const weddingStories = [
     {
       title: "Chandelier light, quiet prayer",
@@ -147,6 +148,55 @@ const FamilyReturn: React.FC = () => {
       image: "/lovable-uploads/c4b482b0-893c-4fae-a938-271d845339ff.png",
       alt: "Groom solo portrait seated on pink chair at reception venue",
       content: "A calm, confident portrait finishes the story. Clean lines, warm light, and a relaxed pose—because grooms deserve editorial moments too."
+    }
+  ];
+  
+  // Wedding album collage images
+  const weddingCollages = [
+    {
+      title: "Mehndi Celebration",
+      image: "/lovable-uploads/35efef7e-ce55-45a5-9c8d-396f5358e171.png",
+      alt: "Mehndi celebration collage with henna application and dancing"
+    },
+    {
+      title: "Baraat Procession",
+      image: "/lovable-uploads/480dcb34-4771-4507-bb69-a2b9767745cc.png",
+      alt: "Baraat procession with groom's family arrival"
+    },
+    {
+      title: "Family Portraits",
+      image: "/lovable-uploads/751de498-a06f-411c-abfd-6bf45d3607a7.png",
+      alt: "Extended family formal portraits"
+    },
+    {
+      title: "Venue Decorations",
+      image: "/lovable-uploads/7f94f308-0cae-4c12-8ee3-caa1e239f796.png",
+      alt: "Wedding venue decorations and setup"
+    },
+    {
+      title: "Bride Preparation",
+      image: "/lovable-uploads/831c6006-f4df-47cc-a6ad-ce4822fe4c3e.png",
+      alt: "Bride getting ready with makeup and jewelry"
+    },
+    {
+      title: "Reception Moments",
+      image: "/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png",
+      alt: "Reception celebration moments"
+    },
+    {
+      title: "First Look",
+      image: "/lovable-uploads/b4eeb7cd-0564-427e-a74b-c8931625ff7d.png",
+      alt: "First look between bride and groom"
+    },
+    {
+      title: "Ceremony Details",
+      image: "/lovable-uploads/bc0f3efa-2236-48ab-a4cc-6954b6644a76.png",
+      alt: "Ceremony details and close-ups"
+    },
+    {
+      title: "Evening Celebration",
+      image: "/lovable-uploads/ed03a55a-ad43-49c7-bc34-958f47a75848.png",
+      alt: "Evening celebration with lighting and ambiance"
     }
   ];
 
@@ -353,7 +403,7 @@ const FamilyReturn: React.FC = () => {
               </p>
             </div>
             
-            {/* Film Reel Integration */}
+            {/* Nikah Story Film Reel */}
             <FilmReel
               title="My Nikah Journey"
               images={weddingStories.map((story, index) => ({
@@ -367,38 +417,26 @@ const FamilyReturn: React.FC = () => {
               onSelect={(index) => setSelectedStory(weddingStories[index])}
             />
             
-            {/* Story Grid - Organized by Moments */}
+            {/* Wedding Album Film Reel */}
             <div className="mt-16">
-              <h3 className="text-2xl font-playfair text-yellow-400 mb-6 text-center">Complete Wedding Story</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {weddingStories.map((story, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, scale: 0.9 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
-                    onClick={() => setSelectedStory(story)}
-                  >
-                    <img
-                      src={story.image}
-                      alt={story.alt}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                      loading="lazy" decoding="async"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                    <div className="absolute bottom-6 left-6 right-6">
-                      <p className="text-white font-playfair italic text-lg mb-2">
-                        "{story.title}"
-                      </p>
-                      <p className="text-gray-300 text-sm">
-                        Click to read my story
-                      </p>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
+              <h3 className="text-2xl font-playfair text-yellow-400 mb-6">Complete Wedding Album</h3>
+              <p className="text-md text-yellow-400/80 mb-6 text-center">
+                <span className="inline-flex items-center">
+                  <span className="mr-2">↔️</span> Swipe or drag to explore our wedding album collages
+                </span>
+              </p>
+              <FilmReel
+                title="Our Wedding Album"
+                images={weddingCollages.map((collage, index) => ({
+                  id: `collage-${index}`,
+                  src: collage.image,
+                  alt: collage.alt,
+                  title: collage.title
+                }))}
+                speed={10}
+                direction="right"
+                onSelect={(index) => setSelectedCollage(weddingCollages[index])}
+              />
             </div>
 
             {/* Call to Action */}
@@ -692,6 +730,38 @@ const FamilyReturn: React.FC = () => {
                   </div>
                 </div>
               </div>
+            </div>
+          </motion.div>
+        </div>
+      )}
+      
+      {/* Collage Modal */}
+      {selectedCollage && (
+        <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0, scale: 0.9 }}
+            className="bg-gradient-to-br from-gray-800 to-gray-900 rounded-lg max-w-5xl w-full max-h-[90vh] overflow-y-auto relative"
+          >
+            {/* Close Button */}
+            <button
+              onClick={() => setSelectedCollage(null)}
+              className="absolute top-4 right-4 text-white hover:text-yellow-400 z-10"
+            >
+              <X className="h-6 w-6" />
+            </button>
+            
+            <div className="p-8">
+              <h3 className="text-2xl md:text-3xl font-ballet gold-text-gradient mb-6 text-center">
+                {selectedCollage.title}
+              </h3>
+              <img
+                src={selectedCollage.image}
+                alt={selectedCollage.alt}
+                className="w-full rounded-lg"
+                loading="lazy" decoding="async"
+              />
             </div>
           </motion.div>
         </div>
