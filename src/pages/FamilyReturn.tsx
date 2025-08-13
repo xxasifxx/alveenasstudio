@@ -184,52 +184,61 @@ const FamilyReturn: React.FC = () => {
     }
   ];
   
-  // Wedding album collage images with accurate descriptions from analysis documents
+  // Wedding album collage images with detailed descriptions from analysis documents
   const weddingCollages = [
     {
       title: "Bride's Quiet Reverie",
       image: "/lovable-uploads/35efef7e-ce55-45a5-9c8d-396f5358e171.png",
-      alt: "Bride in taupe/silver outfit with artistic close-ups of ring, mehndi, and emotional moments"
+      alt: "Bride in taupe/silver outfit with artistic close-ups of ring, mehndi, and emotional moments",
+      content: "This collage captures the quiet moments before our ceremony. The taupe and silver outfit was chosen to reflect both tradition and modernity. The close-up of my mehndi shows the intricate patterns that symbolized our families coming together, while the ring shot represents our eternal commitment. I love how the photographer captured genuine emotions rather than posed moments."
     },
     {
       title: "Traditional Baraat Entrance",
       image: "/lovable-uploads/480dcb34-4771-4507-bb69-a2b9767745cc.png",
-      alt: "Baraat entry with couple in formal poses, bride in stunning red with dynamic twirl shots"
+      alt: "Baraat entry with couple in formal poses, bride in stunning red with dynamic twirl shots",
+      content: "The Baraat was one of the most joyful moments of our celebration. My husband arrived with his family dancing to the dhol beats, a tradition that dates back centuries. The red in my outfit symbolizes prosperity and fertility in our culture. The twirl shots were spontaneous—I was overwhelmed with happiness and the photographer captured that perfect moment of uninhibited joy."
     },
     {
       title: "Night of Celebration",
       image: "/lovable-uploads/751de498-a06f-411c-abfd-6bf45d3607a7.png",
-      alt: "Night outdoor shoot with bride in orange lehenga and groom's solo portraits at illuminated venue"
+      alt: "Night outdoor shoot with bride in orange lehenga and groom's solo portraits at illuminated venue",
+      content: "We stepped outside during the reception for these nighttime portraits. The orange lehenga was my favorite outfit—vibrant yet elegant. The venue's lighting created this magical atmosphere that reflected our mood that night. My husband's solo portraits show his quiet strength that has always been my anchor. The photographer suggested this contrast of vibrant colors against the night sky."
     },
     {
       title: "Mehndi Night Magic",
       image: "/lovable-uploads/7f94f308-0cae-4c12-8ee3-caa1e239f796.png",
-      alt: "Nighttime outdoor Mehndi celebration with couple in matching orange outfits and playful poses"
+      alt: "Nighttime outdoor Mehndi celebration with couple in matching orange outfits and playful poses",
+      content: "Our Mehndi night was filled with laughter and music. We chose matching orange outfits to symbolize our unity. The playful poses came naturally as we were surrounded by our closest friends and family. The mehndi artist had hidden my husband's name in the intricate patterns on my hands—a tradition where he had to find it on our wedding night. These candid moments captured our genuine connection."
     },
     {
       title: "Walima Elegance",
       image: "/lovable-uploads/831c6006-f4df-47cc-a6ad-ce4822fe4c3e.png",
-      alt: "Bride in shimmering neutral gown and groom in Western suit with floral arches and intimate moments"
+      alt: "Bride in shimmering neutral gown and groom in Western suit with floral arches and intimate moments",
+      content: "For our Walima, we blended traditional and Western elements. My shimmering neutral gown complemented his classic suit, representing our respect for both cultures. The floral arches were designed with jasmine and roses—flowers that hold special meaning in our relationship. The intimate moments captured here were unplanned; we were simply lost in conversation about our future together."
     },
     {
       title: "Crimson Vows",
       image: "/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png",
-      alt: "Emotional Baraat and Rukhsati moments with bride in vivid red, ornate gold embroidery, and tearful farewells"
+      alt: "Emotional Baraat and Rukhsati moments with bride in vivid red, ornate gold embroidery, and tearful farewells",
+      content: "The Rukhsati was the most emotional part of our wedding. The vivid red and gold embroidery of my outfit represented the richness of our traditions. The tearful farewells were genuine—leaving my family home was bittersweet. My husband later told me he was fighting back tears himself during this moment. The photographer captured raw emotion rather than posed perfection."
     },
     {
       title: "Nikkah Promises",
       image: "/lovable-uploads/b4eeb7cd-0564-427e-a74b-c8931625ff7d.png",
-      alt: "Richly decorated Nikkah shoot with bride in cream/gold, elaborate jewelry, and intimate couple portraits"
+      alt: "Richly decorated Nikkah shoot with bride in cream/gold, elaborate jewelry, and intimate couple portraits",
+      content: "Our Nikkah ceremony was the spiritual heart of our wedding. The cream and gold palette symbolized purity and prosperity. My jewelry was passed down from my grandmother—connecting generations through our celebration. The intimate portraits afterward captured our first moments as husband and wife. We whispered promises to each other that weren't part of the official vows but meant everything to us."
     },
     {
       title: "Bride's New Journey",
       image: "/lovable-uploads/bc0f3efa-2236-48ab-a4cc-6954b6644a76.png",
-      alt: "Daylight outdoor shoot with bride in red, candid emotions, henna-adorned hands and jewelry details"
+      alt: "Daylight outdoor shoot with bride in red, candid emotions, henna-adorned hands and jewelry details",
+      content: "This daylight shoot represented my transition to a new chapter. The red outfit symbolized the beginning of my journey as a wife. My henna-adorned hands told our love story through symbols and patterns. The candid emotions were real—a mix of excitement and contemplation about the future. The jewelry details included pieces from both our families, symbolizing the union of not just us but our entire families."
     },
     {
       title: "Circle of Devotion",
       image: "/lovable-uploads/ed03a55a-ad43-49c7-bc34-958f47a75848.png",
-      alt: "Couple in coordinated pastel tones with floral ring arch, close embraces and romantic moments"
+      alt: "Couple in coordinated pastel tones with floral ring arch, close embraces and romantic moments",
+      content: "We ended our wedding photoshoot with this special session. The coordinated pastel tones represented the calm after the celebratory storm. The floral ring arch symbolized the full circle of our relationship—from first meeting to marriage. The close embraces captured our comfort with each other. These romantic moments weren't directed; the photographer simply asked us to forget the camera and just be together."
     }
   ];
 
@@ -461,13 +470,29 @@ const FamilyReturn: React.FC = () => {
               />
             </div>
             
-            {/* Wedding Album Film Reel */}
+            {/* Wedding Album Film Reel with Romance Narrative */}
             <div className="mt-16" id="wedding-album">
-              <h3 className="text-2xl font-playfair text-yellow-400 mb-4">Complete Wedding Album</h3>
+              <h3 className="text-2xl font-playfair text-yellow-400 mb-4">Our Love Story in Pictures</h3>
               <p className="text-sm text-gray-300 mb-6 max-w-2xl mx-auto">
-                Explore our professionally designed wedding album collages. Each collage captures a different aspect of our celebration,
-                from the Mehndi night to the Baraat and reception.
+                Each collage tells a chapter of our romance - from the nervous excitement of our Mehndi night, 
+                to the sacred Nikkah ceremony, the joyful Baraat, and the emotional Rukhsati. These moments capture 
+                not just our wedding, but the beginning of our journey together.
               </p>
+              
+              <div className="bg-black/30 p-4 rounded-lg border border-yellow-400/20 mb-6">
+                <div className="flex items-center mb-3">
+                  <div className="h-8 w-8 rounded-full bg-yellow-400/20 border border-yellow-400/40 flex items-center justify-center mr-3">
+                    <span className="text-yellow-400 font-ballet text-sm">A&S</span>
+                  </div>
+                  <p className="text-white font-medium italic">
+                    "Our photographer captured not just how we looked, but how we felt in each moment."
+                  </p>
+                </div>
+                <p className="text-gray-300 text-sm">
+                  Click on any collage to see the story behind it and how our photographer created these timeless memories.
+                </p>
+              </div>
+              
               <FilmReel
                 title="Our Wedding Album"
                 images={weddingCollages.map((collage, index) => ({
@@ -480,6 +505,21 @@ const FamilyReturn: React.FC = () => {
                 direction="right"
                 onSelect={(index) => setSelectedCollage(weddingCollages[index])}
               />
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6">
+                <div className="bg-black/20 p-3 rounded-lg border border-yellow-400/10 text-center">
+                  <p className="text-yellow-400 font-medium mb-1">9 Collages</p>
+                  <p className="text-gray-400 text-sm">Telling our complete story</p>
+                </div>
+                <div className="bg-black/20 p-3 rounded-lg border border-yellow-400/10 text-center">
+                  <p className="text-yellow-400 font-medium mb-1">5 Ceremonies</p>
+                  <p className="text-gray-400 text-sm">From Mehndi to Walima</p>
+                </div>
+                <div className="bg-black/20 p-3 rounded-lg border border-yellow-400/10 text-center">
+                  <p className="text-yellow-400 font-medium mb-1">Countless Emotions</p>
+                  <p className="text-gray-400 text-sm">Joy, love, and new beginnings</p>
+                </div>
+              </div>
             </div>
 
             {/* Call to Action */}
@@ -877,7 +917,7 @@ const FamilyReturn: React.FC = () => {
         </div>
       )}
       
-      {/* Collage Modal with Enhanced Navigation */}
+      {/* Collage Modal with Enhanced Navigation and Detailed Content */}
       {selectedCollage && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
           <motion.div
@@ -954,12 +994,36 @@ const FamilyReturn: React.FC = () => {
               <h3 className="text-2xl md:text-3xl font-ballet gold-text-gradient mb-6 text-center">
                 {selectedCollage.title}
               </h3>
-              <img
-                src={selectedCollage.image}
-                alt={selectedCollage.alt}
-                className="w-full rounded-lg"
-                loading="lazy" decoding="async"
-              />
+              
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-6">
+                <div>
+                  <img
+                    src={selectedCollage.image}
+                    alt={selectedCollage.alt}
+                    className="w-full rounded-lg shadow-lg"
+                    loading="lazy" decoding="async"
+                  />
+                </div>
+                
+                {selectedCollage.content && (
+                  <div className="bg-black/30 p-6 rounded-lg border border-yellow-400/20">
+                    <h4 className="text-xl font-playfair text-yellow-400 mb-4">Our Story</h4>
+                    <p className="text-gray-300 leading-relaxed font-playfair">
+                      {selectedCollage.content}
+                    </p>
+                    
+                    <div className="mt-6 flex items-center">
+                      <div className="h-10 w-10 rounded-full bg-yellow-400/20 border border-yellow-400/40 flex items-center justify-center">
+                        <span className="text-yellow-400 font-ballet text-lg">A&S</span>
+                      </div>
+                      <div className="ml-3">
+                        <p className="text-white font-medium">Alveena & Saad</p>
+                        <p className="text-gray-400 text-sm">Married June 2023</p>
+                      </div>
+                    </div>
+                  </div>
+                )}
+              </div>
               
               {/* Progress Indicator for Collages */}
               <div className="mt-6 flex items-center justify-center space-x-2">
