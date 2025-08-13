@@ -264,7 +264,7 @@ const FamilyReturn: React.FC = () => {
               A note from Alveena
             </div>
 
-            <h1 className="text-5xl md:text-7xl font-ballet gold-text-gradient mb-6">
+            <h1 className="text-5xl md:text-7xl font-script gold-text-gradient mb-6">
               Just Like My Own Wedding
             </h1>
             
@@ -877,10 +877,10 @@ const FamilyReturn: React.FC = () => {
                   />
                 </div>
                 <div>
-                  <h3 className="text-2xl md:text-3xl font-ballet gold-text-gradient mb-6">
+                  <h3 className="text-2xl md:text-3xl font-script gold-text-gradient mb-6">
                     {selectedStory.title}
                   </h3>
-                  <p className="text-gray-300 leading-relaxed font-playfair text-lg">
+                  <p className="text-gray-300 leading-relaxed font-cormorant text-lg">
                     {selectedStory.content}
                   </p>
                   
@@ -987,7 +987,7 @@ const FamilyReturn: React.FC = () => {
             </div>
             
             <div className="p-8">
-              <h3 className="text-2xl md:text-3xl font-ballet gold-text-gradient mb-6 text-center">
+              <h3 className="text-2xl md:text-3xl font-script gold-text-gradient mb-6 text-center">
                 {selectedCollage.title}
               </h3>
               
@@ -1003,8 +1003,8 @@ const FamilyReturn: React.FC = () => {
                 
                 {selectedCollage.content && (
                   <div className="bg-black/30 p-6 rounded-lg border border-yellow-400/20">
-                    <h4 className="text-xl font-playfair text-yellow-400 mb-4">Our Story</h4>
-                    <p className="text-gray-300 leading-relaxed font-playfair">
+                    <h4 className="text-xl font-cormorant text-yellow-400 mb-4">Our Story</h4>
+                    <p className="text-gray-300 leading-relaxed font-cormorant">
                       {selectedCollage.content}
                     </p>
                     
