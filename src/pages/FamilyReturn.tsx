@@ -98,6 +98,39 @@ const FamilyReturn: React.FC = () => {
     
     setSelectedStory(weddingStories[newIndex]);
   };
+  
+  const navigateCollage = (direction: 'prev' | 'next') => {
+    if (!selectedCollage) return;
+    
+    const currentIndex = weddingCollages.findIndex(collage => collage.title === selectedCollage.title);
+    let newIndex;
+    
+    if (direction === 'prev') {
+      newIndex = currentIndex > 0 ? currentIndex - 1 : weddingCollages.length - 1;
+    } else {
+      newIndex = currentIndex < weddingCollages.length - 1 ? currentIndex + 1 : 0;
+    }
+    
+    setSelectedCollage(weddingCollages[newIndex]);
+  };
+  
+  // Handle keyboard navigation for modals
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (selectedStory) {
+        if (e.key === 'ArrowLeft') navigateStory('prev');
+        else if (e.key === 'ArrowRight') navigateStory('next');
+        else if (e.key === 'Escape') setSelectedStory(null);
+      } else if (selectedCollage) {
+        if (e.key === 'ArrowLeft') navigateCollage('prev');
+        else if (e.key === 'ArrowRight') navigateCollage('next');
+        else if (e.key === 'Escape') setSelectedCollage(null);
+      }
+    };
+    
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [selectedStory, selectedCollage]);
 
   // Wedding story images with full context
   const weddingStories = [
@@ -381,7 +414,7 @@ const FamilyReturn: React.FC = () => {
       </section>
 
       {/* Alveena's Wedding Gallery Section */}
-      <section className="py-20 px-8 bg-gradient-to-br from-gray-900 to-black">
+      <section id="wedding-gallery" className="py-20 px-8 bg-gradient-to-br from-gray-900 to-black">
         <div className="max-w-6xl mx-auto">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -396,34 +429,44 @@ const FamilyReturn: React.FC = () => {
               <p className="text-xl text-gray-300 font-playfair italic">
                 Every moment captured with the same love and care I want for you
               </p>
-              <p className="text-md text-yellow-400/80 mt-4">
-                <span className="inline-flex items-center">
-                  <span className="mr-2">↔️</span> Swipe or drag the film reel to explore my wedding story
-                </span>
-              </p>
+              
+              {/* Page navigation for better UX */}
+              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mt-6 mb-4">
+                <a href="#nikah-stories" className="text-yellow-400 hover:text-yellow-300 transition-colors underline underline-offset-4">Nikah Stories</a>
+                <span className="hidden sm:inline text-gray-500">•</span>
+                <a href="#wedding-album" className="text-yellow-400 hover:text-yellow-300 transition-colors underline underline-offset-4">Wedding Album</a>
+                <span className="hidden sm:inline text-gray-500">•</span>
+                <a href="#referral-section" className="text-yellow-400 hover:text-yellow-300 transition-colors underline underline-offset-4">Family Referral</a>
+              </div>
             </div>
             
             {/* Nikah Story Film Reel */}
-            <FilmReel
-              title="My Nikah Journey"
-              images={weddingStories.map((story, index) => ({
-                id: `story-${index}`,
-                src: story.image,
-                alt: story.alt,
-                title: story.title
-              }))}
-              speed={15}
-              direction="left"
-              onSelect={(index) => setSelectedStory(weddingStories[index])}
-            />
+            <div id="nikah-stories">
+              <h3 className="text-2xl font-playfair text-yellow-400 mb-4">My Nikah Journey</h3>
+              <p className="text-sm text-gray-300 mb-6 max-w-2xl mx-auto">
+                Browse through the highlights of my Nikah ceremony. Each image tells a story of tradition, love, and celebration.
+                Use the controls to navigate at your own pace.
+              </p>
+              <FilmReel
+                title="My Nikah Journey"
+                images={weddingStories.map((story, index) => ({
+                  id: `story-${index}`,
+                  src: story.image,
+                  alt: story.alt,
+                  title: story.title
+                }))}
+                speed={15}
+                direction="left"
+                onSelect={(index) => setSelectedStory(weddingStories[index])}
+              />
+            </div>
             
             {/* Wedding Album Film Reel */}
-            <div className="mt-16">
-              <h3 className="text-2xl font-playfair text-yellow-400 mb-6">Complete Wedding Album</h3>
-              <p className="text-md text-yellow-400/80 mb-6 text-center">
-                <span className="inline-flex items-center">
-                  <span className="mr-2">↔️</span> Swipe or drag to explore our wedding album collages
-                </span>
+            <div className="mt-16" id="wedding-album">
+              <h3 className="text-2xl font-playfair text-yellow-400 mb-4">Complete Wedding Album</h3>
+              <p className="text-sm text-gray-300 mb-6 max-w-2xl mx-auto">
+                Explore our professionally designed wedding album collages. Each collage captures a different aspect of our celebration,
+                from the Mehndi night to the Baraat and reception.
               </p>
               <FilmReel
                 title="Our Wedding Album"
@@ -624,6 +667,59 @@ const FamilyReturn: React.FC = () => {
         </section>
       )}
 
+      {/* Family Referral Section - New section for returning clients */}
+      <section id="referral-section" className="py-20 px-8 bg-gradient-to-br from-gray-900 via-black to-gray-900">
+        <div className="max-w-4xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="bg-black/40 border border-yellow-400/20 rounded-xl p-8 md:p-12"
+          >
+            <div className="text-center mb-8">
+              <h2 className="text-3xl md:text-4xl font-ballet gold-text-gradient mb-4">
+                Your Loyalty Reward
+              </h2>
+              <div className="w-24 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mb-6"></div>
+            </div>
+            
+            <div className="flex flex-col md:flex-row gap-8 items-center">
+              <div className="md:w-1/2">
+                <img 
+                  src="https://images.unsplash.com/photo-1609220136736-443140cffec6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1770&q=80" 
+                  alt="Multi-generational family gathering for a portrait session" 
+                  className="rounded-lg shadow-lg w-full h-auto"
+                />
+              </div>
+              
+              <div className="md:w-1/2 text-center md:text-left">
+                <h3 className="text-2xl font-playfair text-yellow-400 mb-4">Share the Joy with Your Family</h3>
+                <p className="text-gray-300 mb-6">
+                  As a valued returning client, we want to thank you for your loyalty. Refer an extended family member for their wedding photography, and you'll both receive a complimentary print package worth ₹15,000.
+                </p>
+                <p className="text-gray-300 mb-6">
+                  Your family already knows the quality of our work through your beautiful wedding album. Now, help them create their own timeless memories while earning a special reward.
+                </p>
+                <Button
+                  onClick={() => {
+                    toast({
+                      title: "Thank you for your loyalty!",
+                      description: "Your unique referral code has been sent to your registered email.",
+                      variant: "default",
+                      duration: 5000,
+                    });
+                  }}
+                  size="lg"
+                  className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-6 py-3 text-lg font-semibold"
+                >
+                  Get My Referral Code
+                </Button>
+              </div>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+      
       {/* Personal Invitation Footer */}
       <section className="py-16 px-8 bg-gradient-to-r from-gray-900 to-black">
         <div className="max-w-4xl mx-auto text-center">
@@ -661,7 +757,7 @@ const FamilyReturn: React.FC = () => {
         </div>
       </section>
 
-      {/* Story Modal */}
+      {/* Story Modal with Enhanced Navigation */}
       {selectedStory && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
           <motion.div
@@ -674,24 +770,65 @@ const FamilyReturn: React.FC = () => {
             <button
               onClick={() => setSelectedStory(null)}
               className="absolute top-4 right-4 text-white hover:text-yellow-400 z-10"
+              aria-label="Close modal"
             >
               <X className="h-6 w-6" />
             </button>
             
-            {/* Navigation Arrows */}
-            <button
-              onClick={() => navigateStory('prev')}
-              className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-yellow-400 z-10 bg-black/50 rounded-full p-2"
-            >
-              <ChevronLeft className="h-6 w-6" />
-            </button>
+            {/* Navigation Arrows with Preview */}
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center z-10">
+              <button
+                onClick={() => navigateStory('prev')}
+                className="text-white hover:text-yellow-400 bg-black/50 rounded-full p-2 group relative"
+                aria-label="Previous story"
+              >
+                <ChevronLeft className="h-6 w-6" />
+                
+                {/* Preview of previous image */}
+                {(() => {
+                  const currentIndex = weddingStories.findIndex(story => story.title === selectedStory.title);
+                  const prevIndex = currentIndex > 0 ? currentIndex - 1 : weddingStories.length - 1;
+                  const prevStory = weddingStories[prevIndex];
+                  
+                  return (
+                    <div className="absolute right-full mr-2 top-1/2 -translate-y-1/2 w-24 h-24 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                      <img 
+                        src={prevStory.image} 
+                        alt="Previous image preview" 
+                        className="w-full h-full object-cover rounded border border-yellow-400/30"
+                      />
+                    </div>
+                  );
+                })()}
+              </button>
+            </div>
             
-            <button
-              onClick={() => navigateStory('next')}
-              className="absolute right-4 top-1/2 -translate-y-1/2 text-white hover:text-yellow-400 z-10 bg-black/50 rounded-full p-2"
-            >
-              <ChevronRight className="h-6 w-6" />
-            </button>
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center z-10">
+              <button
+                onClick={() => navigateStory('next')}
+                className="text-white hover:text-yellow-400 bg-black/50 rounded-full p-2 group relative"
+                aria-label="Next story"
+              >
+                <ChevronRight className="h-6 w-6" />
+                
+                {/* Preview of next image */}
+                {(() => {
+                  const currentIndex = weddingStories.findIndex(story => story.title === selectedStory.title);
+                  const nextIndex = currentIndex < weddingStories.length - 1 ? currentIndex + 1 : 0;
+                  const nextStory = weddingStories[nextIndex];
+                  
+                  return (
+                    <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 w-24 h-24 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                      <img 
+                        src={nextStory.image} 
+                        alt="Next image preview" 
+                        className="w-full h-full object-cover rounded border border-yellow-400/30"
+                      />
+                    </div>
+                  );
+                })()}
+              </button>
+            </div>
             
             <div className="p-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
@@ -731,11 +868,16 @@ const FamilyReturn: React.FC = () => {
                 </div>
               </div>
             </div>
+            
+            {/* Keyboard navigation instructions */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-gray-400 text-xs">
+              Use arrow keys to navigate • Esc to close
+            </div>
           </motion.div>
         </div>
       )}
       
-      {/* Collage Modal */}
+      {/* Collage Modal with Enhanced Navigation */}
       {selectedCollage && (
         <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
           <motion.div
@@ -748,9 +890,65 @@ const FamilyReturn: React.FC = () => {
             <button
               onClick={() => setSelectedCollage(null)}
               className="absolute top-4 right-4 text-white hover:text-yellow-400 z-10"
+              aria-label="Close modal"
             >
               <X className="h-6 w-6" />
             </button>
+            
+            {/* Navigation Arrows with Preview */}
+            <div className="absolute left-4 top-1/2 -translate-y-1/2 flex items-center z-10">
+              <button
+                onClick={() => navigateCollage('prev')}
+                className="text-white hover:text-yellow-400 bg-black/50 rounded-full p-2 group relative"
+                aria-label="Previous collage"
+              >
+                <ChevronLeft className="h-6 w-6" />
+                
+                {/* Preview of previous image */}
+                {(() => {
+                  const currentIndex = weddingCollages.findIndex(collage => collage.title === selectedCollage.title);
+                  const prevIndex = currentIndex > 0 ? currentIndex - 1 : weddingCollages.length - 1;
+                  const prevCollage = weddingCollages[prevIndex];
+                  
+                  return (
+                    <div className="absolute right-full mr-2 top-1/2 -translate-y-1/2 w-24 h-24 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                      <img 
+                        src={prevCollage.image} 
+                        alt="Previous image preview" 
+                        className="w-full h-full object-cover rounded border border-yellow-400/30"
+                      />
+                    </div>
+                  );
+                })()}
+              </button>
+            </div>
+            
+            <div className="absolute right-4 top-1/2 -translate-y-1/2 flex items-center z-10">
+              <button
+                onClick={() => navigateCollage('next')}
+                className="text-white hover:text-yellow-400 bg-black/50 rounded-full p-2 group relative"
+                aria-label="Next collage"
+              >
+                <ChevronRight className="h-6 w-6" />
+                
+                {/* Preview of next image */}
+                {(() => {
+                  const currentIndex = weddingCollages.findIndex(collage => collage.title === selectedCollage.title);
+                  const nextIndex = currentIndex < weddingCollages.length - 1 ? currentIndex + 1 : 0;
+                  const nextCollage = weddingCollages[nextIndex];
+                  
+                  return (
+                    <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 w-24 h-24 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                      <img 
+                        src={nextCollage.image} 
+                        alt="Next image preview" 
+                        className="w-full h-full object-cover rounded border border-yellow-400/30"
+                      />
+                    </div>
+                  );
+                })()}
+              </button>
+            </div>
             
             <div className="p-8">
               <h3 className="text-2xl md:text-3xl font-ballet gold-text-gradient mb-6 text-center">
@@ -762,6 +960,29 @@ const FamilyReturn: React.FC = () => {
                 className="w-full rounded-lg"
                 loading="lazy" decoding="async"
               />
+              
+              {/* Progress Indicator for Collages */}
+              <div className="mt-6 flex items-center justify-center space-x-2">
+                {weddingCollages.map((_, index) => {
+                  const currentIndex = weddingCollages.findIndex(collage => collage.title === selectedCollage.title);
+                  return (
+                    <div
+                      key={index}
+                      className={`h-2 w-2 rounded-full ${
+                        index === currentIndex ? 'bg-yellow-400' : 'bg-gray-600'
+                      }`}
+                    />
+                  );
+                })}
+                <span className="text-gray-400 text-sm ml-2">
+                  {weddingCollages.findIndex(collage => collage.title === selectedCollage.title) + 1} of {weddingCollages.length}
+                </span>
+              </div>
+            </div>
+            
+            {/* Keyboard navigation instructions */}
+            <div className="absolute bottom-4 left-1/2 -translate-x-1/2 text-gray-400 text-xs">
+              Use arrow keys to navigate • Esc to close
             </div>
           </motion.div>
         </div>
