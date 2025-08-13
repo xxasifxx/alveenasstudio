@@ -358,6 +358,8 @@
     backface-visibility: hidden;
     /* Fallback for better contrast when gradient fails */
     color: #f4d03f;
+    /* Ensure text remains readable when gradient fails */
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.1);
   }
 
   @keyframes gold-shimmer {
@@ -376,6 +378,10 @@
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
+    /* Fallback for better contrast when gradient fails */
+    color: #d4af37;
+    /* Ensure text remains readable when gradient fails */
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.1);
   }
 
   .copper-text-gradient {
@@ -758,12 +764,13 @@
   
   /* High contrast mode support */
   @media (prefers-contrast: high) {
-    .gold-text-gradient {
+    .gold-text-gradient, .gold-text-gradient-alt {
       background: #ffff00 !important;
       -webkit-background-clip: unset !important;
       -webkit-text-fill-color: unset !important;
       background-clip: unset !important;
       color: #ffff00 !important;
+      text-shadow: none !important;
     }
     
     .accessible-focus:focus,
