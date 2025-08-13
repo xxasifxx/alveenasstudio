@@ -151,52 +151,52 @@ const FamilyReturn: React.FC = () => {
     }
   ];
   
-  // Wedding album collage images
+  // Wedding album collage images with accurate descriptions from analysis documents
   const weddingCollages = [
     {
-      title: "Mehndi Celebration",
+      title: "Bride's Quiet Reverie",
       image: "/lovable-uploads/35efef7e-ce55-45a5-9c8d-396f5358e171.png",
-      alt: "Mehndi celebration collage with henna application and dancing"
+      alt: "Bride in taupe/silver outfit with artistic close-ups of ring, mehndi, and emotional moments"
     },
     {
-      title: "Baraat Procession",
+      title: "Traditional Baraat Entrance",
       image: "/lovable-uploads/480dcb34-4771-4507-bb69-a2b9767745cc.png",
-      alt: "Baraat procession with groom's family arrival"
+      alt: "Baraat entry with couple in formal poses, bride in stunning red with dynamic twirl shots"
     },
     {
-      title: "Family Portraits",
+      title: "Night of Celebration",
       image: "/lovable-uploads/751de498-a06f-411c-abfd-6bf45d3607a7.png",
-      alt: "Extended family formal portraits"
+      alt: "Night outdoor shoot with bride in orange lehenga and groom's solo portraits at illuminated venue"
     },
     {
-      title: "Venue Decorations",
+      title: "Mehndi Night Magic",
       image: "/lovable-uploads/7f94f308-0cae-4c12-8ee3-caa1e239f796.png",
-      alt: "Wedding venue decorations and setup"
+      alt: "Nighttime outdoor Mehndi celebration with couple in matching orange outfits and playful poses"
     },
     {
-      title: "Bride Preparation",
+      title: "Walima Elegance",
       image: "/lovable-uploads/831c6006-f4df-47cc-a6ad-ce4822fe4c3e.png",
-      alt: "Bride getting ready with makeup and jewelry"
+      alt: "Bride in shimmering neutral gown and groom in Western suit with floral arches and intimate moments"
     },
     {
-      title: "Reception Moments",
+      title: "Crimson Vows",
       image: "/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png",
-      alt: "Reception celebration moments"
+      alt: "Emotional Baraat and Rukhsati moments with bride in vivid red, ornate gold embroidery, and tearful farewells"
     },
     {
-      title: "First Look",
+      title: "Nikkah Promises",
       image: "/lovable-uploads/b4eeb7cd-0564-427e-a74b-c8931625ff7d.png",
-      alt: "First look between bride and groom"
+      alt: "Richly decorated Nikkah shoot with bride in cream/gold, elaborate jewelry, and intimate couple portraits"
     },
     {
-      title: "Ceremony Details",
+      title: "Bride's New Journey",
       image: "/lovable-uploads/bc0f3efa-2236-48ab-a4cc-6954b6644a76.png",
-      alt: "Ceremony details and close-ups"
+      alt: "Daylight outdoor shoot with bride in red, candid emotions, henna-adorned hands and jewelry details"
     },
     {
-      title: "Evening Celebration",
+      title: "Circle of Devotion",
       image: "/lovable-uploads/ed03a55a-ad43-49c7-bc34-958f47a75848.png",
-      alt: "Evening celebration with lighting and ambiance"
+      alt: "Couple in coordinated pastel tones with floral ring arch, close embraces and romantic moments"
     }
   ];
 
