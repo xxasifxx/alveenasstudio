@@ -65,7 +65,7 @@ const ScrollAwareNavbar = () => {
             <Link to="/" className="flex items-center space-x-4 group py-2">
               <div className="flex flex-col relative overflow-visible">
                 <div className="relative">
-                  <span className="font-['Dancing_Script'] gold-text-gradient group-hover:scale-105 transition-transform font-medium text-4xl block transform -ml-14 px-0">
+                  <span className="navbar-logo gold-text-gradient group-hover:scale-105 transition-transform font-medium text-4xl block">
                     Alveena's
                   </span>
                 </div>
