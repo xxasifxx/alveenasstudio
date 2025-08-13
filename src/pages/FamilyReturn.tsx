@@ -23,6 +23,7 @@ interface PackageSelection {
 const FamilyReturn: React.FC = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageSelection | undefined>();
   const [showPackageBuilder, setShowPackageBuilder] = useState(false);
+  const [selectedStory, setSelectedStory] = useState<{title: string; content: string; image: string; alt: string} | null>(null);
   const [modal, setModal] = useState<{ reel: 'nikah' | 'mehndi' | 'baraat'; index: number } | null>(null);
   const { toast } = useToast();
 
@@ -345,37 +346,59 @@ const FamilyReturn: React.FC = () => {
               <p className="text-xl text-gray-300 font-playfair italic">
                 Every moment captured with the same love and care I want for you
               </p>
+              <p className="text-md text-yellow-400/80 mt-4">
+                <span className="inline-flex items-center">
+                  <span className="mr-2">↔️</span> Swipe or drag the film reel to explore my wedding story
+                </span>
+              </p>
             </div>
             
-            {/* Gallery Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {weddingStories.map((story, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.1 }}
-                  className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
-                  onClick={() => setSelectedStory(story)}
-                >
-                  <img
-                    src={story.image}
-                    alt={story.alt}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-                    loading="lazy" decoding="async"
-                  />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                  <div className="absolute bottom-6 left-6 right-6">
-                    <p className="text-white font-playfair italic text-lg mb-2">
-                      "{story.title}"
-                    </p>
-                    <p className="text-gray-300 text-sm">
-                      Click to read my story
-                    </p>
-                  </div>
-                </motion.div>
-              ))}
+            {/* Film Reel Integration */}
+            <FilmReel
+              title="My Nikah Journey"
+              images={weddingStories.map((story, index) => ({
+                id: `story-${index}`,
+                src: story.image,
+                alt: story.alt,
+                title: story.title
+              }))}
+              speed={15}
+              direction="left"
+              onSelect={(index) => setSelectedStory(weddingStories[index])}
+            />
+            
+            {/* Story Grid - Organized by Moments */}
+            <div className="mt-16">
+              <h3 className="text-2xl font-playfair text-yellow-400 mb-6 text-center">Complete Wedding Story</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {weddingStories.map((story, index) => (
+                  <motion.div
+                    key={index}
+                    initial={{ opacity: 0, scale: 0.9 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="relative group overflow-hidden rounded-lg aspect-[4/5] cursor-pointer"
+                    onClick={() => setSelectedStory(story)}
+                  >
+                    <img
+                      src={story.image}
+                      alt={story.alt}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                      loading="lazy" decoding="async"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+                    <div className="absolute bottom-6 left-6 right-6">
+                      <p className="text-white font-playfair italic text-lg mb-2">
+                        "{story.title}"
+                      </p>
+                      <p className="text-gray-300 text-sm">
+                        Click to read my story
+                      </p>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
             </div>
 
             {/* Call to Action */}
