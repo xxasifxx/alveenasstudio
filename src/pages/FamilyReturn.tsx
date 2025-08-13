@@ -780,7 +780,7 @@ const FamilyReturn: React.FC = () => {
                 Schedule Our Chat
               </Button>
               <Button
-                onClick={() => window.open('https://wa.me/923001234567?text=Salaam! We'd like to discuss wedding photography options.', '_blank')}
+                onClick={() => window.open('https://wa.me/923001234567?text=Salaam! We would like to discuss wedding photography options.', '_blank')}
                 size="lg"
                 variant="outline"
                 className="border-yellow-500 text-yellow-400 hover:bg-yellow-500/10 px-8 py-4 text-lg font-semibold"
