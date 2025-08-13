@@ -19,8 +19,8 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				'ballet': ['Ballet', 'Allura', 'cursive'],
-				'script': ['Allura', 'Ballet', 'cursive'],
+				'ballet': ['Dancing Script', 'cursive'],
+				'script': ['Allura', 'Cormorant Garamond', 'serif'],
 				'playfair': ['Playfair Display', 'serif'],
 				'cormorant': ['Cormorant Garamond', 'serif'],
 				'manrope': ['Manrope', 'Inter', 'system-ui', 'sans-serif'],
