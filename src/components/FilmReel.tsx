@@ -3,15 +3,14 @@ import { motion } from "framer-motion";
 import { Pause, Play, ChevronLeft, ChevronRight } from "lucide-react";
 
 export interface ReelImageItem {
-  id?: string;
+  id: string;
   src: string;
   alt: string;
   title?: string;
-  caption?: string;
 }
 
 interface FilmReelProps {
-  title?: string;
+  title: string;
   images: ReelImageItem[];
   speed?: number; // px/s
   direction?: "left" | "right";
@@ -139,10 +138,10 @@ const FilmReel: React.FC<FilmReelProps> = ({
   return (
     <div className="relative mb-8" ref={containerRef}>
       <div className="flex items-center justify-between mb-3">
-        {title && <h3 className="text-2xl font-playfair text-yellow-400">{title}</h3>}
+        <h3 className="text-2xl font-playfair text-yellow-400">{title}</h3>
         
         {/* User controls for better UX */}
-        <div className={`flex items-center space-x-3 ${!title ? 'ml-auto' : ''}`}>
+        <div className="flex items-center space-x-3">
           <div className="flex items-center space-x-1">
             <button 
               onClick={() => moveReel("left")}
@@ -207,7 +206,7 @@ const FilmReel: React.FC<FilmReelProps> = ({
         onTouchEnd={up}
         tabIndex={0}
         role="region"
-        aria-label={`${title || 'Photo'} film reel, ${images.length} images`}
+        aria-label={`${title} film reel, ${images.length} images`}
       >
         <div
           className="flex gap-4 will-change-transform transition-transform"
@@ -234,7 +233,7 @@ const FilmReel: React.FC<FilmReelProps> = ({
                 ))}
               </div>
               <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 group-focus:opacity-100 transition-opacity duration-300 grid place-items-center">
-                <p className="text-white text-sm font-playfair italic">{img.caption || img.title || "View story"}</p>
+                <p className="text-white text-sm font-playfair italic">{img.title || "View story"}</p>
               </div>
             </motion.button>
           ))}
