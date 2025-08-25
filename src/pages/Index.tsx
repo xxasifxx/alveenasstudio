@@ -1,9 +1,10 @@
-import React, { useState, Suspense, lazy } from 'react';
+import React, { useState, Suspense, lazy, useRef } from 'react';
 import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import ImprovedHero from '../components/ImprovedHero';
 import PersonalizedJourneyMessage from '../components/PersonalizedJourneyMessage';
 import PhotographerStory from '../components/PhotographerStory';
 import EmotionalBridge from '../components/EmotionalBridge';
+import FloatingContactButton from '../components/FloatingContactButton';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
 import { heroContent, contactContent, leadCaptureContent, portfolioContent, servicesContent } from '../content';
 import { ComponentSkeleton } from '../components/LoadingFallbacks';
@@ -13,7 +14,7 @@ const FilmReelPortfolio = lazy(() => import('../components/FilmReelPortfolio'));
 const EnhancedServicesSection = lazy(() => import('../components/EnhancedServicesSection'));
 const ScrollTriggeredAbout = lazy(() => import('../components/ScrollTriggeredAbout'));
 const ClientSuccessStories = lazy(() => import('../components/ClientSuccessStories'));
-const ContactSection = lazy(() => import('../components/ContactSection'));
+const EnhancedContactSection = lazy(() => import('../components/EnhancedContactSection'));
 
 // Cultural authenticity and trust-building components
 const CommunityTestimonials = lazy(() => import('../components/CommunityTestimonials'));
@@ -23,6 +24,7 @@ const TrustIndicators = lazy(() => import('../components/TrustIndicators'));
 const Index = () => {
   const isVisible = useIntersectionObserver({ threshold: 0.1 });
   const [userJourneyType, setUserJourneyType] = useState<string | null>(null);
+  const contactSectionRef = useRef<HTMLDivElement>(null);
 
   // Handle bubble clicks for entry point personalization
   const handleBubbleClick = (category: string) => {
@@ -33,10 +35,20 @@ const Index = () => {
       portfolioElement.scrollIntoView({ behavior: 'smooth' });
     }
   };
+  
+  // Handle contact button click
+  const handleContactClick = () => {
+    if (contactSectionRef.current) {
+      contactSectionRef.current.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <div className="min-h-screen">
       <ScrollAwareNavbar />
+      
+      {/* Floating Contact Button */}
+      <FloatingContactButton onContactClick={handleContactClick} />
       
       {/* New UX-focused Hero with bubbles */}
       <ImprovedHero content={heroContent} onBubbleClick={handleBubbleClick} />
@@ -123,10 +135,10 @@ const Index = () => {
         <PhotographerStory variant="contact" />
       </div>
 
-      <div id="contact" className={`transition-all duration-1000 ${isVisible['contact'] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
+      <div id="contact" ref={contactSectionRef} className={`transition-all duration-1000 ${isVisible['contact'] ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-20'}`}>
         <Suspense fallback={<ComponentSkeleton />}>
-          <ContactSection 
-            content={contactContent} 
+          <EnhancedContactSection 
+            audience="general"
           />
         </Suspense>
       </div>
