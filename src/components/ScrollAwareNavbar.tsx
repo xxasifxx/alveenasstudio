@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Phone, MessageCircle } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import PortfolioModal from './PortfolioModal';
 import ServicesModal from './ServicesModal';
 import AboutModal from './AboutModal';
 import ContactModal from './ContactModal';
+import { Button } from '@/components/ui/button';
 
 const ScrollAwareNavbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -76,7 +77,7 @@ const ScrollAwareNavbar = () => {
             </Link>
 
             {/* Desktop Navigation */}
-            <div className="hidden md:flex items-center space-x-8">
+            <div className="hidden md:flex items-center space-x-6">
               <button 
                 onClick={() => handleNavigation('portfolio')}
                 className="text-white hover:text-yellow-400 transition-colors font-playfair"
@@ -101,6 +102,29 @@ const ScrollAwareNavbar = () => {
               >
                 Our Story
               </button>
+              
+              {/* Quick Contact Options */}
+              <div className="flex items-center space-x-2">
+                <Button
+                  size="sm"
+                  onClick={() => window.open('tel:+923334567890', '_self')}
+                  className="bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400/10 rounded-full"
+                  title="Call Now"
+                >
+                  <Phone className="h-4 w-4 mr-1" />
+                  <span className="text-xs">Call</span>
+                </Button>
+                <Button
+                  size="sm"
+                  onClick={() => window.open('https://wa.me/923334567890', '_blank')}
+                  className="bg-transparent border border-green-500 text-green-500 hover:bg-green-500/10 rounded-full"
+                  title="WhatsApp"
+                >
+                  <MessageCircle className="h-4 w-4 mr-1" />
+                  <span className="text-xs">WhatsApp</span>
+                </Button>
+              </div>
+              
               <button 
                 onClick={() => handleNavigation('contact')}
                 className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-6 py-2 rounded-full hover:from-yellow-600 hover:to-yellow-700 transition-all duration-300 font-semibold"
@@ -153,6 +177,25 @@ const ScrollAwareNavbar = () => {
                   <span className="text-lg">Our Story</span>
                 </button>
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
+                
+                {/* Quick Contact Options for Mobile */}
+                <div className="flex justify-between gap-2 mb-3">
+                  <Button
+                    onClick={() => window.open('tel:+923334567890', '_self')}
+                    className="flex-1 bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400/10 rounded-lg py-3"
+                  >
+                    <Phone className="h-4 w-4 mr-2" />
+                    Call Now
+                  </Button>
+                  <Button
+                    onClick={() => window.open('https://wa.me/923334567890', '_blank')}
+                    className="flex-1 bg-transparent border border-green-500 text-green-500 hover:bg-green-500/10 rounded-lg py-3"
+                  >
+                    <MessageCircle className="h-4 w-4 mr-2" />
+                    WhatsApp
+                  </Button>
+                </div>
+                
                 <button 
                   onClick={() => handleNavigation('contact')}
                   className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-6 py-4 rounded-full hover:from-yellow-600 hover:to-yellow-700 active:from-yellow-700 active:to-yellow-800 transition-all duration-300 font-semibold text-center text-lg min-h-[56px] shadow-lg hover:shadow-yellow-400/25"

@@ -2,8 +2,8 @@ import React, { Suspense, lazy } from 'react';
 import MobileModal from './MobileModal';
 import { ComponentSkeleton } from './LoadingFallbacks';
 
-// Lazy load ContactSection to avoid dual import conflict
-const ContactSection = lazy(() => import('./ContactSection'));
+// Lazy load EnhancedContactSection to avoid dual import conflict
+const EnhancedContactSection = lazy(() => import('./EnhancedContactSection'));
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -18,7 +18,7 @@ const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
       title="Get In Touch"
     >
       <Suspense fallback={<ComponentSkeleton />}>
-        <ContactSection />
+        <EnhancedContactSection audience="general" />
       </Suspense>
     </MobileModal>
   );
