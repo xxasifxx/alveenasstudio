@@ -1,6 +1,7 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { Phone, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const Navbar = () => {
@@ -30,9 +31,33 @@ const Navbar = () => {
         <a href="#" className="text-gray-300 hover:text-yellow-400 transition-colors">Contact</a>
       </div>
       
-      <Button className="bg-yellow-500 hover:bg-yellow-600 text-black px-6 py-2 font-semibold">
-        Book Session
-      </Button>
+      <div className="flex items-center gap-3">
+        {/* Phone number - visible on larger screens */}
+        <a 
+          href="tel:+923334567890" 
+          className="hidden md:flex items-center gap-2 text-gray-300 hover:text-yellow-400 transition-colors"
+        >
+          <Phone className="h-4 w-4" />
+          <span className="font-medium">+92 333 456 7890</span>
+        </a>
+        
+        {/* WhatsApp Button - mobile friendly */}
+        <Button
+          onClick={() => {
+            const message = encodeURIComponent("Hi! I'm interested in your photography services. When would be a good time to discuss my needs?");
+            window.open(`https://wa.me/923334567890?text=${message}`, '_blank');
+          }}
+          variant="outline"
+          className="bg-green-600/10 border-green-600/30 text-green-400 hover:bg-green-600/20 px-3 py-2"
+        >
+          <MessageCircle className="h-4 w-4 md:mr-2" />
+          <span className="hidden md:inline">WhatsApp</span>
+        </Button>
+        
+        <Button className="bg-yellow-500 hover:bg-yellow-600 text-black px-6 py-2 font-semibold">
+          Book Session
+        </Button>
+      </div>
     </nav>
   );
 };

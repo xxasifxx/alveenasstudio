@@ -4,6 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { LeadCaptureContent, personalizedContentTemplates } from '@/content/LeadCaptureContent';
 import { useFormValidation, commonValidationRules } from '@/hooks/useFormValidation';
+import { sendInquiryEmail } from '@/services/emailService';
+import { useToast } from '@/hooks/use-toast';
 
 interface LeadCaptureProps {
   userLocation?: string;
@@ -33,6 +35,7 @@ const SmartLeadCapture: React.FC<LeadCaptureProps> = ({
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const formRef = useRef<HTMLFormElement>(null);
   const statusRef = useRef<HTMLDivElement>(null);
+  const { toast } = useToast();
 
   // Form validation with cultural messaging
   const {
@@ -132,25 +135,42 @@ const SmartLeadCapture: React.FC<LeadCaptureProps> = ({
     setSubmitStatus('idle');
 
     try {
-      // Create lead with personalization data
-      const leadData = {
-        ...formData,
-        source: referralSource,
-        personalizedContent: {
-          culturalBackground: culturalContext,
-          locationSpecific: true,
-          userLocation,
-          preferredStyle: formData.eventType.includes('Traditional') ? 'Traditional' : 'Modern'
-        },
-        createdAt: new Date().toISOString()
+      // Send email using EmailJS
+      const emailData = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        eventType: formData.eventType,
+        eventDate: formData.eventDate,
+        budget: formData.budget,
+        message: formData.notes,
+        source: `Smart Lead Capture - ${referralSource}`,
+        packageDetails: `Location: ${userLocation}, Cultural Context: ${culturalContext}`
       };
 
-      console.log('New lead captured:', leadData);
+      const result = await sendInquiryEmail(emailData);
       
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      
-      setSubmitStatus('success');
+      if (result.success) {
+        setSubmitStatus('success');
+        toast({
+          title: "Inquiry Sent Successfully! ✨",
+          description: result.message,
+        });
+        
+        // Reset form on success
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          eventType: '',
+          eventDate: '',
+          budget: '',
+          location: userLocation,
+          notes: ''
+        });
+      } else {
+        throw new Error(result.message);
+      }
       
       // Announce success to screen readers
       if (statusRef.current) {
@@ -160,6 +180,24 @@ const SmartLeadCapture: React.FC<LeadCaptureProps> = ({
     } catch (error) {
       setSubmitStatus('error');
       console.error('Form submission error:', error);
+      
+      toast({
+        title: "Submission Error",
+        description: "Please try WhatsApp or call directly for immediate assistance.",
+        variant: "destructive",
+        action: (
+          <Button
+            onClick={() => {
+              const message = encodeURIComponent(`Hi! I tried to submit an inquiry form but it failed. Here are my details:\n\nName: ${formData.name}\nPhone: ${formData.phone}\nEvent: ${formData.eventType}\nDate: ${formData.eventDate}\n\nPlease contact me to discuss photography services.`);
+              window.open(`https://wa.me/923334567890?text=${message}`, '_blank');
+            }}
+            variant="outline"
+            size="sm"
+          >
+            WhatsApp Now
+          </Button>
+        )
+      });
     } finally {
       setIsSubmitting(false);
     }

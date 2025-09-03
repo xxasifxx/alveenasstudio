@@ -5,6 +5,8 @@ import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import PackageBuilder from '../components/PackageBuilder';
 import EnhancedContactSection from '../components/EnhancedContactSection';
 import FilmReel, { ReelImageItem } from '../components/FilmReel';
+import FloatingContactButton from '@/components/FloatingContactButton';
+import MobileContactBar from '@/components/MobileContactBar';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -24,7 +26,7 @@ const FamilyReturn: React.FC = () => {
   const [selectedPackage, setSelectedPackage] = useState<PackageSelection | undefined>();
   const [showPackageBuilder, setShowPackageBuilder] = useState(false);
   const [selectedStory, setSelectedStory] = useState<{title: string; content: string; image: string; alt: string} | null>(null);
-  const [selectedCollage, setSelectedCollage] = useState<{title: string; image: string; alt: string} | null>(null);
+  const [selectedCollage, setSelectedCollage] = useState<{title: string; image: string; alt: string; content?: string} | null>(null);
   const { toast } = useToast();
 
   // SEO: Title, meta description, canonical
@@ -1047,6 +1049,15 @@ const FamilyReturn: React.FC = () => {
           </motion.div>
         </div>
       )}
+      
+      {/* Mobile Contact Bar */}
+      <MobileContactBar currentPage="family-return" />
+      
+      {/* Floating Contact Button for Desktop */}
+      <FloatingContactButton onContactClick={() => {
+        const contactSection = document.getElementById('contact');
+        contactSection?.scrollIntoView({ behavior: 'smooth' });
+      }} />
     </div>
   );
 };

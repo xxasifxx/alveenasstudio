@@ -1,14 +1,26 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
 User-agent: *
 Allow: /
+
+# Sitemap location
+Sitemap: https://your-domain.lovable.app/sitemap.xml
+
+# Allow all photography-related content
+Allow: /family-return
+Allow: /bronze-dignity  
+Allow: /doctor-families
+Allow: /premium-families
+Allow: /professional-families
+Allow: /platinum-wedding-fit
+Allow: /budget-constraints
+Allow: /ladies-only-events
+Allow: /time-pressures
+
+# Crawl delay for bots
+Crawl-delay: 1
+
+# Block unwanted bots (optional)
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: AhrefsBot  
+Disallow: /

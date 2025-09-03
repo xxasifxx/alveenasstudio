@@ -6,6 +6,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
+import { sendInquiryEmail } from '@/services/emailService';
 
 interface PackageSelection {
   eventType: string;
@@ -139,34 +140,65 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
     setIsSubmitting(true);
 
     try {
-      // Simulate form submission
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      onSubmit?.(formData);
-      
-      toast({
-        title: "Inquiry Submitted Successfully! ✨",
-        description: "We'll contact you within 24 hours to discuss your photography needs.",
-      });
+      // Send email using EmailJS
+      const emailData = {
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        eventType: formData.eventType,
+        eventDate: formData.eventDate,
+        budget: formData.estimatedBudget,
+        message: formData.message,
+        source: `Enhanced Contact Section - ${audience}`,
+        packageDetails: packageSelection ? 
+          `Package: ${packageSelection.tier} - ${packageSelection.eventType}, ${packageSelection.days} days, ₨${packageSelection.estimatedPrice.toLocaleString()}` : 
+          'General inquiry'
+      };
 
-      // Reset form
-      setFormData({
-        name: '',
-        phone: '',
-        email: '',
-        eventDate: '',
-        eventType: packageSelection?.eventType || '',
-        packageTier: packageSelection?.tier || '',
-        estimatedBudget: packageSelection ? `₨${packageSelection.estimatedPrice.toLocaleString()}` : '',
-        message: '',
-        referralSource: 'website'
-      });
+      const result = await sendInquiryEmail(emailData);
+      
+      if (result.success) {
+        onSubmit?.(formData);
+        
+        toast({
+          title: "Inquiry Submitted Successfully! ✨",
+          description: result.message,
+        });
+
+        // Reset form
+        setFormData({
+          name: '',
+          phone: '',
+          email: '',
+          eventDate: '',
+          eventType: packageSelection?.eventType || '',
+          packageTier: packageSelection?.tier || '',
+          estimatedBudget: packageSelection ? `₨${packageSelection.estimatedPrice.toLocaleString()}` : '',
+          message: '',
+          referralSource: 'website'
+        });
+      } else {
+        throw new Error(result.message);
+      }
 
     } catch (error) {
+      console.error('Form submission error:', error);
       toast({
         title: "Submission Error",
-        description: "Please try again or contact us directly via WhatsApp.",
-        variant: "destructive"
+        description: "Please try WhatsApp or call directly for immediate assistance.",
+        variant: "destructive",
+        action: (
+          <Button
+            onClick={() => {
+              const message = generateWhatsAppMessage();
+              window.open(`https://wa.me/923334567890?text=${message}`, '_blank');
+            }}
+            variant="outline"
+            size="sm"
+          >
+            WhatsApp Now
+          </Button>
+        )
       });
     } finally {
       setIsSubmitting(false);
