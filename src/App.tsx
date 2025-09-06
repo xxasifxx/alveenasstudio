@@ -20,6 +20,9 @@ const BudgetConscious = lazy(() => import("./pages/BudgetConscious"));
 const ProfessionalFamilies = lazy(() => import("./pages/ProfessionalFamilies"));
 const FamilyLoyalty = lazy(() => import("./pages/FamilyLoyalty"));
 
+// Partnership proposal page
+const PartnershipProposal = lazy(() => import("./pages/PartnershipProposal"));
+
 // Legacy focused landing pages (keeping for backward compatibility)
 const PlatinumWeddingFit = lazy(() => import("./pages/PlatinumWeddingFit"));
 const BronzeDignity = lazy(() => import("./pages/BronzeDignity"));
@@ -47,6 +50,9 @@ const App = () => (
             <Route path="/budget-conscious" element={<BudgetConscious />} />
             <Route path="/professional-families" element={<ProfessionalFamilies />} />
             <Route path="/family-loyalty" element={<FamilyLoyalty />} />
+            
+            {/* Partnership Proposal Page */}
+            <Route path="/partnership-proposal" element={<PartnershipProposal />} />
             
             {/* Legacy Focused Landing Pages - Backward Compatibility */}
             <Route path="/platinum-wedding-fit" element={<PlatinumWeddingFit />} />
