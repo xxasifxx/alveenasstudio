@@ -25,7 +25,7 @@ const PartnershipProposal = () => {
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
       <ProposalNavbar />
       
-      {/* Hero Section: The Vision */}
+      {/* Hero Section: Partnership Confirmed */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
         {/* Background particles effect */}
         <div className="absolute inset-0 opacity-20">
@@ -42,7 +42,7 @@ const PartnershipProposal = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            A Partnership to Build the Future of Celebration
+            Partnership Confirmed: Building the Future Together
           </motion.h1>
           
           <motion.p 
@@ -51,7 +51,7 @@ const PartnershipProposal = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            We have the vision. We have the brand. We seek an expert technical partner to build a world-class digital foundation for Sacred Moments Photography.
+            HSxTECH and Sacred Moments Photography have partnered to deliver a complete digital transformation: Odoo CRM integration and a custom-built marketing website.
           </motion.p>
 
           <motion.div
@@ -62,58 +62,78 @@ const PartnershipProposal = () => {
             <Button 
               size="lg" 
               className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-12 py-6 text-xl font-semibold transition-all duration-300 hover:scale-105"
-              onClick={() => scrollToSection('brand-ethos')}
+              onClick={() => scrollToSection('hsxtech')}
             >
-              Explore the Blueprint
+              View Partnership Details
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </motion.div>
         </div>
       </section>
 
-      {/* Brand Ethos Section */}
-      <section id="brand-ethos" className="py-20 px-6 bg-gradient-to-b from-black to-gray-900">
+      {/* HSxTECH Section */}
+      <section id="hsxtech" className="py-20 px-6 bg-gradient-to-b from-black to-gray-900">
         <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <motion.div 
-              className="relative"
-              initial={{ opacity: 0, x: -50 }}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
+              Meet Our Technology Partner: HSxTECH
+            </h2>
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
+              Specialists in cost-effective innovation and Odoo customization, delivering digital growth solutions.
+            </p>
+          </motion.div>
+
+          <div className="grid lg:grid-cols-2 gap-12">
+            <motion.div
+              initial={{ opacity: 0, x: -30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
+              className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
             >
-              <div className="aspect-square bg-gradient-to-br from-yellow-600/20 to-yellow-400/10 rounded-2xl border border-yellow-400/20 flex items-center justify-center">
-                <div className="text-center text-yellow-400">
-                  <Star className="h-24 w-24 mx-auto mb-4" />
-                  <p className="text-lg font-playfair">Traditional Pakistani Gold Jewelry</p>
-                  <p className="text-sm text-gray-400 mt-2">Cultural Heritage & Premium Elegance</p>
-                </div>
+              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">About HSxTECH</h3>
+              <div className="space-y-4 text-gray-300">
+                <p>
+                  HSxTECH specializes in Odoo implementation services with a mission to empower businesses through efficient, customized solutions.
+                </p>
+                <p>
+                  Their team includes business functional consultants, technical experts, web designers, developers, and digital marketing specialists.
+                </p>
+                <p className="text-yellow-400 italic">
+                  "Cost-effective innovation with integrity and teamwork at the core."
+                </p>
               </div>
             </motion.div>
-            
+
             <motion.div
-              initial={{ opacity: 0, x: 50 }}
+              initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
+              className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
             >
-              <h2 className="text-5xl font-playfair pure-gold-text mb-8">
-                Our Brand Ethos: Where Culture Meets Craft
-              </h2>
-              
-              <div className="space-y-6 text-gray-300 text-lg leading-relaxed">
-                <p>
-                  <span className="pure-gold-text font-semibold">Sacred Moments.</span> Our brand is an homage to the sacred traditions of Pakistani families. The black and gold palette is not just a design choice; it's a reflection of cultural heritage, the elegance of wedding jewelry, and the premium, respectful service we provide.
-                </p>
-                
-                <p>
-                  We are building more than a business; we are preserving legacies. Every photograph captures not just a moment, but the continuation of generations of love, tradition, and celebration.
-                </p>
-                
-                <p className="text-yellow-400 font-playfair italic">
-                  "In every frame, we honor the past while creating memories for the future."
-                </p>
-              </div>
+              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">Their Expertise</h3>
+              <ul className="space-y-4">
+                {[
+                  "Odoo ERP Implementation & Customization",
+                  "CRM System Design & Integration",
+                  "SEO-Optimized Website Development",
+                  "Digital Marketing & Analytics",
+                  "Comprehensive Training & Support",
+                  "Post-Live Maintenance & Updates"
+                ].map((item, index) => (
+                  <li key={index} className="flex items-center text-gray-300">
+                    <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
           </div>
         </div>
@@ -130,10 +150,10 @@ const PartnershipProposal = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
-              The Project Blueprint: A Dual Foundation
+              The Solution: Two Integrated Systems
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Two powerful systems working in harmony to create the ultimate client experience.
+              Odoo CRM for operations and a custom marketing website for client engagement.
             </p>
           </motion.div>
 
@@ -148,17 +168,19 @@ const PartnershipProposal = () => {
             >
               <div className="flex items-center mb-6">
                 <Database className="h-12 w-12 text-yellow-600 mr-4" />
-                <h3 className="text-2xl font-playfair text-yellow-400">The Engine (Odoo CRM)</h3>
+                <h3 className="text-2xl font-playfair text-yellow-400">Odoo CRM System</h3>
               </div>
               
-              <p className="text-gray-300 mb-6 text-lg">Lean & Powerful CRM</p>
+              <p className="text-gray-300 mb-6 text-lg">Operational Backbone</p>
               
               <div className="space-y-4">
                 {[
-                  'Lean Odoo Configuration',
-                  'Single Custom Module for Upgrade Safety',
-                  'Automated Lead & Referral Tracking',
-                  'Full Handover & Training'
+                  'Custom Lead Pipeline with Status Tracking',
+                  'Multi-Level Referral Tracking System',
+                  'Custom Fields for Client Categorization',
+                  'Integrated Inquiry Form Capture',
+                  'Automated Reporting & Analytics',
+                  'Full Team Training & Documentation'
                 ].map((feature, index) => (
                   <div key={index} className="flex items-center">
                     <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
@@ -178,17 +200,19 @@ const PartnershipProposal = () => {
             >
               <div className="flex items-center mb-6">
                 <Code className="h-12 w-12 text-yellow-600 mr-4" />
-                <h3 className="text-2xl font-playfair text-yellow-400">The Experience (Marketing Website)</h3>
+                <h3 className="text-2xl font-playfair text-yellow-400">Marketing Website</h3>
               </div>
               
-              <p className="text-gray-300 mb-6 text-lg">Component-Driven Website</p>
+              <p className="text-gray-300 mb-6 text-lg">SEO-Ready Digital Presence</p>
               
               <div className="space-y-4">
                 {[
-                  'Next.js, TypeScript, Tailwind Stack',
-                  'Reusable Component Design System',
-                  'Full Code Ownership (No Builders)',
-                  'Focus on Performance & Accessibility'
+                  'Modern React/Next.js Architecture',
+                  'SEO Optimization & Performance Tuning',
+                  'Integrated Lead Capture Forms',
+                  'Analytics & Conversion Tracking',
+                  'Mobile-Responsive Design',
+                  'Comprehensive Code Documentation'
                 ].map((feature, index) => (
                   <div key={index} className="flex items-center">
                     <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
@@ -201,7 +225,7 @@ const PartnershipProposal = () => {
         </div>
       </section>
 
-      {/* Partnership Philosophy Section */}
+      {/* Investment & Pricing Section */}
       <section className="py-20 px-6 bg-gradient-to-b from-black to-gray-900">
         <div className="max-w-6xl mx-auto">
           <motion.div 
@@ -212,65 +236,74 @@ const PartnershipProposal = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
-              Our Partnership Philosophy
+              Investment & Pricing
             </h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              We believe the best products are built through collaborative partnerships. We aren't looking for a vendor; we're looking for a partner in quality.
+            <p className="text-xl text-gray-300">
+              Transparent, milestone-based investment structure.
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-2 gap-8">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
+              className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
             >
-              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">What We Bring to the Table</h3>
-              <div className="space-y-4 text-gray-300 text-lg">
-                <div className="flex items-start">
-                  <Star className="h-5 w-5 text-yellow-400 mr-3 mt-1 flex-shrink-0" />
-                  <span>A crystal-clear project brief with defined scope</span>
-                </div>
-                <div className="flex items-start">
-                  <Star className="h-5 w-5 text-yellow-400 mr-3 mt-1 flex-shrink-0" />
-                  <span>A fully-defined brand and design system</span>
-                </div>
-                <div className="flex items-start">
-                  <Star className="h-5 w-5 text-yellow-400 mr-3 mt-1 flex-shrink-0" />
-                  <span>Decisive feedback and clear communication</span>
-                </div>
-                <div className="flex items-start">
-                  <Star className="h-5 w-5 text-yellow-400 mr-3 mt-1 flex-shrink-0" />
-                  <span>A passion for excellence and attention to detail</span>
-                </div>
-              </div>
+              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">One-Time Implementation</h3>
+              <p className="text-5xl font-bold text-white mb-4">PKR 500,000</p>
+              <p className="text-gray-300 mb-6">Comprehensive implementation covering:</p>
+              <ul className="space-y-3">
+                {[
+                  'Initial consultation & requirements gathering',
+                  'System analysis & design',
+                  'Odoo CRM configuration & customization',
+                  'Website development & SEO optimization',
+                  'Team training & documentation',
+                  'Deployment & go-live support'
+                ].map((item, index) => (
+                  <li key={index} className="flex items-center text-gray-300">
+                    <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.2 }}
+              className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
             >
-              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">What We Seek in a Partner</h3>
-              <div className="space-y-4 text-gray-300 text-lg">
-                <div className="flex items-start">
-                  <Star className="h-5 w-5 text-yellow-400 mr-3 mt-1 flex-shrink-0" />
-                  <span>Technical mastery in modern web technologies</span>
-                </div>
-                <div className="flex items-start">
-                  <Star className="h-5 w-5 text-yellow-400 mr-3 mt-1 flex-shrink-0" />
-                  <span>A commitment to lean and clean code</span>
-                </div>
-                <div className="flex items-start">
-                  <Star className="h-5 w-5 text-yellow-400 mr-3 mt-1 flex-shrink-0" />
-                  <span>Strong communication and project management</span>
-                </div>
-                <div className="flex items-start">
-                  <Star className="h-5 w-5 text-yellow-400 mr-3 mt-1 flex-shrink-0" />
-                  <span>Pride in craftsmanship and user experience</span>
-                </div>
+              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">Monthly Licensing</h3>
+              <p className="text-4xl font-bold text-white mb-4">$10.90 <span className="text-xl text-gray-400">per user/month</span></p>
+              <p className="text-gray-300 mb-6">Odoo custom user license includes:</p>
+              <ul className="space-y-3">
+                {[
+                  'Full Odoo CRM access',
+                  'Custom module maintenance',
+                  'System updates & upgrades',
+                  'Technical support',
+                  'Cloud hosting & security',
+                  'Weekly performance reports'
+                ].map((item, index) => (
+                  <li key={index} className="flex items-center text-gray-300">
+                    <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              
+              <div className="mt-6 p-4 bg-yellow-400/10 border border-yellow-400/30 rounded-lg">
+                <p className="text-yellow-400 text-sm font-semibold">Payment by Milestone</p>
+                <ul className="text-gray-300 text-sm mt-2 space-y-1">
+                  <li>• 50% advance payment</li>
+                  <li>• 40% before go-live</li>
+                  <li>• 10% one week post-implementation</li>
+                </ul>
               </div>
             </motion.div>
           </div>
@@ -288,10 +321,10 @@ const PartnershipProposal = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
-              The Deliverables & Timeline
+              Implementation Roadmap
             </h2>
             <p className="text-xl text-gray-300">
-              A focused 4-week sprint to excellence
+              7-10 week structured implementation process
             </p>
           </motion.div>
 
@@ -302,24 +335,24 @@ const PartnershipProposal = () => {
             <div className="grid md:grid-cols-4 gap-8">
               {[
                 {
-                  week: 'Week 1',
-                  title: 'Discovery & Design System Foundations',
-                  description: 'Requirements analysis, brand integration, and technical architecture planning.'
+                  phase: 'Phase 1',
+                  title: 'Discovery',
+                  description: 'Requirements gathering, system analysis, and project kickoff meeting.'
                 },
                 {
-                  week: 'Week 2', 
-                  title: 'High-Fidelity Designs & API Integration',
-                  description: 'Complete UI/UX designs and backend system integration setup.'
+                  phase: 'Phase 2', 
+                  title: 'Design',
+                  description: 'System design, workflow mapping, and high-fidelity mockups.'
                 },
                 {
-                  week: 'Week 3',
-                  title: 'Full Page Build-out & Testing',
-                  description: 'Complete development, responsive design, and comprehensive testing.'
+                  phase: 'Phase 3',
+                  title: 'Build-Out',
+                  description: 'Odoo configuration, website development, and integration testing.'
                 },
                 {
-                  week: 'Week 4',
-                  title: 'Final Polish, Documentation & Launch',
-                  description: 'Performance optimization, documentation, and production deployment.'
+                  phase: 'Phase 4',
+                  title: 'Polish & Launch',
+                  description: 'Training, documentation, deployment, and post-live support.'
                 }
               ].map((milestone, index) => (
                 <motion.div 
@@ -334,7 +367,7 @@ const PartnershipProposal = () => {
                     <div className="w-12 h-12 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mb-4 mx-auto">
                       <Clock className="h-6 w-6 text-black" />
                     </div>
-                    <h3 className="text-xl font-playfair text-yellow-400 mb-2 text-center">{milestone.week}</h3>
+                    <h3 className="text-xl font-playfair text-yellow-400 mb-2 text-center">{milestone.phase}</h3>
                     <h4 className="text-lg font-semibold text-gray-200 mb-3 text-center">{milestone.title}</h4>
                     <p className="text-gray-400 text-sm text-center leading-relaxed">{milestone.description}</p>
                   </div>
@@ -364,7 +397,7 @@ const PartnershipProposal = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            Ready to Create Something Exceptional?
+            Partnership in Progress
           </motion.h2>
           
           <motion.p 
@@ -374,7 +407,7 @@ const PartnershipProposal = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            If our vision resonates with your expertise and passion for quality, we invite you to review the full technical brief and begin the conversation.
+            HSxTECH and Sacred Moments Photography are building the digital foundation for a new era of heritage documentation. Current phase: Discovery & Design.
           </motion.p>
 
           <motion.div 
@@ -387,20 +420,19 @@ const PartnershipProposal = () => {
             <Button 
               size="lg"
               className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-8 py-4 text-lg font-semibold transition-all duration-300 hover:scale-105"
-              onClick={() => window.open('#', '_blank')}
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              <FileText className="mr-2 h-5 w-5" />
-              View Full Technical Brief
+              View Partnership Details
             </Button>
             
             <Button 
               size="lg"
               variant="outline"
               className="border-2 border-yellow-400/50 bg-transparent text-yellow-400 hover:bg-yellow-400/10 hover:border-yellow-400 px-8 py-4 text-lg font-semibold transition-all duration-300"
-              onClick={() => window.open('mailto:ooasifoo@gmail.com?subject=Partnership Proposal - Sacred Moments Photography', '_blank')}
+              onClick={() => window.open('https://wa.me/18323664983?text=I%27d%20like%20to%20discuss%20the%20partnership%20progress', '_blank')}
             >
               <Mail className="mr-2 h-5 w-5" />
-              Contact Us to Propose
+              Contact Partnership Team
             </Button>
           </motion.div>
 

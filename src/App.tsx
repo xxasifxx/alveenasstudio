@@ -24,6 +24,13 @@ const FamilyLoyalty = lazy(() => import("./pages/FamilyLoyalty"));
 const PartnershipProposal = lazy(() => import("./pages/PartnershipProposal"));
 const HospitalityProposal = lazy(() => import("./pages/HospitalityProposal"));
 
+// Dignitas service pages
+const DignitasLuxuryAdventures = lazy(() => import("./pages/DignitasLuxuryAdventures"));
+const DignitasRomanticGetaway = lazy(() => import("./pages/DignitasRomanticGetaway"));
+const DignitasVision = lazy(() => import("./pages/DignitasVision"));
+const PCPCertification = lazy(() => import("./pages/PCPCertification"));
+const JoinDignitas = lazy(() => import("./pages/JoinDignitas"));
+
 // Legacy focused landing pages (keeping for backward compatibility)
 const PlatinumWeddingFit = lazy(() => import("./pages/PlatinumWeddingFit"));
 const BronzeDignity = lazy(() => import("./pages/BronzeDignity"));
@@ -55,6 +62,13 @@ const App = () => (
             {/* Partnership Proposal Pages */}
             <Route path="/partnership-proposal" element={<PartnershipProposal />} />
             <Route path="/hospitality-proposal" element={<HospitalityProposal />} />
+            
+            {/* Dignitas Service Pages */}
+            <Route path="/dignitas-luxury-adventures" element={<DignitasLuxuryAdventures />} />
+            <Route path="/dignitas-romantic-getaway" element={<DignitasRomanticGetaway />} />
+            <Route path="/dignitas-vision" element={<DignitasVision />} />
+            <Route path="/pcp-certification" element={<PCPCertification />} />
+            <Route path="/join-dignitas" element={<JoinDignitas />} />
             
             {/* Legacy Focused Landing Pages - Backward Compatibility */}
             <Route path="/platinum-wedding-fit" element={<PlatinumWeddingFit />} />
