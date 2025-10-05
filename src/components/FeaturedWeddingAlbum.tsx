@@ -2,15 +2,15 @@
 import React from "react";
 import AlbumSlide from "./AlbumSlide";
 
-// Album data with reliable Unsplash stock images
+// Album data with authentic Alveena Asif wedding photos
 const albumPages = [
   {
     event: "Nikkah/Baraat Celebration",
     images: [
-      "https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=800",
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800",
-      "https://images.unsplash.com/photo-1600948836101-f9ffda59d250?q=80&w=800",
-      "https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=800",
+      "/lovable-uploads/wedding-venue-chandeliers.jpg",
+      "/lovable-uploads/baraat-family-entrance.jpg",
+      "/lovable-uploads/wedding-couple-portrait.jpg",
+      "/lovable-uploads/couple-sparklers-entry.jpg",
     ],
     narrative: (
       <>
@@ -32,20 +32,20 @@ const albumPages = [
     layoutType: 'infinite' as const,
   },
   {
-    event: "Royal Destination Wedding",
+    event: "Grand Wedding Celebration",
     images: [
-      "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?q=80&w=800",
-      "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=800",
-      "https://images.unsplash.com/photo-1519741347686-c1e0aadf4611?q=80&w=800",
-      "https://images.unsplash.com/photo-1507217633297-c9815ce2c860?q=80&w=800",
+      "/lovable-uploads/couple-sparklers-entry.jpg",
+      "/lovable-uploads/wedding-venue-chandeliers.jpg",
+      "/lovable-uploads/wedding-couple-portrait.jpg",
+      "/lovable-uploads/family-group-portrait.jpg",
     ],
     narrative: (
       <>
         <h3 className="text-2xl md:text-3xl font-bold mb-2 text-yellow-200 font-playfair">
-          Palace of Dreams
+          Celebration of Dreams
         </h3>
         <p className="mb-2 text-gray-100 font-playfair">
-          Destination weddings in breathtaking venues. From historic palaces to modern luxury resorts, we capture your story against the world's most beautiful backdrops.
+          From intimate moments to grand celebrations. We capture every detail that makes your wedding uniquely yours.
           <br />
           <span className="block mt-2 text-yellow-400 font-semibold">
             Investment: Platinum Exclusive (800K–1.5M+ PKR)
@@ -59,19 +59,19 @@ const albumPages = [
     layoutType: 'split' as const,
   },
   {
-    event: "Modern Minimalist Elegance",
+    event: "Bridal Beauty & Elegance",
     images: [
-      "https://images.unsplash.com/photo-1522673607200-164d1b6ce486?q=80&w=800",
-      "https://images.unsplash.com/photo-1507504031003-b417219a0fde?q=80&w=800",
-      "https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=800",
+      "/lovable-uploads/bride-mehndi-closeup.jpg",
+      "/lovable-uploads/wedding-couple-portrait.jpg",
+      "/lovable-uploads/couple-sparklers-entry.jpg",
     ],
     narrative: (
       <>
         <h3 className="text-2xl md:text-3xl font-bold mb-2 text-yellow-200 font-playfair">
-          Contemporary Sophistication
+          Timeless Elegance
         </h3>
         <p className="mb-2 text-gray-100 font-playfair">
-          Clean lines meet pure emotion. Modern couples choosing sophistication over excess, where every detail speaks volumes through its simplicity.
+          Every detail of your bridal journey, from mehndi to grand entrance, captured with artistic excellence.
           <br />
           <span className="block mt-2 text-yellow-400 font-semibold">
             Investment: Signature Contemporary (350–600K PKR)
@@ -85,20 +85,20 @@ const albumPages = [
     layoutType: 'masonry' as const,
   },
   {
-    event: "Cultural Heritage Celebration",
+    event: "Family Heritage Celebration",
     images: [
-      "https://images.unsplash.com/photo-1617972882850-ac7040b98737?q=80&w=800",
-      "https://images.unsplash.com/photo-1604604245986-dd2b8df9837b?q=80&w=800",
-      "https://images.unsplash.com/photo-1630526720753-aa4e986c41c4?q=80&w=800",
-      "https://images.unsplash.com/photo-1630526738582-6bb75e3ff35a?q=80&w=800",
+      "/lovable-uploads/family-group-portrait.jpg",
+      "/lovable-uploads/family-intimate-moment.jpg",
+      "/lovable-uploads/baraat-family-entrance.jpg",
+      "/lovable-uploads/wedding-couple-portrait.jpg",
     ],
     narrative: (
       <>
         <h3 className="text-2xl md:text-3xl font-bold mb-2 text-yellow-200 font-playfair">
-          Traditions Reimagined
+          Generations United
         </h3>
         <p className="mb-2 text-gray-100 font-playfair">
-          Ancient rituals through a contemporary lens. Honoring cultural heritage while creating fresh, artistic interpretations of timeless ceremonies.
+          Honoring family bonds and cultural heritage. Capturing the love that flows through generations.
           <br />
           <span className="block mt-2 text-yellow-400 font-semibold">
             Investment: Cultural Premium (450–750K PKR)

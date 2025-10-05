@@ -126,7 +126,7 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
 
   const handleWhatsAppClick = () => {
     const message = generateWhatsAppMessage();
-    const whatsappUrl = `https://wa.me/923334567890?text=${message}`;
+    const whatsappUrl = `https://wa.me/923460346072?text=${message}`;
     window.open(whatsappUrl, '_blank');
     
     toast({
@@ -191,7 +191,7 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
           <Button
             onClick={() => {
               const message = generateWhatsAppMessage();
-              window.open(`https://wa.me/923334567890?text=${message}`, '_blank');
+              window.open(`https://wa.me/923460346072?text=${message}`, '_blank');
             }}
             variant="outline"
             size="sm"
