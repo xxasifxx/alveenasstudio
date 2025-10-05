@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
+import { filmReelImages } from '@/content/WeddingImageAssets';
 
 interface ImageData {
   id: string;
@@ -17,12 +18,85 @@ interface FilmReelData {
   title: string;
   category: 'weddings' | 'portraits' | 'events' | 'lifestyle';
   images: ImageData[];
-  speed: number; // pixels per second
+  speed: number;
   direction: 'left' | 'right';
 }
 
 const FilmReelPortfolio = () => {
   const [selectedImage, setSelectedImage] = useState<ImageData | null>(null);
+
+  const weddingTitles = [
+    'Sacred Venue', 'United in Love', 'Grand Entrance', 'Sparkling Celebration',
+    'Bridal Elegance', 'Family United', 'Intimate Moments', 'Chandelier Dreams',
+    'Nikah Ceremony', 'Formal Portrait', 'Bridal Beauty', 'Groom\'s Pride',
+    'Red Door Romance', 'Celebration Together'
+  ];
+
+  const weddingDescriptions = [
+    'Where golden chandeliers witness sacred promises, and every corner whispers tales of eternal love.',
+    'Two souls, one journey - captured in moments that reflect Pakistani wedding traditions.',
+    'The groom arrives with pride as families unite in celebration, honoring traditions passed through generations.',
+    'Amidst a shower of sparks, love illuminates the night as two hearts begin their shared journey.',
+    'Intricate mehndi patterns tell stories of tradition, blessing, and the beautiful journey ahead.',
+    'When families unite in celebration, every face tells a story of love, hope, and shared dreams.',
+    'In quiet moments of togetherness, families reveal their deepest bonds and purest love.',
+    'Elegant chandeliers frame the couple\'s first moments as husband and wife.',
+    'The sacred Nikah ceremony where two souls unite before Allah with family blessings.',
+    'Professional portraits that capture the dignity and joy of Pakistani wedding celebrations.',
+    'Traditional bridal attire showcasing the beauty of Pakistani wedding customs.',
+    'The groom in traditional sherwani, representing family pride and cultural heritage.',
+    'Against vibrant backdrops, love stories unfold with authentic Pakistani elegance.',
+    'Extended families gather to celebrate the union of two hearts and two families.'
+  ];
+
+  const portraitTitles = [
+    'Couple Portrait', 'Bridal Closeup', 'Family Group', 'Intimate Moments',
+    'Casual Elegance', 'Formal Beauty', 'Bridal Grace', 'Red Bridal Portrait',
+    'Traditional Groom', 'Red Door Romance'
+  ];
+
+  const portraitDescriptions = [
+    'Every couple has a unique story - we capture the authenticity that makes yours special.',
+    'Close-up moments that showcase the beauty and emotion of your special day.',
+    'Multi-generational portraits that preserve family bonds for future generations.',
+    'In quiet moments of togetherness, families reveal their deepest bonds and purest love.',
+    'Relaxed moments that showcase the natural beauty of love and partnership.',
+    'Formal elegance meets heartfelt emotion in portraits that last generations.',
+    'The bride in all her grace, preserving precious moments of preparation and anticipation.',
+    'Traditional bridal attire in rich red, symbolizing joy, prosperity, and new beginnings.',
+    'The groom\'s traditional attire speaks of respect for heritage and family values.',
+    'Vibrant settings that complement the joy and beauty of Pakistani celebrations.'
+  ];
+
+  const eventTitles = [
+    'Baraat Procession', 'Grand Reception', 'Venue Elegance',
+    'Nikah Ceremony', 'Chandelier Dreams', 'Family Celebration', 'Venue Gathering'
+  ];
+
+  const eventDescriptions = [
+    'The baraat arrives with music and joy, as families celebrate the sacred union with pride.',
+    'Under a canopy of light, the couple makes their grand entrance into a new chapter of life.',
+    'Every venue tells its own story through the careful details that make each celebration unique.',
+    'The sacred Nikah where promises are made before Allah, family, and community.',
+    'Cascading lights and flowers create an atmosphere of luxury and cultural sophistication.',
+    'Extended families gather in venues that echo with laughter, prayers, and celebration.',
+    'Beautiful spaces become the backdrop for authentic family celebrations and connections.'
+  ];
+
+  const culturalTitles = [
+    'Family Bonds', 'Three Generations', 'Modern Tradition',
+    'Extended Family', 'Generational Love', 'Casual Elegance', 'Venue Gathering'
+  ];
+
+  const culturalDescriptions = [
+    'Where Dadi\'s wisdom meets Ammi\'s love - capturing the chain of Pakistani family heritage.',
+    'Three generations of women united in celebration, each bringing their unique blessing.',
+    'Honoring tradition while embracing the contemporary - the perfect blend of past and present.',
+    'Extended families gathering, where every member adds their love to the celebration.',
+    'From grandparents to grandchildren, love flows through generations in Pakistani families.',
+    'Relaxed moments that show the genuine connections between family members.',
+    'Beautiful venues become the backdrop for authentic family celebrations and connections.'
+  ];
 
   const filmReels: FilmReelData[] = [
     {
@@ -31,107 +105,33 @@ const FilmReelPortfolio = () => {
       category: 'weddings',
       speed: 20,
       direction: 'left',
-      images: [
-        {
-          id: 'wedding1',
-          src: '/lovable-uploads/wedding-venue-chandeliers.jpg',
-          title: 'Sacred Venue',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Wedding Venue', 'Elegant Decor', 'Sacred Space'],
-          artisticEffects: ['Golden hour lighting', 'Architectural beauty', 'Cultural elegance'],
-          poeticDescription: 'Where golden chandeliers witness sacred promises, and every corner whispers tales of eternal love.'
-        },
-        {
-          id: 'wedding2',
-          src: '/lovable-uploads/wedding-couple-portrait.jpg',
-          title: 'United in Love',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Bride', 'Groom', 'Sacred Bond'],
-          artisticEffects: ['Intimate portraiture', 'Cultural authenticity', 'Emotional depth'],
-          poeticDescription: 'Two souls, one journey - captured in a moment that reflects the depth of Pakistani wedding traditions.'
-        },
-        {
-          id: 'wedding3',
-          src: '/lovable-uploads/baraat-family-entrance.jpg',
-          title: 'Grand Entrance',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Baraat', 'Family', 'Celebration'],
-          artisticEffects: ['Dynamic motion', 'Cultural celebration', 'Family bonds'],
-          poeticDescription: 'The groom arrives with pride as families unite in celebration, honoring traditions passed through generations.'
-        },
-        {
-          id: 'wedding4',
-          src: '/lovable-uploads/couple-sparklers-entry.jpg',
-          title: 'Sparkling Celebration',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Couple', 'Grand Entry', 'Celebration'],
-          artisticEffects: ['Dramatic lighting', 'Motion capture', 'Cinematic composition'],
-          poeticDescription: 'Amidst a shower of sparks, love illuminates the night as two hearts begin their shared journey.'
-        },
-        {
-          id: 'wedding5',
-          src: '/lovable-uploads/bride-mehndi-closeup.jpg',
-          title: 'Bridal Elegance',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Bride', 'Mehndi', 'Traditional Beauty'],
-          artisticEffects: ['Close-up detail', 'Cultural artistry', 'Intimate beauty'],
-          poeticDescription: 'Intricate mehndi patterns tell stories of tradition, blessing, and the beautiful journey ahead.'
-        },
-        {
-          id: 'wedding6',
-          src: '/lovable-uploads/family-group-portrait.jpg',
-          title: 'Family United',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Extended Family', 'Celebration', 'Unity'],
-          artisticEffects: ['Group portraiture', 'Family bonds', 'Generational love'],
-          poeticDescription: 'When families unite in celebration, every face tells a story of love, hope, and shared dreams.'
-        }
-      ]
+      images: filmReelImages.weddings.map((src, idx) => ({
+        id: `wedding${idx + 1}`,
+        src,
+        title: weddingTitles[idx] || 'Wedding Moment',
+        season: 'All Seasons',
+        year: '2024',
+        subjects: ['Wedding Ceremony', 'Couple', 'Family'],
+        artisticEffects: ['Cultural authenticity', 'Emotional depth', 'Professional lighting'],
+        poeticDescription: weddingDescriptions[idx] || 'A beautiful moment captured with cultural authenticity.'
+      }))
     },
     {
       id: 'family-portraits',
-      title: 'Family Portraits',
+      title: 'Family & Couple Portraits',
       category: 'portraits',
       speed: 25,
       direction: 'right',
-      images: [
-        {
-          id: 'family1',
-          src: '/lovable-uploads/family-group-portrait.jpg',
-          title: 'Generations Together',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Multi-generational Family', 'Unity', 'Heritage'],
-          artisticEffects: ['Classic portraiture', 'Family bonds', 'Cultural authenticity'],
-          poeticDescription: 'Three generations stand together, each face a chapter in the beautiful story of family heritage.'
-        },
-        {
-          id: 'family2',
-          src: '/lovable-uploads/family-intimate-moment.jpg',
-          title: 'Intimate Moments',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Family', 'Candid Moments', 'Love'],
-          artisticEffects: ['Natural light', 'Emotional capture', 'Authentic moments'],
-          poeticDescription: 'In quiet moments of togetherness, families reveal their deepest bonds and purest love.'
-        },
-        {
-          id: 'family3',
-          src: '/lovable-uploads/wedding-couple-portrait.jpg',
-          title: 'Couple\'s Journey',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Couple', 'Love Story', 'Partnership'],
-          artisticEffects: ['Romantic lighting', 'Intimate composition', 'Emotional depth'],
-          poeticDescription: 'Every couple has a unique story - we capture the authenticity that makes yours special.'
-        }
-      ]
+      images: filmReelImages.portraits.map((src, idx) => ({
+        id: `portrait${idx + 1}`,
+        src,
+        title: portraitTitles[idx] || 'Portrait',
+        season: 'All Seasons',
+        year: '2024',
+        subjects: ['Family', 'Portraits', 'Love'],
+        artisticEffects: ['Natural light', 'Emotional capture', 'Authentic moments'],
+        poeticDescription: portraitDescriptions[idx] || 'A portrait that tells your family\'s unique story.'
+      }))
     },
     {
       id: 'special-events',
@@ -139,83 +139,35 @@ const FilmReelPortfolio = () => {
       category: 'events',
       speed: 22,
       direction: 'left',
-      images: [
-        {
-          id: 'event1',
-          src: '/lovable-uploads/baraat-family-entrance.jpg',
-          title: 'Baraat Procession',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Baraat', 'Family Celebration', 'Cultural Event'],
-          artisticEffects: ['Dynamic capture', 'Cultural authenticity', 'Celebration energy'],
-          poeticDescription: 'The baraat arrives with music and joy, as families celebrate the sacred union with pride.'
-        },
-        {
-          id: 'event2',
-          src: '/lovable-uploads/couple-sparklers-entry.jpg',
-          title: 'Grand Reception',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Reception', 'Celebration', 'Grand Entry'],
-          artisticEffects: ['Dramatic lighting', 'Motion blur', 'Cinematic moments'],
-          poeticDescription: 'Under a canopy of light, the couple makes their grand entrance into a new chapter of life.'
-        },
-        {
-          id: 'event3',
-          src: '/lovable-uploads/wedding-venue-chandeliers.jpg',
-          title: 'Venue Elegance',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Venue', 'Decor', 'Ambiance'],
-          artisticEffects: ['Architectural photography', 'Ambient lighting', 'Cultural aesthetics'],
-          poeticDescription: 'Every venue tells its own story through the careful details that make each celebration unique.'
-        }
-      ]
+      images: filmReelImages.events.map((src, idx) => ({
+        id: `event${idx + 1}`,
+        src,
+        title: eventTitles[idx] || 'Special Event',
+        season: 'All Seasons',
+        year: '2024',
+        subjects: ['Events', 'Celebration', 'Cultural Traditions'],
+        artisticEffects: ['Dynamic capture', 'Cultural authenticity', 'Celebration energy'],
+        poeticDescription: eventDescriptions[idx] || 'Special moments captured with artistry and respect for tradition.'
+      }))
     },
     {
       id: 'cultural-moments',
-      title: 'Cultural Moments',
+      title: 'Cultural Heritage',
       category: 'lifestyle',
       speed: 18,
       direction: 'right',
-      images: [
-        {
-          id: 'cultural1',
-          src: '/lovable-uploads/bride-mehndi-closeup.jpg',
-          title: 'Mehndi Artistry',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Bride', 'Mehndi', 'Tradition'],
-          artisticEffects: ['Macro detail', 'Cultural celebration', 'Traditional art'],
-          poeticDescription: 'Ancient traditions of henna art connect generations through beautiful patterns of blessing.'
-        },
-        {
-          id: 'cultural2',
-          src: '/lovable-uploads/family-intimate-moment.jpg',
-          title: 'Family Bonds',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Family', 'Multi-generational', 'Heritage'],
-          artisticEffects: ['Natural moments', 'Emotional depth', 'Authentic connection'],
-          poeticDescription: 'Where Dadi\'s wisdom meets Ammi\'s love - capturing the chain of Pakistani family heritage.'
-        },
-        {
-          id: 'cultural3',
-          src: '/lovable-uploads/wedding-couple-portrait.jpg',
-          title: 'Modern Tradition',
-          season: 'All Seasons',
-          year: '2024',
-          subjects: ['Couple', 'Cultural Blend', 'Contemporary'],
-          artisticEffects: ['Classic with modern twist', 'Cultural respect', 'Timeless elegance'],
-          poeticDescription: 'Honoring tradition while embracing the contemporary - the perfect blend of past and present.'
-        }
-      ]
+      images: filmReelImages.lifestyle.map((src, idx) => ({
+        id: `cultural${idx + 1}`,
+        src,
+        title: culturalTitles[idx] || 'Cultural Moment',
+        season: 'All Seasons',
+        year: '2024',
+        subjects: ['Culture', 'Heritage', 'Tradition'],
+        artisticEffects: ['Natural moments', 'Emotional depth', 'Authentic connection'],
+        poeticDescription: culturalDescriptions[idx] || 'Authentic cultural moments preserved with respect and artistry.'
+      }))
     }
   ];
-
-  // Image Detail Modal
-  // Infinite Film Reel Component
-  // Enhanced Touch Image Component with Pinch-to-Zoom
 
   return (
     <section id="portfolio" className="w-full bg-gradient-to-br from-black via-gray-900 to-black py-20 overflow-hidden">
@@ -227,7 +179,7 @@ const FilmReelPortfolio = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
-          Our Portfolio
+          Our Extensive Portfolio
         </motion.h2>
         <div className="w-24 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mb-6"></div>
         <motion.p 
@@ -237,7 +189,7 @@ const FilmReelPortfolio = () => {
           transition={{ duration: 0.8, delay: 0.2 }}
           viewport={{ once: true }}
         >
-          Authentic moments from Pakistani weddings and celebrations, captured with cultural understanding and artistic excellence
+          Over 30 authentic moments from Pakistani weddings and celebrations, captured with cultural understanding and artistic excellence by Alveena Asif - Founding Member of Dignitas Professional Network
         </motion.p>
       </div>
 
@@ -323,7 +275,6 @@ const FilmReelPortfolio = () => {
   );
 };
 
-// Infinite Film Reel Component
 const InfiniteFilmReel: React.FC<FilmReelData & { onImageClick: (image: ImageData) => void }> = ({
   title,
   images,
@@ -455,7 +406,6 @@ const InfiniteFilmReel: React.FC<FilmReelData & { onImageClick: (image: ImageDat
   );
 };
 
-// Enhanced Touch Image Component with Pinch-to-Zoom
 const EnhancedTouchImage: React.FC<{ src: string; alt: string }> = ({ src, alt }) => {
   const [scale, setScale] = useState(1);
   const [position, setPosition] = useState({ x: 0, y: 0 });
@@ -558,4 +508,3 @@ const EnhancedTouchImage: React.FC<{ src: string; alt: string }> = ({ src, alt }
 };
 
 export default FilmReelPortfolio;
-

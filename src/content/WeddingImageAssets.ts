@@ -8,44 +8,62 @@ export const weddingImages = {
   venue: {
     chandeliers: '/lovable-uploads/wedding-venue-chandeliers.jpg',
     stage: '/lovable-uploads/wedding-venue-chandeliers.jpg',
-    hall: '/lovable-uploads/wedding-venue-chandeliers.jpg'
+    hall: '/lovable-uploads/wedding-venue-chandeliers.jpg',
+    chandelier_backdrop: '/lovable-uploads/couple-chandeliers-backdrop.jpg'
   },
   couple: {
     portrait: '/lovable-uploads/wedding-couple-portrait.jpg',
     sparklers: '/lovable-uploads/couple-sparklers-entry.jpg',
-    romantic: '/lovable-uploads/wedding-couple-portrait.jpg'
+    romantic: '/lovable-uploads/wedding-couple-portrait.jpg',
+    red_door: '/lovable-uploads/couple-portrait-red-door.jpg',
+    chandeliers: '/lovable-uploads/couple-chandeliers-backdrop.jpg',
+    formal: '/lovable-uploads/couple-formal-portrait.jpg',
+    casual: '/lovable-uploads/couple-casual-attire.jpg'
   },
   bride: {
     closeup: '/lovable-uploads/bride-mehndi-closeup.jpg',
     mehndi: '/lovable-uploads/bride-mehndi-closeup.jpg',
-    details: '/lovable-uploads/bride-mehndi-closeup.jpg'
+    details: '/lovable-uploads/bride-mehndi-closeup.jpg',
+    white_outfit: '/lovable-uploads/bride-white-outfit-red-door.jpg',
+    red_bridal: '/lovable-uploads/bride-red-bridal-closeup.jpg'
+  },
+  groom: {
+    sherwani: '/lovable-uploads/groom-sherwani-turban.jpg',
+    turban: '/lovable-uploads/groom-sherwani-turban.jpg',
+    traditional: '/lovable-uploads/groom-sherwani-turban.jpg'
   },
   ceremony: {
     baraat: '/lovable-uploads/baraat-family-entrance.jpg',
     entrance: '/lovable-uploads/baraat-family-entrance.jpg',
-    procession: '/lovable-uploads/baraat-family-entrance.jpg'
+    procession: '/lovable-uploads/baraat-family-entrance.jpg',
+    nikah: '/lovable-uploads/nikah-ceremony-prayer.jpg',
+    prayer: '/lovable-uploads/nikah-ceremony-prayer.jpg'
   },
   family: {
     group: '/lovable-uploads/family-group-portrait.jpg',
     intimate: '/lovable-uploads/family-intimate-moment.jpg',
     multigenerational: '/lovable-uploads/family-group-portrait.jpg',
-    celebration: '/lovable-uploads/family-intimate-moment.jpg'
+    celebration: '/lovable-uploads/family-intimate-moment.jpg',
+    venue_group: '/lovable-uploads/family-group-venue.jpg',
+    three_generations: '/lovable-uploads/three-generations-women.jpg'
   }
 };
 
 // Hero bubble images mapping
 export const heroBubbleImages = {
-  nikah: weddingImages.venue.chandeliers,
+  nikah: weddingImages.ceremony.nikah,
   mehndi: weddingImages.bride.mehndi,
   couple: weddingImages.couple.portrait,
   baraat: weddingImages.ceremony.baraat,
   sparklers: weddingImages.couple.sparklers,
   family: weddingImages.family.group,
-  multigenerational: weddingImages.family.intimate,
-  venue: weddingImages.venue.chandeliers
+  multigenerational: weddingImages.family.three_generations,
+  venue: weddingImages.venue.chandeliers,
+  bride: weddingImages.bride.red_bridal,
+  groom: weddingImages.groom.sherwani
 };
 
-// Film reel portfolio images
+// Film reel portfolio images - Expanded collection
 export const filmReelImages = {
   weddings: [
     weddingImages.venue.chandeliers,
@@ -54,25 +72,44 @@ export const filmReelImages = {
     weddingImages.ceremony.baraat,
     weddingImages.couple.sparklers,
     weddingImages.family.group,
-    weddingImages.family.intimate
+    weddingImages.family.intimate,
+    weddingImages.couple.chandeliers,
+    weddingImages.ceremony.nikah,
+    weddingImages.couple.formal,
+    weddingImages.bride.red_bridal,
+    weddingImages.groom.sherwani,
+    weddingImages.couple.red_door,
+    weddingImages.family.venue_group
   ],
   portraits: [
     weddingImages.couple.portrait,
     weddingImages.bride.closeup,
     weddingImages.family.group,
-    weddingImages.family.intimate
+    weddingImages.family.intimate,
+    weddingImages.couple.casual,
+    weddingImages.couple.formal,
+    weddingImages.bride.white_outfit,
+    weddingImages.bride.red_bridal,
+    weddingImages.groom.sherwani,
+    weddingImages.couple.red_door
   ],
   events: [
     weddingImages.ceremony.baraat,
     weddingImages.couple.sparklers,
     weddingImages.family.celebration,
-    weddingImages.venue.hall
+    weddingImages.venue.hall,
+    weddingImages.ceremony.nikah,
+    weddingImages.venue.chandelier_backdrop,
+    weddingImages.family.venue_group
   ],
   lifestyle: [
     weddingImages.family.intimate,
     weddingImages.family.multigenerational,
     weddingImages.couple.romantic,
-    weddingImages.family.group
+    weddingImages.family.group,
+    weddingImages.family.three_generations,
+    weddingImages.couple.casual,
+    weddingImages.family.venue_group
   ]
 };
 

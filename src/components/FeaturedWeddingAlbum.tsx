@@ -2,15 +2,15 @@
 import React from "react";
 import AlbumSlide from "./AlbumSlide";
 
-// Album data with authentic Alveena Asif wedding photos
+// Album data with expanded authentic Alveena Asif wedding photos
 const albumPages = [
   {
-    event: "Nikkah/Baraat Celebration",
+    event: "Complete Wedding Journey",
     images: [
-      "/lovable-uploads/wedding-venue-chandeliers.jpg",
-      "/lovable-uploads/baraat-family-entrance.jpg",
-      "/lovable-uploads/wedding-couple-portrait.jpg",
+      "/lovable-uploads/nikah-ceremony-prayer.jpg",
+      "/lovable-uploads/couple-chandeliers-backdrop.jpg",
       "/lovable-uploads/couple-sparklers-entry.jpg",
+      "/lovable-uploads/family-group-venue.jpg",
     ],
     narrative: (
       <>
@@ -32,12 +32,12 @@ const albumPages = [
     layoutType: 'infinite' as const,
   },
   {
-    event: "Grand Wedding Celebration",
+    event: "Traditional Elegance",
     images: [
-      "/lovable-uploads/couple-sparklers-entry.jpg",
-      "/lovable-uploads/wedding-venue-chandeliers.jpg",
-      "/lovable-uploads/wedding-couple-portrait.jpg",
-      "/lovable-uploads/family-group-portrait.jpg",
+      "/lovable-uploads/bride-red-bridal-closeup.jpg",
+      "/lovable-uploads/groom-sherwani-turban.jpg",
+      "/lovable-uploads/couple-formal-portrait.jpg",
+      "/lovable-uploads/three-generations-women.jpg",
     ],
     narrative: (
       <>
@@ -59,11 +59,11 @@ const albumPages = [
     layoutType: 'split' as const,
   },
   {
-    event: "Bridal Beauty & Elegance",
+    event: "Modern & Classic Blend",
     images: [
-      "/lovable-uploads/bride-mehndi-closeup.jpg",
-      "/lovable-uploads/wedding-couple-portrait.jpg",
-      "/lovable-uploads/couple-sparklers-entry.jpg",
+      "/lovable-uploads/couple-portrait-red-door.jpg",
+      "/lovable-uploads/bride-white-outfit-red-door.jpg",
+      "/lovable-uploads/couple-casual-attire.jpg",
     ],
     narrative: (
       <>
