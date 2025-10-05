@@ -39,9 +39,9 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
   return (
     <section className="relative min-h-screen bg-gradient-to-br from-black via-gray-900 to-black overflow-hidden">
       {/* Main Hero Content */}
-      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-8 py-16 text-center">
+      <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-8 text-center">
         <motion.h1 
-          className="text-6xl md:text-8xl font-ballet gold-text-gradient mb-6 px-4 py-8"
+          className="text-6xl md:text-8xl font-ballet gold-text-gradient mb-6"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
@@ -84,12 +84,11 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
       </div>
 
       {/* Floating Portfolio Bubbles - Desktop */}
-      <div className="hidden md:block pointer-events-none">
-        <div className="pointer-events-auto">
+      <div className="hidden md:block">
         {heroData.bubbles.map((bubble) => (
           <motion.div
             key={bubble.id}
-            className="absolute z-5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 focus:ring-offset-black rounded-full"
+            className="absolute z-20 cursor-pointer focus:outline-none focus:ring-2 focus:ring-yellow-400 focus:ring-offset-2 focus:ring-offset-black rounded-full"
             tabIndex={0}
             role="button"
             aria-label={`View ${bubble.title} gallery`}
@@ -162,7 +161,6 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
             </motion.div>
           </motion.div>
         ))}
-        </div>
       </div>
 
       {/* Mobile Bubble Grid */}
