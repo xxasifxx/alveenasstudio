@@ -18,14 +18,20 @@ export const weddingImages = {
     red_door: '/lovable-uploads/couple-portrait-red-door.jpg',
     chandeliers: '/lovable-uploads/couple-chandeliers-backdrop.jpg',
     formal: '/lovable-uploads/couple-formal-portrait.jpg',
-    casual: '/lovable-uploads/couple-casual-attire.jpg'
+    casual: '/lovable-uploads/couple-casual-attire.jpg',
+    outdoor_portrait: '/lovable-uploads/couple-outdoor-portrait.jpg',
+    romantic_moment: '/lovable-uploads/couple-romantic-moment.jpg'
   },
   bride: {
     closeup: '/lovable-uploads/bride-mehndi-closeup.jpg',
     mehndi: '/lovable-uploads/bride-mehndi-closeup.jpg',
     details: '/lovable-uploads/bride-mehndi-closeup.jpg',
     white_outfit: '/lovable-uploads/bride-white-outfit-red-door.jpg',
-    red_bridal: '/lovable-uploads/bride-red-bridal-closeup.jpg'
+    red_bridal: '/lovable-uploads/bride-red-bridal-closeup.jpg',
+    mehndi_hands: '/lovable-uploads/mehndi-bride-hands.jpg',
+    mehndi_detail: '/lovable-uploads/mehndi-hand-detail.jpg',
+    traditional_jewelry: '/lovable-uploads/bride-traditional-jewelry.jpg',
+    elegant_pose: '/lovable-uploads/bride-elegant-pose.jpg'
   },
   groom: {
     sherwani: '/lovable-uploads/groom-sherwani-turban.jpg',
@@ -37,7 +43,10 @@ export const weddingImages = {
     entrance: '/lovable-uploads/baraat-family-entrance.jpg',
     procession: '/lovable-uploads/baraat-family-entrance.jpg',
     nikah: '/lovable-uploads/nikah-ceremony-prayer.jpg',
-    prayer: '/lovable-uploads/nikah-ceremony-prayer.jpg'
+    prayer: '/lovable-uploads/nikah-ceremony-prayer.jpg',
+    celebration_dance: '/lovable-uploads/wedding-celebration-dance.jpg',
+    celebration_joy: '/lovable-uploads/wedding-celebration-joy.jpg',
+    festive_moment: '/lovable-uploads/wedding-festive-moment.jpg'
   },
   family: {
     group: '/lovable-uploads/family-group-portrait.jpg',
@@ -49,16 +58,16 @@ export const weddingImages = {
   }
 };
 
-// Hero bubble images mapping
+// Hero bubble images mapping - contextually matched to WhatsApp messages
 export const heroBubbleImages = {
-  nikah: weddingImages.ceremony.nikah,
-  mehndi: weddingImages.bride.mehndi,
-  couple: weddingImages.couple.portrait,
-  baraat: weddingImages.ceremony.baraat,
-  sparklers: weddingImages.couple.sparklers,
-  family: weddingImages.family.group,
-  multigenerational: weddingImages.family.three_generations,
-  venue: weddingImages.venue.chandeliers,
+  nikah: weddingImages.ceremony.nikah, // Nikah ceremony context
+  mehndi: weddingImages.bride.mehndi_hands, // Mehndi details context
+  couple: weddingImages.couple.outdoor_portrait, // Couple portraits context
+  baraat: weddingImages.ceremony.baraat, // Baraat entrance context
+  sparklers: weddingImages.ceremony.celebration_dance, // Wedding celebrations context
+  family: weddingImages.family.intimate, // Family moments context
+  multigenerational: weddingImages.family.three_generations, // Multigenerational stories context
+  venue: weddingImages.venue.chandeliers, // Venue elegance context
   bride: weddingImages.bride.red_bridal,
   groom: weddingImages.groom.sherwani
 };

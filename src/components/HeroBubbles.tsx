@@ -125,7 +125,7 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
                 <OptimizedImage
                   src={bubble.image}
                   alt={bubble.title}
-                  className="w-full h-full object-cover hover:scale-110 transition-transform duration-300"
+                  className="w-full h-full object-cover object-center hover:scale-110 transition-transform duration-300"
                   priority={true}
                   onLoad={() => {}}
                 />
@@ -180,7 +180,7 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
               <OptimizedImage
                 src={bubble.image}
                 alt={bubble.title}
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover object-center"
                 priority={false}
                 onLoad={() => {}}
               />
