@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, MessageCircle } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import PortfolioModal from './PortfolioModal';
@@ -7,8 +7,17 @@ import ServicesModal from './ServicesModal';
 import AboutModal from './AboutModal';
 import ContactModal from './ContactModal';
 import { Button } from '@/components/ui/button';
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuItem,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+} from './ui/navigation-menu';
 
 const ScrollAwareNavbar = () => {
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<string | null>(null);
@@ -78,30 +87,94 @@ const ScrollAwareNavbar = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-6">
-              <button 
-                onClick={() => handleNavigation('portfolio')}
-                className="text-white hover:text-yellow-400 transition-colors font-playfair"
-              >
-                Gallery
-              </button>
-              <button 
-                onClick={() => handleNavigation('services')}
-                className="text-white hover:text-yellow-400 transition-colors font-playfair"
-              >
-                Your Options
-              </button>
-              <button 
-                onClick={() => scrollToSection('stories')}
-                className="text-white hover:text-yellow-400 transition-colors font-playfair"
-              >
-                Client Stories
-              </button>
-              <button 
-                onClick={() => handleNavigation('about')}
-                className="text-white hover:text-yellow-400 transition-colors font-playfair"
-              >
-                Our Story
-              </button>
+              {!isHomePage && (
+                <>
+                  <button 
+                    onClick={() => handleNavigation('portfolio')}
+                    className="text-white hover:text-yellow-400 transition-colors font-playfair"
+                  >
+                    Gallery
+                  </button>
+                  <button 
+                    onClick={() => handleNavigation('services')}
+                    className="text-white hover:text-yellow-400 transition-colors font-playfair"
+                  >
+                    Your Options
+                  </button>
+                  <button 
+                    onClick={() => handleNavigation('about')}
+                    className="text-white hover:text-yellow-400 transition-colors font-playfair"
+                  >
+                    Our Story
+                  </button>
+                </>
+              )}
+              
+              {/* Your Journey Dropdown */}
+              <NavigationMenu>
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="bg-transparent text-white hover:text-yellow-400 hover:bg-white/5 data-[state=open]:bg-white/5 font-playfair">
+                      Your Journey
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent className="bg-black/95 backdrop-blur-sm border border-yellow-400/20">
+                      <div className="w-64 p-4">
+                        <Link
+                          to="/premium-families"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Premium Families
+                        </Link>
+                        <Link
+                          to="/professional-families"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Professional Families
+                        </Link>
+                        <Link
+                          to="/budget-conscious"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Budget Conscious
+                        </Link>
+                        <Link
+                          to="/family-loyalty"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Family Loyalty
+                        </Link>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+
+              {/* Proposals Dropdown */}
+              <NavigationMenu>
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="bg-transparent text-white hover:text-yellow-400 hover:bg-white/5 data-[state=open]:bg-white/5 font-playfair">
+                      Proposals
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent className="bg-black/95 backdrop-blur-sm border border-yellow-400/20">
+                      <div className="w-64 p-4">
+                        <Link
+                          to="/partnership-proposal"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Partnership Proposal
+                        </Link>
+                        <Link
+                          to="/hospitality-proposal"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Hospitality Proposal
+                        </Link>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
               
               {/* Quick Contact Options */}
               <div className="flex items-center space-x-2">
@@ -152,30 +225,84 @@ const ScrollAwareNavbar = () => {
               <div className="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-yellow-400/40"></div>
               
               <div className="flex flex-col space-y-3 relative">
-                <button 
-                  onClick={() => handleNavigation('portfolio')}
-                  className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
-                >
-                  <span className="text-lg">Gallery</span>
-                </button>
-                <button 
-                  onClick={() => handleNavigation('services')}
-                  className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
-                >
-                  <span className="text-lg">Your Options</span>
-                </button>
-                <button 
-                  onClick={() => scrollToSection('stories')}
-                  className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
-                >
-                  <span className="text-lg">Client Stories</span>
-                </button>
-                <button 
-                  onClick={() => handleNavigation('about')}
-                  className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
-                >
-                  <span className="text-lg">Our Story</span>
-                </button>
+                {!isHomePage && (
+                  <>
+                    <button 
+                      onClick={() => handleNavigation('portfolio')}
+                      className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
+                    >
+                      <span className="text-lg">Gallery</span>
+                    </button>
+                    <button 
+                      onClick={() => handleNavigation('services')}
+                      className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
+                    >
+                      <span className="text-lg">Your Options</span>
+                    </button>
+                    <button 
+                      onClick={() => handleNavigation('about')}
+                      className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
+                    >
+                      <span className="text-lg">Our Story</span>
+                    </button>
+                    <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
+                  </>
+                )}
+                
+                {/* Mobile Your Journey Section */}
+                <div className="space-y-2">
+                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Your Journey</p>
+                  <Link
+                    to="/premium-families"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Premium Families
+                  </Link>
+                  <Link
+                    to="/professional-families"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Professional Families
+                  </Link>
+                  <Link
+                    to="/budget-conscious"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Budget Conscious
+                  </Link>
+                  <Link
+                    to="/family-loyalty"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Family Loyalty
+                  </Link>
+                </div>
+
+                <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
+
+                {/* Mobile Proposals Section */}
+                <div className="space-y-2">
+                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Proposals</p>
+                  <Link
+                    to="/partnership-proposal"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Partnership Proposal
+                  </Link>
+                  <Link
+                    to="/hospitality-proposal"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Hospitality Proposal
+                  </Link>
+                </div>
+                
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
                 
                 {/* Quick Contact Options for Mobile */}

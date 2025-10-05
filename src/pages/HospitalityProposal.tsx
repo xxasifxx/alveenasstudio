@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
+import ProposalNavbar from '@/components/ProposalNavbar';
 import { 
   TrendingUp, 
   Shield, 
@@ -22,6 +23,8 @@ const HospitalityProposal = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-stone-50 to-stone-100">
+      <ProposalNavbar />
+      
       {/* Hero Section: The Invitation */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
         {/* Background overlay */}
