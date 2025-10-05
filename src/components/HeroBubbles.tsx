@@ -121,13 +121,11 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
               transition={{ duration: 0.3 }}
             >
               {/* Base Bubble - Larger for better interaction */}
-              <div className="w-32 h-32 lg:w-36 lg:h-36 rounded-full overflow-hidden border-3 border-yellow-400/60 shadow-xl shadow-yellow-400/30 hover:border-yellow-400/80 transition-all duration-300">
-                <OptimizedImage
+              <div className="w-32 h-32 lg:w-36 lg:h-36 rounded-full overflow-hidden border-3 border-yellow-400/60 shadow-xl shadow-yellow-400/30 hover:border-yellow-400/80 transition-all duration-300 relative">
+                <img
                   src={bubble.image}
                   alt={bubble.title}
-                  className="w-auto h-full min-w-full object-cover hover:scale-110 transition-transform duration-300"
-                  priority={true}
-                  onLoad={() => {}}
+                  className="absolute inset-0 w-full h-full object-cover object-center hover:scale-110 transition-transform duration-300"
                 />
               </div>
 
@@ -177,12 +175,10 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
               onClick={() => handleWhatsAppClick(bubble)}
               className="aspect-square rounded-xl overflow-hidden border-2 border-yellow-400/50 shadow-lg active:scale-95 transition-transform"
             >
-              <OptimizedImage
+              <img
                 src={bubble.image}
                 alt={bubble.title}
-                className="w-auto h-full min-w-full object-cover"
-                priority={false}
-                onLoad={() => {}}
+                className="w-full h-full object-cover object-center"
               />
             </motion.div>
           ))}
