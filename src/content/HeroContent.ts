@@ -45,7 +45,7 @@ export const heroContent: HeroContent = {
     },
     {
       id: 'portrait2',
-      position: { x: '15%', y: '45%' },
+      position: { x: '10%', y: '45%' },
       image: '/lovable-uploads/bride-elegant-pose.jpg',
       title: 'Bridal Beauty',
       description: 'Authentic moments that tell the story of your special day',
