@@ -22,7 +22,7 @@ export const heroContent: HeroContent = {
     {
       id: 'wedding1',
       position: { x: '15%', y: '20%' },
-      image: '/lovable-uploads/wedding-venue-chandeliers.jpg',
+      image: '/lovable-uploads/nikah-ceremony-prayer.jpg',
       title: 'Sacred Nikah Ceremonies',
       description: 'The most blessed moment in Islamic tradition - where two souls unite before Allah. We understand the spiritual significance, prayer time considerations, and family honor that makes this ceremony sacred to your hearts and community',
       category: 'weddings'
@@ -30,7 +30,7 @@ export const heroContent: HeroContent = {
     {
       id: 'wedding2',
       position: { x: '85%', y: '15%' },
-      image: '/lovable-uploads/bride-mehndi-closeup.jpg',
+      image: '/lovable-uploads/mehndi-hand-detail.jpg',
       title: 'Mehndi Celebrations',
       description: 'The blessed tradition where mothers, sisters, and aunties gather to adorn the bride with henna - a celebration of feminine bonds, family blessings, and the joy that fills every Pakistani home before a wedding',
       category: 'weddings'
@@ -38,7 +38,7 @@ export const heroContent: HeroContent = {
     {
       id: 'portrait1',
       position: { x: '75%', y: '30%' },
-      image: '/lovable-uploads/wedding-couple-portrait.jpg',
+      image: '/lovable-uploads/couple-outdoor-portrait.jpg',
       title: 'Couple Portraits',
       description: 'Your love story beautifully captured with cultural authenticity and artistic excellence',
       category: 'portraits'
@@ -46,7 +46,7 @@ export const heroContent: HeroContent = {
     {
       id: 'portrait2',
       position: { x: '25%', y: '35%' },
-      image: '/lovable-uploads/bride-mehndi-closeup.jpg',
+      image: '/lovable-uploads/bride-elegant-pose.jpg',
       title: 'Bridal Beauty',
       description: 'Authentic moments that tell the story of your special day',
       category: 'portraits'
@@ -62,7 +62,7 @@ export const heroContent: HeroContent = {
     {
       id: 'events2',
       position: { x: '80%', y: '65%' },
-      image: '/lovable-uploads/couple-sparklers-entry.jpg',
+      image: '/lovable-uploads/wedding-celebration-dance.jpg',
       title: 'Grand Entrances',
       description: 'Spectacular moments of celebration captured with cinematic artistry',
       category: 'events'
@@ -78,7 +78,7 @@ export const heroContent: HeroContent = {
     {
       id: 'lifestyle2',
       position: { x: '45%', y: '80%' },
-      image: '/lovable-uploads/family-intimate-moment.jpg',
+      image: '/lovable-uploads/three-generations-women.jpg',
       title: 'Three Generations United',
       description: 'Where Dadi\'s wisdom meets Ammi\'s love and your dreams - capturing the beautiful chain of Pakistani family heritage that flows from grandparents to parents to children, honoring the elders who guide our paths',
       category: 'lifestyle'
