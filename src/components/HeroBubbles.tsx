@@ -121,16 +121,14 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
               transition={{ duration: 0.3 }}
             >
               {/* Base Bubble - Larger for better interaction */}
-              <div className="w-32 h-32 lg:w-36 lg:h-36 rounded-full overflow-hidden border-3 border-yellow-400/60 shadow-xl shadow-yellow-400/30 hover:border-yellow-400/80 transition-all duration-300 flex items-center justify-center">
-                <div className="w-[200%] h-[200%] flex items-center justify-center">
-                  <OptimizedImage
-                    src={bubble.image}
-                    alt={bubble.title}
-                    className="min-w-full min-h-full object-cover hover:scale-110 transition-transform duration-300"
-                    priority={true}
-                    onLoad={() => {}}
-                  />
-                </div>
+              <div className="w-32 h-32 lg:w-36 lg:h-36 rounded-full overflow-hidden border-3 border-yellow-400/60 shadow-xl shadow-yellow-400/30 hover:border-yellow-400/80 transition-all duration-300">
+                <OptimizedImage
+                  src={bubble.image}
+                  alt={bubble.title}
+                  className="w-auto h-full min-w-full object-cover hover:scale-110 transition-transform duration-300"
+                  priority={true}
+                  onLoad={() => {}}
+                />
               </div>
 
               {/* Expanded Content */}
@@ -179,15 +177,13 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
               onClick={() => handleWhatsAppClick(bubble)}
               className="aspect-square rounded-xl overflow-hidden border-2 border-yellow-400/50 shadow-lg active:scale-95 transition-transform"
             >
-              <div className="w-full h-full flex items-center justify-center overflow-hidden">
-                <OptimizedImage
-                  src={bubble.image}
-                  alt={bubble.title}
-                  className="min-w-full min-h-full object-cover"
-                  priority={false}
-                  onLoad={() => {}}
-                />
-              </div>
+              <OptimizedImage
+                src={bubble.image}
+                alt={bubble.title}
+                className="w-auto h-full min-w-full object-cover"
+                priority={false}
+                onLoad={() => {}}
+              />
             </motion.div>
           ))}
         </div>
