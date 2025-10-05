@@ -121,11 +121,11 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
               transition={{ duration: 0.3 }}
             >
               {/* Base Bubble - Larger for better interaction */}
-              <div className="w-28 h-28 lg:w-32 lg:h-32 rounded-full overflow-hidden border-3 border-yellow-400/60 shadow-xl shadow-yellow-400/30 hover:border-yellow-400/80 transition-all duration-300">
+              <div className="w-32 h-32 lg:w-36 lg:h-36 rounded-full overflow-hidden border-3 border-yellow-400/60 shadow-xl shadow-yellow-400/30 hover:border-yellow-400/80 transition-all duration-300">
                 <OptimizedImage
                   src={bubble.image}
                   alt={bubble.title}
-                  className="w-full h-full object-cover object-center hover:scale-110 transition-transform duration-300"
+                  className="w-full h-full object-cover scale-150 hover:scale-[1.65] transition-transform duration-300"
                   priority={true}
                   onLoad={() => {}}
                 />
