@@ -240,7 +240,7 @@ const ScrollAwareNavbar = () => {
               <div className="flex items-center space-x-2">
                 <Button
                   size="sm"
-                  onClick={() => window.open('tel:+923334567890', '_self')}
+                  onClick={() => window.open('tel:+923460346072', '_self')}
                   className="bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400/10 rounded-full"
                   title="Call Now"
                 >
@@ -249,7 +249,7 @@ const ScrollAwareNavbar = () => {
                 </Button>
                 <Button
                   size="sm"
-                  onClick={() => window.open('https://wa.me/923334567890', '_blank')}
+                  onClick={() => window.open('https://wa.me/923460346072', '_blank')}
                   className="bg-transparent border border-green-500 text-green-500 hover:bg-green-500/10 rounded-full"
                   title="WhatsApp"
                 >

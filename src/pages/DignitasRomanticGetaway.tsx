@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import ProposalNavbar from '@/components/ProposalNavbar';
@@ -92,6 +93,14 @@ const DignitasRomanticGetaway = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-rose-950 via-gray-900 to-black">
+      <Helmet>
+        <title>Dignitas Romantic Getaway - Ultra-Premium Lahore Heritage Experience | Alveena's Photography</title>
+        <meta name="description" content="Ultra-premium romantic experiences across Lahore's heritage destinations. Three-tier packages from PKR 2.5M-6.5M+ featuring Mughal Romance, Walled City, and Modern Renaissance itineraries. Create your Seed Artifact legacy." />
+        <meta property="og:title" content="Dignitas Lahore Heirloom Getaway - Where Romance Becomes Legacy" />
+        <meta property="og:description" content="Curated luxury experience transforming romantic moments into professionally documented family heirlooms. Hotel partnerships, signature dining, complete cinematography." />
+        <meta property="og:url" content="https://alveenastudio.vercel.app/dignitas-romantic-getaway" />
+        <link rel="canonical" href="https://alveenastudio.vercel.app/dignitas-romantic-getaway" />
+      </Helmet>
       <ProposalNavbar />
       
       {/* Hero Section */}

@@ -39,8 +39,8 @@ export const contactContent: ContactContent = {
     {
       icon: MessageCircle,
       title: 'WhatsApp Family Chat',
-      value: '+92 304 0628049',
-      link: 'https://wa.me/923040628049',
+      value: '+92 346 0346072',
+      link: 'https://wa.me/923460346072',
       description: 'Family-friendly conversations, quick responses',
       color: 'text-yellow-500',
       type: 'whatsapp'

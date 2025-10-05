@@ -2,7 +2,7 @@ User-agent: *
 Allow: /
 
 # Sitemap location
-Sitemap: https://your-domain.lovable.app/sitemap.xml
+Sitemap: https://alveenastudio.vercel.app/sitemap.xml
 
 # Allow all photography-related content
 Allow: /family-return

@@ -133,13 +133,13 @@ const Hero = () => {
             <div className="text-center">
               <div className="bg-gradient-to-r from-transparent via-yellow-400/10 to-transparent p-6 rounded-xl border border-yellow-400/20">
                 <div className="flex flex-col sm:flex-row gap-8 justify-center items-center text-gray-400">
-                  <a href="tel:03460346072" className="hover:text-yellow-400 transition-colors flex items-center gap-2 group">
+                  <a href="tel:+923460346072" className="hover:text-yellow-400 transition-colors flex items-center gap-2 group">
                     <span className="text-xl group-hover:scale-110 transition-transform">📞</span>
                     0346 0346072
                   </a>
-                  <a href="https://wa.me/03040628049" className="hover:text-yellow-400 transition-colors flex items-center gap-2 group">
+                  <a href="https://wa.me/923460346072" className="hover:text-yellow-400 transition-colors flex items-center gap-2 group">
                     <span className="text-xl group-hover:scale-110 transition-transform">💬</span>
-                    0304 0628049
+                    WhatsApp
                   </a>
                   <a href="https://instagram.com/alveenasphotography" className="hover:text-yellow-400 transition-colors flex items-center gap-2 group">
                     <span className="text-xl group-hover:scale-110 transition-transform">📸</span>

@@ -34,12 +34,12 @@ const FloatingContactButton: React.FC<FloatingContactButtonProps> = ({ onContact
 
   const handleWhatsAppClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    window.open('https://wa.me/923334567890?text=Hi!%20I%27m%20interested%20in%20your%20photography%20services.', '_blank');
+    window.open('https://wa.me/923460346072?text=Hi!%20I%27m%20interested%20in%20your%20photography%20services.', '_blank');
   };
 
   const handleCallClick = (e: React.MouseEvent) => {
     e.stopPropagation();
-    window.open('tel:+923334567890', '_self');
+    window.open('tel:+923460346072', '_self');
   };
 
   return (

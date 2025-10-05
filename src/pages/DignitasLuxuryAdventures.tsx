@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import ProposalNavbar from '@/components/ProposalNavbar';
@@ -7,6 +8,14 @@ import { Mountain, Camera, Car, UtensilsCrossed, MapPin, Phone, QrCode, Instagra
 const DignitasLuxuryAdventures = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-900 via-gray-900 to-black">
+      <Helmet>
+        <title>Dignitas Luxury Adventures - Mountain Tourism & Cinematography | Alveena's Photography</title>
+        <meta name="description" content="Curated mountain adventure tourism with luxury accommodations, fine dining, and professional cinematography. Partner experience: Avari Hotels + Dignitas + Alveena's Photography. Call 052-GO-LUX." />
+        <meta property="og:title" content="Dignitas Luxury Adventures - Mountain Tourism Experience" />
+        <meta property="og:description" content="Premium vehicles, exclusive mountain settings, fine dining in nature, and professional cinematography. Your luxury, your edit." />
+        <meta property="og:url" content="https://alveenastudio.vercel.app/dignitas-luxury-adventures" />
+        <link rel="canonical" href="https://alveenastudio.vercel.app/dignitas-luxury-adventures" />
+      </Helmet>
       <ProposalNavbar />
       
       {/* Hero Section */}
@@ -96,7 +105,7 @@ const DignitasLuxuryAdventures = () => {
                 icon: Mountain
               },
               {
-                name: "Alvena's Studio",
+                name: "Alveena's Photography",
                 role: "Legacy Documentation",
                 description: "Professional photography & cinematography",
                 icon: Camera
@@ -157,7 +166,7 @@ const DignitasLuxuryAdventures = () => {
               },
               {
                 title: "Professional Cinematography",
-                description: "Instagram clips and full cinematic films by Alvena's Studio. Your adventure becomes an heirloom-quality visual story.",
+                description: "Instagram clips and full cinematic films by Alveena's Photography. Your adventure becomes an heirloom-quality visual story.",
                 icon: Instagram
               }
             ].map((component, index) => (

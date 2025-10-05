@@ -174,7 +174,7 @@ const BudgetConscious: React.FC = () => {
             id="primary-cta"
           >
             <a
-              href="https://wa.me/923001234567?text=I'm interested in a dignified bronze celebration. I saw Atiqa's story and want to discuss our budget-conscious wedding."
+              href="https://wa.me/923460346072?text=I'm interested in a dignified bronze celebration. I saw Atiqa's story and want to discuss our budget-conscious wedding."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-12 py-4 rounded-full text-xl font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 transform hover:scale-105 ornate-border-deluxe"
@@ -264,7 +264,7 @@ const BudgetConscious: React.FC = () => {
                     </div>
                   </div>
                   <a
-                    href="https://wa.me/923001234567?text=I want to see more Bronze quality examples and discuss how you maintain the same standards for budget-conscious families."
+                    href="https://wa.me/923460346072?text=I want to see more Bronze quality examples and discuss how you maintain the same standards for budget-conscious families."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300"
@@ -310,7 +310,7 @@ const BudgetConscious: React.FC = () => {
                     </div>
                   </div>
                   <a
-                    href="https://wa.me/923001234567?text=I want to understand exactly what's included in the Bronze package and how it fits our budget-conscious celebration."
+                    href="https://wa.me/923460346072?text=I want to understand exactly what's included in the Bronze package and how it fits our budget-conscious celebration."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300"
@@ -352,7 +352,7 @@ const BudgetConscious: React.FC = () => {
                     </div>
                   </div>
                   <a
-                    href="https://wa.me/923001234567?text=I want to discuss how you ensure dignity and respect for budget-conscious families like ours."
+                    href="https://wa.me/923460346072?text=I want to discuss how you ensure dignity and respect for budget-conscious families like ours."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300"

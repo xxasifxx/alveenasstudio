@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import ProposalNavbar from '@/components/ProposalNavbar';
@@ -99,6 +100,14 @@ const PCPCertification = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-slate-900 to-black">
+      <Helmet>
+        <title>PCP Certification - Pakistan Creative Professional Standard | Alveena's Photography</title>
+        <meta name="description" content="Pakistan's first standardized certification for photography, videography, and cinematography professionals. Three-tier certification system. Pre-booking available, launch January 2026." />
+        <meta property="og:title" content="PCP Certification - Pakistan Creative Professional Standard" />
+        <meta property="og:description" content="Comprehensive multi-tiered certification system for photography and creative professionals in Pakistan. Join the founding cohort." />
+        <meta property="og:url" content="https://alveenastudio.vercel.app/pcp-certification" />
+        <link rel="canonical" href="https://alveenastudio.vercel.app/pcp-certification" />
+      </Helmet>
       <ProposalNavbar />
       
       {/* Hero Section */}
@@ -330,7 +339,7 @@ const PCPCertification = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Join Pakistan's first standardized creative professional certification program. Applications opening Q2 2025.
+            Join Pakistan's first standardized creative professional certification program. Pre-booking available now, official launch January 2026.
           </motion.p>
 
           <motion.div

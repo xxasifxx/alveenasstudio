@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import ProposalNavbar from '@/components/ProposalNavbar';
@@ -57,6 +58,14 @@ const JoinDignitas = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-gray-900 to-black">
+      <Helmet>
+        <title>Join Dignitas - Heritage Management Apprentice | Alveena's Photography</title>
+        <meta name="description" content="90-day paid apprenticeship (PKR 35K stipend) with pathway to full-time position. Building a luxury heritage brand from the ground floor. Applications open for January 2026 cohort." />
+        <meta property="og:title" content="Join Dignitas - Heritage Management Apprentice" />
+        <meta property="og:description" content="Founding team opportunity. Three archetypes: Artisan, Architect, Ambassador. 90-day paid apprenticeship with career pathway." />
+        <meta property="og:url" content="https://alveenastudio.vercel.app/join-dignitas" />
+        <link rel="canonical" href="https://alveenastudio.vercel.app/join-dignitas" />
+      </Helmet>
       <ProposalNavbar />
       
       {/* Hero Section */}

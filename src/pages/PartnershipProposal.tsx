@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import ProposalNavbar from '@/components/ProposalNavbar';
@@ -23,6 +24,14 @@ const PartnershipProposal = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
+      <Helmet>
+        <title>HSxTECH Partnership Proposal - Odoo & Website Implementation | Alveena's Photography</title>
+        <meta name="description" content="HSxTECH Odoo implementation partnership confirmed. PKR 500K investment for CRM, website, and marketing automation. 7-10 week implementation roadmap with complete digital transformation." />
+        <meta property="og:title" content="Partnership Confirmed: Building the Future Together" />
+        <meta property="og:description" content="Comprehensive digital transformation: Odoo CRM integration and custom marketing website. Milestone-based investment structure." />
+        <meta property="og:url" content="https://alveenastudio.vercel.app/partnership-proposal" />
+        <link rel="canonical" href="https://alveenastudio.vercel.app/partnership-proposal" />
+      </Helmet>
       <ProposalNavbar />
       
       {/* Hero Section: Partnership Confirmed */}

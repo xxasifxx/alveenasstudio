@@ -1,4 +1,5 @@
 import React from 'react';
+import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import ProposalNavbar from '@/components/ProposalNavbar';
@@ -38,6 +39,14 @@ const DignitasVision = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-indigo-950 via-gray-900 to-black">
+      <Helmet>
+        <title>Dignitas Vision - Strategic Evolution & 5-Year Roadmap | Alveena's Photography</title>
+        <meta name="description" content="Strategic evolution from artisan studio to heritage documentation system. 5-year growth roadmap, Canon partnership, Odoo implementation, PCP certification governance. Target: $3.5M Year 5 revenue, 40% EBITDA." />
+        <meta property="og:title" content="Dignitas Vision - Heritage Continuity System" />
+        <meta property="og:description" content="Technology-driven luxury heritage system with global ambitions. Complete strategic roadmap and financial projections." />
+        <meta property="og:url" content="https://alveenastudio.vercel.app/dignitas-vision" />
+        <link rel="canonical" href="https://alveenastudio.vercel.app/dignitas-vision" />
+      </Helmet>
       <ProposalNavbar />
       
       {/* Hero Section */}
