@@ -149,12 +149,72 @@ const ScrollAwareNavbar = () => {
                 </NavigationMenuList>
               </NavigationMenu>
 
-              {/* Proposals Dropdown */}
+              {/* Our Services Dropdown */}
               <NavigationMenu>
                 <NavigationMenuList>
                   <NavigationMenuItem>
                     <NavigationMenuTrigger className="bg-transparent text-white hover:text-yellow-400 hover:bg-white/5 data-[state=open]:bg-white/5 font-playfair">
-                      Proposals
+                      Our Services
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent className="bg-black/95 backdrop-blur-sm border border-yellow-400/20">
+                      <div className="w-64 p-4">
+                        <Link
+                          to="/dignitas-luxury-adventures"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Luxury Adventures
+                        </Link>
+                        <Link
+                          to="/dignitas-romantic-getaway"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Romantic Getaway
+                        </Link>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+
+              {/* About Dignitas Dropdown */}
+              <NavigationMenu>
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="bg-transparent text-white hover:text-yellow-400 hover:bg-white/5 data-[state=open]:bg-white/5 font-playfair">
+                      About Dignitas
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent className="bg-black/95 backdrop-blur-sm border border-yellow-400/20">
+                      <div className="w-64 p-4">
+                        <Link
+                          to="/dignitas-vision"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Vision & Strategy
+                        </Link>
+                        <Link
+                          to="/pcp-certification"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          PCP Certification
+                        </Link>
+                        <Link
+                          to="/join-dignitas"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Careers
+                        </Link>
+                      </div>
+                    </NavigationMenuContent>
+                  </NavigationMenuItem>
+                </NavigationMenuList>
+              </NavigationMenu>
+
+              {/* Partnerships Dropdown */}
+              <NavigationMenu>
+                <NavigationMenuList>
+                  <NavigationMenuItem>
+                    <NavigationMenuTrigger className="bg-transparent text-white hover:text-yellow-400 hover:bg-white/5 data-[state=open]:bg-white/5 font-playfair">
+                      Partnerships
                     </NavigationMenuTrigger>
                     <NavigationMenuContent className="bg-black/95 backdrop-blur-sm border border-yellow-400/20">
                       <div className="w-64 p-4">
@@ -162,7 +222,7 @@ const ScrollAwareNavbar = () => {
                           to="/partnership-proposal"
                           className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
                         >
-                          Partnership Proposal
+                          HSxTECH Partnership
                         </Link>
                         <Link
                           to="/hospitality-proposal"
@@ -284,15 +344,64 @@ const ScrollAwareNavbar = () => {
 
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
 
-                {/* Mobile Proposals Section */}
+                {/* Mobile Our Services Section */}
                 <div className="space-y-2">
-                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Proposals</p>
+                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Our Services</p>
+                  <Link
+                    to="/dignitas-luxury-adventures"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Luxury Adventures
+                  </Link>
+                  <Link
+                    to="/dignitas-romantic-getaway"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Romantic Getaway
+                  </Link>
+                </div>
+
+                <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
+
+                {/* Mobile About Dignitas Section */}
+                <div className="space-y-2">
+                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">About Dignitas</p>
+                  <Link
+                    to="/dignitas-vision"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Vision & Strategy
+                  </Link>
+                  <Link
+                    to="/pcp-certification"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    PCP Certification
+                  </Link>
+                  <Link
+                    to="/join-dignitas"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Careers
+                  </Link>
+                </div>
+
+                <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
+
+                {/* Mobile Partnerships Section */}
+                <div className="space-y-2">
+                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Partnerships</p>
                   <Link
                     to="/partnership-proposal"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
                   >
-                    Partnership Proposal
+                    HSxTECH Partnership
                   </Link>
                   <Link
                     to="/hospitality-proposal"
