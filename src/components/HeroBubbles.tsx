@@ -41,7 +41,7 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
       {/* Main Hero Content */}
       <div className="relative z-10 flex flex-col items-center justify-center min-h-screen px-8 text-center">
         <motion.h1 
-          className="text-6xl md:text-8xl font-ballet gold-text-gradient mb-6"
+          className="text-6xl md:text-8xl font-ballet gold-text-gradient mb-6 py-8 overflow-visible"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
