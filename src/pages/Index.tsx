@@ -1,6 +1,6 @@
 import React, { useState, Suspense, lazy, useRef } from 'react';
 import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
-import ImprovedHero from '../components/ImprovedHero';
+import HeroConsultation from '../components/HeroConsultation';
 import PersonalizedJourneyMessage from '../components/PersonalizedJourneyMessage';
 import PhotographerStory from '../components/PhotographerStory';
 import EmotionalBridge from '../components/EmotionalBridge';
@@ -50,8 +50,8 @@ const Index = () => {
       {/* Floating Contact Button */}
       <FloatingContactButton onContactClick={handleContactClick} />
       
-      {/* New UX-focused Hero with bubbles */}
-      <ImprovedHero content={heroContent} onBubbleClick={handleBubbleClick} />
+      {/* Consultation-Driven Hero with Dignitas Credentials */}
+      <HeroConsultation />
       
       {/* Personalized Journey Message */}
       {userJourneyType && (
