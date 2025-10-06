@@ -4,6 +4,7 @@ import { GripVertical, Heart, Palette, Users, Sparkles, TrendingUp, DollarSign, 
 import { ConsultationState } from '@/types/ConsultationTypes';
 import { Button } from '@/components/ui/button';
 import { ChevronRight } from 'lucide-react';
+import { getToneForDecisionMaker } from '@/utils/toneAdapter';
 
 interface PriorityRankingStepProps {
   consultationState: ConsultationState;
@@ -27,6 +28,7 @@ const PriorityRankingStep: React.FC<PriorityRankingStepProps> = ({
   onNext
 }) => {
   const [priorities, setPriorities] = useState(priorityOptions);
+  const tone = getToneForDecisionMaker(consultationState.decisionMaker);
 
   const handleContinue = () => {
     const rankedIds = priorities.map(p => p.id);
@@ -46,7 +48,13 @@ const PriorityRankingStep: React.FC<PriorityRankingStepProps> = ({
           What Matters Most to You?
         </h3>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Drag to reorder these values from most to least important. Your top 3 will guide our approach.
+          {tone.emphasis === 'family-honor'
+            ? 'Rank these values to help us serve with respectful understanding. Your top 3 ensure we honor your family priorities.'
+            : tone.emphasis === 'traditional-respect'
+            ? 'Share your value priorities so we can align with your cultural authenticity and heritage preservation.'
+            : tone.emphasis === 'professional-competency'
+            ? 'Priority ranking ensures professional resource allocation aligned with your investment objectives.'
+            : 'Drag to reorder these values from most to least important. Your top 3 will guide our approach.'}
         </p>
       </div>
 

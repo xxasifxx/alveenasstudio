@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Camera, Film, Palette, Heart, Sparkles, Users, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { ConsultationState } from '@/types/ConsultationTypes';
+import { getToneForDecisionMaker } from '@/utils/toneAdapter';
 
 interface CoverageContextStepProps {
   consultationState: ConsultationState;
@@ -13,6 +14,7 @@ interface CoverageContextStepProps {
 const CoverageContextStep: React.FC<CoverageContextStepProps> = ({ consultationState, onSelection, onNext }) => {
   const [selectedVision, setSelectedVision] = useState<string>('');
   const [selectedDetails, setSelectedDetails] = useState<string[]>([]);
+  const tone = getToneForDecisionMaker(consultationState.decisionMaker);
 
   const serviceType = consultationState.serviceType || 'wedding';
 
@@ -160,7 +162,13 @@ const CoverageContextStep: React.FC<CoverageContextStepProps> = ({ consultationS
               What's your vision for {serviceType === 'atelier' ? 'your session' : 'photography'}?
             </h2>
             <p className="text-lg text-muted-foreground font-playfair">
-              Help us understand the story you want to tell
+              {tone.emphasis === 'family-honor'
+                ? 'Share your vision so we can capture moments that bring family pride and honor.'
+                : tone.emphasis === 'traditional-respect'
+                ? 'Tell us your story vision so we can preserve your heritage with cultural authenticity.'
+                : tone.emphasis === 'modern-balance'
+                ? 'Help us understand your artistic vision so we can tell your personal story beautifully.'
+                : 'Help us understand the story you want to tell'}
             </p>
           </div>
 

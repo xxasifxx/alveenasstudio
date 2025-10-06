@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Users, UsersRound, Network, Briefcase, Award } from 'lucide-react';
 import { ConsultationState } from '@/types/ConsultationTypes';
+import { getToneForDecisionMaker } from '@/utils/toneAdapter';
 
 interface FamilyDynamicsStepProps {
   consultationState: ConsultationState;
@@ -14,6 +15,8 @@ const FamilyDynamicsStep: React.FC<FamilyDynamicsStepProps> = ({
   onSelection,
   onNext
 }) => {
+  const tone = getToneForDecisionMaker(consultationState.decisionMaker);
+  
   const handleSelection = (dynamics: ConsultationState['familyDynamics']) => {
     onSelection({ familyDynamics: dynamics });
     setTimeout(() => onNext(), 300);
@@ -75,7 +78,13 @@ const FamilyDynamicsStep: React.FC<FamilyDynamicsStepProps> = ({
           Tell Us About Your Family
         </h3>
         <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-          Understanding your family dynamics helps us coordinate and capture what matters most.
+          {tone.emphasis === 'family-honor'
+            ? 'Understanding your family dynamics helps us serve with respectful excellence and honor your family structure.'
+            : tone.emphasis === 'traditional-respect'
+            ? 'Share your family structure so we can honor cultural authenticity and respect elder wisdom in our coordination.'
+            : tone.emphasis === 'professional-competency'
+            ? 'Family dynamics inform our professional coordination strategy and resource allocation.'
+            : 'Understanding your family dynamics helps us coordinate and capture what matters most.'}
         </p>
       </div>
 

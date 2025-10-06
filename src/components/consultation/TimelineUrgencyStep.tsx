@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ConsultationState } from '@/types/ConsultationTypes';
 import { getToneForDecisionMaker } from '@/utils/toneAdapter';
+import MicroConsultationModal from './MicroConsultationModal';
 
 interface TimelineUrgencyStepProps {
   consultationState: ConsultationState;
@@ -15,9 +16,21 @@ const TimelineUrgencyStep: React.FC<TimelineUrgencyStepProps> = ({
   onNext
 }) => {
   const tone = getToneForDecisionMaker(consultationState.decisionMaker);
+  const [showModal, setShowModal] = useState(false);
   
   const handleSelection = (urgency: string) => {
     onSelection({ timelineUrgency: urgency as any });
+    
+    // Show timeline guarantee modal for emergency/rushed timelines
+    if (urgency === 'emergency' || urgency === 'rushed') {
+      setShowModal(true);
+    } else {
+      setTimeout(() => onNext(), 300);
+    }
+  };
+
+  const handleModalClose = () => {
+    setShowModal(false);
     setTimeout(() => onNext(), 300);
   };
 
@@ -116,6 +129,14 @@ const TimelineUrgencyStep: React.FC<TimelineUrgencyStepProps> = ({
           </p>
         </motion.div>
       )}
+
+      {/* Timeline Guarantee Micro-Consultation Modal */}
+      <MicroConsultationModal
+        type="timeline-guarantee"
+        isOpen={showModal}
+        onClose={handleModalClose}
+        context={consultationState}
+      />
     </motion.div>
   );
 };
