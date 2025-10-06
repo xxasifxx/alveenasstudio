@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import FilmReel from '@/components/FilmReel';
 import ContinuousImageStrip from '@/components/ContinuousImageStrip';
 import { sacredMomentVisuals, budgetTierVisuals, dignitasPillarVisuals } from '@/content/ConsultationVisuals';
+import { weddingImages } from '@/content/WeddingImageAssets';
 type ConsultationStep = 'welcome' | 'service-type' | 'budget' | 'timeline' | 'values' | 'recommendation';
 interface UserSelections {
   serviceType?: string;
@@ -165,6 +166,188 @@ const ConsultationFlow: React.FC = () => {
     const getBudgetContent = () => {
       const serviceType = selections.serviceType || 'wedding';
       
+      // Service-specific image collections for each tier
+      const serviceImageSets: Record<string, any> = {
+        wedding: {
+          bronze: {
+            stripImages: [
+              weddingImages.ceremony.nikah,
+              weddingImages.bride.mehndi_hands,
+              weddingImages.family.intimate,
+              weddingImages.couple.red_door
+            ],
+            narratives: [
+              "Essential ceremonies with professional dignity",
+              "Your family's celebration honored beautifully",
+              "Budget-conscious, never compromising respect",
+              "Quality documentation that values your investment"
+            ]
+          },
+          gold: {
+            stripImages: [
+              weddingImages.venue.chandeliers,
+              weddingImages.ceremony.baraat,
+              weddingImages.couple.chandeliers,
+              weddingImages.bride.red_bridal
+            ],
+            narratives: [
+              "Comprehensive multi-ceremony excellence",
+              "Every tradition documented with artistry",
+              "Professional albums preserving your story",
+              "Complete coverage of your family's celebration"
+            ]
+          },
+          premium: {
+            stripImages: [
+              weddingImages.couple.sparklers,
+              weddingImages.bride.elegant_pose,
+              weddingImages.venue.chandelier_backdrop,
+              weddingImages.groom.sherwani
+            ],
+            narratives: [
+              "Legendary documentation for discerning families",
+              "Atelier preparation through grand celebration",
+              "Luxury albums becoming family heirlooms",
+              "Complete journey worthy of your heritage"
+            ]
+          }
+        },
+        atelier: {
+          bronze: {
+            stripImages: [
+              weddingImages.bride.elegant_pose,
+              weddingImages.couple.formal,
+              weddingImages.bride.white_outfit,
+              weddingImages.couple.red_door
+            ],
+            narratives: [
+              "Studio portraits with baroque elegance",
+              "Professional lighting and timeless composition",
+              "Dignified portraits at accessible investment",
+              "Your family's legacy begins here"
+            ]
+          },
+          gold: {
+            stripImages: [
+              weddingImages.bride.traditional_jewelry,
+              weddingImages.couple.formal,
+              weddingImages.bride.elegant_pose,
+              weddingImages.groom.sherwani
+            ],
+            narratives: [
+              "Extended sessions with multiple wardrobe changes",
+              "Baroque studio and outdoor location options",
+              "Artistic direction worthy of your heritage",
+              "Family portraits that span generations"
+            ]
+          },
+          premium: {
+            stripImages: [
+              weddingImages.bride.elegant_pose,
+              weddingImages.bride.traditional_jewelry,
+              weddingImages.couple.chandeliers,
+              weddingImages.family.three_generations
+            ],
+            narratives: [
+              "Private atelier experience with unlimited time",
+              "Multi-generational family compositions",
+              "Museum-quality prints and luxury albums",
+              "Heirloom portraits for discerning families"
+            ]
+          }
+        },
+        family: {
+          bronze: {
+            stripImages: [
+              weddingImages.family.intimate,
+              weddingImages.family.group,
+              weddingImages.couple.formal,
+              weddingImages.family.venue_group
+            ],
+            narratives: [
+              "Multi-generational stories captured with care",
+              "Up to 8 family members, dignified composition",
+              "Studio or single outdoor location",
+              "Legacy documentation at accessible pricing"
+            ]
+          },
+          gold: {
+            stripImages: [
+              weddingImages.family.three_generations,
+              weddingImages.family.group,
+              weddingImages.family.venue_group,
+              weddingImages.family.intimate
+            ],
+            narratives: [
+              "Extended family portraits with artistic vision",
+              "Multiple locations and outfit changes",
+              "Up to 15 family members beautifully arranged",
+              "Professional albums preserving your lineage"
+            ]
+          },
+          premium: {
+            stripImages: [
+              weddingImages.family.three_generations,
+              weddingImages.family.group,
+              weddingImages.family.venue_group,
+              weddingImages.couple.chandeliers
+            ],
+            narratives: [
+              "Legendary multi-generational documentation",
+              "Unlimited family members and locations",
+              "Full-day session with cinematic storytelling",
+              "Heritage albums for the entire family"
+            ]
+          }
+        },
+        cultural: {
+          bronze: {
+            stripImages: [
+              weddingImages.ceremony.celebration_dance,
+              weddingImages.family.intimate,
+              weddingImages.bride.mehndi_hands,
+              weddingImages.family.venue_group
+            ],
+            narratives: [
+              "Ladies-only events with complete privacy",
+              "Cultural celebrations documented with respect",
+              "Professional dignity at every moment",
+              "Your traditions honored beautifully"
+            ]
+          },
+          gold: {
+            stripImages: [
+              weddingImages.ceremony.celebration_joy,
+              weddingImages.ceremony.festive_moment,
+              weddingImages.family.three_generations,
+              weddingImages.ceremony.celebration_dance
+            ],
+            narratives: [
+              "Extended ladies-only event coverage",
+              "Multiple ceremony and celebration moments",
+              "Cultural expertise ensuring comfort",
+              "Beautiful documentation respecting boundaries"
+            ]
+          },
+          premium: {
+            stripImages: [
+              weddingImages.ceremony.celebration_dance,
+              weddingImages.ceremony.celebration_joy,
+              weddingImages.family.three_generations,
+              weddingImages.ceremony.festive_moment
+            ],
+            narratives: [
+              "Full-day ladies-only event documentation",
+              "Multiple cultural celebrations and rituals",
+              "Cinematic films respecting privacy",
+              "Luxury albums celebrating your heritage"
+            ]
+          }
+        }
+      };
+      
+      const imageSets = serviceImageSets[serviceType] || serviceImageSets.wedding;
+      
       const contentMap: Record<string, any> = {
         wedding: {
           headline: "What's your wedding investment?",
@@ -175,14 +358,20 @@ const ConsultationFlow: React.FC = () => {
             range: '₨70,000 - ₨120,000',
             description: 'Budget-conscious families deserve the same respect. Single-ceremony coverage—Nikah or Walima—with professional excellence.',
             features: ['1-2 Ceremonies', 'Professional Photos', 'Digital Delivery', 'Prayer Time Honored'],
-            visuals: budgetTierVisuals.bronze
+            visuals: {
+              stripImages: imageSets.bronze.stripImages,
+              narratives: imageSets.bronze.narratives
+            }
           }, {
             id: 'gold',
             title: 'Gold Excellence',
             range: '₨150,000 - ₨250,000',
             description: 'Complete wedding journey across ceremonies—from Mehndi to Baraat to Walima. Artistic albums and video highlights included.',
             features: ['3-4 Ceremonies', 'Premium Album', 'Video Highlights', 'Cultural Styling Support'],
-            visuals: budgetTierVisuals.gold
+            visuals: {
+              stripImages: imageSets.gold.stripImages,
+              narratives: imageSets.gold.narratives
+            }
           }, {
             id: 'premium',
             title: 'Platinum Perfection',
@@ -190,7 +379,10 @@ const ConsultationFlow: React.FC = () => {
             description: 'Ultimate wedding investment—complete documentation from atelier preparation through final celebration. Dignitas eligibility included.',
             features: ['All Wedding Events', 'Pre-Wedding Atelier', 'Luxury Heritage Albums', 'Dignitas Access'],
             highlight: true,
-            visuals: budgetTierVisuals.premium
+            visuals: {
+              stripImages: imageSets.premium.stripImages,
+              narratives: imageSets.premium.narratives
+            }
           }]
         },
         atelier: {
@@ -202,14 +394,20 @@ const ConsultationFlow: React.FC = () => {
             range: '₨35,000 - ₨60,000',
             description: 'Classic studio session with professional styling. Perfect for professional headshots or couple portraits.',
             features: ['1 Session (2-3 Hours)', '2 Outfit Changes', 'Studio Backdrops', 'Digital Gallery'],
-            visuals: budgetTierVisuals.bronze
+            visuals: {
+              stripImages: imageSets.bronze.stripImages,
+              narratives: imageSets.bronze.narratives
+            }
           }, {
             id: 'gold',
             title: 'Gold Session',
             range: '₨80,000 - ₨120,000',
             description: 'Extended family session with baroque staging. Includes family groupings, multiple backdrop options, and artistic direction.',
             features: ['Extended Session', 'Family Groupings', 'Premium Backdrops', 'Printed Portraits'],
-            visuals: budgetTierVisuals.gold
+            visuals: {
+              stripImages: imageSets.gold.stripImages,
+              narratives: imageSets.gold.narratives
+            }
           }, {
             id: 'premium',
             title: 'Platinum Experience',
@@ -217,7 +415,10 @@ const ConsultationFlow: React.FC = () => {
             description: 'Complete atelier experience with wardrobe consultation, hair/makeup, and luxury framing options. Dignitas eligible.',
             features: ['Full-Day Session', 'Styling Consultation', 'Luxury Framing', 'Dignitas Access'],
             highlight: true,
-            visuals: budgetTierVisuals.premium
+            visuals: {
+              stripImages: imageSets.premium.stripImages,
+              narratives: imageSets.premium.narratives
+            }
           }]
         },
         family: {
@@ -229,14 +430,20 @@ const ConsultationFlow: React.FC = () => {
             range: '₨45,000 - ₨75,000',
             description: 'Essential family session capturing core family unit. Perfect for annual family portraits up to 8 members.',
             features: ['Up to 8 Members', 'Single Location', 'Digital Gallery', '2-Hour Session'],
-            visuals: budgetTierVisuals.bronze
+            visuals: {
+              stripImages: imageSets.bronze.stripImages,
+              narratives: imageSets.bronze.narratives
+            }
           }, {
             id: 'gold',
             title: 'Gold Heritage',
             range: '₨100,000 - ₨150,000',
             description: 'Extended family documentation including grandparents. Multiple groupings and location options with artistic composition.',
             features: ['Up to 15 Members', 'Multi-Generational', 'Multiple Settings', 'Premium Album'],
-            visuals: budgetTierVisuals.gold
+            visuals: {
+              stripImages: imageSets.gold.stripImages,
+              narratives: imageSets.gold.narratives
+            }
           }, {
             id: 'premium',
             title: 'Platinum Legacy',
@@ -244,7 +451,10 @@ const ConsultationFlow: React.FC = () => {
             description: 'Complete family legacy project—from Dadi to grandchildren. Includes individual portraits, groupings, and heirloom albums.',
             features: ['Unlimited Family', 'Legacy Project', 'Heirloom Albums', 'Dignitas Archive'],
             highlight: true,
-            visuals: budgetTierVisuals.premium
+            visuals: {
+              stripImages: imageSets.premium.stripImages,
+              narratives: imageSets.premium.narratives
+            }
           }]
         },
         cultural: {
@@ -256,14 +466,20 @@ const ConsultationFlow: React.FC = () => {
             range: '₨50,000 - ₨80,000',
             description: 'Essential ladies-only event coverage. Professional female photographer with cultural sensitivity and privacy guaranteed.',
             features: ['4-Hour Coverage', 'Female Photographer', 'Privacy Guaranteed', 'Digital Delivery'],
-            visuals: budgetTierVisuals.bronze
+            visuals: {
+              stripImages: imageSets.bronze.stripImages,
+              narratives: imageSets.bronze.narratives
+            }
           }, {
             id: 'gold',
             title: 'Gold Event',
             range: '₨110,000 - ₨160,000',
             description: 'Complete ladies celebration—Mehndi, Dholki, or family gatherings. Extended coverage with video highlights.',
             features: ['Full-Day Coverage', 'Video Highlights', 'Prayer Time Breaks', 'Premium Album'],
-            visuals: budgetTierVisuals.gold
+            visuals: {
+              stripImages: imageSets.gold.stripImages,
+              narratives: imageSets.gold.narratives
+            }
           }, {
             id: 'premium',
             title: 'Platinum Celebration',
@@ -271,7 +487,10 @@ const ConsultationFlow: React.FC = () => {
             description: 'Ultimate ladies event experience with complete documentation, artistic direction, and luxury presentation options.',
             features: ['Multi-Day Coverage', 'Artistic Direction', 'Luxury Presentation', 'Cultural Consultation'],
             highlight: true,
-            visuals: budgetTierVisuals.premium
+            visuals: {
+              stripImages: imageSets.premium.stripImages,
+              narratives: imageSets.premium.narratives
+            }
           }]
         }
       };
