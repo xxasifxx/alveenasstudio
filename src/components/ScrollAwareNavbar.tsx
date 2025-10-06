@@ -149,15 +149,18 @@ const ScrollAwareNavbar = () => {
                 </NavigationMenuList>
               </NavigationMenu>
 
-              {/* Our Services Dropdown */}
+              {/* Dignitas System Dropdown */}
               <NavigationMenu>
                 <NavigationMenuList>
                   <NavigationMenuItem>
                     <NavigationMenuTrigger className="bg-transparent text-white hover:text-yellow-400 hover:bg-white/5 data-[state=open]:bg-white/5 font-playfair">
-                      Our Services
+                      Dignitas System
                     </NavigationMenuTrigger>
                     <NavigationMenuContent className="bg-black/95 backdrop-blur-sm border border-yellow-400/20">
                       <div className="w-64 p-4">
+                        <div className="px-4 py-2 text-yellow-400 text-sm font-semibold uppercase tracking-wider">
+                          The Atelier
+                        </div>
                         <Link
                           to="/dignitas-luxury-adventures"
                           className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
@@ -169,6 +172,16 @@ const ScrollAwareNavbar = () => {
                           className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
                         >
                           Romantic Getaway
+                        </Link>
+                        <div className="h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-3"></div>
+                        <div className="px-4 py-2 text-yellow-400 text-sm font-semibold uppercase tracking-wider">
+                          The Encounters
+                        </div>
+                        <Link
+                          to="/hospitality-proposal"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
+                        >
+                          Cultural Gatherings
                         </Link>
                       </div>
                     </NavigationMenuContent>
@@ -209,12 +222,12 @@ const ScrollAwareNavbar = () => {
                 </NavigationMenuList>
               </NavigationMenu>
 
-              {/* Partnerships Dropdown */}
+              {/* Strategic Partners Dropdown */}
               <NavigationMenu>
                 <NavigationMenuList>
                   <NavigationMenuItem>
                     <NavigationMenuTrigger className="bg-transparent text-white hover:text-yellow-400 hover:bg-white/5 data-[state=open]:bg-white/5 font-playfair">
-                      Partnerships
+                      Strategic Partners
                     </NavigationMenuTrigger>
                     <NavigationMenuContent className="bg-black/95 backdrop-blur-sm border border-yellow-400/20">
                       <div className="w-64 p-4">
@@ -222,14 +235,9 @@ const ScrollAwareNavbar = () => {
                           to="/partnership-proposal"
                           className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
                         >
-                          HSxTECH Partnership
+                          Digital Heritage OS
                         </Link>
-                        <Link
-                          to="/hospitality-proposal"
-                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
-                        >
-                          Hospitality Proposal
-                        </Link>
+                        <p className="px-4 py-1 text-xs text-gray-400">Odoo Infrastructure Partnership</p>
                       </div>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
@@ -344,22 +352,31 @@ const ScrollAwareNavbar = () => {
 
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
 
-                {/* Mobile Our Services Section */}
+                {/* Mobile Dignitas System Section */}
                 <div className="space-y-2">
-                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Our Services</p>
+                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Dignitas System</p>
+                  <p className="pl-4 text-yellow-400/80 text-xs font-semibold uppercase tracking-wider">The Atelier</p>
                   <Link
                     to="/dignitas-luxury-adventures"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                    className="block pl-8 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
                   >
                     Luxury Adventures
                   </Link>
                   <Link
                     to="/dignitas-romantic-getaway"
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                    className="block pl-8 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
                   >
                     Romantic Getaway
+                  </Link>
+                  <p className="pl-4 text-yellow-400/80 text-xs font-semibold uppercase tracking-wider mt-3">The Encounters</p>
+                  <Link
+                    to="/hospitality-proposal"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-8 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    Cultural Gatherings
                   </Link>
                 </div>
 
@@ -393,23 +410,17 @@ const ScrollAwareNavbar = () => {
 
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
 
-                {/* Mobile Partnerships Section */}
+                {/* Mobile Strategic Partners Section */}
                 <div className="space-y-2">
-                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Partnerships</p>
+                  <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Strategic Partners</p>
                   <Link
                     to="/partnership-proposal"
                     onClick={() => setIsMobileMenuOpen(false)}
                     className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
                   >
-                    HSxTECH Partnership
+                    Digital Heritage OS
                   </Link>
-                  <Link
-                    to="/hospitality-proposal"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
-                  >
-                    Hospitality Proposal
-                  </Link>
+                  <p className="pl-4 text-xs text-gray-400">Odoo Infrastructure Partnership</p>
                 </div>
                 
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>

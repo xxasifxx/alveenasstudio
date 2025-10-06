@@ -45,7 +45,7 @@ const HospitalityProposal = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            An Integrated Honeymoon Experience
+            Host a Dignitas Encounter
           </motion.h1>
           
           <motion.p 
@@ -54,7 +54,7 @@ const HospitalityProposal = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            A partnership proposal to elevate your premium packages with exclusive dining and luxury portrait sessions.
+            An invitation to premium hospitality partners: Provide the venue for our curated cultural gatherings where UHNW families experience Dignitas values while we generate profitable client acquisition.
           </motion.p>
 
           <motion.p 
@@ -63,7 +63,7 @@ const HospitalityProposal = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
           >
-            Prepared for: Premium Hospitality Partners
+            The Encounter Model: Where Event Sponsorship Meets Heritage Documentation
           </motion.p>
 
           <motion.div
@@ -76,7 +76,7 @@ const HospitalityProposal = () => {
               className="bg-amber-700 hover:bg-amber-800 text-stone-50 px-12 py-6 text-xl font-semibold transition-all duration-300 hover:scale-105"
               onClick={() => scrollToSection('core-idea')}
             >
-              Explore the Proposal
+              Explore The Encounter Model
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </motion.div>
@@ -93,7 +93,7 @@ const HospitalityProposal = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            The Modern Honeymoon is an Experience, Not Just a Stay
+            What is a Dignitas Encounter?
           </motion.h2>
           
           <motion.p 
@@ -103,8 +103,20 @@ const HospitalityProposal = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            We propose a simple, high-impact partnership. By integrating our reservation-only dining and professional couple's photography into your existing honeymoon packages, you instantly differentiate your offering, increase perceived value, and create powerful, shareable memories that drive referrals. This is a turnkey solution to elevate your brand story without expanding your operations.
+            A Dignitas Encounter is a curated cultural gathering—exclusive dinners, private exhibitions, heritage celebrations—where we introduce UHNW families to our values and aesthetic. These events are <span className="font-semibold text-stone-900">profitable through sponsorship and corporate ticket sales</span> while simultaneously building qualified client pipelines.
           </motion.p>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.4 }}
+            className="mt-12 p-8 bg-amber-50 border-l-4 border-amber-600 rounded-r-lg"
+          >
+            <p className="text-stone-800 italic text-lg leading-relaxed">
+              "The modern luxury client acquisition model: Events that generate revenue while building trust with families who value cultural heritage documentation."
+            </p>
+          </motion.div>
         </div>
       </section>
 
@@ -119,49 +131,78 @@ const HospitalityProposal = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-4xl md:text-5xl font-serif text-stone-800 mb-6">
-              What We Bring: The Two Pillars
+              The Encounter Revenue Model
             </h2>
+            <p className="text-xl text-stone-700 max-w-3xl mx-auto">
+              How these cultural gatherings achieve negative Customer Acquisition Cost
+            </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-3 gap-8">
             <motion.div 
               className="bg-stone-50 border border-stone-200 rounded-2xl p-8 hover:shadow-lg transition-all duration-300"
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
               <div className="flex items-center mb-6">
-                <Utensils className="h-12 w-12 text-amber-700 mr-4" />
-                <h3 className="text-2xl font-serif text-stone-800">The Private Table</h3>
+                <TrendingUp className="h-12 w-12 text-amber-700 mr-4" />
+                <h3 className="text-2xl font-serif text-stone-800">Event Sponsorship</h3>
               </div>
               
-              <h4 className="text-xl font-semibold text-amber-700 mb-4">Reservation-Only Dining</h4>
+              <p className="text-stone-700 leading-relaxed">
+                Corporate sponsors underwrite the event costs, transforming marketing spend into profitable gatherings that build brand prestige.
+              </p>
+            </motion.div>
+
+            <motion.div 
+              className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 scale-105"
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.15 }}
+            >
+              <div className="flex items-center mb-6">
+                <Star className="h-12 w-12 text-amber-700 mr-4" />
+                <h3 className="text-2xl font-serif text-stone-800">Ticket Sales</h3>
+              </div>
               
-              <p className="text-stone-700 text-lg leading-relaxed">
-                An intimate, celebratory atmosphere with a consistently excellent prix fixe menu. Limited access creates an aura of prestige and exclusivity.
+              <p className="text-stone-700 leading-relaxed">
+                Premium ticket pricing for exclusive cultural experiences generates immediate revenue while ensuring only qualified prospects attend.
               </p>
             </motion.div>
 
             <motion.div 
               className="bg-stone-50 border border-stone-200 rounded-2xl p-8 hover:shadow-lg transition-all duration-300"
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.2 }}
+              transition={{ duration: 0.8, delay: 0.3 }}
             >
               <div className="flex items-center mb-6">
-                <Camera className="h-12 w-12 text-amber-700 mr-4" />
-                <h3 className="text-2xl font-serif text-stone-800">The Timeless Portrait</h3>
+                <Calendar className="h-12 w-12 text-amber-700 mr-4" />
+                <h3 className="text-2xl font-serif text-stone-800">Future Bookings</h3>
               </div>
               
-              <h4 className="text-xl font-semibold text-amber-700 mb-4">Luxury Photo Studio</h4>
-              
-              <p className="text-stone-700 text-lg leading-relaxed">
-                An editorial-style session with fast delivery of high-quality images. We capture the moments they will share for a lifetime.
+              <p className="text-stone-700 leading-relaxed">
+                Families who experience Dignitas values firsthand become qualified leads for heritage documentation services - documented in Odoo's referral tracking system.
               </p>
             </motion.div>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="mt-12 bg-gradient-to-r from-amber-50 to-stone-50 border border-amber-200 rounded-xl p-8 text-center"
+          >
+            <p className="text-2xl font-serif text-stone-800 mb-3">The Result: Negative CAC</p>
+            <p className="text-lg text-stone-700 leading-relaxed">
+              Each Encounter event generates profit while simultaneously building qualified client pipelines. Marketing becomes a <span className="font-semibold text-amber-700">revenue center</span>, not a cost center.
+            </p>
+          </motion.div>
         </div>
       </section>
 
@@ -176,8 +217,11 @@ const HospitalityProposal = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-4xl md:text-5xl font-serif text-stone-800 mb-6">
-              An Effortless Celebration
+              Your Role as Venue Partner
             </h2>
+            <p className="text-xl text-stone-700 max-w-3xl mx-auto">
+              Premium hospitality spaces that embody cultural heritage and luxury
+            </p>
           </motion.div>
 
           <div className="relative">
