@@ -6,7 +6,7 @@ import FilmReel from '@/components/FilmReel';
 import ContinuousImageStrip from '@/components/ContinuousImageStrip';
 import { sacredMomentVisuals, budgetTierVisuals, dignitasPillarVisuals } from '@/content/ConsultationVisuals';
 import { weddingImages } from '@/content/WeddingImageAssets';
-type ConsultationStep = 'welcome' | 'service-type' | 'event-scale' | 'coverage-style' | 'priorities' | 'timeline' | 'budget' | 'recommendation';
+type ConsultationStep = 'welcome' | 'service-type' | 'event-scale' | 'coverage-style' | 'priorities' | 'timeline' | 'budget' | 'recommendation' | 'dignitas-invitation';
 
 interface UserSelections {
   serviceType?: string;
@@ -26,7 +26,7 @@ const ConsultationFlow: React.FC = () => {
       [key]: value
     }));
   };
-  const progressSteps = ['welcome', 'service-type', 'event-scale', 'coverage-style', 'priorities', 'timeline', 'budget', 'recommendation'];
+  const progressSteps = ['welcome', 'service-type', 'event-scale', 'coverage-style', 'priorities', 'timeline', 'budget', 'recommendation', 'dignitas-invitation'];
   const currentStepIndex = progressSteps.indexOf(currentStep);
   const progress = (currentStepIndex + 1) / progressSteps.length * 100;
   
@@ -848,14 +848,9 @@ const ConsultationFlow: React.FC = () => {
           scale: 1.01
         }}>
               {/* Header */}
-              <div className="p-6 flex items-start justify-between border-b border-primary/20">
-                <div>
-                  <h3 className="text-2xl font-playfair text-primary mb-1">{tier.title}</h3>
-                  <p className="text-xl text-primary/80 font-semibold">{tier.range}</p>
-                </div>
-                {tier.highlight && <span className="bg-primary text-primary-foreground px-4 py-2 rounded-full text-sm font-semibold">
-                    Dignitas Eligible
-                  </span>}
+              <div className="p-6 border-b border-primary/20">
+                <h3 className="text-2xl font-playfair text-primary mb-1">{tier.title}</h3>
+                <p className="text-xl text-primary/80 font-semibold">{tier.range}</p>
               </div>
 
               {/* Visual Portfolio Strip */}
@@ -957,18 +952,6 @@ const ConsultationFlow: React.FC = () => {
   // Immersive Recommendation with Visual Showcase
   const RecommendationStep = () => {
     const getRecommendation = () => {
-      // Check Dignitas eligibility based on values and fit
-      if (isDignatasEligible()) {
-        return {
-          title: 'You\'re Dignitas-Eligible',
-          subtitle: 'Your values align with our premium integrated experience',
-          description: `Based on your priorities (${selections.priorities?.join(', ')}), event scale (${selections.eventScale}), and desire for ${selections.coverageStyle} coverage, you qualify for Dignitas—our integrated luxury experience combining The Atelier studio sessions, curated Encounters, and perpetual Digital Vault heritage preservation.`,
-          cta: 'Explore Dignitas Experience',
-          secondary: 'Or schedule standard consultation',
-          type: 'dignitas'
-        };
-      }
-      
       // Smart matching based on needs, not just budget
       const serviceType = selections.serviceType || 'wedding';
       const eventScale = selections.eventScale || 'medium';
@@ -1122,133 +1105,13 @@ const ConsultationFlow: React.FC = () => {
       const timeline = selections.timeline || 'not specified';
       const budget = selections.budget || 'not specified';
       
-      const message = isDignatasEligible() 
-        ? `Hi Alveena! I completed the consultation and I am Dignitas-eligible. My priorities: ${priorities}. Event scale: ${eventScale}. Coverage style: ${coverageStyle}. Timeline: ${timeline}. I'm interested in learning more about the Dignitas experience.`
-        : `Hi Alveena! I'm interested in the ${recommendation.title} for my ${selections.serviceType}. Event scale: ${eventScale}, Coverage: ${coverageStyle}, Priorities: ${priorities}, Timeline: ${timeline}, Budget: ${budget}. ${recommendation.mismatchWarning ? `Note: Based on my needs, you recommended ${recommendation.recommendedTier} tier.` : ''} I'd love to discuss how you can capture our family's special moments.`;
+      const message = `Hi Alveena! I'm interested in the ${recommendation.title} for my ${selections.serviceType}. Event scale: ${eventScale}, Coverage: ${coverageStyle}, Priorities: ${priorities}, Timeline: ${timeline}, Budget: ${budget}. ${recommendation.mismatchWarning ? `Note: Based on my needs, you recommended ${recommendation.recommendedTier} tier.` : ''} I'd love to discuss how you can capture our family's special moments.`;
       
       const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank');
     };
 
-    // Dignitas Cinematic Reveal
-    if (recommendation.type === 'dignitas') {
-      return <motion.div initial={{
-        opacity: 0
-      }} animate={{
-        opacity: 1
-      }} exit={{
-        opacity: 0
-      }} className="min-h-screen -mt-20 pt-20">
-          {/* Golden Frame Reveal */}
-          <motion.div initial={{
-          scale: 0.8,
-          opacity: 0
-        }} animate={{
-          scale: 1,
-          opacity: 1
-        }} transition={{
-          duration: 1,
-          type: "spring"
-        }} className="relative max-w-7xl mx-auto">
-            {/* Dignitas Badge */}
-            <div className="text-center mb-12">
-              <motion.div initial={{
-              scale: 0
-            }} animate={{
-              scale: 1
-            }} transition={{
-              delay: 0.3,
-              type: "spring",
-              duration: 0.8
-            }} className="inline-block p-8 rounded-2xl bg-gradient-to-br from-primary/30 via-primary/20 to-transparent border-2 border-primary/60">
-                <Award className="w-20 h-20 text-primary mx-auto mb-4" />
-                <span className="text-primary font-playfair text-lg font-semibold uppercase tracking-wider">
-                  Exclusive Invitation
-                </span>
-              </motion.div>
-              
-              <h2 className="text-4xl md:text-6xl font-playfair text-primary mt-8 mb-4 font-semibold">
-                {recommendation.title}
-              </h2>
-              <p className="text-xl md:text-2xl text-primary/80 font-playfair italic mb-6">
-                {recommendation.subtitle}
-              </p>
-              <p className="text-lg text-foreground/80 font-playfair leading-relaxed max-w-3xl mx-auto mb-12">
-                {recommendation.description}
-              </p>
-            </div>
-
-            {/* Three Pillars Visual Showcase */}
-            <div className="grid md:grid-cols-3 gap-8 mb-12">
-              <motion.div initial={{
-              opacity: 0,
-              y: 30
-            }} animate={{
-              opacity: 1,
-              y: 0
-            }} transition={{
-              delay: 0.5
-            }} className="bg-black/40 backdrop-blur-sm border border-primary/30 rounded-2xl p-6">
-                <h3 className="text-2xl font-playfair text-primary mb-6 text-center">The Atelier</h3>
-                <FilmReel title="Private Baroque Studio" images={dignitasPillarVisuals.atelier.filmReelData} speed={15} direction="right" />
-                <p className="text-sm text-foreground/70 font-playfair italic mt-4 text-center">
-                  Intimate preparation sessions in our ornate studio
-                </p>
-              </motion.div>
-
-              <motion.div initial={{
-              opacity: 0,
-              y: 30
-            }} animate={{
-              opacity: 1,
-              y: 0
-            }} transition={{
-              delay: 0.7
-            }} className="bg-black/40 backdrop-blur-sm border border-primary/30 rounded-2xl p-6">
-                <h3 className="text-2xl font-playfair text-primary mb-6 text-center">Romantic Encounters</h3>
-                <FilmReel title="Curated Love Stories" images={dignitasPillarVisuals.encounters.filmReelData} speed={15} direction="left" />
-                <p className="text-sm text-foreground/70 font-playfair italic mt-4 text-center">
-                  Personalized couple sessions at iconic locations
-                </p>
-              </motion.div>
-
-              <motion.div initial={{
-              opacity: 0,
-              y: 30
-            }} animate={{
-              opacity: 1,
-              y: 0
-            }} transition={{
-              delay: 0.9
-            }} className="bg-black/40 backdrop-blur-sm border border-primary/30 rounded-2xl p-6">
-                <h3 className="text-2xl font-playfair text-primary mb-6 text-center">Digital Vault</h3>
-                <div className="space-y-3">
-                  {dignitasPillarVisuals.vault.map((img, idx) => <motion.img key={idx} src={img} alt={`Vault preview ${idx + 1}`} className="w-full h-24 object-cover rounded-lg border border-primary/20" whileHover={{
-                  scale: 1.05
-                }} />)}
-                </div>
-                <p className="text-sm text-foreground/70 font-playfair italic mt-4 text-center">
-                  Perpetual heritage preservation for your family
-                </p>
-              </motion.div>
-            </div>
-
-            {/* CTA */}
-            <div className="text-center">
-              <p className="text-2xl font-playfair italic text-primary/80 mb-8">
-                Your family's investment and cultural depth qualify you for the complete experience
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button size="lg" onClick={handleWhatsAppContact} className="bg-green-600 hover:bg-green-700 text-white px-12 py-7 text-lg font-playfair font-semibold">
-                  Schedule Dignitas Consultation
-                </Button>
-              </div>
-            </div>
-          </motion.div>
-        </motion.div>;
-    }
-
-    // Standard Recommendation
+    // Standard Recommendation Display
     return <motion.div initial={{
       opacity: 0,
       scale: 0.95
@@ -1273,11 +1136,29 @@ const ConsultationFlow: React.FC = () => {
           </p>
         </div>
 
-        {/* CTA Button */}
-        <div className="flex justify-center mb-8">
+        {/* CTA Buttons */}
+        <div className="flex flex-col items-center gap-6 mb-8">
           <Button size="lg" onClick={handleWhatsAppContact} className="bg-green-600 hover:bg-green-700 text-white px-12 py-7 text-lg font-playfair font-semibold">
             {recommendation.cta} via WhatsApp
           </Button>
+          
+          {/* Dignitas Invitation for Qualified Users */}
+          {isDignatasEligible() && (
+            <div className="text-center mt-8 p-6 rounded-xl border-2 border-primary/40 bg-primary/5 max-w-2xl">
+              <p className="text-primary font-playfair italic mb-4">
+                Based on your priorities and values, you may qualify for something exceptional...
+              </p>
+              <Button 
+                variant="outline" 
+                size="lg"
+                onClick={() => setCurrentStep('dignitas-invitation')}
+                className="border-primary/60 text-primary hover:bg-primary/10"
+              >
+                Discover Dignitas Experience
+                <ChevronRight className="ml-2 w-4 h-4" />
+              </Button>
+            </div>
+          )}
         </div>
 
         {/* Start Over Button */}
@@ -1287,6 +1168,165 @@ const ConsultationFlow: React.FC = () => {
           </button>
         </div>
       </motion.div>;
+  };
+
+  // Dignitas Invitation Step - Separate from pricing, values-based
+  const DignitasInvitationStep = () => {
+    const handleDignitasWhatsApp = () => {
+      const priorities = selections.priorities?.join(', ') || 'not specified';
+      const message = `Hi Alveena! After completing your consultation, I'm interested in learning about the Dignitas experience. My priorities include: ${priorities}. I'd love to understand how Dignitas could serve my family's needs.`;
+      const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    };
+
+    return (
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        className="max-w-6xl mx-auto"
+      >
+        {/* Dignitas Badge */}
+        <div className="text-center mb-12">
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ delay: 0.2, type: "spring", duration: 0.8 }}
+            className="inline-block p-6 rounded-2xl bg-gradient-to-br from-primary/20 via-primary/10 to-transparent border-2 border-primary/40 mb-6"
+          >
+            <Award className="w-16 h-16 text-primary mx-auto mb-3" />
+            <span className="text-primary font-playfair text-base font-semibold uppercase tracking-wider">
+              Dignitas Experience
+            </span>
+          </motion.div>
+          
+          <h2 className="text-3xl md:text-5xl font-playfair text-primary mb-4 font-semibold">
+            Beyond Photography—A Complete Heritage Experience
+          </h2>
+          <p className="text-xl text-primary/80 font-playfair italic mb-6">
+            Your values suggest you may be seeking something more comprehensive
+          </p>
+          <p className="text-base text-foreground/80 font-playfair leading-relaxed max-w-3xl mx-auto">
+            Based on your emphasis on {selections.priorities?.includes('cultural-authenticity') && 'cultural authenticity'}
+            {selections.priorities?.includes('artistic-excellence') && ', artistic excellence'}
+            {selections.priorities?.includes('family-inclusion') && ', and multi-generational legacy'}
+            —Dignitas offers an integrated experience combining three pillars:
+          </p>
+        </div>
+
+        {/* Three Pillars */}
+        <div className="grid md:grid-cols-3 gap-8 mb-12">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.3 }}
+            className="bg-black/40 backdrop-blur-sm border border-primary/30 rounded-2xl p-6"
+          >
+            <h3 className="text-2xl font-playfair text-primary mb-4 text-center">The Atelier</h3>
+            <FilmReel 
+              title="Baroque Studio Sessions" 
+              images={dignitasPillarVisuals.atelier.filmReelData} 
+              speed={15} 
+              direction="right" 
+            />
+            <p className="text-sm text-foreground/70 font-playfair italic mt-4 leading-relaxed">
+              Private baroque studio for pre-event preparation, family portraits, and intimate creative sessions with ornate staging and professional styling.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.5 }}
+            className="bg-black/40 backdrop-blur-sm border border-primary/30 rounded-2xl p-6"
+          >
+            <h3 className="text-2xl font-playfair text-primary mb-4 text-center">Curated Encounters</h3>
+            <FilmReel 
+              title="Exclusive Events & Sessions" 
+              images={dignitasPillarVisuals.encounters.filmReelData} 
+              speed={15} 
+              direction="left" 
+            />
+            <p className="text-sm text-foreground/70 font-playfair italic mt-4 leading-relaxed">
+              Access to exclusive ladies-only events, romantic destination sessions, and curated cultural celebrations—experiences beyond traditional photography.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
+            className="bg-black/40 backdrop-blur-sm border border-primary/30 rounded-2xl p-6"
+          >
+            <h3 className="text-2xl font-playfair text-primary mb-4 text-center">Digital Vault</h3>
+            <div className="space-y-3 mb-4">
+              {dignitasPillarVisuals.vault.slice(0, 3).map((img, idx) => (
+                <motion.img
+                  key={idx}
+                  src={img}
+                  alt={`Vault preview ${idx + 1}`}
+                  className="w-full h-20 object-cover rounded-lg border border-primary/20"
+                  whileHover={{ scale: 1.03 }}
+                />
+              ))}
+            </div>
+            <p className="text-sm text-foreground/70 font-playfair italic leading-relaxed">
+              Perpetual heritage preservation platform—your family's digital legacy accessible across generations with cloud archiving and multi-generational access.
+            </p>
+          </motion.div>
+        </div>
+
+        {/* Value Proposition */}
+        <div className="bg-black/60 backdrop-blur-sm border border-primary/40 rounded-2xl p-8 mb-8">
+          <h3 className="text-2xl font-playfair text-primary mb-4 text-center">
+            This is not a photography package
+          </h3>
+          <p className="text-base text-foreground/80 font-playfair leading-relaxed text-center mb-6">
+            Dignitas is a comprehensive relationship—combining event photography with ongoing atelier access, 
+            exclusive cultural experiences, and perpetual heritage preservation. It's designed for families who view 
+            their visual legacy as a multi-generational investment, not a single transaction.
+          </p>
+          <div className="flex flex-col md:flex-row gap-4 items-center justify-center text-sm text-muted-foreground font-playfair">
+            <div className="flex items-center gap-2">
+              <Check className="w-4 h-4 text-primary" />
+              <span>Annual atelier sessions included</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Check className="w-4 h-4 text-primary" />
+              <span>Priority event booking</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <Check className="w-4 h-4 text-primary" />
+              <span>Lifetime digital vault access</span>
+            </div>
+          </div>
+        </div>
+
+        {/* CTA */}
+        <div className="text-center">
+          <p className="text-lg font-playfair italic text-primary/80 mb-6">
+            Dignitas isn't for everyone—it's for families whose values align with long-term heritage preservation
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button 
+              size="lg" 
+              onClick={handleDignitasWhatsApp}
+              className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-7 text-lg font-playfair font-semibold"
+            >
+              Discuss Dignitas Eligibility
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={() => setCurrentStep('recommendation')}
+              className="border-primary/40 text-primary hover:bg-primary/5 px-12 py-7 text-lg font-playfair"
+            >
+              Return to Standard Options
+            </Button>
+          </div>
+        </div>
+      </motion.div>
+    );
   };
   return <section className="relative min-h-screen bg-gradient-to-br from-background via-charcoal to-background overflow-hidden flex items-center py-20 px-6">
       {/* Baroque Background Elements */}
@@ -1336,12 +1376,13 @@ const ConsultationFlow: React.FC = () => {
           {currentStep === 'timeline' && <TimelineStep key="timeline" />}
           {currentStep === 'budget' && <BudgetStep key="budget" />}
           {currentStep === 'recommendation' && <RecommendationStep key="recommendation" />}
+          {currentStep === 'dignitas-invitation' && <DignitasInvitationStep key="dignitas-invitation" />}
         </AnimatePresence>
       </div>
 
       {/* Back Button for Non-Welcome Steps */}
-      {currentStep !== 'welcome' && currentStep !== 'recommendation' && <button onClick={() => {
-      const stepOrder: ConsultationStep[] = ['welcome', 'service-type', 'budget', 'timeline'];
+      {currentStep !== 'welcome' && currentStep !== 'recommendation' && currentStep !== 'dignitas-invitation' && <button onClick={() => {
+      const stepOrder: ConsultationStep[] = ['welcome', 'service-type', 'event-scale', 'coverage-style', 'priorities', 'timeline', 'budget', 'recommendation', 'dignitas-invitation'];
       const currentIndex = stepOrder.indexOf(currentStep);
       if (currentIndex > 0) {
         setCurrentStep(stepOrder[currentIndex - 1]);
