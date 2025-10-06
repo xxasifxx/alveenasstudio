@@ -159,31 +159,128 @@ const ConsultationFlow: React.FC = () => {
       </motion.div>;
   };
 
-  // Budget Step with Visual Comparison
+  // Budget Step with Service-Specific Context
   const BudgetStep = () => {
-    const tiers = [{
-      id: 'bronze',
-      title: 'Bronze Dignity',
-      range: '₨70,000 - ₨120,000',
-      description: 'Budget-conscious families deserve the same respect. Single-ceremony coverage with professional excellence.',
-      features: ['1-2 Ceremonies', 'Professional Photos', 'Digital Delivery', 'Family Honor Respected'],
-      visuals: budgetTierVisuals.bronze
-    }, {
-      id: 'gold',
-      title: 'Gold Excellence',
-      range: '₨150,000 - ₨250,000',
-      description: 'Comprehensive wedding coverage across multiple ceremonies with artistic storytelling.',
-      features: ['3-4 Ceremonies', 'Premium Album', 'Video Highlights', 'Styling Support'],
-      visuals: budgetTierVisuals.gold
-    }, {
-      id: 'premium',
-      title: 'Platinum Perfection',
-      range: '₨300,000 - ₨500,000',
-      description: 'Ultimate investment with complete documentation, atelier sessions, and Dignitas eligibility.',
-      features: ['Full Wedding Journey', 'Atelier Sessions', 'Luxury Albums', 'Dignitas Access'],
-      highlight: true,
-      visuals: budgetTierVisuals.premium
-    }];
+    // Dynamic content based on service type
+    const getBudgetContent = () => {
+      const serviceType = selections.serviceType || 'wedding';
+      
+      const contentMap: Record<string, any> = {
+        wedding: {
+          headline: "What's your wedding investment?",
+          subtitle: "Your sacred ceremonies deserve documentation that honors every tradition",
+          tiers: [{
+            id: 'bronze',
+            title: 'Bronze Dignity',
+            range: '₨70,000 - ₨120,000',
+            description: 'Budget-conscious families deserve the same respect. Single-ceremony coverage—Nikah or Walima—with professional excellence.',
+            features: ['1-2 Ceremonies', 'Professional Photos', 'Digital Delivery', 'Prayer Time Honored'],
+            visuals: budgetTierVisuals.bronze
+          }, {
+            id: 'gold',
+            title: 'Gold Excellence',
+            range: '₨150,000 - ₨250,000',
+            description: 'Complete wedding journey across ceremonies—from Mehndi to Baraat to Walima. Artistic albums and video highlights included.',
+            features: ['3-4 Ceremonies', 'Premium Album', 'Video Highlights', 'Cultural Styling Support'],
+            visuals: budgetTierVisuals.gold
+          }, {
+            id: 'premium',
+            title: 'Platinum Perfection',
+            range: '₨300,000 - ₨500,000',
+            description: 'Ultimate wedding investment—complete documentation from atelier preparation through final celebration. Dignitas eligibility included.',
+            features: ['All Wedding Events', 'Pre-Wedding Atelier', 'Luxury Heritage Albums', 'Dignitas Access'],
+            highlight: true,
+            visuals: budgetTierVisuals.premium
+          }]
+        },
+        atelier: {
+          headline: "Your portrait session investment?",
+          subtitle: "Baroque elegance and timeless portraits for your family's legacy",
+          tiers: [{
+            id: 'bronze',
+            title: 'Bronze Session',
+            range: '₨35,000 - ₨60,000',
+            description: 'Classic studio session with professional styling. Perfect for professional headshots or couple portraits.',
+            features: ['1 Session (2-3 Hours)', '2 Outfit Changes', 'Studio Backdrops', 'Digital Gallery'],
+            visuals: budgetTierVisuals.bronze
+          }, {
+            id: 'gold',
+            title: 'Gold Session',
+            range: '₨80,000 - ₨120,000',
+            description: 'Extended family session with baroque staging. Includes family groupings, multiple backdrop options, and artistic direction.',
+            features: ['Extended Session', 'Family Groupings', 'Premium Backdrops', 'Printed Portraits'],
+            visuals: budgetTierVisuals.gold
+          }, {
+            id: 'premium',
+            title: 'Platinum Experience',
+            range: '₨150,000 - ₨200,000',
+            description: 'Complete atelier experience with wardrobe consultation, hair/makeup, and luxury framing options. Dignitas eligible.',
+            features: ['Full-Day Session', 'Styling Consultation', 'Luxury Framing', 'Dignitas Access'],
+            highlight: true,
+            visuals: budgetTierVisuals.premium
+          }]
+        },
+        family: {
+          headline: "Your family heritage investment?",
+          subtitle: "Multi-generational memories preserved with artistic care",
+          tiers: [{
+            id: 'bronze',
+            title: 'Bronze Heritage',
+            range: '₨45,000 - ₨75,000',
+            description: 'Essential family session capturing core family unit. Perfect for annual family portraits up to 8 members.',
+            features: ['Up to 8 Members', 'Single Location', 'Digital Gallery', '2-Hour Session'],
+            visuals: budgetTierVisuals.bronze
+          }, {
+            id: 'gold',
+            title: 'Gold Heritage',
+            range: '₨100,000 - ₨150,000',
+            description: 'Extended family documentation including grandparents. Multiple groupings and location options with artistic composition.',
+            features: ['Up to 15 Members', 'Multi-Generational', 'Multiple Settings', 'Premium Album'],
+            visuals: budgetTierVisuals.gold
+          }, {
+            id: 'premium',
+            title: 'Platinum Legacy',
+            range: '₨180,000 - ₨250,000',
+            description: 'Complete family legacy project—from Dadi to grandchildren. Includes individual portraits, groupings, and heirloom albums.',
+            features: ['Unlimited Family', 'Legacy Project', 'Heirloom Albums', 'Dignitas Archive'],
+            highlight: true,
+            visuals: budgetTierVisuals.premium
+          }]
+        },
+        cultural: {
+          headline: "Your celebration investment?",
+          subtitle: "Ladies-only events documented with privacy and cultural respect",
+          tiers: [{
+            id: 'bronze',
+            title: 'Bronze Event',
+            range: '₨50,000 - ₨80,000',
+            description: 'Essential ladies-only event coverage. Professional female photographer with cultural sensitivity and privacy guaranteed.',
+            features: ['4-Hour Coverage', 'Female Photographer', 'Privacy Guaranteed', 'Digital Delivery'],
+            visuals: budgetTierVisuals.bronze
+          }, {
+            id: 'gold',
+            title: 'Gold Event',
+            range: '₨110,000 - ₨160,000',
+            description: 'Complete ladies celebration—Mehndi, Dholki, or family gatherings. Extended coverage with video highlights.',
+            features: ['Full-Day Coverage', 'Video Highlights', 'Prayer Time Breaks', 'Premium Album'],
+            visuals: budgetTierVisuals.gold
+          }, {
+            id: 'premium',
+            title: 'Platinum Celebration',
+            range: '₨200,000 - ₨300,000',
+            description: 'Ultimate ladies event experience with complete documentation, artistic direction, and luxury presentation options.',
+            features: ['Multi-Day Coverage', 'Artistic Direction', 'Luxury Presentation', 'Cultural Consultation'],
+            highlight: true,
+            visuals: budgetTierVisuals.premium
+          }]
+        }
+      };
+      
+      return contentMap[serviceType] || contentMap.wedding;
+    };
+
+    const budgetContent = getBudgetContent();
+    
     return <motion.div initial={{
       opacity: 0,
       y: 20
@@ -195,14 +292,14 @@ const ConsultationFlow: React.FC = () => {
       y: -20
     }} className="max-w-6xl mx-auto">
         <h2 className="text-3xl md:text-4xl font-playfair text-primary mb-3 text-center">
-          What's your investment range?
+          {budgetContent.headline}
         </h2>
         <p className="text-muted-foreground text-center mb-10 font-playfair italic">
-          See the difference—we honor every family's budget with dignity
+          {budgetContent.subtitle}
         </p>
 
         <div className="space-y-8">
-          {tiers.map(tier => <motion.div key={tier.id} className={`overflow-hidden rounded-2xl border transition-all duration-300 ${tier.highlight ? 'border-primary/60 bg-primary/5' : 'border-primary/30 bg-black/40'} backdrop-blur-sm`} whileHover={{
+          {budgetContent.tiers.map((tier: any) => <motion.div key={tier.id} className={`overflow-hidden rounded-2xl border transition-all duration-300 ${tier.highlight ? 'border-primary/60 bg-primary/5' : 'border-primary/30 bg-black/40'} backdrop-blur-sm`} whileHover={{
           scale: 1.01
         }}>
               {/* Header */}
@@ -219,7 +316,7 @@ const ConsultationFlow: React.FC = () => {
               {/* Visual Portfolio Strip */}
               <div className="p-6 bg-black/20">
                 <div className="mb-4">
-                  <ContinuousImageStrip images={tier.visuals.stripImages} narratives={tier.visuals.narratives.map(text => <p className="text-base md:text-lg font-playfair italic text-primary/90">{text}</p>)} duration={16} maxWidth={600} maxHeight={250} />
+                  <ContinuousImageStrip images={tier.visuals.stripImages} narratives={tier.visuals.narratives.map((text: string) => <p className="text-base md:text-lg font-playfair italic text-primary/90">{text}</p>)} duration={16} maxWidth={600} maxHeight={250} />
                 </div>
               </div>
 
@@ -229,7 +326,7 @@ const ConsultationFlow: React.FC = () => {
                   {tier.description}
                 </p>
                 <div className="grid grid-cols-2 gap-3 mb-6">
-                  {tier.features.map((feature, idx) => <div key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
+                  {tier.features.map((feature: string, idx: number) => <div key={idx} className="flex items-center gap-2 text-sm text-muted-foreground">
                       <Check className="w-4 h-4 text-primary" />
                       <span>{feature}</span>
                     </div>)}
@@ -239,7 +336,7 @@ const ConsultationFlow: React.FC = () => {
               handleSelection('budget', tier.id);
               setCurrentStep('timeline');
             }} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground" size="lg">
-                  Continue with {tier.title}
+                  Continue with {tier.title} for Your {selections.serviceType === 'wedding' ? 'Wedding' : selections.serviceType === 'atelier' ? 'Session' : selections.serviceType === 'family' ? 'Family' : 'Event'}
                   <ChevronRight className="ml-2 w-4 h-4" />
                 </Button>
               </div>
@@ -325,30 +422,98 @@ const ConsultationFlow: React.FC = () => {
           type: 'dignitas'
         };
       }
-      const tierMap: Record<string, any> = {
-        bronze: {
-          title: 'Bronze Dignity Package',
-          subtitle: 'Budget-conscious with professional excellence',
-          description: 'Perfect for families who value quality within constraints. Your celebration deserves professional documentation, and we honor your budget with dignity.',
-          cta: 'Schedule Bronze Consultation',
-          type: 'standard'
+      
+      const serviceType = selections.serviceType || 'wedding';
+      const budget = selections.budget || 'gold';
+      
+      // Service-specific recommendations
+      const recommendationMap: Record<string, Record<string, any>> = {
+        wedding: {
+          bronze: {
+            title: 'Bronze Dignity Wedding Package',
+            subtitle: 'Budget-conscious with professional excellence',
+            description: 'Perfect for families who value quality within constraints. Your sacred Nikah or Walima deserves professional documentation that honors both your celebration and your budget with dignity.',
+            cta: 'Schedule Your Wedding Consultation'
+          },
+          gold: {
+            title: 'Gold Excellence Wedding Package',
+            subtitle: 'Comprehensive multi-ceremony coverage',
+            description: 'Complete wedding journey from Mehndi to Walima. Artistic albums, video highlights, and cultural styling support ensure every sacred tradition is beautifully preserved.',
+            cta: 'Schedule Your Wedding Consultation'
+          },
+          premium: {
+            title: 'Platinum Wedding Perfection',
+            subtitle: 'Ultimate wedding investment',
+            description: 'Your complete wedding journey—from pre-wedding atelier sessions through every ceremony. Luxury heritage albums, unlimited coverage, and Dignitas access for perpetual preservation.',
+            cta: 'Schedule Your Platinum Consultation'
+          }
         },
-        gold: {
-          title: 'Gold Excellence Package',
-          subtitle: 'Comprehensive multi-ceremony coverage',
-          description: 'Ideal for families wanting complete wedding documentation across ceremonies. Includes artistic albums, video highlights, and professional styling support.',
-          cta: 'Schedule Gold Consultation',
-          type: 'standard'
+        atelier: {
+          bronze: {
+            title: 'Bronze Atelier Session',
+            subtitle: 'Classic studio elegance',
+            description: 'Professional studio session in our baroque setting. Perfect for executive portraits, couple moments, or family memories with artistic direction and timeless styling.',
+            cta: 'Book Your Atelier Session'
+          },
+          gold: {
+            title: 'Gold Atelier Experience',
+            subtitle: 'Extended family portrait session',
+            description: 'Extended session with premium backdrops and family groupings. Artistic direction ensures every generation is beautifully captured in our ornate studio setting.',
+            cta: 'Book Your Atelier Experience'
+          },
+          premium: {
+            title: 'Platinum Atelier Journey',
+            subtitle: 'Complete portrait artistry',
+            description: 'Full-day atelier experience with wardrobe consultation, professional styling, and luxury framing. Your family legacy preserved with museum-quality artistry.',
+            cta: 'Book Your Platinum Session'
+          }
         },
-        premium: {
-          title: 'Platinum Perfection Package',
-          subtitle: 'Ultimate wedding investment',
-          description: 'Complete journey documentation from atelier preparation to final celebration. Includes luxury albums, unlimited coverage, and priority access.',
-          cta: 'Schedule Platinum Consultation',
-          type: 'standard'
+        family: {
+          bronze: {
+            title: 'Bronze Family Heritage',
+            subtitle: 'Essential family portraits',
+            description: 'Core family session capturing up to 8 members. Beautiful portraits honoring your family bonds with professional artistry and cultural sensitivity.',
+            cta: 'Schedule Your Family Session'
+          },
+          gold: {
+            title: 'Gold Family Heritage',
+            subtitle: 'Multi-generational documentation',
+            description: 'Extended family session including grandparents. Multiple groupings and settings ensure every family connection is beautifully preserved.',
+            cta: 'Schedule Your Family Session'
+          },
+          premium: {
+            title: 'Platinum Family Legacy',
+            subtitle: 'Complete heritage project',
+            description: 'From Dadi to grandchildren—complete family legacy project. Individual portraits, groupings, and heirloom albums create treasured family archives.',
+            cta: 'Schedule Your Legacy Project'
+          }
+        },
+        cultural: {
+          bronze: {
+            title: 'Bronze Ladies Event',
+            subtitle: 'Private celebration coverage',
+            description: 'Ladies-only event coverage with female photographer. Privacy guaranteed while professionally documenting your Mehndi, Dholki, or family gathering.',
+            cta: 'Schedule Your Event Coverage'
+          },
+          gold: {
+            title: 'Gold Ladies Celebration',
+            subtitle: 'Complete ladies event',
+            description: 'Full-day ladies celebration coverage with video highlights. Prayer time honored, privacy respected, and every joyful moment beautifully preserved.',
+            cta: 'Schedule Your Celebration Coverage'
+          },
+          premium: {
+            title: 'Platinum Ladies Experience',
+            subtitle: 'Ultimate ladies event',
+            description: 'Multi-day ladies celebration with artistic direction. Complete documentation with luxury presentation and cultural consultation throughout.',
+            cta: 'Schedule Your Premium Event'
+          }
         }
       };
-      return tierMap[selections.budget || 'gold'];
+      
+      return {
+        ...recommendationMap[serviceType][budget],
+        type: 'standard'
+      };
     };
     const recommendation = getRecommendation();
     const handleWhatsAppContact = () => {
