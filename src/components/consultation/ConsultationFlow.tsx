@@ -6,16 +6,22 @@ import FilmReel from '@/components/FilmReel';
 import ContinuousImageStrip from '@/components/ContinuousImageStrip';
 import { sacredMomentVisuals, budgetTierVisuals, dignitasPillarVisuals } from '@/content/ConsultationVisuals';
 import { weddingImages } from '@/content/WeddingImageAssets';
-type ConsultationStep = 'welcome' | 'service-type' | 'event-scale' | 'coverage-style' | 'priorities' | 'timeline' | 'budget' | 'recommendation' | 'dignitas-invitation';
+import { AdventureDestinationStep, AdventureTravelStep, AdventureStyleStep, AdventureDurationStep } from './AdventureSteps';
+
+type ConsultationStep = 'welcome' | 'service-type' | 'event-scale' | 'coverage-style' | 'priorities' | 'timeline' | 'budget' | 'recommendation' | 'dignitas-invitation' | 'adventure-destination' | 'adventure-travel' | 'adventure-style' | 'adventure-duration';
 
 interface UserSelections {
   serviceType?: string;
-  eventScale?: string; // intimate, medium, large, grand
-  coverageStyle?: string; // essential, comprehensive, cinematic
-  priorities?: string[]; // cultural-authenticity, artistic-excellence, family-inclusion, privacy, speed
+  eventScale?: string;
+  coverageStyle?: string;
+  priorities?: string[];
   timeline?: string;
   budget?: string;
-  painPoints?: string[]; // time-pressure, venue-constraints, family-approval, budget-conscious
+  painPoints?: string[];
+  adventureDestination?: string;
+  adventureTravel?: string;
+  adventureStyle?: string;
+  adventureDuration?: string;
 }
 const ConsultationFlow: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<ConsultationStep>('welcome');
@@ -127,6 +133,12 @@ const ConsultationFlow: React.FC = () => {
       subtitle: 'Ladies-only events, gatherings',
       description: 'Honoring traditions with privacy and cultural sensitivity you deserve',
       visuals: sacredMomentVisuals.cultural
+    }, {
+      id: 'adventure',
+      title: 'Luxury Adventures',
+      subtitle: 'Global destinations with cinematography',
+      description: 'Complete travel coordination worldwide—visas, stays, transport, and cinematic documentation',
+      visuals: sacredMomentVisuals.wedding // Temporary until we have adventure visuals
     }];
     return <motion.div initial={{
       opacity: 0,
@@ -165,7 +177,7 @@ const ConsultationFlow: React.FC = () => {
 
                 <Button onClick={() => {
               handleSelection('serviceType', service.id);
-              setCurrentStep('event-scale');
+              setCurrentStep(service.id === 'adventure' ? 'adventure-destination' : 'event-scale');
             }} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                   Explore This Journey
                   <ChevronRight className="ml-2 w-4 h-4" />
@@ -176,66 +188,110 @@ const ConsultationFlow: React.FC = () => {
       </motion.div>;
   };
 
+  // Service-specific scales
+  const getScaleOptions = (serviceType: string) => {
+    switch(serviceType) {
+      case 'wedding':
+      case 'cultural':
+        return [
+          {
+            id: 'intimate',
+            title: 'Intimate Gathering',
+            subtitle: 'Close family and friends',
+            description: 'Up to 50 guests, single location, focused moments',
+            icon: Heart,
+            examples: serviceType === 'wedding' ? 'Simple Nikah ceremony, close family Walima' : 'Private ladies gathering, 30-50 guests'
+          },
+          {
+            id: 'medium',
+            title: 'Family Celebration',
+            subtitle: 'Extended family and community',
+            description: '50-150 guests, 1-2 locations, traditional ceremonies',
+            icon: Users,
+            examples: serviceType === 'wedding' ? 'Mehndi + Nikah + Walima, extended family' : 'Cultural event with multiple family groups'
+          },
+          {
+            id: 'large',
+            title: 'Grand Celebration',
+            subtitle: 'Community-wide event',
+            description: '150-300 guests, multiple venues, multi-day celebrations',
+            icon: Sparkles,
+            examples: serviceType === 'wedding' ? 'Full wedding: Dholki + Mehndi + Nikah + Baraat + Walima' : 'Major cultural celebration, 150+ ladies'
+          },
+          {
+            id: 'grand',
+            title: 'Legendary Event',
+            subtitle: 'Prestigious family occasion',
+            description: '300+ guests, luxury venues, comprehensive documentation',
+            icon: Award,
+            examples: serviceType === 'wedding' ? 'Destination wedding, 5+ events, VIP guests' : 'Prestigious cultural gala, 300+ guests'
+          }
+        ];
+      
+      case 'atelier':
+        return [
+          {
+            id: 'individual',
+            title: 'Individual/Couple',
+            subtitle: 'Personal portrait session',
+            description: '1-2 people, studio setting, intimate atmosphere',
+            icon: Heart,
+            examples: 'Bridal portraits, couple session, individual headshots'
+          },
+          {
+            id: 'small',
+            title: 'Small Family',
+            subtitle: 'Nuclear family grouping',
+            description: '3-6 members, multiple setups, family dynamics',
+            icon: Users,
+            examples: 'Parents with children, immediate family portraits'
+          },
+          {
+            id: 'extended',
+            title: 'Extended Family',
+            subtitle: 'Multi-generational session',
+            description: '8-12 members, complex groupings, heritage focus',
+            icon: Sparkles,
+            examples: 'Three generations, extended family reunion portraits'
+          }
+        ];
+      
+      case 'family':
+        return [
+          {
+            id: 'immediate',
+            title: 'Immediate Family',
+            subtitle: 'Parents and children',
+            description: '3-8 members, relaxed session, natural interactions',
+            icon: Heart,
+            examples: 'Nuclear family, parents with young children'
+          },
+          {
+            id: 'extended',
+            title: 'Extended Family',
+            subtitle: 'Multiple generations',
+            description: '10-20 members, coordinated groupings, legacy documentation',
+            icon: Users,
+            examples: 'Grandparents, aunts, uncles, cousins together'
+          },
+          {
+            id: 'reunion',
+            title: 'Family Reunion',
+            subtitle: 'Large family gathering',
+            description: '20-30 members, event coverage, comprehensive documentation',
+            icon: Sparkles,
+            examples: 'Annual family reunions, milestone celebrations'
+          }
+        ];
+      
+      default:
+        return [];
+    }
+  };
+
   // Event Scale Step - Understand complexity and size
   const EventScaleStep = () => {
-    const scales = [
-      {
-        id: 'intimate',
-        title: 'Intimate Gathering',
-        subtitle: 'Close family and friends',
-        description: 'Up to 50 guests, single location, focused moments with your inner circle',
-        icon: Heart,
-        examples: selections.serviceType === 'wedding' 
-          ? 'Simple Nikah ceremony, close family Walima'
-          : selections.serviceType === 'atelier'
-          ? 'Couple or nuclear family session'
-          : selections.serviceType === 'family'
-          ? 'Immediate family (up to 8 members)'
-          : 'Private ladies gathering, 30-50 guests'
-      },
-      {
-        id: 'medium',
-        title: 'Family Celebration',
-        subtitle: 'Extended family and community',
-        description: '50-150 guests, 1-2 locations, traditional ceremonies with extended relatives',
-        icon: Users,
-        examples: selections.serviceType === 'wedding'
-          ? 'Mehndi + Nikah + Walima, extended family present'
-          : selections.serviceType === 'atelier'
-          ? 'Extended family groupings, multiple generations'
-          : selections.serviceType === 'family'
-          ? '10-20 family members across generations'
-          : 'Cultural event with multiple family groups'
-      },
-      {
-        id: 'large',
-        title: 'Grand Celebration',
-        subtitle: 'Community-wide event',
-        description: '150-300 guests, multiple venues, comprehensive multi-day celebrations',
-        icon: Sparkles,
-        examples: selections.serviceType === 'wedding'
-          ? 'Full wedding: Dholki + Mehndi + Nikah + Baraat + Walima'
-          : selections.serviceType === 'atelier'
-          ? 'Full family reunion, 20+ members, complex groupings'
-          : selections.serviceType === 'family'
-          ? '20+ family members, multi-location heritage session'
-          : 'Major cultural celebration, 150+ ladies attending'
-      },
-      {
-        id: 'grand',
-        title: 'Legendary Event',
-        subtitle: 'Prestigious family occasion',
-        description: '300+ guests, luxury venues, multi-day celebrations requiring comprehensive documentation',
-        icon: Award,
-        examples: selections.serviceType === 'wedding'
-          ? 'Destination wedding, 5+ events, VIP guests, multiple venues'
-          : selections.serviceType === 'atelier'
-          ? 'Dynasty documentation: entire extended family, professional styling'
-          : selections.serviceType === 'family'
-          ? 'Family reunion spanning 30+ members, legacy project'
-          : 'Prestigious cultural gala, 300+ guests, high-profile families'
-      }
-    ];
+    const scales = getScaleOptions(selections.serviceType || 'wedding');
 
     return (
       <motion.div
@@ -1368,13 +1424,30 @@ const ConsultationFlow: React.FC = () => {
       {/* Main Content */}
       <div className="relative z-10 w-full max-w-7xl mx-auto">
         <AnimatePresence mode="wait">
-          {currentStep === 'welcome' && <WelcomeStep key="welcome" />}
+        {currentStep === 'welcome' && <WelcomeStep key="welcome" />}
           {currentStep === 'service-type' && <ServiceTypeStep key="service-type" />}
           {currentStep === 'event-scale' && <EventScaleStep key="event-scale" />}
           {currentStep === 'coverage-style' && <CoverageStyleStep key="coverage-style" />}
           {currentStep === 'priorities' && <PrioritiesStep key="priorities" />}
           {currentStep === 'timeline' && <TimelineStep key="timeline" />}
           {currentStep === 'budget' && <BudgetStep key="budget" />}
+          {currentStep === 'adventure-destination' && <AdventureDestinationStep key="adventure-destination" onSelect={(value) => {
+            handleSelection('serviceType', value);
+            setSelections(prev => ({ ...prev, adventureDestination: value }));
+            setCurrentStep('adventure-travel');
+          }} />}
+          {currentStep === 'adventure-travel' && <AdventureTravelStep key="adventure-travel" onSelect={(value) => {
+            setSelections(prev => ({ ...prev, adventureTravel: value }));
+            setCurrentStep('adventure-style');
+          }} />}
+          {currentStep === 'adventure-style' && <AdventureStyleStep key="adventure-style" onSelect={(value) => {
+            setSelections(prev => ({ ...prev, adventureStyle: value }));
+            setCurrentStep('adventure-duration');
+          }} />}
+          {currentStep === 'adventure-duration' && <AdventureDurationStep key="adventure-duration" onSelect={(value) => {
+            setSelections(prev => ({ ...prev, adventureDuration: value }));
+            setCurrentStep('recommendation');
+          }} />}
           {currentStep === 'recommendation' && <RecommendationStep key="recommendation" />}
           {currentStep === 'dignitas-invitation' && <DignitasInvitationStep key="dignitas-invitation" />}
         </AnimatePresence>

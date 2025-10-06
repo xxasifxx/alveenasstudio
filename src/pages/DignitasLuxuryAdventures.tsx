@@ -85,32 +85,38 @@ const DignitasLuxuryAdventures = () => {
             className="text-center mb-16"
           >
             <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
-              A Three-Way Partnership in Luxury
+              Global Partnership Network
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Where hospitality, adventure, and artistry converge to create unforgettable experiences.
+              Four premier partners unite to create the world's most exclusive adventure experiences
             </p>
           </motion.div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
-                name: "Avari Hotels",
-                role: "Luxury Hospitality",
-                description: "Premium accommodations and world-class service",
+                name: "Luxury Accommodations",
+                role: "Worldwide Premium Partners",
+                description: "Five-star hotels and exclusive resorts across all continents",
                 icon: MapPin
               },
               {
                 name: "Dignitas Adventures",
-                role: "Curated Experiences",
-                description: "Exclusive mountain journeys and authentic local encounters",
+                role: "Expedition Curator",
+                description: "Exclusive access to the world's most pristine destinations",
                 icon: Mountain
               },
               {
                 name: "Alveena's Photography",
-                role: "Legacy Documentation",
-                description: "Professional photography & cinematography",
+                role: "Cinematic Documentation",
+                description: "Professional photography and videography preserving every moment",
                 icon: Camera
+              },
+              {
+                name: "Travel Partners",
+                role: "Global Logistics",
+                description: "Visa coordination, flights, and seamless travel arrangements worldwide",
+                icon: MapPin
               }
             ].map((partner, index) => (
               <motion.div
@@ -118,16 +124,28 @@ const DignitasLuxuryAdventures = () => {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: index * 0.2 }}
-                className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8 hover:border-yellow-400/60 transition-all duration-300"
+                transition={{ duration: 0.8, delay: index * 0.15 }}
+                className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-6 hover:border-yellow-400/60 transition-all duration-300"
               >
-                <partner.icon className="h-16 w-16 text-yellow-400 mb-6 mx-auto" />
-                <h3 className="text-2xl font-playfair text-yellow-400 mb-3 text-center">{partner.name}</h3>
-                <p className="text-lg text-gray-200 font-semibold mb-3 text-center">{partner.role}</p>
-                <p className="text-gray-400 text-center">{partner.description}</p>
+                <partner.icon className="h-12 w-12 text-yellow-400 mb-4 mx-auto" />
+                <h3 className="text-xl font-playfair text-yellow-400 mb-2 text-center">{partner.name}</h3>
+                <p className="text-base text-gray-200 font-semibold mb-2 text-center">{partner.role}</p>
+                <p className="text-sm text-gray-400 text-center">{partner.description}</p>
               </motion.div>
             ))}
           </div>
+          
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="mt-12 text-center"
+          >
+            <p className="text-lg text-gray-300 max-w-3xl mx-auto">
+              We handle <span className="text-yellow-400 font-semibold">everything</span>: visas, international flights, luxury stays, private transport, fine dining, and cinematic documentation. You simply enjoy the journey.
+            </p>
+          </motion.div>
         </div>
       </section>
 
@@ -142,33 +160,33 @@ const DignitasLuxuryAdventures = () => {
             className="text-center mb-16"
           >
             <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
-              The Complete Experience
+              What's Included
             </h2>
             <p className="text-xl text-gray-300">
-              Every detail curated. Every moment captured.
+              Every element designed for an unforgettable global experience
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-2 gap-12">
             {[
               {
-                title: "Luxury Mountain Transport",
-                description: "Premium vehicles with experienced drivers navigate scenic routes to breathtaking destinations. Comfort meets adventure from the moment you depart.",
+                title: "Premium Private Transport",
+                description: "Luxury vehicles with professional drivers navigate any terrain worldwide in comfort and safety. From Land Cruisers in mountain valleys to executive sedans in European cities.",
                 icon: Car
               },
               {
-                title: "Exclusive Mountain Settings",
-                description: "Private access to Pakistan's most stunning peaks. Intimate campfire settings under star-filled skies with snow-capped mountains as your backdrop.",
+                title: "Worldwide Exclusive Destinations",
+                description: "Access to the world's most pristine locations: Swiss Alps, Iceland glaciers, Norway fjords, New Zealand peaks, Pakistan valleys, and beyond—wherever your dreams take you.",
                 icon: Mountain
               },
               {
-                title: "Fine Dining in Nature",
-                description: "Michelin-quality outdoor dining experiences. Elegant table settings, gourmet cuisine, and impeccable service in extraordinary natural settings.",
+                title: "Five-Star Dining",
+                description: "Gourmet meals at Michelin-recommended restaurants and private chef experiences against breathtaking backdrops. Culinary excellence meets natural beauty.",
                 icon: UtensilsCrossed
               },
               {
                 title: "Professional Cinematography",
-                description: "Instagram clips and full cinematic films by Alveena's Photography. Your adventure becomes an heirloom-quality visual story.",
+                description: "Dedicated photography and videography team capturing your global journey in stunning 4K cinematic quality. From social media clips to feature-length films.",
                 icon: Instagram
               }
             ].map((component, index) => (
