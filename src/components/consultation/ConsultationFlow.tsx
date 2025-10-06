@@ -41,11 +41,12 @@ import { getToneForDecisionMaker, getMessagingForTone } from '@/utils/toneAdapte
 import { generateRecommendation } from '@/utils/narrativeBuilder';
 import { generateIntelligentWhatsAppMessage } from '@/utils/whatsappMessageBuilder';
 
-// Phase 2: Import new services
+// Phase 2 & 3: Import services and step registry
 import { ConsultationStateManager } from '@/services/ConsultationStateManager';
 import { consultationRouter } from '@/services/ConsultationRouter';
 import { tierCalculator } from '@/services/TierCalculator';
 import { getValidatedRecommendation } from '@/config/RecommendationConfig';
+import { getStepComponent, getStepConfig } from './StepRegistry';
 
 const ConsultationFlow: React.FC = () => {
   // Phase 2: Use ConsultationStateManager
@@ -1675,213 +1676,40 @@ const ConsultationFlow: React.FC = () => {
       {/* Main Content */}
       <div className="relative z-10 w-full max-w-7xl mx-auto">
         <AnimatePresence mode="wait">
-        {currentStep === 'welcome' && <WelcomeStep key="welcome" />}
-          {currentStep === 'entry-motivation' && <EntryMotivationStep 
-            key="entry-motivation" 
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'referral-details' && <ReferralDetailsStep 
-            key="referral-details"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'trauma-resolution' && <TraumaResolutionStep 
-            key="trauma-resolution"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'budget-reality' && <BudgetRealityStep 
-            key="budget-reality"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'budget-education' && <BudgetEducationStep 
-            key="budget-education"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'decision-maker' && <DecisionMakerStep 
-            key="decision-maker"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'service-type' && <ServiceTypeStep key="service-type" />}
-          
-          {/* Phase 2: Pain Point Detection & Context */}
-          {currentStep === 'pain-point-detection' && <PainPointDetectionStep 
-            key="pain-point-detection"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'venue-intelligence' && <EnhancedVenueIntelligenceStep 
-            key="venue-intelligence"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'venue-challenges' && <VenueChallengesStep 
-            key="venue-challenges"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'venue-recommendations' && <VenueRecommendationsStep 
-            key="venue-recommendations"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'timeline-urgency' && <TimelineUrgencyStep 
-            key="timeline-urgency"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'cultural-approach' && <CulturalApproachStep 
-            key="cultural-approach"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'religious-requirements' && <ReligiousRequirementsStep 
-            key="religious-requirements"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'privacy-preferences' && <PrivacyPreferencesStep 
-            key="privacy-preferences"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'vendor-trauma-details' && <VendorTraumaDetailsStep 
-            key="vendor-trauma-details"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'event-scale' && <EventScaleStep key="event-scale" />}
-          
-          {/* Phase 3: Deep Qualification */}
-          {currentStep === 'scale-intent' && <EnhancedScaleIntentStep 
-            key="scale-intent"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'family-dynamics' && <FamilyDynamicsStep 
-            key="family-dynamics"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'coverage-context' && <CoverageContextStep 
-            key="coverage-context"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'priority-ranking' && <PriorityRankingStep
-            key="priority-ranking"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'hesitation-surfacing' && <HesitationSurfacingStep 
-            key="hesitation-surfacing"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          
-          {/* Phase 4: Budget Qualification & Dignitas */}
-          {currentStep === 'tier-calculation' && <TierCalculationStep 
-            key="tier-calculation"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'budget-mismatch-education' && <BudgetMismatchEducationStep 
-            key="budget-mismatch-education"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          {currentStep === 'dignitas-qualification' && <DignitasQualificationStep 
-            key="dignitas-qualification"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={advanceToNextStep}
-          />}
-          
-          {/* Phase 5: Recommendation & Conversion */}
-          {currentStep === 'lingering-concerns' && <LingeringConcernsStep 
-            key="lingering-concerns"
-            consultationState={consultationState}
-            onSelection={(concerns) => {
-              handlePhase1Selection({ lingeringConcerns: concerns });
-              advanceToNextStep();
-            }}
-          />}
-          
-          {currentStep === 'priorities' && <PrioritiesStep key="priorities" />}
-          {currentStep === 'timeline' && <TimelineStep key="timeline" />}
-          {currentStep === 'budget' && <BudgetStep key="budget" />}
-          {currentStep === 'adventure-destination' && <AdventureDestinationStep key="adventure-destination" onSelect={(value) => {
-            handleSelection('serviceType', value);
-            setConsultationState(prev => ({ ...prev, adventureDestination: value }));
-            setCurrentStep('adventure-travel');
-          }} />}
-          {currentStep === 'adventure-travel' && <AdventureTravelStep key="adventure-travel" onSelect={(value) => {
-            setConsultationState(prev => ({ ...prev, adventureTravel: value }));
-            setCurrentStep('adventure-style');
-          }} />}
-          {currentStep === 'adventure-style' && <AdventureStyleStep key="adventure-style" onSelect={(value) => {
-            setConsultationState(prev => ({ ...prev, adventureStyle: value }));
-            setCurrentStep('adventure-duration');
-          }} />}
-          {currentStep === 'adventure-duration' && <AdventureDurationStep key="adventure-duration" onSelect={(value) => {
-            setConsultationState(prev => ({ ...prev, adventureDuration: value }));
-            setCurrentStep('adventure-hesitation');
-          }} />}
-          {currentStep === 'adventure-hesitation' && <HesitationSurfacingStep 
-            key="adventure-hesitation"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={() => setCurrentStep('adventure-qualification')}
-          />}
-          {currentStep === 'adventure-qualification' && <DignitasQualificationStep 
-            key="adventure-qualification"
-            consultationState={consultationState}
-            onSelection={handlePhase1Selection}
-            onNext={() => setCurrentStep('lingering-concerns')}
-          />}
-          {currentStep === 'recommendation' && <RecommendationStep key="recommendation" />}
-          {currentStep === 'dignitas-invitation' && <DignitasInvitationStep key="dignitas-invitation" />}
+          {(() => {
+            const StepComponent = getStepComponent(currentStep);
+            const stepConfig = getStepConfig(currentStep);
+            
+            return (
+              <StepComponent
+                key={currentStep}
+                consultationState={consultationState}
+                onSelection={handlePhase1Selection}
+                onNext={advanceToNextStep}
+              />
+            );
+          })()}
         </AnimatePresence>
       </div>
 
-      {/* Back Button for Non-Welcome Steps */}
-      {currentStep !== 'welcome' && currentStep !== 'recommendation' && currentStep !== 'dignitas-invitation' && <button onClick={() => {
-        const previousState = stateManager.goBack();
-        if (previousState) {
-          const previousStep = stateManager.getPreviousStep();
-          if (previousStep) {
-            setCurrentStep(previousStep);
-          }
-        }
-      }} className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-gold-warm font-playfair text-sm transition-colors z-20 cursor-pointer">
-          ← Go back
-        </button>}
+      {/* Back Button */}
+      {(() => {
+        const stepConfig = getStepConfig(currentStep);
+        return stepConfig.showBackButton && (
+          <button 
+            onClick={() => {
+              const previousState = stateManager.goBack();
+              if (previousState) {
+                const previousStep = stateManager.getPreviousStep();
+                if (previousStep) setCurrentStep(previousStep);
+              }
+            }} 
+            className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-gold-warm font-playfair text-sm transition-colors z-20 cursor-pointer"
+          >
+            ← Go back
+          </button>
+        );
+      })()}
     </section>;
 };
 export default ConsultationFlow;
