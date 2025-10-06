@@ -21,7 +21,7 @@ const SocialIntegration = () => {
           <Button
             asChild
             size="lg"
-            className="group relative overflow-hidden bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white border-0"
+            className="bg-primary hover:bg-primary/90 text-primary-foreground"
           >
             <a
               href={`https://instagram.com/${instagramHandle}`}
@@ -38,7 +38,7 @@ const SocialIntegration = () => {
             asChild
             size="lg"
             variant="outline"
-            className="group border-2 border-primary/20 hover:border-primary/40 hover:bg-primary/5"
+            className="border-2 border-primary/20 hover:border-primary/40 hover:bg-primary/5"
           >
             <a
               href={`https://wa.me/${whatsappNumber}?text=${whatsappMessage}`}
