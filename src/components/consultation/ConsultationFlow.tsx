@@ -16,6 +16,14 @@ import {
   BudgetEducationStep, 
   DecisionMakerStep 
 } from './Phase1Steps';
+import PainPointDetectionStep from './PainPointDetectionStep';
+import VenueIntelligenceStep from './VenueIntelligenceStep';
+import VenueChallengesStep from './VenueChallengesStep';
+import TimelineUrgencyStep from './TimelineUrgencyStep';
+import CulturalApproachStep from './CulturalApproachStep';
+import ReligiousRequirementsStep from './ReligiousRequirementsStep';
+import PrivacyPreferencesStep from './PrivacyPreferencesStep';
+import VendorTraumaDetailsStep from './VendorTraumaDetailsStep';
 import ProgressIndicator from './ProgressIndicator';
 import { getToneForDecisionMaker, getMessagingForTone } from '@/utils/toneAdapter';
 const ConsultationFlow: React.FC = () => {
@@ -67,11 +75,55 @@ const ConsultationFlow: React.FC = () => {
     
     if (current === 'decision-maker') return 'service-type';
     
-    // Existing routing
-    if (current === 'service-type') {
+    // Phase 2 routing logic (NEW)
+    if (current === 'service-type') return 'pain-point-detection';
+    
+    if (current === 'pain-point-detection') {
+      const { primaryPainPoint } = consultationState;
+      switch (primaryPainPoint) {
+        case 'venue': return 'venue-intelligence';
+        case 'timeline': return 'timeline-urgency';
+        case 'cultural-balance': return 'cultural-approach';
+        case 'privacy': return 'privacy-preferences';
+        case 'vendor-trauma': return 'vendor-trauma-details';
+        case 'budget-concern':
+        case 'none':
+        default:
+          return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
+      }
+    }
+    
+    if (current === 'venue-intelligence') {
+      if (consultationState.venueStatus === 'challenges') return 'venue-challenges';
       return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
     }
     
+    if (current === 'venue-challenges') {
+      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
+    }
+    
+    if (current === 'timeline-urgency') {
+      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
+    }
+    
+    if (current === 'cultural-approach') {
+      if (consultationState.culturalApproach === 'very-traditional') return 'religious-requirements';
+      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
+    }
+    
+    if (current === 'religious-requirements') {
+      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
+    }
+    
+    if (current === 'privacy-preferences') {
+      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
+    }
+    
+    if (current === 'vendor-trauma-details') {
+      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
+    }
+    
+    // Existing routing (Phase 3+)
     if (current === 'event-scale') return 'coverage-style';
     if (current === 'coverage-style') return 'priorities';
     if (current === 'priorities') return 'timeline';
@@ -1707,6 +1759,56 @@ const ConsultationFlow: React.FC = () => {
             onNext={advanceToNextStep}
           />}
           {currentStep === 'service-type' && <ServiceTypeStep key="service-type" />}
+          
+          {/* Phase 2: Pain Point Detection & Context */}
+          {currentStep === 'pain-point-detection' && <PainPointDetectionStep 
+            key="pain-point-detection"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'venue-intelligence' && <VenueIntelligenceStep 
+            key="venue-intelligence"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'venue-challenges' && <VenueChallengesStep 
+            key="venue-challenges"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'timeline-urgency' && <TimelineUrgencyStep 
+            key="timeline-urgency"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'cultural-approach' && <CulturalApproachStep 
+            key="cultural-approach"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'religious-requirements' && <ReligiousRequirementsStep 
+            key="religious-requirements"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'privacy-preferences' && <PrivacyPreferencesStep 
+            key="privacy-preferences"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'vendor-trauma-details' && <VendorTraumaDetailsStep 
+            key="vendor-trauma-details"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
           {currentStep === 'event-scale' && <EventScaleStep key="event-scale" />}
           {currentStep === 'coverage-style' && <CoverageStyleStep key="coverage-style" />}
           {currentStep === 'priorities' && <PrioritiesStep key="priorities" />}

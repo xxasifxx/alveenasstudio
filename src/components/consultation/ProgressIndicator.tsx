@@ -10,7 +10,7 @@ interface ProgressIndicatorProps {
 
 const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ currentStep, consultationState }) => {
   const calculateExpectedPath = (): { totalSteps: number; currentIndex: number; pathName: string } => {
-    const { entryMotivation, budgetRange, serviceType } = consultationState;
+    const { entryMotivation, budgetRange, serviceType, primaryPainPoint, venueStatus, culturalApproach } = consultationState;
     
     // Base steps everyone sees
     const baseSteps: ConsultationStep[] = ['welcome', 'entry-motivation'];
@@ -31,7 +31,33 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ currentStep, cons
     
     baseSteps.push('decision-maker', 'service-type');
     
-    // Service-specific steps
+    // Phase 2: Pain Point Detection (always shown after service-type)
+    baseSteps.push('pain-point-detection');
+    
+    // Conditional Phase 2 steps based on pain point
+    if (primaryPainPoint === 'venue') {
+      baseSteps.push('venue-intelligence');
+      if (venueStatus === 'challenges') {
+        baseSteps.push('venue-challenges');
+      }
+    }
+    if (primaryPainPoint === 'timeline') {
+      baseSteps.push('timeline-urgency');
+    }
+    if (primaryPainPoint === 'cultural-balance') {
+      baseSteps.push('cultural-approach');
+      if (culturalApproach === 'very-traditional') {
+        baseSteps.push('religious-requirements');
+      }
+    }
+    if (primaryPainPoint === 'privacy') {
+      baseSteps.push('privacy-preferences');
+    }
+    if (primaryPainPoint === 'vendor-trauma') {
+      baseSteps.push('vendor-trauma-details');
+    }
+    
+    // Service-specific steps (Phase 3+)
     if (serviceType === 'adventure') {
       baseSteps.push('adventure-destination', 'adventure-travel', 'adventure-style', 'adventure-duration');
     } else {
@@ -52,6 +78,9 @@ const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ currentStep, cons
     if (entryMotivation === 'trauma') pathName = 'Trust Building Journey';
     if (entryMotivation === 'urgent') pathName = 'Urgent Booking Path';
     if (entryMotivation === 'serious') pathName = 'Serious Inquiry Path';
+    if (primaryPainPoint === 'venue') pathName = 'Venue Intelligence Path';
+    if (primaryPainPoint === 'timeline') pathName = 'Time-Sensitive Path';
+    if (primaryPainPoint === 'vendor-trauma') pathName = 'Trust Rebuilding Path';
     
     return { totalSteps, currentIndex, pathName };
   };
