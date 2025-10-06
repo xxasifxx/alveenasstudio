@@ -22,25 +22,25 @@ const HospitalityProposal = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-stone-50 to-stone-100">
+    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-black to-gray-900">
       <ScrollAwareNavbar />
       
       <div className="pt-20">
         {/* Hero Section: The Invitation */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
         {/* Background overlay */}
-        <div className="absolute inset-0 bg-gradient-to-br from-stone-900/40 to-stone-800/60"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-900/40 to-black/60"></div>
         
         {/* Subtle decorative elements */}
         <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-amber-600 rounded-full animate-pulse"></div>
-          <div className="absolute top-1/3 right-1/3 w-1 h-1 bg-amber-700 rounded-full animate-pulse animation-delay-300"></div>
-          <div className="absolute bottom-1/3 left-1/2 w-1.5 h-1.5 bg-amber-500 rounded-full animate-pulse animation-delay-600"></div>
+          <div className="absolute top-1/4 left-1/4 w-2 h-2 bg-yellow-600 rounded-full animate-pulse"></div>
+          <div className="absolute top-1/3 right-1/3 w-1 h-1 bg-yellow-700 rounded-full animate-pulse animation-delay-300"></div>
+          <div className="absolute bottom-1/3 left-1/2 w-1.5 h-1.5 bg-yellow-500 rounded-full animate-pulse animation-delay-600"></div>
         </div>
 
         <div className="relative z-10 text-center max-w-5xl">
           <motion.h1 
-            className="text-6xl md:text-8xl font-serif text-stone-800 mb-6 leading-tight"
+            className="text-6xl md:text-8xl font-serif text-white mb-6 leading-tight"
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
@@ -49,7 +49,7 @@ const HospitalityProposal = () => {
           </motion.h1>
           
           <motion.p 
-            className="text-xl md:text-2xl text-stone-700 font-sans mb-8 max-w-4xl mx-auto leading-relaxed"
+            className="text-xl md:text-2xl text-gray-300 font-sans mb-8 max-w-4xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
@@ -58,7 +58,7 @@ const HospitalityProposal = () => {
           </motion.p>
 
           <motion.p 
-            className="text-sm text-stone-600 mb-12 italic"
+            className="text-sm text-yellow-400/80 mb-12 italic"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
@@ -73,7 +73,7 @@ const HospitalityProposal = () => {
           >
             <Button 
               size="lg" 
-              className="bg-amber-700 hover:bg-amber-800 text-stone-50 px-12 py-6 text-xl font-semibold transition-all duration-300 hover:scale-105"
+              className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-12 py-6 text-xl font-semibold transition-all duration-300 hover:scale-105"
               onClick={() => scrollToSection('core-idea')}
             >
               Explore The Encounter Model
@@ -84,10 +84,10 @@ const HospitalityProposal = () => {
       </section>
 
       {/* Core Idea Section */}
-      <section id="core-idea" className="py-20 px-6 bg-stone-50">
+      <section id="core-idea" className="py-20 px-6 bg-gray-950/50">
         <div className="max-w-4xl mx-auto text-center">
           <motion.h2 
-            className="text-4xl md:text-5xl font-serif text-stone-800 mb-12"
+            className="text-4xl md:text-5xl font-serif text-white mb-12"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -97,13 +97,13 @@ const HospitalityProposal = () => {
           </motion.h2>
           
           <motion.p 
-            className="text-lg md:text-xl text-stone-700 leading-relaxed font-sans"
+            className="text-lg md:text-xl text-gray-300 leading-relaxed font-sans"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            A Dignitas Encounter is a curated cultural gathering—exclusive dinners, private exhibitions, heritage celebrations—where we introduce UHNW families to our values and aesthetic. These events are <span className="font-semibold text-stone-900">profitable through sponsorship and corporate ticket sales</span> while simultaneously building qualified client pipelines.
+            A Dignitas Encounter is a curated cultural gathering—exclusive dinners, private exhibitions, heritage celebrations—where we introduce UHNW families to our values and aesthetic. These events are <span className="font-semibold text-yellow-400">profitable through sponsorship and corporate ticket sales</span> while simultaneously building qualified client pipelines.
           </motion.p>
 
           <motion.div
@@ -111,9 +111,9 @@ const HospitalityProposal = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="mt-12 p-8 bg-amber-50 border-l-4 border-amber-600 rounded-r-lg"
+            className="mt-12 p-8 bg-black/40 border-l-4 border-yellow-600 rounded-r-lg"
           >
-            <p className="text-stone-800 italic text-lg leading-relaxed">
+            <p className="text-gray-300 italic text-lg leading-relaxed">
               "The modern luxury client acquisition model: Events that generate revenue while building trust with families who value cultural heritage documentation."
             </p>
           </motion.div>
@@ -121,7 +121,7 @@ const HospitalityProposal = () => {
       </section>
 
       {/* Two Pillars Section */}
-      <section className="py-20 px-6 bg-white">
+      <section className="py-20 px-6 bg-black">
         <div className="max-w-7xl mx-auto">
           <motion.div 
             className="text-center mb-16"
@@ -130,62 +130,62 @@ const HospitalityProposal = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            <h2 className="text-4xl md:text-5xl font-serif text-stone-800 mb-6">
+            <h2 className="text-4xl md:text-5xl font-serif text-white mb-6">
               The Encounter Revenue Model
             </h2>
-            <p className="text-xl text-stone-700 max-w-3xl mx-auto">
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
               How these cultural gatherings achieve negative Customer Acquisition Cost
             </p>
           </motion.div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <motion.div 
-              className="bg-stone-50 border border-stone-200 rounded-2xl p-8 hover:shadow-lg transition-all duration-300"
+              className="bg-gray-900 border border-yellow-400/20 rounded-2xl p-8 hover:shadow-lg hover:shadow-yellow-400/10 transition-all duration-300"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
             >
               <div className="flex items-center mb-6">
-                <TrendingUp className="h-12 w-12 text-amber-700 mr-4" />
-                <h3 className="text-2xl font-serif text-stone-800">Event Sponsorship</h3>
+                <TrendingUp className="h-12 w-12 text-yellow-400 mr-4" />
+                <h3 className="text-2xl font-serif text-white">Event Sponsorship</h3>
               </div>
               
-              <p className="text-stone-700 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Corporate sponsors underwrite the event costs, transforming marketing spend into profitable gatherings that build brand prestige.
               </p>
             </motion.div>
 
             <motion.div 
-              className="bg-amber-50 border-2 border-amber-300 rounded-2xl p-8 hover:shadow-lg transition-all duration-300 scale-105"
+              className="bg-yellow-500/10 border-2 border-yellow-300 rounded-2xl p-8 hover:shadow-lg hover:shadow-yellow-400/20 transition-all duration-300 scale-105"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.15 }}
             >
               <div className="flex items-center mb-6">
-                <Star className="h-12 w-12 text-amber-700 mr-4" />
-                <h3 className="text-2xl font-serif text-stone-800">Ticket Sales</h3>
+                <Star className="h-12 w-12 text-yellow-400 mr-4" />
+                <h3 className="text-2xl font-serif text-white">Ticket Sales</h3>
               </div>
               
-              <p className="text-stone-700 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Premium ticket pricing for exclusive cultural experiences generates immediate revenue while ensuring only qualified prospects attend.
               </p>
             </motion.div>
 
             <motion.div 
-              className="bg-stone-50 border border-stone-200 rounded-2xl p-8 hover:shadow-lg transition-all duration-300"
+              className="bg-gray-900 border border-yellow-400/20 rounded-2xl p-8 hover:shadow-lg hover:shadow-yellow-400/10 transition-all duration-300"
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
               <div className="flex items-center mb-6">
-                <Calendar className="h-12 w-12 text-amber-700 mr-4" />
-                <h3 className="text-2xl font-serif text-stone-800">Future Bookings</h3>
+                <Calendar className="h-12 w-12 text-yellow-400 mr-4" />
+                <h3 className="text-2xl font-serif text-white">Future Bookings</h3>
               </div>
               
-              <p className="text-stone-700 leading-relaxed">
+              <p className="text-gray-300 leading-relaxed">
                 Families who experience Dignitas values firsthand become qualified leads for heritage documentation services - documented in Odoo's referral tracking system.
               </p>
             </motion.div>
@@ -196,11 +196,11 @@ const HospitalityProposal = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.5 }}
-            className="mt-12 bg-gradient-to-r from-amber-50 to-stone-50 border border-amber-200 rounded-xl p-8 text-center"
+            className="mt-12 bg-gradient-to-r from-yellow-500/20 to-gray-900/50 border border-yellow-400/30 rounded-xl p-8 text-center"
           >
-            <p className="text-2xl font-serif text-stone-800 mb-3">The Result: Negative CAC</p>
-            <p className="text-lg text-stone-700 leading-relaxed">
-              Each Encounter event generates profit while simultaneously building qualified client pipelines. Marketing becomes a <span className="font-semibold text-amber-700">revenue center</span>, not a cost center.
+            <p className="text-2xl font-serif text-white mb-3">The Result: Negative CAC</p>
+            <p className="text-lg text-gray-300 leading-relaxed">
+              Each Encounter event generates profit while simultaneously building qualified client pipelines. Marketing becomes a <span className="font-semibold text-yellow-400">revenue center</span>, not a cost center.
             </p>
           </motion.div>
         </div>

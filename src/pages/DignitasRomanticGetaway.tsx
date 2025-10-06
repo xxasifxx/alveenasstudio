@@ -9,7 +9,8 @@ const DignitasRomanticGetaway = () => {
   const tiers = [
     {
       name: "Signature",
-      price: "Investment upon consultation",
+      price: "From $8,000 USD",
+      priceHint: "Investment tailored to your vision",
       description: "The foundational heritage experience",
       features: [
         "2-Night Premium Hotel Stay",
@@ -23,7 +24,8 @@ const DignitasRomanticGetaway = () => {
     },
     {
       name: "Sovereign",
-      price: "Investment upon consultation",
+      price: "From $15,000 USD",
+      priceHint: "Enhanced heritage documentation",
       description: "Enhanced luxury with expanded documentation",
       features: [
         "3-Night Luxury Hotel Experience",
@@ -39,7 +41,8 @@ const DignitasRomanticGetaway = () => {
     },
     {
       name: "Imperial",
-      price: "Bespoke investment",
+      price: "From $25,000 USD",
+      priceHint: "Bespoke multi-generational legacy",
       description: "The ultimate multi-generational legacy",
       features: [
         "5-Night Ultra-Luxury Experience",
@@ -92,7 +95,7 @@ const DignitasRomanticGetaway = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-rose-950 via-gray-900 to-black">
+    <div className="min-h-screen bg-gradient-to-br from-gray-950 via-black to-yellow-900/20">
       <Helmet>
         <title>Dignitas Romantic Getaway - Ultra-Premium Lahore Heritage Experience | Alveena's Photography</title>
         <meta name="description" content="Ultra-premium romantic experiences across Lahore's heritage destinations. Bespoke packages featuring Mughal Romance, Walled City, and Modern Renaissance itineraries. Create your Seed Artifact legacy." />
@@ -106,7 +109,7 @@ const DignitasRomanticGetaway = () => {
       <div className="pt-20">
         {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden pt-20">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-rose-900/20 via-gray-900/50 to-black"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-yellow-900/20 via-gray-900/50 to-black"></div>
         
         <div className="relative z-10 text-center max-w-5xl">
           <motion.div
@@ -117,7 +120,7 @@ const DignitasRomanticGetaway = () => {
             <h1 className="text-6xl md:text-8xl font-playfair gold-text-gradient mb-6">
               The Dignitas Lahore Heirloom Getaway
             </h1>
-            <p className="text-2xl md:text-3xl text-rose-200 font-light mb-12 leading-relaxed">
+            <p className="text-2xl md:text-3xl text-yellow-200 font-light mb-12 leading-relaxed">
               Where Romance Becomes Legacy
             </p>
           </motion.div>
@@ -138,7 +141,7 @@ const DignitasRomanticGetaway = () => {
           >
             <Button 
               size="lg"
-              className="bg-gradient-to-r from-rose-500 to-yellow-600 hover:from-rose-600 hover:to-yellow-700 text-white px-12 py-6 text-xl font-semibold transition-all duration-300 hover:scale-105"
+              className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-12 py-6 text-xl font-semibold transition-all duration-300 hover:scale-105"
               onClick={() => document.getElementById('packages')?.scrollIntoView({ behavior: 'smooth' })}
             >
               Explore Packages
@@ -199,9 +202,12 @@ const DignitasRomanticGetaway = () => {
                   tier.featured ? 'border-yellow-400 shadow-2xl shadow-yellow-400/20' : 'border-yellow-400/30 hover:border-yellow-400/60'
                 }`}
               >
-                <tier.icon className={`h-16 w-16 mx-auto mb-6 ${tier.featured ? 'text-yellow-400' : 'text-rose-400'}`} />
+                <tier.icon className={`h-16 w-16 mx-auto mb-6 ${tier.featured ? 'text-yellow-400' : 'text-yellow-400'}`} />
                 <h3 className="text-3xl font-playfair text-yellow-400 mb-2 text-center">{tier.name}</h3>
                 <p className="text-4xl font-bold text-white mb-4 text-center">{tier.price}</p>
+                {'priceHint' in tier && (
+                  <p className="text-sm text-yellow-400/80 italic mb-2 text-center">{tier.priceHint}</p>
+                )}
                 <p className="text-gray-400 mb-8 text-center italic">{tier.description}</p>
                 
                 <ul className="space-y-3">
@@ -247,7 +253,7 @@ const DignitasRomanticGetaway = () => {
                 className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8 hover:border-yellow-400/60 transition-all duration-300"
               >
                 <h3 className="text-3xl font-playfair text-yellow-400 mb-2">{itinerary.name}</h3>
-                <p className="text-rose-300 text-lg mb-4 italic">{itinerary.subtitle}</p>
+                <p className="text-yellow-300 text-lg mb-4 italic">{itinerary.subtitle}</p>
                 <p className="text-gray-300 text-lg mb-6 leading-relaxed">{itinerary.description}</p>
                 <div className="flex flex-wrap gap-3">
                   {itinerary.venues.map((venue, idx) => (
@@ -327,7 +333,7 @@ const DignitasRomanticGetaway = () => {
 
       {/* CTA Section */}
       <section className="relative py-20 px-6 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-rose-950 via-gray-900 to-black"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-gray-950 via-black to-yellow-900/20"></div>
         <div className="absolute inset-0 bg-black/60"></div>
         
         <div className="relative z-10 max-w-4xl mx-auto text-center">
@@ -360,7 +366,7 @@ const DignitasRomanticGetaway = () => {
             <a href="https://wa.me/18323664983?text=I'm%20interested%20in%20the%20Dignitas%20Lahore%20Heirloom%20Getaway" target="_blank" rel="noopener noreferrer">
               <Button 
                 size="lg"
-                className="bg-gradient-to-r from-rose-500 to-yellow-600 hover:from-rose-600 hover:to-yellow-700 text-white px-12 py-6 text-xl font-semibold transition-all duration-300 hover:scale-105"
+                className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-12 py-6 text-xl font-semibold transition-all duration-300 hover:scale-105"
               >
                 <Camera className="mr-2 h-6 w-6" />
                 Request Consultation

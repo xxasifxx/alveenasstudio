@@ -38,8 +38,8 @@ const BudgetConstraints: React.FC = () => {
   const budgetTiers = [
     {
       name: 'Bronze Dignity',
-      price: 70000,
-      monthlyFrom: 11667,
+      price: 85000,
+      monthlyFrom: 14167,
       description: 'Beautiful intimate celebrations with full cultural respect',
       features: [
         '300+ professionally edited photos',
@@ -54,8 +54,8 @@ const BudgetConstraints: React.FC = () => {
     },
     {
       name: 'Silver Heritage',
-      price: 150000,
-      monthlyFrom: 25000,
+      price: 165000,
+      monthlyFrom: 27500,
       description: 'Enhanced coverage with extended celebration moments',
       features: [
         '500+ professionally edited photos',
@@ -70,8 +70,8 @@ const BudgetConstraints: React.FC = () => {
     },
     {
       name: 'Gold Premium',
-      price: 300000,
-      monthlyFrom: 50000,
+      price: 285000,
+      monthlyFrom: 47500,
       description: 'Comprehensive celebration with luxury touches',
       features: [
         '800+ professionally edited photos',

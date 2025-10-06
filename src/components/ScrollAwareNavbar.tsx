@@ -258,7 +258,7 @@ const ScrollAwareNavbar = () => {
                 <Button
                   size="sm"
                   onClick={() => window.open('https://wa.me/923460346072', '_blank')}
-                  className="bg-transparent border border-green-500 text-green-500 hover:bg-green-500/10 rounded-full"
+                  className="bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400/10 rounded-full"
                   title="WhatsApp"
                 >
                   <MessageCircle className="h-4 w-4 mr-1" />

@@ -35,7 +35,10 @@ const DignitasLuxuryAdventures = () => {
             <p className="text-3xl md:text-4xl text-gray-300 font-light tracking-widest mb-4">
               LUXURY ADVENTURES
             </p>
-            <p className="text-xl md:text-2xl text-yellow-400/80 font-manrope mb-12 italic">
+            <p className="text-xl text-yellow-400/80 font-manrope mb-2 italic">
+              Mountain experiences from $15,000 USD
+            </p>
+            <p className="text-xl md:text-2xl text-gray-400 font-manrope mb-12 italic">
               Journeys. Stays. Stories.
             </p>
           </motion.div>

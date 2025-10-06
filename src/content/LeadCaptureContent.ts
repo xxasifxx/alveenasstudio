@@ -48,10 +48,11 @@ export const leadCaptureContent: LeadCaptureContent = {
     { value: 'commercial', label: 'Professional Photography Services', icon: Camera }
   ],
   budgetRanges: [
-    'PKR 25,000 - 50,000',
-    'PKR 50,000 - 100,000', 
-    'PKR 100,000 - 200,000',
-    'PKR 200,000+'
+    'PKR 40,000 - 90,000',
+    'PKR 90,000 - 180,000',
+    'PKR 180,000 - 300,000',
+    'PKR 300,000+',
+    'Investment upon consultation'
   ],
   formLabels: {
     name: 'Family Contact Person *',
