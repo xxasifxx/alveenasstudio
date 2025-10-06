@@ -1010,6 +1010,22 @@ const ConsultationFlow: React.FC = () => {
     const getRecommendation = () => {
       // Smart matching based on needs, not just budget
       const serviceType = selections.serviceType || 'wedding';
+      
+      // Adventure consultations handled separately
+      if (serviceType === 'adventure') {
+        return {
+          title: 'Dignitas Luxury Adventure Experience',
+          subtitle: 'Your global journey awaits',
+          description: `Your ${selections.adventureDestination || 'destination'} adventure with ${selections.adventureStyle || 'luxury'} experience requires custom planning. Our travel partners will coordinate ${selections.adventureTravel === 'none' ? 'local logistics' : 'visa assistance and international travel'}, while our team documents your ${selections.adventureDuration || 'journey'} with cinematic excellence.`,
+          cta: 'Schedule Custom Adventure Consultation',
+          type: 'adventure',
+          recommendedTier: 'custom',
+          selectedTier: 'custom',
+          mismatchWarning: false,
+          needsGuidance: false
+        };
+      }
+      
       const eventScale = selections.eventScale || 'medium';
       const coverageStyle = selections.coverageStyle || 'comprehensive';
       const budget = selections.budget || 'gold';
@@ -1155,13 +1171,24 @@ const ConsultationFlow: React.FC = () => {
     };
     const recommendation = getRecommendation();
     const handleWhatsAppContact = () => {
-      const priorities = selections.priorities?.join(', ') || 'not specified';
-      const eventScale = selections.eventScale || 'not specified';
-      const coverageStyle = selections.coverageStyle || 'not specified';
-      const timeline = selections.timeline || 'not specified';
-      const budget = selections.budget || 'not specified';
+      let message = '';
       
-      const message = `Hi Alveena! I'm interested in the ${recommendation.title} for my ${selections.serviceType}. Event scale: ${eventScale}, Coverage: ${coverageStyle}, Priorities: ${priorities}, Timeline: ${timeline}, Budget: ${budget}. ${recommendation.mismatchWarning ? `Note: Based on my needs, you recommended ${recommendation.recommendedTier} tier.` : ''} I'd love to discuss how you can capture our family's special moments.`;
+      if (selections.serviceType === 'adventure') {
+        const destination = selections.adventureDestination || 'custom destination';
+        const travel = selections.adventureTravel || 'none';
+        const style = selections.adventureStyle || 'relaxed';
+        const duration = selections.adventureDuration || 'custom';
+        
+        message = `Hi Alveena! I'm interested in Dignitas Luxury Adventures. Destination: ${destination}, Travel support: ${travel}, Adventure style: ${style}, Duration: ${duration}. I'd love to discuss creating a custom adventure experience with cinematic documentation and full travel coordination.`;
+      } else {
+        const priorities = selections.priorities?.join(', ') || 'not specified';
+        const eventScale = selections.eventScale || 'not specified';
+        const coverageStyle = selections.coverageStyle || 'not specified';
+        const timeline = selections.timeline || 'not specified';
+        const budget = selections.budget || 'not specified';
+        
+        message = `Hi Alveena! I'm interested in the ${recommendation.title} for my ${selections.serviceType}. Event scale: ${eventScale}, Coverage: ${coverageStyle}, Priorities: ${priorities}, Timeline: ${timeline}, Budget: ${budget}. ${recommendation.mismatchWarning ? `Note: Based on my needs, you recommended ${recommendation.recommendedTier} tier.` : ''} I'd love to discuss how you can capture our family's special moments.`;
+      }
       
       const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank');
