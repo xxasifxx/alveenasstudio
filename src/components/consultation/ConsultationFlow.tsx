@@ -18,6 +18,7 @@ import {
 } from './Phase1Steps';
 import PainPointDetectionStep from './PainPointDetectionStep';
 import VenueIntelligenceStep from './VenueIntelligenceStep';
+import EnhancedVenueIntelligenceStep from './EnhancedVenueIntelligenceStep';
 import VenueChallengesStep from './VenueChallengesStep';
 import TimelineUrgencyStep from './TimelineUrgencyStep';
 import CulturalApproachStep from './CulturalApproachStep';
@@ -25,7 +26,9 @@ import ReligiousRequirementsStep from './ReligiousRequirementsStep';
 import PrivacyPreferencesStep from './PrivacyPreferencesStep';
 import VendorTraumaDetailsStep from './VendorTraumaDetailsStep';
 import ScaleIntentStep from './ScaleIntentStep';
+import EnhancedScaleIntentStep from './EnhancedScaleIntentStep';
 import FamilyDynamicsStep from './FamilyDynamicsStep';
+import CoverageContextStep from './CoverageContextStep';
 import PriorityRankingStep from './PriorityRankingStep';
 import HesitationSurfacingStep from './HesitationSurfacingStep';
 import TierCalculationStep from './TierCalculationStep';
@@ -143,8 +146,8 @@ const ConsultationFlow: React.FC = () => {
     }
     
     if (current === 'scale-intent') return 'family-dynamics';
-    if (current === 'family-dynamics') return 'coverage-style';
-    if (current === 'coverage-style') return 'priority-ranking';
+    if (current === 'family-dynamics') return 'coverage-context';
+    if (current === 'coverage-context') return 'priority-ranking';
     if (current === 'priority-ranking') return 'hesitation-surfacing';
     
     // Phase 4 routing logic (NEW)
@@ -1737,7 +1740,7 @@ const ConsultationFlow: React.FC = () => {
             onSelection={handlePhase1Selection}
             onNext={advanceToNextStep}
           />}
-          {currentStep === 'venue-intelligence' && <VenueIntelligenceStep 
+          {currentStep === 'venue-intelligence' && <EnhancedVenueIntelligenceStep 
             key="venue-intelligence"
             consultationState={consultationState}
             onSelection={handlePhase1Selection}
@@ -1782,7 +1785,7 @@ const ConsultationFlow: React.FC = () => {
           {currentStep === 'event-scale' && <EventScaleStep key="event-scale" />}
           
           {/* Phase 3: Deep Qualification */}
-          {currentStep === 'scale-intent' && <ScaleIntentStep 
+          {currentStep === 'scale-intent' && <EnhancedScaleIntentStep 
             key="scale-intent"
             consultationState={consultationState}
             onSelection={handlePhase1Selection}
@@ -1794,8 +1797,13 @@ const ConsultationFlow: React.FC = () => {
             onSelection={handlePhase1Selection}
             onNext={advanceToNextStep}
           />}
-          {currentStep === 'coverage-style' && <CoverageStyleStep key="coverage-style" />}
-          {currentStep === 'priority-ranking' && <PriorityRankingStep 
+          {currentStep === 'coverage-context' && <CoverageContextStep 
+            key="coverage-context"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'priority-ranking' && <PriorityRankingStep
             key="priority-ranking"
             consultationState={consultationState}
             onSelection={handlePhase1Selection}

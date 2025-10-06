@@ -11,7 +11,7 @@ export interface ConsultationState {
   primaryPainPoint?: 'venue' | 'timeline' | 'cultural-balance' | 'privacy' | 'vendor-trauma' | 'budget-concern' | 'none';
   venueStatus?: 'booked' | 'looking' | 'challenges';
   venueName?: string;
-  venueType?: 'home' | 'banquet' | 'outdoor' | 'hotel' | 'unique';
+  venueType?: 'home' | 'banquet' | 'outdoor' | 'hotel' | 'mosque' | 'unique';
   venueChallenges?: string[];
   timelineUrgency?: 'emergency' | 'rushed' | 'comfortable' | 'planning-ahead';
   culturalApproach?: 'very-traditional' | 'mixed' | 'mostly-modern' | 'progressive';
@@ -22,8 +22,10 @@ export interface ConsultationState {
   scaleReason?: 'choice' | 'budget' | 'cultural';
   familyDynamics?: 'close-immediate' | 'large-extended' | 'multiple-branches' | 'professional-community' | 'community-standing';
   coverageContext?: string;
+  coverageDetails?: string[];
   prioritiesRanked?: string[];
   hesitations?: string[];
+  microConsultationsViewed?: string[];
   
   // Phase 4: Budget Qualification & Mismatch
   expectedTier?: 'bronze' | 'silver' | 'gold' | 'platinum';
@@ -80,6 +82,7 @@ export type ConsultationStep =
   | 'coverage-context'
   | 'priority-ranking'
   | 'hesitation-surfacing'
+  | 'micro-consultation'
   
   // Phase 4 steps (NEW)
   | 'tier-calculation'
