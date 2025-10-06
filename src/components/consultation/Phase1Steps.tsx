@@ -548,23 +548,32 @@ export const DecisionMakerStep: React.FC<Phase1StepProps> = ({ onSelection, onNe
         {decisionMakers.map((maker) => (
           <motion.div
             key={maker.id}
-            className="group relative overflow-hidden rounded-xl border border-primary/30 hover:border-primary/60 bg-black/40 backdrop-blur-sm p-6 cursor-pointer transition-all"
+            className="group relative overflow-hidden rounded-xl border border-primary/30 hover:border-primary/60 bg-black/40 p-6 cursor-pointer transition-all"
             whileHover={{ scale: 1.02 }}
             onClick={() => {
               onSelection({ decisionMaker: maker.id as ConsultationState['decisionMaker'] });
               onNext();
             }}
           >
-            <maker.icon className="w-8 h-8 text-primary mb-4" />
-            <h3 className="text-lg font-playfair text-primary mb-2 font-semibold">
-              {maker.title}
-            </h3>
-            <p className="text-sm text-foreground/80 font-playfair mb-3">
-              {maker.description}
-            </p>
-            <p className="text-xs text-primary/70 font-playfair italic">
-              Messaging: {maker.tone}
-            </p>
+            <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity">
+              <img 
+                src={maker.image} 
+                alt={maker.title}
+                className="w-full h-full object-cover"
+              />
+            </div>
+            <div className="relative z-10">
+              <maker.icon className="w-8 h-8 text-primary mb-4" />
+              <h3 className="text-lg font-playfair text-primary mb-2 font-semibold">
+                {maker.title}
+              </h3>
+              <p className="text-sm text-foreground/90 font-playfair mb-3">
+                {maker.description}
+              </p>
+              <p className="text-xs text-primary/70 font-playfair italic">
+                {maker.tone}
+              </p>
+            </div>
           </motion.div>
         ))}
       </div>
