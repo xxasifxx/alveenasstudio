@@ -315,7 +315,7 @@ const ConsultationFlow: React.FC = () => {
 
                 <Button onClick={() => {
               handleSelection('serviceType', service.id);
-              setCurrentStep(service.id === 'adventure' ? 'adventure-destination' : 'event-scale');
+              advanceToNextStep();
             }} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                   Explore This Journey
                   <ChevronRight className="ml-2 w-4 h-4" />
