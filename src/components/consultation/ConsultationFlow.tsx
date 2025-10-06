@@ -38,9 +38,10 @@ const ConsultationFlow: React.FC = () => {
   
   // Dignitas eligibility based on VALUES and FIT, not just budget
   const isDignatasEligible = () => {
-    // Adventure is already Dignitas - don't show invitation
+    // Adventure users should ALWAYS see Dignitas invitation
+    // They're experiencing one Dignitas product but should learn about the full Digital Heritage OS
     if (selections.serviceType === 'adventure') {
-      return false;
+      return true; // Always show - they might want Dignitas wedding/family/atelier services too
     }
     
     const hasCulturalDepth = selections.priorities?.includes('cultural-authenticity');
@@ -343,34 +344,103 @@ const ConsultationFlow: React.FC = () => {
     );
   };
 
-  // Coverage Style Step - Understand depth vs breadth
+  // Coverage Style Step - Understand depth vs breadth (SERVICE-SPECIFIC)
   const CoverageStyleStep = () => {
-    const styles = [
-      {
-        id: 'essential',
-        title: 'Essential Documentation',
-        subtitle: 'Key moments captured',
-        description: 'Single photographer, documentary style. Focus on major moments: vows, family portraits, key traditions. Efficient, professional, dignified.',
-        features: ['Single Photographer', 'Documentary Style', 'Key Moments Only', '4-6 Hour Coverage'],
-        bestFor: 'Budget-conscious families, simple ceremonies, straightforward documentation'
-      },
-      {
-        id: 'comprehensive',
-        title: 'Comprehensive Coverage',
-        subtitle: 'Full story documented',
-        description: 'Primary photographer + assistant. Artistic direction, detail shots, candid moments, complete ceremony coverage. Professional storytelling.',
-        features: ['Lead + Assistant', 'Artistic Direction', 'Detail & Candid Shots', '8-10 Hour Coverage'],
-        bestFor: 'Multi-ceremony events, families wanting complete albums, artistic documentation'
-      },
-      {
-        id: 'cinematic',
-        title: 'Cinematic Experience',
-        subtitle: 'Multi-angle mastery',
-        description: 'Full team: multiple photographers + videographer. Simultaneous angles of key moments, drone footage, cinematic films, luxury albums.',
-        features: ['Multi-Photographer Team', 'Simultaneous Angles', 'Cinematic Video', 'Unlimited Coverage'],
-        bestFor: 'Grand celebrations, families wanting legacy films, events requiring multi-location coverage'
+    const serviceType = selections.serviceType || 'wedding';
+    
+    const getCoverageStyles = () => {
+      switch(serviceType) {
+        case 'wedding':
+        case 'cultural':
+          return [
+            {
+              id: 'essential',
+              title: 'Essential Documentation',
+              subtitle: 'Key moments captured',
+              description: 'Single photographer, documentary style. Focus on major moments: vows, family portraits, key traditions. Efficient, professional, dignified.',
+              features: ['Single Photographer', 'Documentary Style', 'Key Moments Only', '4-6 Hour Coverage'],
+              bestFor: 'Budget-conscious families, simple ceremonies, straightforward documentation'
+            },
+            {
+              id: 'comprehensive',
+              title: 'Comprehensive Coverage',
+              subtitle: 'Full story documented',
+              description: 'Primary photographer + assistant. Artistic direction, detail shots, candid moments, complete ceremony coverage. Professional storytelling.',
+              features: ['Lead + Assistant', 'Artistic Direction', 'Detail & Candid Shots', '8-10 Hour Coverage'],
+              bestFor: 'Multi-ceremony events, families wanting complete albums, artistic documentation'
+            },
+            {
+              id: 'cinematic',
+              title: 'Cinematic Experience',
+              subtitle: 'Multi-angle mastery',
+              description: 'Full team: multiple photographers + videographer. Simultaneous angles of key moments, drone footage, cinematic films, luxury albums.',
+              features: ['Multi-Photographer Team', 'Simultaneous Angles', 'Cinematic Video', 'Unlimited Coverage'],
+              bestFor: 'Grand celebrations, families wanting legacy films, events requiring multi-location coverage'
+            }
+          ];
+        
+        case 'atelier':
+          return [
+            {
+              id: 'classic',
+              title: 'Classic Studio Session',
+              subtitle: 'Timeless elegance',
+              description: '2-3 hour session in baroque studio. Professional posing direction, classic backdrops, immediate family groupings.',
+              features: ['2-3 Hour Session', 'Studio Setting', 'Professional Direction', '20-30 Edited Images'],
+              bestFor: 'Couples, small families, professional headshots, traditional portraits'
+            },
+            {
+              id: 'editorial',
+              title: 'Editorial Experience',
+              subtitle: 'Magazine-worthy artistry',
+              description: '4-5 hour extended session. Multiple wardrobe changes, creative lighting setups, fashion-forward styling with artistic vision.',
+              features: ['4-5 Hour Session', 'Multiple Outfits', 'Creative Lighting', '40-60 Edited Images'],
+              bestFor: 'Fashion-conscious families, bridal portfolios, artistic family portraits'
+            },
+            {
+              id: 'artistic',
+              title: 'Artistic Direction',
+              subtitle: 'Complete creative vision',
+              description: 'Full-day atelier journey. Wardrobe consultation, professional hair/makeup coordination, luxury album design, museum-quality printing.',
+              features: ['Full Day Session', 'Styling Coordination', 'Luxury Album', 'Fine Art Prints'],
+              bestFor: 'Executive portraits, family legacy projects, heirloom documentation'
+            }
+          ];
+        
+        case 'family':
+          return [
+            {
+              id: 'documentary',
+              title: 'Documentary Style',
+              subtitle: 'Natural family moments',
+              description: 'Relaxed 2-3 hour session. Candid interactions, minimal posing, capturing authentic family dynamics in comfortable settings.',
+              features: ['2-3 Hours', 'Natural Light', 'Candid Focus', '30-40 Images'],
+              bestFor: 'Young families, casual sessions, authentic interactions, outdoor settings'
+            },
+            {
+              id: 'guided',
+              title: 'Guided Portraits',
+              subtitle: 'Structured family documentation',
+              description: '4-5 hour session with professional direction. Multiple family groupings, generational portraits, mix of candid and posed.',
+              features: ['4-5 Hours', 'Multiple Groupings', 'Mixed Style', '50-70 Images'],
+              bestFor: 'Extended family gatherings, milestone celebrations, formal family albums'
+            },
+            {
+              id: 'heritage',
+              title: 'Heritage Film Project',
+              subtitle: 'Complete family legacy',
+              description: 'Full-day documentary project. Multi-generational interviews, family history documentation, cinematic video, luxury heritage album.',
+              features: ['Full Day', 'Video Interviews', 'Cinematic Film', 'Heritage Album'],
+              bestFor: 'Family reunions, legacy projects, documenting elder wisdom, generational storytelling'
+            }
+          ];
+        
+        default:
+          return [];
       }
-    ];
+    };
+    
+    const styles = getCoverageStyles();
 
     return (
       <motion.div
@@ -1044,19 +1114,36 @@ const ConsultationFlow: React.FC = () => {
       // Determine recommended tier based on actual needs
       let recommendedTier = budget;
       
+      // Map coverage styles to complexity levels for consistent logic
+      const getCoverageComplexity = (style: string) => {
+        // Basic coverage styles
+        if (['essential', 'classic', 'documentary'].includes(style)) return 'basic';
+        // Comprehensive coverage styles  
+        if (['comprehensive', 'editorial', 'guided'].includes(style)) return 'comprehensive';
+        // Premium coverage styles
+        if (['cinematic', 'artistic', 'heritage'].includes(style)) return 'premium';
+        return 'comprehensive'; // default
+      };
+      
+      const coverageComplexity = getCoverageComplexity(coverageStyle);
+      
       // Override budget if needs don't match
       if (eventScale === 'grand' || eventScale === 'large') {
-        if (coverageStyle === 'cinematic' && budget === 'bronze') {
-          recommendedTier = 'gold'; // Grand event + cinematic needs comprehensive at minimum
-        } else if (coverageStyle === 'cinematic') {
-          recommendedTier = 'premium'; // Cinematic grand events need premium
+        if (coverageComplexity === 'premium' && budget === 'bronze') {
+          recommendedTier = 'gold'; // Grand event + premium coverage needs comprehensive at minimum
+        } else if (coverageComplexity === 'premium') {
+          recommendedTier = 'premium'; // Premium coverage for grand events needs premium tier
         }
       }
       
-      if (coverageStyle === 'essential' && (budget === 'premium' || budget === 'gold')) {
+      if (coverageComplexity === 'basic' && (budget === 'premium' || budget === 'gold')) {
         // They want simple coverage but selected high budget - suggest they could save
         recommendedTier = 'bronze';
       }
+      
+      // Helper for checking if user wants basic coverage
+      const wantsBasicCoverage = coverageComplexity === 'basic';
+      const wantsPremiumCoverage = coverageComplexity === 'premium';
       
       // Service-specific recommendations with honest guidance
       const recommendationMap: Record<string, Record<string, any>> = {
@@ -1075,22 +1162,22 @@ const ConsultationFlow: React.FC = () => {
           gold: {
             title: 'Gold Excellence Wedding Package',
             subtitle: 'Comprehensive multi-ceremony coverage',
-            description: eventScale === 'grand' && coverageStyle === 'cinematic'
+            description: eventScale === 'grand' && wantsPremiumCoverage
               ? `Your ${eventScale} celebration with ${coverageStyle} coverage desires may benefit from Platinum—multi-angle documentation, full team, unlimited coverage. Gold provides comprehensive single-photographer coverage.`
-              : coverageStyle === 'essential'
+              : wantsBasicCoverage
               ? `You selected ${coverageStyle} coverage. Gold Excellence includes artistic albums and multi-ceremony documentation. If you prefer simpler delivery, Bronze Dignity may better fit your needs.`
               : `Complete wedding journey from Mehndi to Walima. Artistic albums, video highlights, and cultural styling support ensure every sacred tradition is beautifully preserved.`,
             cta: 'Schedule Your Wedding Consultation',
-            needsGuidance: (eventScale === 'grand' && coverageStyle === 'cinematic') || coverageStyle === 'essential'
+            needsGuidance: (eventScale === 'grand' && wantsPremiumCoverage) || wantsBasicCoverage
           },
           premium: {
             title: 'Platinum Wedding Perfection',
-            subtitle: coverageStyle === 'essential' ? 'Consider if full team matches your vision' : 'Ultimate wedding investment',
-            description: coverageStyle === 'essential'
+            subtitle: wantsBasicCoverage ? 'Consider if full team matches your vision' : 'Ultimate wedding investment',
+            description: wantsBasicCoverage
               ? `Platinum includes multi-photographer team, cinematic films, and unlimited coverage. You indicated preference for ${coverageStyle} coverage—Gold or Bronze may better align with your vision while saving investment.`
               : `Your complete wedding journey—from pre-wedding atelier sessions through every ceremony. Luxury heritage albums, unlimited coverage, perfect for your ${eventScale} ${selections.serviceType} needing ${coverageStyle} documentation.`,
-            cta: coverageStyle === 'essential' ? 'Discuss Right Fit' : 'Schedule Your Platinum Consultation',
-            needsGuidance: coverageStyle === 'essential'
+            cta: wantsBasicCoverage ? 'Discuss Right Fit' : 'Schedule Your Platinum Consultation',
+            needsGuidance: wantsBasicCoverage
           }
         },
         atelier: {
@@ -1111,12 +1198,12 @@ const ConsultationFlow: React.FC = () => {
           },
           premium: {
             title: 'Platinum Atelier Journey',
-            subtitle: coverageStyle === 'essential' ? 'Full-day may exceed your needs' : 'Complete portrait artistry',
-            description: coverageStyle === 'essential'
+            subtitle: wantsBasicCoverage ? 'Full-day may exceed your needs' : 'Complete portrait artistry',
+            description: wantsBasicCoverage
               ? `Platinum includes full-day session, wardrobe consultation, and luxury framing. You prefer ${coverageStyle} coverage—Gold or Bronze offers quality portraits at better value for simpler sessions.`
               : `Full-day atelier experience with wardrobe consultation, professional styling, and luxury framing. Your family legacy preserved with museum-quality artistry fitting your ${eventScale} vision.`,
-            cta: coverageStyle === 'essential' ? 'Discuss Session Length' : 'Book Your Platinum Session',
-            needsGuidance: coverageStyle === 'essential'
+            cta: wantsBasicCoverage ? 'Discuss Session Length' : 'Book Your Platinum Session',
+            needsGuidance: wantsBasicCoverage
           }
         },
         family: {
@@ -1262,7 +1349,9 @@ const ConsultationFlow: React.FC = () => {
           {isDignatasEligible() && (
             <div className="text-center mt-8 p-6 rounded-xl border-2 border-primary/40 bg-primary/5 max-w-2xl">
               <p className="text-primary font-playfair italic mb-4">
-                Based on your priorities and values, you may qualify for something exceptional...
+                {selections.serviceType === 'adventure' 
+                  ? "Dignitas Adventures is one pillar of our Digital Heritage OS. Discover how Dignitas serves families across all life moments..."
+                  : "Based on your priorities and values, you may qualify for something exceptional..."}
               </p>
               <Button 
                 variant="outline" 
@@ -1270,7 +1359,9 @@ const ConsultationFlow: React.FC = () => {
                 onClick={() => setCurrentStep('dignitas-invitation')}
                 className="border-primary/60 text-primary hover:bg-primary/10"
               >
-                Discover Dignitas Experience
+                {selections.serviceType === 'adventure' 
+                  ? "Explore Full Dignitas Ecosystem"
+                  : "Discover Dignitas Experience"}
                 <ChevronRight className="ml-2 w-4 h-4" />
               </Button>
             </div>
@@ -1289,8 +1380,17 @@ const ConsultationFlow: React.FC = () => {
   // Dignitas Invitation Step - Separate from pricing, values-based
   const DignitasInvitationStep = () => {
     const handleDignitasWhatsApp = () => {
-      const priorities = selections.priorities?.join(', ') || 'not specified';
-      const message = `Hi Alveena! After completing your consultation, I'm interested in learning about the Dignitas experience. My priorities include: ${priorities}. I'd love to understand how Dignitas could serve my family's needs.`;
+      let message = '';
+      
+      if (selections.serviceType === 'adventure') {
+        // Adventure users are already experiencing Dignitas - message about ecosystem
+        message = `Hi Alveena! I'm exploring Dignitas Luxury Adventures and would love to learn more about your complete Digital Heritage OS—including Dignitas weddings, family legacy projects, and atelier experiences. I'm interested in how Dignitas can serve my family's broader storytelling needs.`;
+      } else {
+        // Standard Dignitas invitation for other service types
+        const priorities = selections.priorities?.join(', ') || 'not specified';
+        message = `Hi Alveena! After completing your consultation, I'm interested in learning about the Dignitas experience. My priorities include: ${priorities}. I'd love to understand how Dignitas could serve my family's needs.`;
+      }
+      
       const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank');
     };
