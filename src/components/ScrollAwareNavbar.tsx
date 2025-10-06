@@ -244,7 +244,13 @@ const ScrollAwareNavbar = () => {
               </div>
               
               <button 
-                onClick={() => handleNavigation('contact')}
+                onClick={() => {
+                  if (isHomePage) {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                  } else {
+                    window.location.href = '/';
+                  }
+                }}
                 className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-6 py-2 rounded-full hover:from-yellow-600 hover:to-yellow-700 transition-all duration-300 font-semibold"
               >
                 Begin Together
