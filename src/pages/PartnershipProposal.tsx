@@ -13,7 +13,8 @@ import {
   Star,
   ArrowRight,
   Mail,
-  FileText
+  FileText,
+  Users
 } from 'lucide-react';
 
 const PartnershipProposal = () => {
@@ -25,10 +26,10 @@ const PartnershipProposal = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
       <Helmet>
-        <title>HSxTECH Partnership Proposal - Odoo & Website Implementation | Alveena's Photography</title>
-        <meta name="description" content="HSxTECH Odoo implementation partnership confirmed. PKR 500K investment for CRM, website, and marketing automation. 7-10 week implementation roadmap with complete digital transformation." />
-        <meta property="og:title" content="Partnership Confirmed: Building the Future Together" />
-        <meta property="og:description" content="Comprehensive digital transformation: Odoo CRM integration and custom marketing website. Milestone-based investment structure." />
+        <title>Digital Heritage OS Partnership - Building the Governed System | Dignitas</title>
+        <meta name="description" content="Strategic partnership to architect the Digital Heritage OS - an integrated system coupling philosophical governance, technology backbone, and human capital development to create a defensible competitive moat in luxury heritage documentation." />
+        <meta property="og:title" content="Building the Digital Heritage OS: A Strategic Partnership" />
+        <meta property="og:description" content="Architecting Dignitas - where Canon governance, Odoo infrastructure, and PCP certification converge to create an unprecedented luxury heritage system." />
         <meta property="og:url" content="https://alveenastudio.vercel.app/partnership-proposal" />
         <link rel="canonical" href="https://alveenastudio.vercel.app/partnership-proposal" />
       </Helmet>
@@ -52,7 +53,7 @@ const PartnershipProposal = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            Partnership Confirmed: Building the Future Together
+            Architecting the Digital Heritage OS
           </motion.h1>
           
           <motion.p 
@@ -61,7 +62,7 @@ const PartnershipProposal = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            HSxTECH and Sacred Moments Photography have partnered to deliver a complete digital transformation: Odoo CRM integration and a custom-built marketing website.
+            A strategic partnership to build Dignitas - where philosophical governance, technology infrastructure, and human capital converge into an integrated luxury heritage system with a defensible competitive moat.
           </motion.p>
 
           <motion.div
@@ -74,7 +75,7 @@ const PartnershipProposal = () => {
               className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-12 py-6 text-xl font-semibold transition-all duration-300 hover:scale-105"
               onClick={() => scrollToSection('hsxtech')}
             >
-              View Partnership Details
+              Explore the System Architecture
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </motion.div>
@@ -92,60 +93,86 @@ const PartnershipProposal = () => {
             className="text-center mb-16"
           >
             <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
-              Meet Our Technology Partner: HSxTECH
+              The Strategic Vision
             </h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Specialists in cost-effective innovation and Odoo customization, delivering digital growth solutions.
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Dignitas represents a paradigm shift from traditional artisan studio to a governed heritage system - creating a formidable and defensible competitive moat through the tight integration of three foundational components.
             </p>
           </motion.div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid lg:grid-cols-3 gap-8 mb-16">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8 }}
               className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
             >
-              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">About HSxTECH</h3>
-              <div className="space-y-4 text-gray-300">
-                <p>
-                  HSxTECH specializes in Odoo implementation services with a mission to empower businesses through efficient, customized solutions.
-                </p>
-                <p>
-                  Their team includes business functional consultants, technical experts, web designers, developers, and digital marketing specialists.
-                </p>
-                <p className="text-yellow-400 italic">
-                  "Cost-effective innovation with integrity and teamwork at the core."
-                </p>
+              <div className="text-center mb-6">
+                <div className="w-16 h-16 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <FileText className="h-8 w-8 text-black" />
+                </div>
+                <h3 className="text-2xl font-playfair text-yellow-400">The Canon</h3>
+                <p className="text-sm text-gray-400 mt-2">Philosophical Governance</p>
+              </div>
+              <div className="space-y-3 text-gray-300 text-sm">
+                <p>The PCP certification framework provides standardized professional validation, creating quality control mechanisms independent of founder involvement.</p>
+                <p className="text-yellow-400 italic">"Governance through principles, not personalities"</p>
               </div>
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.8, delay: 0.2 }}
+              className="bg-gradient-to-br from-yellow-500/10 to-yellow-600/10 border-2 border-yellow-400/50 rounded-2xl p-8 scale-105"
+            >
+              <div className="text-center mb-6">
+                <div className="w-16 h-16 bg-gradient-to-r from-yellow-400 to-yellow-500 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Database className="h-8 w-8 text-black" />
+                </div>
+                <h3 className="text-2xl font-playfair text-yellow-400">Odoo Infrastructure</h3>
+                <p className="text-sm text-gray-400 mt-2">Technology Backbone</p>
+              </div>
+              <div className="space-y-3 text-gray-300 text-sm">
+                <p>Multi-level referral tracking system enabling negative CAC through viral client propagation - the technological lynchpin of scalable growth.</p>
+                <p className="text-yellow-400 italic">"Marketing transformed from cost center to profit center"</p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.4 }}
               className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
             >
-              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">Their Expertise</h3>
-              <ul className="space-y-4">
-                {[
-                  "Odoo ERP Implementation & Customization",
-                  "CRM System Design & Integration",
-                  "SEO-Optimized Website Development",
-                  "Digital Marketing & Analytics",
-                  "Comprehensive Training & Support",
-                  "Post-Live Maintenance & Updates"
-                ].map((item, index) => (
-                  <li key={index} className="flex items-center text-gray-300">
-                    <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <div className="text-center mb-6">
+                <div className="w-16 h-16 bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <Users className="h-8 w-8 text-black" />
+                </div>
+                <h3 className="text-2xl font-playfair text-yellow-400">Human Capital</h3>
+                <p className="text-sm text-gray-400 mt-2">Talent Development</p>
+              </div>
+              <div className="space-y-3 text-gray-300 text-sm">
+                <p>Systematic talent development through the 90-day apprenticeship model, creating scalable quality control and mitigating founder bottleneck risk.</p>
+                <p className="text-yellow-400 italic">"Excellence through systems, not heroics"</p>
+              </div>
             </motion.div>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.6 }}
+            className="bg-gradient-to-r from-yellow-400/10 to-yellow-600/10 border border-yellow-400/30 rounded-xl p-8 text-center"
+          >
+            <p className="text-xl text-gray-300 leading-relaxed">
+              These are not independent pillars but a <span className="text-yellow-400 font-semibold">deeply integrated system</span> where each component structurally reinforces the others, creating a <span className="text-yellow-400 font-semibold">formidable and defensible competitive moat</span>.
+            </p>
+          </motion.div>
         </div>
       </section>
 
@@ -160,10 +187,10 @@ const PartnershipProposal = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
-              The Solution: Two Integrated Systems
+              The System Architecture
             </h2>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Odoo CRM for operations and a custom marketing website for client engagement.
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Odoo serves as the central nervous system, enabling viral client propagation, systematic quality control, and scalable operations - all governed by the Canon framework.
             </p>
           </motion.div>
 
@@ -178,25 +205,30 @@ const PartnershipProposal = () => {
             >
               <div className="flex items-center mb-6">
                 <Database className="h-12 w-12 text-yellow-600 mr-4" />
-                <h3 className="text-2xl font-playfair text-yellow-400">Odoo CRM System</h3>
+                <h3 className="text-2xl font-playfair text-yellow-400">Multi-Level Referral Engine</h3>
               </div>
               
-              <p className="text-gray-300 mb-6 text-lg">Operational Backbone</p>
+              <p className="text-gray-300 mb-6 text-lg">The Technological Lynchpin</p>
               
               <div className="space-y-4">
                 {[
-                  'Custom Lead Pipeline with Status Tracking',
-                  'Multi-Level Referral Tracking System',
-                  'Custom Fields for Client Categorization',
-                  'Integrated Inquiry Form Capture',
-                  'Automated Reporting & Analytics',
-                  'Full Team Training & Documentation'
+                  'Viral Client Propagation Tracking',
+                  'Negative CAC Through Referral Rewards',
+                  'Automated Event Sponsorship Coordination',
+                  'Family Network Mapping & Analytics',
+                  'Multi-Generation Relationship Tracking',
+                  'ROI-Driven Marketing Intelligence'
                 ].map((feature, index) => (
                   <div key={index} className="flex items-center">
                     <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
                     <span className="text-gray-300">{feature}</span>
                   </div>
                 ))}
+              </div>
+              
+              <div className="mt-6 p-4 bg-yellow-400/10 border border-yellow-400/30 rounded-lg">
+                <p className="text-yellow-400 text-sm font-semibold">Strategic Impact</p>
+                <p className="text-gray-300 text-sm mt-2">Transforms marketing from cost center to profit center through systematic viral propagation</p>
               </div>
             </motion.div>
 
@@ -210,19 +242,19 @@ const PartnershipProposal = () => {
             >
               <div className="flex items-center mb-6">
                 <Code className="h-12 w-12 text-yellow-600 mr-4" />
-                <h3 className="text-2xl font-playfair text-yellow-400">Marketing Website</h3>
+                <h3 className="text-2xl font-playfair text-yellow-400">Heritage Documentation</h3>
               </div>
               
-              <p className="text-gray-300 mb-6 text-lg">SEO-Ready Digital Presence</p>
+              <p className="text-gray-300 mb-6 text-lg">Digital Presence Layer</p>
               
               <div className="space-y-4">
                 {[
-                  'Modern React/Next.js Architecture',
-                  'SEO Optimization & Performance Tuning',
-                  'Integrated Lead Capture Forms',
-                  'Analytics & Conversion Tracking',
-                  'Mobile-Responsive Design',
-                  'Comprehensive Code Documentation'
+                  'Affluent US Diaspora Market Targeting',
+                  'Premium Positioning & Storytelling',
+                  'SEO-Optimized Content Architecture',
+                  'Conversion-Driven Lead Capture',
+                  'Analytics-Powered Optimization',
+                  'Mobile-First Heritage Experience'
                 ].map((feature, index) => (
                   <div key={index} className="flex items-center">
                     <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
@@ -230,12 +262,17 @@ const PartnershipProposal = () => {
                   </div>
                 ))}
               </div>
+              
+              <div className="mt-6 p-4 bg-yellow-400/10 border border-yellow-400/30 rounded-lg">
+                <p className="text-yellow-400 text-sm font-semibold">Market Strategy</p>
+                <p className="text-gray-300 text-sm mt-2">Targeting documented high-income diaspora to validate premium pricing model</p>
+              </div>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Investment & Pricing Section */}
+      {/* Competitive Moat Section */}
       <section className="py-20 px-6 bg-gradient-to-b from-black to-gray-900">
         <div className="max-w-6xl mx-auto">
           <motion.div 
@@ -246,10 +283,10 @@ const PartnershipProposal = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
-              Investment & Pricing
+              The Defensible Competitive Moat
             </h2>
-            <p className="text-xl text-gray-300">
-              Transparent, milestone-based investment structure.
+            <p className="text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
+              Why this system architecture creates structural advantages that are difficult for competitors to replicate.
             </p>
           </motion.div>
 
@@ -261,24 +298,11 @@ const PartnershipProposal = () => {
               transition={{ duration: 0.8 }}
               className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
             >
-              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">One-Time Implementation</h3>
-              <p className="text-5xl font-bold text-white mb-4">PKR 500,000</p>
-              <p className="text-gray-300 mb-6">Comprehensive implementation covering:</p>
-              <ul className="space-y-3">
-                {[
-                  'Initial consultation & requirements gathering',
-                  'System analysis & design',
-                  'Odoo CRM configuration & customization',
-                  'Website development & SEO optimization',
-                  'Team training & documentation',
-                  'Deployment & go-live support'
-                ].map((item, index) => (
-                  <li key={index} className="flex items-center text-gray-300">
-                    <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
+              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">Network Effects</h3>
+              <div className="space-y-4 text-gray-300">
+                <p>The referral system creates exponential value: each satisfied client becomes a marketing channel, with their family network tracked and engaged systematically.</p>
+                <p className="text-yellow-400 italic text-sm">"Client acquisition cost approaches negative as the network matures"</p>
+              </div>
             </motion.div>
 
             <motion.div
@@ -288,35 +312,54 @@ const PartnershipProposal = () => {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
             >
-              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">Monthly Licensing</h3>
-              <p className="text-4xl font-bold text-white mb-4">$10.90 <span className="text-xl text-gray-400">per user/month</span></p>
-              <p className="text-gray-300 mb-6">Odoo custom user license includes:</p>
-              <ul className="space-y-3">
-                {[
-                  'Full Odoo CRM access',
-                  'Custom module maintenance',
-                  'System updates & upgrades',
-                  'Technical support',
-                  'Cloud hosting & security',
-                  'Weekly performance reports'
-                ].map((item, index) => (
-                  <li key={index} className="flex items-center text-gray-300">
-                    <CheckCircle className="h-5 w-5 text-yellow-400 mr-3 flex-shrink-0" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              
-              <div className="mt-6 p-4 bg-yellow-400/10 border border-yellow-400/30 rounded-lg">
-                <p className="text-yellow-400 text-sm font-semibold">Payment by Milestone</p>
-                <ul className="text-gray-300 text-sm mt-2 space-y-1">
-                  <li>• 50% advance payment</li>
-                  <li>• 40% before go-live</li>
-                  <li>• 10% one week post-implementation</li>
-                </ul>
+              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">Systematic Quality Control</h3>
+              <div className="space-y-4 text-gray-300">
+                <p>PCP certification framework enables quality validation independent of founder presence, solving the scalability problem endemic to creative services.</p>
+                <p className="text-yellow-400 italic text-sm">"Excellence through governance, not individual genius"</p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
+            >
+              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">Data-Driven Intelligence</h3>
+              <div className="space-y-4 text-gray-300">
+                <p>Odoo infrastructure captures family relationships, event histories, and referral patterns - creating proprietary market intelligence that compounds over time.</p>
+                <p className="text-yellow-400 italic text-sm">"Each booking strengthens the competitive position"</p>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.8, delay: 0.6 }}
+              className="bg-gradient-to-br from-gray-900/80 to-black/60 border border-yellow-400/30 rounded-2xl p-8"
+            >
+              <h3 className="text-3xl font-playfair text-yellow-400 mb-6">Talent Pipeline</h3>
+              <div className="space-y-4 text-gray-300">
+                <p>The apprenticeship model creates systematic talent development, mitigating founder bottleneck while maintaining quality standards through Canon governance.</p>
+                <p className="text-yellow-400 italic text-sm">"Scalable excellence through institutional knowledge"</p>
               </div>
             </motion.div>
           </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, delay: 0.8 }}
+            className="mt-12 bg-gradient-to-r from-yellow-400/10 to-yellow-600/10 border border-yellow-400/30 rounded-xl p-8 text-center"
+          >
+            <p className="text-2xl font-playfair text-yellow-400 mb-4">The Strategic Result</p>
+            <p className="text-lg text-gray-300 leading-relaxed">
+              A system that becomes <span className="text-yellow-400 font-semibold">more valuable</span> with each client, <span className="text-yellow-400 font-semibold">more defensible</span> with each certification, and <span className="text-yellow-400 font-semibold">more intelligent</span> with each data point.
+            </p>
+          </motion.div>
         </div>
       </section>
 
@@ -331,10 +374,10 @@ const PartnershipProposal = () => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="text-5xl font-playfair gold-text-gradient mb-6">
-              Implementation Roadmap
+              System Evolution Roadmap
             </h2>
             <p className="text-xl text-gray-300">
-              7-10 week structured implementation process
+              Building the Digital Heritage OS in strategic phases
             </p>
           </motion.div>
 
@@ -346,23 +389,23 @@ const PartnershipProposal = () => {
               {[
                 {
                   phase: 'Phase 1',
-                  title: 'Discovery',
-                  description: 'Requirements gathering, system analysis, and project kickoff meeting.'
+                  title: 'Foundation',
+                  description: 'Odoo infrastructure deployment with multi-level referral system architecture.'
                 },
                 {
                   phase: 'Phase 2', 
-                  title: 'Design',
-                  description: 'System design, workflow mapping, and high-fidelity mockups.'
+                  title: 'Intelligence',
+                  description: 'Analytics layer enabling viral propagation tracking and market intelligence.'
                 },
                 {
                   phase: 'Phase 3',
-                  title: 'Build-Out',
-                  description: 'Odoo configuration, website development, and integration testing.'
+                  title: 'Governance',
+                  description: 'Canon integration for systematic quality control and talent development.'
                 },
                 {
                   phase: 'Phase 4',
-                  title: 'Polish & Launch',
-                  description: 'Training, documentation, deployment, and post-live support.'
+                  title: 'Scale',
+                  description: 'US diaspora market entry with premium positioning and negative CAC model.'
                 }
               ].map((milestone, index) => (
                 <motion.div 
@@ -407,7 +450,7 @@ const PartnershipProposal = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
           >
-            Partnership in Progress
+            Partnership in Evolution
           </motion.h2>
           
           <motion.p 
@@ -417,7 +460,7 @@ const PartnershipProposal = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            HSxTECH and Sacred Moments Photography are building the digital foundation for a new era of heritage documentation. Current phase: Discovery & Design.
+            Building the Digital Heritage OS - where technology, governance, and human capital converge to create an unprecedented luxury heritage documentation system.
           </motion.p>
 
           <motion.div 
@@ -432,17 +475,17 @@ const PartnershipProposal = () => {
               className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black px-8 py-4 text-lg font-semibold transition-all duration-300 hover:scale-105"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
-              View Partnership Details
+              Explore System Architecture
             </Button>
             
             <Button 
               size="lg"
               variant="outline"
               className="border-2 border-yellow-400/50 bg-transparent text-yellow-400 hover:bg-yellow-400/10 hover:border-yellow-400 px-8 py-4 text-lg font-semibold transition-all duration-300"
-              onClick={() => window.open('https://wa.me/18323664983?text=I%27d%20like%20to%20discuss%20the%20partnership%20progress', '_blank')}
+              onClick={() => window.open('https://wa.me/923460346072?text=I%27d%20like%20to%20discuss%20the%20Digital%20Heritage%20OS%20vision', '_blank')}
             >
               <Mail className="mr-2 h-5 w-5" />
-              Contact Partnership Team
+              Contact Strategic Team
             </Button>
           </motion.div>
 
@@ -453,7 +496,7 @@ const PartnershipProposal = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.6 }}
           >
-            Let's build something beautiful together • Sacred Moments Photography
+            Architecting excellence through integrated systems • Dignitas
           </motion.p>
         </div>
       </section>
