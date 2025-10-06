@@ -488,7 +488,7 @@ const ConsultationFlow: React.FC = () => {
               whileHover={{ scale: 1.02 }}
               onClick={() => {
                 handleSelection('eventScale', scale.id);
-                setCurrentStep('coverage-style');
+                advanceToNextStep();
               }}
             >
               <scale.icon className="w-8 h-8 text-primary mb-4" />
@@ -632,7 +632,7 @@ const ConsultationFlow: React.FC = () => {
               whileHover={{ scale: 1.01 }}
               onClick={() => {
                 handleSelection('coverageStyle', style.id);
-                setCurrentStep('priorities');
+                advanceToNextStep();
               }}
             >
               <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
@@ -716,7 +716,7 @@ const ConsultationFlow: React.FC = () => {
 
     const handleContinue = () => {
       handleSelection('priorities', selectedPriorities as any);
-      setCurrentStep('timeline');
+      advanceToNextStep();
     };
 
     return (
@@ -1173,7 +1173,7 @@ const ConsultationFlow: React.FC = () => {
 
                 <Button onClick={() => {
               handleSelection('budget', tier.id);
-              setCurrentStep('recommendation');
+              advanceToNextStep();
             }} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground" size="lg">
                   Continue with {tier.title} for Your {consultationState.serviceType === 'wedding' ? 'Wedding' : consultationState.serviceType === 'atelier' ? 'Session' : consultationState.serviceType === 'family' ? 'Family' : 'Event'}
                   <ChevronRight className="ml-2 w-4 h-4" />
@@ -1223,7 +1223,7 @@ const ConsultationFlow: React.FC = () => {
         urgency: 'Plenty of time to plan perfectly'
       }].map(option => <motion.button key={option.id} onClick={() => {
         handleSelection('timeline', option.id);
-        setCurrentStep('budget');
+        advanceToNextStep();
       }} className="w-full p-6 rounded-lg border border-primary/30 bg-black/40 hover:border-primary/60 hover:bg-black/50 backdrop-blur-sm transition-all duration-300 text-left" whileHover={{
         scale: 1.02
       }} whileTap={{
