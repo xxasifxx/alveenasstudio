@@ -24,6 +24,10 @@ import CulturalApproachStep from './CulturalApproachStep';
 import ReligiousRequirementsStep from './ReligiousRequirementsStep';
 import PrivacyPreferencesStep from './PrivacyPreferencesStep';
 import VendorTraumaDetailsStep from './VendorTraumaDetailsStep';
+import ScaleIntentStep from './ScaleIntentStep';
+import FamilyDynamicsStep from './FamilyDynamicsStep';
+import PriorityRankingStep from './PriorityRankingStep';
+import HesitationSurfacingStep from './HesitationSurfacingStep';
 import ProgressIndicator from './ProgressIndicator';
 import { getToneForDecisionMaker, getMessagingForTone } from '@/utils/toneAdapter';
 const ConsultationFlow: React.FC = () => {
@@ -123,9 +127,22 @@ const ConsultationFlow: React.FC = () => {
       return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
     }
     
-    // Existing routing (Phase 3+)
-    if (current === 'event-scale') return 'coverage-style';
-    if (current === 'coverage-style') return 'priorities';
+    // Phase 3 routing logic (NEW)
+    if (current === 'event-scale') {
+      // For intimate gatherings, ask about intent
+      if (consultationState.eventScale === 'Intimate gathering (up to 50 guests)') {
+        return 'scale-intent';
+      }
+      return 'family-dynamics';
+    }
+    
+    if (current === 'scale-intent') return 'family-dynamics';
+    if (current === 'family-dynamics') return 'coverage-style';
+    if (current === 'coverage-style') return 'priority-ranking';
+    if (current === 'priority-ranking') return 'hesitation-surfacing';
+    if (current === 'hesitation-surfacing') return 'timeline';
+    
+    // Existing routing (keep legacy path)
     if (current === 'priorities') return 'timeline';
     if (current === 'timeline') return 'budget';
     if (current === 'budget') return 'recommendation';
@@ -1810,7 +1827,34 @@ const ConsultationFlow: React.FC = () => {
             onNext={advanceToNextStep}
           />}
           {currentStep === 'event-scale' && <EventScaleStep key="event-scale" />}
+          
+          {/* Phase 3: Deep Qualification */}
+          {currentStep === 'scale-intent' && <ScaleIntentStep 
+            key="scale-intent"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'family-dynamics' && <FamilyDynamicsStep 
+            key="family-dynamics"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
           {currentStep === 'coverage-style' && <CoverageStyleStep key="coverage-style" />}
+          {currentStep === 'priority-ranking' && <PriorityRankingStep 
+            key="priority-ranking"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'hesitation-surfacing' && <HesitationSurfacingStep 
+            key="hesitation-surfacing"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          
           {currentStep === 'priorities' && <PrioritiesStep key="priorities" />}
           {currentStep === 'timeline' && <TimelineStep key="timeline" />}
           {currentStep === 'budget' && <BudgetStep key="budget" />}

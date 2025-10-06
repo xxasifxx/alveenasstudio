@@ -18,6 +18,13 @@ export interface ConsultationState {
   religiousRequirements?: string[];
   privacyNeeds?: 'strict-gender-separation' | 'ladies-only-preferred' | 'flexible' | 'not-applicable';
   
+  // Phase 3: Deep Qualification
+  scaleReason?: 'choice' | 'budget' | 'cultural';
+  familyDynamics?: 'close-immediate' | 'large-extended' | 'multiple-branches' | 'professional-community' | 'community-standing';
+  coverageContext?: string;
+  prioritiesRanked?: string[];
+  hesitations?: string[];
+  
   // Existing fields (to preserve)
   serviceType?: string;
   eventScale?: string;
@@ -55,6 +62,13 @@ export type ConsultationStep =
   | 'religious-requirements'
   | 'privacy-preferences'
   | 'vendor-trauma-details'
+  
+  // Phase 3 steps (NEW)
+  | 'scale-intent'
+  | 'family-dynamics'
+  | 'coverage-context'
+  | 'priority-ranking'
+  | 'hesitation-surfacing'
   
   // Existing steps (KEEP)
   | 'service-type'
