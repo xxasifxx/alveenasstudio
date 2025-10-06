@@ -676,34 +676,34 @@ const ConsultationFlow: React.FC = () => {
       
       const contentMap: Record<string, any> = {
         wedding: {
-          headline: "What's your wedding investment?",
-          subtitle: "Your sacred ceremonies deserve documentation that honors every tradition",
+          headline: "What's your wedding budget?",
+          subtitle: "Choose coverage that matches your celebration",
           tiers: [{
             id: 'bronze',
-            title: 'Bronze Dignity',
+            title: 'Bronze Coverage',
             range: '₨70,000 - ₨120,000',
-            description: 'Budget-conscious families deserve the same respect. Single-ceremony coverage—Nikah or Walima—with professional excellence.',
-            features: ['1-2 Ceremonies', 'Professional Photos', 'Digital Delivery', 'Prayer Time Honored'],
+            description: 'Single photographer covering one ceremony—choose Nikah OR Walima. 4-6 hours coverage, 150-200 edited images delivered in digital gallery within 2 weeks.',
+            features: ['Single photographer', '1 ceremony (4-6 hours)', '150-200 edited images', 'Digital gallery delivery', 'Prayer time accommodations'],
             visuals: {
               stripImages: imageSets.bronze.stripImages,
               narratives: imageSets.bronze.narratives
             }
           }, {
             id: 'gold',
-            title: 'Gold Excellence',
+            title: 'Gold Coverage',
             range: '₨150,000 - ₨250,000',
-            description: 'Complete wedding journey across ceremonies—from Mehndi to Baraat to Walima. Artistic albums and video highlights included.',
-            features: ['3-4 Ceremonies', 'Premium Album', 'Video Highlights', 'Cultural Styling Support'],
+            description: 'Lead photographer plus assistant covering 3-4 ceremonies. 8-12 hours per event, 400-500 edited images, 5-minute video highlights, 60-page premium album.',
+            features: ['Lead photographer + assistant', '3-4 ceremonies (8-12 hours each)', '400-500 edited images', 'Video highlights (5-7 minutes)', '60-page premium album', 'Traditional outfit coordination notes'],
             visuals: {
               stripImages: imageSets.gold.stripImages,
               narratives: imageSets.gold.narratives
             }
           }, {
             id: 'premium',
-            title: 'Platinum Perfection',
+            title: 'Premium Coverage',
             range: '₨300,000 - ₨500,000',
-            description: 'Ultimate wedding investment—complete documentation from atelier preparation through final celebration. Dignitas eligibility included.',
-            features: ['All Wedding Events', 'Pre-Wedding Atelier', 'Luxury Heritage Albums', 'Dignitas Access'],
+            description: 'Multi-photographer team for all wedding events including pre-wedding atelier session. Unlimited hours across 5-7 events, 800+ edited images, cinematic 15-minute film, two luxury albums (80 pages each).',
+            features: ['Multi-photographer team', 'All wedding events + atelier session', '800+ edited images', 'Cinematic film (15+ minutes)', 'Two luxury albums (80 pages each)', 'Same-day preview edits', 'Archival printing options'],
             highlight: true,
             visuals: {
               stripImages: imageSets.premium.stripImages,
@@ -712,14 +712,14 @@ const ConsultationFlow: React.FC = () => {
           }]
         },
         atelier: {
-          headline: "Your portrait session investment?",
-          subtitle: "Baroque elegance and timeless portraits for your family's legacy",
+          headline: "What's your portrait budget?",
+          subtitle: "Studio sessions with baroque staging",
           tiers: [{
             id: 'bronze',
             title: 'Bronze Session',
             range: '₨35,000 - ₨60,000',
-            description: 'Classic studio session with professional styling. Perfect for professional headshots or couple portraits.',
-            features: ['1 Session (2-3 Hours)', '2 Outfit Changes', 'Studio Backdrops', 'Digital Gallery'],
+            description: '2-3 hour studio session with up to 2 outfit changes. Baroque backdrops, basic styling guidance. 30-50 edited portraits delivered digitally, plus 5 8x10 prints.',
+            features: ['2-3 hour session', 'Up to 2 outfit changes', '30-50 edited portraits', 'Baroque backdrop options', '5 8x10 prints included', 'Digital file delivery'],
             visuals: {
               stripImages: imageSets.bronze.stripImages,
               narratives: imageSets.bronze.narratives
@@ -728,18 +728,18 @@ const ConsultationFlow: React.FC = () => {
             id: 'gold',
             title: 'Gold Session',
             range: '₨80,000 - ₨120,000',
-            description: 'Extended family session with baroque staging. Includes family groupings, multiple backdrop options, and artistic direction.',
-            features: ['Extended Session', 'Family Groupings', 'Premium Backdrops', 'Printed Portraits'],
+            description: '4-5 hour extended session for families up to 6 members. Multiple baroque settings, 3-4 outfit changes, artistic direction included. 80-120 edited images, 15 11x14 prints, 20-page portrait book.',
+            features: ['4-5 hour session', 'Up to 6 family members', '3-4 outfit changes', '80-120 edited portraits', 'Multiple baroque settings', '15 11x14 prints', '20-page portrait book'],
             visuals: {
               stripImages: imageSets.gold.stripImages,
               narratives: imageSets.gold.narratives
             }
           }, {
             id: 'premium',
-            title: 'Platinum Experience',
+            title: 'Premium Experience',
             range: '₨150,000 - ₨200,000',
-            description: 'Complete atelier experience with wardrobe consultation, hair/makeup, and luxury framing options. Dignitas eligible.',
-            features: ['Full-Day Session', 'Styling Consultation', 'Luxury Framing', 'Dignitas Access'],
+            description: 'Full-day atelier experience with professional hair and makeup, wardrobe consultation, unlimited outfit changes. 150-200 edited portraits, 25 16x20 luxury prints, custom framing available, 40-page leather-bound portrait book.',
+            features: ['Full-day session (6-8 hours)', 'Professional hair & makeup', 'Wardrobe consultation', 'Unlimited outfit changes', '150-200 edited portraits', '25 16x20 luxury prints', 'Custom framing options', '40-page leather-bound book'],
             highlight: true,
             visuals: {
               stripImages: imageSets.premium.stripImages,
@@ -748,34 +748,34 @@ const ConsultationFlow: React.FC = () => {
           }]
         },
         family: {
-          headline: "Your family heritage investment?",
-          subtitle: "Multi-generational memories preserved with artistic care",
+          headline: "What's your family session budget?",
+          subtitle: "Multi-generational documentation",
           tiers: [{
             id: 'bronze',
-            title: 'Bronze Heritage',
+            title: 'Bronze Session',
             range: '₨45,000 - ₨75,000',
-            description: 'Essential family session capturing core family unit. Perfect for annual family portraits up to 8 members.',
-            features: ['Up to 8 Members', 'Single Location', 'Digital Gallery', '2-Hour Session'],
+            description: '2-hour session for up to 8 family members at single location. Core family groupings plus individual portraits. 40-60 edited images delivered digitally.',
+            features: ['2-hour session', 'Up to 8 family members', 'Single location', 'Core family groupings', '40-60 edited images', 'Digital gallery delivery'],
             visuals: {
               stripImages: imageSets.bronze.stripImages,
               narratives: imageSets.bronze.narratives
             }
           }, {
             id: 'gold',
-            title: 'Gold Heritage',
+            title: 'Gold Session',
             range: '₨100,000 - ₨150,000',
-            description: 'Extended family documentation including grandparents. Multiple groupings and location options with artistic composition.',
-            features: ['Up to 15 Members', 'Multi-Generational', 'Multiple Settings', 'Premium Album'],
+            description: '3-4 hour session for up to 15 family members. Multiple generations, various groupings across 2-3 settings. 100-150 edited images, 30-page family album.',
+            features: ['3-4 hour session', 'Up to 15 family members', '2-3 location settings', 'Multiple generations & groupings', '100-150 edited images', '30-page family album'],
             visuals: {
               stripImages: imageSets.gold.stripImages,
               narratives: imageSets.gold.narratives
             }
           }, {
             id: 'premium',
-            title: 'Platinum Legacy',
+            title: 'Premium Legacy',
             range: '₨180,000 - ₨250,000',
-            description: 'Complete family legacy project—from Dadi to grandchildren. Includes individual portraits, groupings, and heirloom albums.',
-            features: ['Unlimited Family', 'Legacy Project', 'Heirloom Albums', 'Dignitas Archive'],
+            description: 'Full-day multi-generational project. Unlimited family members, individual portraits of each generation, complete family tree documentation. 200-300 edited images, two 60-page heirloom albums, archival printing.',
+            features: ['Full-day session (6-8 hours)', 'Unlimited family members', 'Individual portraits per generation', 'Complete family tree groupings', '200-300 edited images', 'Two 60-page heirloom albums', 'Archival quality printing'],
             highlight: true,
             visuals: {
               stripImages: imageSets.premium.stripImages,
@@ -784,34 +784,34 @@ const ConsultationFlow: React.FC = () => {
           }]
         },
         cultural: {
-          headline: "Your celebration investment?",
-          subtitle: "Ladies-only events documented with privacy and cultural respect",
+          headline: "What's your event budget?",
+          subtitle: "Ladies-only celebrations with female photographers",
           tiers: [{
             id: 'bronze',
-            title: 'Bronze Event',
+            title: 'Bronze Coverage',
             range: '₨50,000 - ₨80,000',
-            description: 'Essential ladies-only event coverage. Professional female photographer with cultural sensitivity and privacy guaranteed.',
-            features: ['4-Hour Coverage', 'Female Photographer', 'Privacy Guaranteed', 'Digital Delivery'],
+            description: 'Female photographer for 4-hour ladies-only event. Privacy guaranteed, prayer time accommodations. 80-120 edited images delivered digitally within 2 weeks.',
+            features: ['Female photographer', '4-hour coverage', 'Privacy guaranteed', '80-120 edited images', 'Prayer time breaks', 'Digital gallery delivery'],
             visuals: {
               stripImages: imageSets.bronze.stripImages,
               narratives: imageSets.bronze.narratives
             }
           }, {
             id: 'gold',
-            title: 'Gold Event',
+            title: 'Gold Coverage',
             range: '₨110,000 - ₨160,000',
-            description: 'Complete ladies celebration—Mehndi, Dholki, or family gatherings. Extended coverage with video highlights.',
-            features: ['Full-Day Coverage', 'Video Highlights', 'Prayer Time Breaks', 'Premium Album'],
+            description: 'Female photography team for full-day ladies celebration—Mehndi, Dholki, or family gathering. 8-10 hours coverage, 250-350 edited images, 3-5 minute video highlights, 40-page album.',
+            features: ['Female photography team', '8-10 hour full-day coverage', '250-350 edited images', 'Video highlights (3-5 minutes)', '40-page album', 'Prayer coordination', 'Cultural sensitivity training'],
             visuals: {
               stripImages: imageSets.gold.stripImages,
               narratives: imageSets.gold.narratives
             }
           }, {
             id: 'premium',
-            title: 'Platinum Celebration',
+            title: 'Premium Coverage',
             range: '₨200,000 - ₨300,000',
-            description: 'Ultimate ladies event experience with complete documentation, artistic direction, and luxury presentation options.',
-            features: ['Multi-Day Coverage', 'Artistic Direction', 'Luxury Presentation', 'Cultural Consultation'],
+            description: 'Dedicated female team for multi-day ladies events. Complete documentation across 2-3 days, artistic direction, 500+ edited images, cinematic film, luxury album, archival options.',
+            features: ['Dedicated female team', 'Multi-day coverage (2-3 days)', '500+ edited images', 'Cinematic film (10+ minutes)', 'Luxury 80-page album', 'Artistic event direction', 'Private viewing session'],
             highlight: true,
             visuals: {
               stripImages: imageSets.premium.stripImages,
