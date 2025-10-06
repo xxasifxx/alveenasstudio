@@ -632,9 +632,23 @@ const ConsultationFlow: React.FC = () => {
     <section className="relative min-h-screen bg-gradient-to-br from-background via-charcoal to-background overflow-hidden flex items-center py-20 px-6">
       {/* Baroque Background Elements */}
       <div className="absolute inset-0 z-0 opacity-5">
-        <div className="absolute top-1/4 right-1/4 w-64 h-64 border border-primary rounded-full" />
-        <div className="absolute bottom-1/3 left-1/4 w-40 h-40 border-2 border-primary rounded-full" />
-        <div className="absolute top-1/2 left-1/6 w-24 h-24 border border-primary rounded-full" />
+        {/* Top right cluster - elegant composition */}
+        <div className="absolute top-[15%] right-[12%] w-72 h-72 border border-primary rounded-full" />
+        <div className="absolute top-[20%] right-[25%] w-32 h-32 border-2 border-primary rounded-full" />
+        <div className="absolute top-[8%] right-[35%] w-20 h-20 border border-primary rounded-full" />
+        
+        {/* Left side - asymmetric balance */}
+        <div className="absolute top-[35%] left-[8%] w-48 h-48 border-2 border-primary rounded-full" />
+        <div className="absolute top-[28%] left-[18%] w-16 h-16 border border-primary rounded-full" />
+        
+        {/* Bottom composition - grounding elements */}
+        <div className="absolute bottom-[20%] left-[35%] w-56 h-56 border border-primary rounded-full" />
+        <div className="absolute bottom-[15%] right-[20%] w-40 h-40 border-2 border-primary rounded-full" />
+        <div className="absolute bottom-[32%] right-[8%] w-24 h-24 border border-primary rounded-full" />
+        
+        {/* Center accents - subtle focal points */}
+        <div className="absolute top-[50%] left-[45%] w-28 h-28 border border-primary rounded-full" />
+        <div className="absolute top-[60%] right-[40%] w-12 h-12 border border-primary rounded-full" />
       </div>
 
       {/* Progress Bar */}
