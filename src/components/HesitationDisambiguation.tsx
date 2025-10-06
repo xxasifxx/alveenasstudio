@@ -18,10 +18,14 @@ interface HesitationDisambiguationProps {
 const HesitationDisambiguation: React.FC<HesitationDisambiguationProps> = ({
   title,
   subtitle,
-  options,
+  options = [],
   onOptionSelect,
   className = ""
 }) => {
+  if (!options || options.length === 0) {
+    return null;
+  }
+
   return (
     <motion.section
       initial={{ opacity: 0, y: 50 }}
