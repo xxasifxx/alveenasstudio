@@ -85,6 +85,34 @@ const ConsultationFlow: React.FC = () => {
     const nextStep = getNextStep(currentStep);
     setCurrentStep(nextStep);
   };
+  
+  // Calculate progress based on expected path
+  const calculateProgress = () => {
+    const stepOrder: ConsultationStep[] = ['welcome', 'entry-motivation'];
+    
+    // Add conditional Phase 1 steps
+    if (consultationState.entryMotivation === 'referred') stepOrder.push('referral-details');
+    if (consultationState.entryMotivation === 'trauma') stepOrder.push('trauma-resolution');
+    
+    stepOrder.push('budget-reality');
+    if (consultationState.budgetRange === 'figuring-out') stepOrder.push('budget-education');
+    stepOrder.push('decision-maker', 'service-type');
+    
+    // Service-specific steps
+    if (consultationState.serviceType === 'adventure') {
+      stepOrder.push('adventure-destination', 'adventure-travel', 'adventure-style', 'adventure-duration');
+    } else {
+      stepOrder.push('event-scale', 'coverage-style', 'priorities', 'timeline', 'budget');
+    }
+    
+    stepOrder.push('recommendation', 'dignitas-invitation');
+    
+    const currentIndex = stepOrder.indexOf(currentStep);
+    return ((currentIndex + 1) / stepOrder.length) * 100;
+  };
+  
+  const progress = calculateProgress();
+  
   // Get tone profile for messaging adaptation
   const toneProfile = getToneForDecisionMaker(consultationState.decisionMaker);
   
@@ -1138,15 +1166,15 @@ const ConsultationFlow: React.FC = () => {
   const RecommendationStep = () => {
     const getRecommendation = () => {
       // Smart matching based on needs, not just budget
-      const serviceType = selections.serviceType || 'wedding';
+      const serviceType = consultationState.serviceType || 'wedding';
       
       // Adventure consultations handled separately
       if (serviceType === 'adventure') {
         // Ensure adventure selections exist (in case recommendation is accessed prematurely)
-        const destination = selections.adventureDestination || 'custom destination';
-        const travel = selections.adventureTravel || 'standard';
-        const style = selections.adventureStyle || 'luxury';
-        const duration = selections.adventureDuration || 'custom';
+        const destination = consultationState.adventureDestination || 'custom destination';
+        const travel = consultationState.adventureTravel || 'standard';
+        const style = consultationState.adventureStyle || 'luxury';
+        const duration = consultationState.adventureDuration || 'custom';
         
         return {
           title: 'Dignitas Luxury Adventure Experience',
@@ -1347,21 +1375,21 @@ const ConsultationFlow: React.FC = () => {
     const handleWhatsAppContact = () => {
       let message = '';
       
-      if (selections.serviceType === 'adventure') {
-        const destination = selections.adventureDestination || 'custom destination';
-        const travel = selections.adventureTravel || 'none';
-        const style = selections.adventureStyle || 'relaxed';
-        const duration = selections.adventureDuration || 'custom';
+      if (consultationState.serviceType === 'adventure') {
+        const destination = consultationState.adventureDestination || 'custom destination';
+        const travel = consultationState.adventureTravel || 'none';
+        const style = consultationState.adventureStyle || 'relaxed';
+        const duration = consultationState.adventureDuration || 'custom';
         
         message = `Hi Alveena! I'm interested in Dignitas Luxury Adventures. Destination: ${destination}, Travel support: ${travel}, Adventure style: ${style}, Duration: ${duration}. I'd love to discuss creating a custom adventure experience with cinematic documentation and full travel coordination.`;
       } else {
-        const priorities = selections.priorities?.join(', ') || 'not specified';
-        const eventScale = selections.eventScale || 'not specified';
-        const coverageStyle = selections.coverageStyle || 'not specified';
-        const timeline = selections.timeline || 'not specified';
-        const budget = selections.budget || 'not specified';
+        const priorities = consultationState.priorities?.join(', ') || 'not specified';
+        const eventScale = consultationState.eventScale || 'not specified';
+        const coverageStyle = consultationState.coverageStyle || 'not specified';
+        const timeline = consultationState.timeline || 'not specified';
+        const budget = consultationState.budget || 'not specified';
         
-        message = `Hi Alveena! I'm interested in the ${recommendation.title} for my ${selections.serviceType}. Event scale: ${eventScale}, Coverage: ${coverageStyle}, Priorities: ${priorities}, Timeline: ${timeline}, Budget: ${budget}. ${recommendation.mismatchWarning ? `Note: Based on my needs, you recommended ${recommendation.recommendedTier} tier.` : ''} I'd love to discuss how you can capture our family's special moments.`;
+        message = `Hi Alveena! I'm interested in the ${recommendation.title} for my ${consultationState.serviceType}. Event scale: ${eventScale}, Coverage: ${coverageStyle}, Priorities: ${priorities}, Timeline: ${timeline}, Budget: ${budget}. ${recommendation.mismatchWarning ? `Note: Based on my needs, you recommended ${recommendation.recommendedTier} tier.` : ''} I'd love to discuss how you can capture our family's special moments.`;
       }
       
       const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
@@ -1436,12 +1464,12 @@ const ConsultationFlow: React.FC = () => {
     const handleDignitasWhatsApp = () => {
       let message = '';
       
-      if (selections.serviceType === 'adventure') {
+      if (consultationState.serviceType === 'adventure') {
         // Adventure users are already experiencing Dignitas - message about ecosystem
         message = `Hi Alveena! I'm exploring Dignitas Luxury Adventures and would love to learn more about your complete Digital Heritage OS—including Dignitas weddings, family legacy projects, and atelier experiences. I'm interested in how Dignitas can serve my family's broader storytelling needs.`;
       } else {
         // Standard Dignitas invitation for other service types
-        const priorities = selections.priorities?.join(', ') || 'not specified';
+        const priorities = consultationState.priorities?.join(', ') || 'not specified';
         message = `Hi Alveena! After completing your consultation, I'm interested in learning about the Dignitas experience. My priorities include: ${priorities}. I'd love to understand how Dignitas could serve my family's needs.`;
       }
       
@@ -1650,19 +1678,19 @@ const ConsultationFlow: React.FC = () => {
           {currentStep === 'budget' && <BudgetStep key="budget" />}
           {currentStep === 'adventure-destination' && <AdventureDestinationStep key="adventure-destination" onSelect={(value) => {
             handleSelection('serviceType', value);
-            setSelections(prev => ({ ...prev, adventureDestination: value }));
+            setConsultationState(prev => ({ ...prev, adventureDestination: value }));
             setCurrentStep('adventure-travel');
           }} />}
           {currentStep === 'adventure-travel' && <AdventureTravelStep key="adventure-travel" onSelect={(value) => {
-            setSelections(prev => ({ ...prev, adventureTravel: value }));
+            setConsultationState(prev => ({ ...prev, adventureTravel: value }));
             setCurrentStep('adventure-style');
           }} />}
           {currentStep === 'adventure-style' && <AdventureStyleStep key="adventure-style" onSelect={(value) => {
-            setSelections(prev => ({ ...prev, adventureStyle: value }));
+            setConsultationState(prev => ({ ...prev, adventureStyle: value }));
             setCurrentStep('adventure-duration');
           }} />}
           {currentStep === 'adventure-duration' && <AdventureDurationStep key="adventure-duration" onSelect={(value) => {
-            setSelections(prev => ({ ...prev, adventureDuration: value }));
+            setConsultationState(prev => ({ ...prev, adventureDuration: value }));
             setCurrentStep('recommendation');
           }} />}
           {currentStep === 'recommendation' && <RecommendationStep key="recommendation" />}
