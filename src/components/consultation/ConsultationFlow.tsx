@@ -331,27 +331,21 @@ const ConsultationFlow: React.FC = () => {
           subtitle: 'Budget-conscious with professional excellence',
           description: 'Perfect for families who value quality within constraints. Your celebration deserves professional documentation, and we honor your budget with dignity.',
           cta: 'Schedule Bronze Consultation',
-          secondary: 'View bronze portfolio examples',
-          type: 'standard',
-          visuals: budgetTierVisuals.bronze
+          type: 'standard'
         },
         gold: {
           title: 'Gold Excellence Package',
           subtitle: 'Comprehensive multi-ceremony coverage',
           description: 'Ideal for families wanting complete wedding documentation across ceremonies. Includes artistic albums, video highlights, and professional styling support.',
           cta: 'Schedule Gold Consultation',
-          secondary: 'View gold portfolio examples',
-          type: 'standard',
-          visuals: budgetTierVisuals.gold
+          type: 'standard'
         },
         premium: {
           title: 'Platinum Perfection Package',
           subtitle: 'Ultimate wedding investment',
           description: 'Complete journey documentation from atelier preparation to final celebration. Includes luxury albums, unlimited coverage, and priority access.',
           cta: 'Schedule Platinum Consultation',
-          secondary: 'View platinum portfolio examples',
-          type: 'standard',
-          visuals: budgetTierVisuals.premium
+          type: 'standard'
         }
       };
       return tierMap[selections.budget || 'gold'];
@@ -481,7 +475,7 @@ const ConsultationFlow: React.FC = () => {
         </motion.div>;
     }
 
-    // Standard Recommendation with Visual Portfolio
+    // Standard Recommendation
     return <motion.div initial={{
       opacity: 0,
       scale: 0.95
@@ -491,44 +485,25 @@ const ConsultationFlow: React.FC = () => {
     }} exit={{
       opacity: 0,
       scale: 0.95
-    }} className="max-w-6xl mx-auto">
-        {/* Hero Visual Section */}
-        <div className="mb-12">
-          <h2 className="text-3xl md:text-5xl font-playfair text-primary mb-4 font-semibold text-center">
+    }} className="max-w-4xl mx-auto">
+        {/* Hero Section */}
+        <div className="mb-12 text-center">
+          <h2 className="text-3xl md:text-5xl font-playfair text-primary mb-4 font-semibold">
             {recommendation.title}
           </h2>
-          <p className="text-xl text-primary/80 font-playfair italic mb-8 text-center">
+          <p className="text-xl text-primary/80 font-playfair italic mb-8">
             {recommendation.subtitle}
           </p>
 
-          {/* Visual Portfolio Showcase */}
-          <div className="bg-black/40 backdrop-blur-sm border border-primary/30 rounded-2xl p-8 mb-8">
-            <ContinuousImageStrip images={recommendation.visuals.stripImages} narratives={recommendation.visuals.narratives.map((text: string) => <p className="text-lg md:text-xl font-playfair italic text-primary/90">{text}</p>)} duration={18} maxWidth={700} maxHeight={300} />
-          </div>
-
-          <p className="text-lg text-foreground/80 font-playfair leading-relaxed mb-8 max-w-3xl mx-auto text-center">
+          <p className="text-lg text-foreground/80 font-playfair leading-relaxed mb-12 max-w-2xl mx-auto">
             {recommendation.description}
           </p>
         </div>
 
-        {/* Trust Elements Grid */}
-        <div className="grid md:grid-cols-3 gap-6 mb-12">
-          {recommendation.visuals.portfolioImages.slice(0, 3).map((img: string, idx: number) => <motion.div key={idx} className="relative aspect-video rounded-lg overflow-hidden border border-primary/20" whileHover={{
-          scale: 1.05
-        }}>
-              <img src={img} alt={`Portfolio example ${idx + 1}`} className="w-full h-full object-cover" />
-            </motion.div>)}
-        </div>
-
-        {/* CTA Buttons */}
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
-          <Button size="lg" onClick={handleWhatsAppContact} className="bg-green-600 hover:bg-green-700 text-white px-10 py-6 text-lg font-playfair font-semibold">
+        {/* CTA Button */}
+        <div className="flex justify-center mb-8">
+          <Button size="lg" onClick={handleWhatsAppContact} className="bg-green-600 hover:bg-green-700 text-white px-12 py-7 text-lg font-playfair font-semibold">
             {recommendation.cta} via WhatsApp
-          </Button>
-          <Button size="lg" variant="outline" onClick={() => document.getElementById('portfolio')?.scrollIntoView({
-          behavior: 'smooth'
-        })} className="border-primary text-primary hover:bg-primary/10 px-10 py-6 text-lg font-playfair">
-            {recommendation.secondary}
           </Button>
         </div>
 
