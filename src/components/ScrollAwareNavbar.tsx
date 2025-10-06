@@ -1,12 +1,11 @@
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Menu, X, Phone, MessageCircle } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import PortfolioModal from './PortfolioModal';
 import ServicesModal from './ServicesModal';
 import AboutModal from './AboutModal';
 import ContactModal from './ContactModal';
-import ConsultationModal from './consultation/ConsultationModal';
 import { Button } from '@/components/ui/button';
 import {
   NavigationMenu,
@@ -19,11 +18,22 @@ import {
 const ScrollAwareNavbar = () => {
   const location = useLocation();
   const isHomePage = location.pathname === '/';
+  const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<string | null>(null);
-  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const isMobile = useIsMobile();
+
+  const handleBeginJourney = () => {
+    if (!isHomePage) {
+      navigate('/');
+      setTimeout(() => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }, 100);
+    } else {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -246,7 +256,7 @@ const ScrollAwareNavbar = () => {
               </div>
               
               <button 
-                onClick={() => setIsConsultationOpen(true)}
+                onClick={handleBeginJourney}
                 className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-6 py-2 rounded-full hover:from-yellow-600 hover:to-yellow-700 transition-all duration-300 font-semibold"
               >
                 Begin Together
@@ -399,7 +409,7 @@ const ScrollAwareNavbar = () => {
                 </div>
                 
                 <button 
-                  onClick={() => setIsConsultationOpen(true)}
+                  onClick={handleBeginJourney}
                   className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-6 py-4 rounded-full hover:from-yellow-600 hover:to-yellow-700 active:from-yellow-700 active:to-yellow-800 transition-all duration-300 font-semibold text-center text-lg min-h-[56px] shadow-lg hover:shadow-yellow-400/25"
                 >
                   Begin Together
@@ -426,10 +436,6 @@ const ScrollAwareNavbar = () => {
       <ContactModal 
         isOpen={activeModal === 'contact'} 
         onClose={() => setActiveModal(null)} 
-      />
-      <ConsultationModal 
-        isOpen={isConsultationOpen} 
-        onClose={() => setIsConsultationOpen(false)} 
       />
     </>
   );
