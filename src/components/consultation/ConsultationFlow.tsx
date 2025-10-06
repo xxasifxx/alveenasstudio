@@ -1670,6 +1670,42 @@ const ConsultationFlow: React.FC = () => {
       <div className="relative z-10 w-full max-w-7xl mx-auto">
         <AnimatePresence mode="wait">
         {currentStep === 'welcome' && <WelcomeStep key="welcome" />}
+          {currentStep === 'entry-motivation' && <EntryMotivationStep 
+            key="entry-motivation" 
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'referral-details' && <ReferralDetailsStep 
+            key="referral-details"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'trauma-resolution' && <TraumaResolutionStep 
+            key="trauma-resolution"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'budget-reality' && <BudgetRealityStep 
+            key="budget-reality"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'budget-education' && <BudgetEducationStep 
+            key="budget-education"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'decision-maker' && <DecisionMakerStep 
+            key="decision-maker"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
           {currentStep === 'service-type' && <ServiceTypeStep key="service-type" />}
           {currentStep === 'event-scale' && <EventScaleStep key="event-scale" />}
           {currentStep === 'coverage-style' && <CoverageStyleStep key="coverage-style" />}
