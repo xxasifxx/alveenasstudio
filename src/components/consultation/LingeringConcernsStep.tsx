@@ -20,6 +20,7 @@ const LingeringConcernsStep: React.FC<LingeringConcernsStepProps> = ({ consultat
       icon: DollarSign,
       title: 'Is this investment justified?',
       description: 'I want to understand what I\'m paying for',
+      image: 'https://images.unsplash.com/photo-1633158829585-23ba8f7c8caf?w=600&q=80',
       modalContent: {
         title: 'Investment Breakdown',
         content: `Your ${consultationState.budgetRange || 'selected'} tier investment includes:
@@ -47,6 +48,7 @@ Every tier receives the same technical excellence and cultural respect. The diff
       icon: Clock,
       title: 'Can you really deliver on time?',
       description: 'My timeline is tight and I\'m worried',
+      image: 'https://images.unsplash.com/photo-1501139083538-0139583c060f?w=600&q=80',
       modalContent: {
         title: 'Timeline Guarantee',
         content: `**Our Delivery Promise:**
@@ -77,6 +79,7 @@ Dedicated editing team, streamlined workflow, and we NEVER overbook. Your date g
       icon: Award,
       title: 'How do I know the quality will match?',
       description: 'I need more evidence of your work',
+      image: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=600&q=80',
       modalContent: {
         title: 'Quality Portfolio Evidence',
         content: `**${consultationState.budgetRange?.toUpperCase() || 'YOUR TIER'} Examples:**
@@ -109,6 +112,7 @@ Reply with "Portfolio" to receive access to complete galleries filtered by your 
       icon: Users,
       title: 'How do I convince my family?',
       description: 'I need help getting family buy-in',
+      image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=600&q=80',
       modalContent: {
         title: 'Family Approval Resources',
         content: `**Convincing ${consultationState.decisionMaker === 'mother' ? 'Ammi' : 
@@ -146,6 +150,7 @@ We offer family conference calls where ${consultationState.decisionMaker === 'mo
       icon: Scale,
       title: 'How do you compare to others?',
       description: 'I\'m still evaluating other photographers',
+      image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=600&q=80',
       modalContent: {
         title: 'Honest Competitor Comparison',
         content: `**Why Choose Us Over Others?**
@@ -189,6 +194,7 @@ We won't be offended if you choose someone else who's genuinely a better fit. Bu
       icon: FileText,
       title: 'What are the contract terms?',
       description: 'I want to understand cancellation, deposits, etc.',
+      image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600&q=80',
       modalContent: {
         title: 'Contract Transparency',
         content: `**Standard Contract Terms:**
@@ -237,6 +243,7 @@ Reply with "Contract" and we'll send complete terms before any commitment.`
       icon: Check,
       title: 'No remaining concerns',
       description: 'I\'m ready to proceed',
+      image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=600&q=80',
       action: true
     }
   ];
@@ -287,15 +294,23 @@ Reply with "Contract" and we'll send complete terms before any commitment.`
               onClick={() => handleConcernClick(concern)}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className={`text-left p-6 rounded-lg border-2 transition-all ${
+              className={`relative overflow-hidden text-left p-6 rounded-lg border-2 transition-all ${
                 concern.action
-                  ? 'bg-gold-warm/10 border-gold-warm hover:bg-gold-warm/20'
+                  ? 'border-gold-warm hover:shadow-lg hover:shadow-gold-warm/20'
                   : isSelected
-                  ? 'bg-gold-pure/20 border-gold-pure'
-                  : 'bg-card border-border hover:border-gold-warm/50'
+                  ? 'border-gold-pure shadow-md shadow-gold-pure/20'
+                  : 'border-gold-warm/30 hover:border-gold-warm/50'
               }`}
             >
-              <div className="flex items-start gap-4">
+              <div className="absolute inset-0 bg-gradient-to-br from-background via-card to-background opacity-90"></div>
+              <div className="absolute inset-0 opacity-30 group-hover:opacity-40 transition-opacity">
+                <img 
+                  src={concern.image} 
+                  alt={concern.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="relative z-10 flex items-start gap-4">
                 <div className={`p-3 rounded-full ${
                   concern.action ? 'bg-gold-warm/20' : 'bg-gold-pure/20'
                 }`}>
