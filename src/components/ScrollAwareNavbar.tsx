@@ -87,29 +87,6 @@ const ScrollAwareNavbar = () => {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center space-x-6">
-              {!isHomePage && (
-                <>
-                  <button 
-                    onClick={() => handleNavigation('portfolio')}
-                    className="text-white hover:text-yellow-400 transition-colors font-playfair"
-                  >
-                    Gallery
-                  </button>
-                  <button 
-                    onClick={() => handleNavigation('services')}
-                    className="text-white hover:text-yellow-400 transition-colors font-playfair"
-                  >
-                    Your Options
-                  </button>
-                  <button 
-                    onClick={() => handleNavigation('about')}
-                    className="text-white hover:text-yellow-400 transition-colors font-playfair"
-                  >
-                    Our Story
-                  </button>
-                </>
-              )}
-              
               {/* Your Journey Dropdown */}
               <NavigationMenu>
                 <NavigationMenuList>
@@ -293,30 +270,6 @@ const ScrollAwareNavbar = () => {
               <div className="absolute bottom-2 right-2 w-4 h-4 border-b border-r border-yellow-400/40"></div>
               
               <div className="flex flex-col space-y-3 relative">
-                {!isHomePage && (
-                  <>
-                    <button 
-                      onClick={() => handleNavigation('portfolio')}
-                      className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
-                    >
-                      <span className="text-lg">Gallery</span>
-                    </button>
-                    <button 
-                      onClick={() => handleNavigation('services')}
-                      className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
-                    >
-                      <span className="text-lg">Your Options</span>
-                    </button>
-                    <button 
-                      onClick={() => handleNavigation('about')}
-                      className="text-white hover:text-yellow-400 active:text-yellow-300 transition-colors font-playfair text-left py-3 px-2 rounded-lg hover:bg-yellow-400/10 active:bg-yellow-400/20 min-h-[48px] flex items-center"
-                    >
-                      <span className="text-lg">Our Story</span>
-                    </button>
-                    <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>
-                  </>
-                )}
-                
                 {/* Mobile Your Journey Section */}
                 <div className="space-y-2">
                   <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Your Journey</p>
