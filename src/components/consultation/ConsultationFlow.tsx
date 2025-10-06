@@ -162,7 +162,13 @@ const ConsultationFlow: React.FC = () => {
     
     // Phase 4 routing logic (NEW)
     if (current === 'hesitation-surfacing') return 'tier-calculation';
-    if (current === 'tier-calculation') return 'budget-mismatch-education';
+    if (current === 'tier-calculation') {
+      // Skip budget mismatch education if no mismatch detected
+      if (!consultationState.budgetMismatch) {
+        return 'dignitas-qualification';
+      }
+      return 'budget-mismatch-education';
+    }
     if (current === 'budget-mismatch-education') return 'dignitas-qualification';
     if (current === 'dignitas-qualification') return 'lingering-concerns';
     
@@ -1358,14 +1364,95 @@ const ConsultationFlow: React.FC = () => {
             investment
           }
         },
-        // ... keep existing atelier, family, cultural mappings
+        atelier: {
+          bronze: {
+            title: 'Bronze Dignity Atelier Session',
+            subtitle: 'Studio excellence accessible to all',
+            description: `Your ${eventScale || 'studio'} session with baroque staging and professional direction. Perfect for ${eventScale === 'individual' ? 'personal portraits' : 'small family'} documentation with full dignity and artistic excellence.`,
+            cta: 'Schedule Your Atelier Session',
+            needsGuidance: false,
+            investment
+          },
+          gold: {
+            title: 'Gold Excellence Atelier Experience',
+            subtitle: 'Extended studio artistry',
+            description: `Your ${eventScale || 'extended family'} session with multiple baroque settings and outfit changes. Ideal for ${eventScale === 'extended' ? 'multi-generational' : 'family'} portraits with artistic storytelling.`,
+            cta: 'Schedule Your Atelier Experience',
+            needsGuidance: false,
+            investment
+          },
+          premium: {
+            title: 'Platinum Atelier Legacy',
+            subtitle: 'Full-day heritage documentation',
+            description: `Complete atelier experience with professional styling, unlimited outfit changes, and luxury print options. Perfect for creating heirloom portraits of your ${eventScale || 'family'}.`,
+            cta: 'Schedule Your Platinum Session',
+            needsGuidance: false,
+            investment
+          }
+        },
+        family: {
+          bronze: {
+            title: 'Bronze Dignity Family Session',
+            subtitle: 'Accessible multi-generational documentation',
+            description: `Your ${eventScale || 'family'} documentation with professional excellence. Perfect for ${eventScale === 'immediate' ? 'immediate family' : 'family'} portraits that honor every member with dignity.`,
+            cta: 'Schedule Your Family Session',
+            needsGuidance: false,
+            investment
+          },
+          gold: {
+            title: 'Gold Excellence Family Legacy',
+            subtitle: 'Extended family artistry',
+            description: `Comprehensive ${eventScale || 'family'} documentation across multiple settings. Ideal for ${eventScale === 'reunion' ? 'family reunions' : 'extended family'} with artistic albums preserving your lineage.`,
+            cta: 'Schedule Your Family Legacy Session',
+            needsGuidance: false,
+            investment
+          },
+          premium: {
+            title: 'Platinum Family Heritage',
+            subtitle: 'Complete generational preservation',
+            description: `Full-day multi-generational project documenting your ${eventScale || 'entire family'}. Unlimited members, individual portraits per generation, heirloom albums for the whole family.`,
+            cta: 'Schedule Your Heritage Session',
+            needsGuidance: false,
+            investment
+          }
+        },
+        cultural: {
+          bronze: {
+            title: 'Bronze Dignity Cultural Event',
+            subtitle: 'Ladies-only excellence',
+            description: `Your ${eventScale || 'cultural celebration'} with female photographer and complete privacy. Perfect for Mehndi, Dholki, or ladies-only gatherings with professional dignity and cultural respect.`,
+            cta: 'Schedule Your Cultural Event',
+            needsGuidance: false,
+            investment
+          },
+          gold: {
+            title: 'Gold Excellence Cultural Coverage',
+            subtitle: 'Extended ladies-only documentation',
+            description: `Comprehensive ${eventScale || 'cultural event'} coverage with privacy guarantees. Multiple ceremonies, cultural protocol mastery, beautiful documentation respecting all boundaries.`,
+            cta: 'Schedule Your Cultural Coverage',
+            needsGuidance: false,
+            investment
+          },
+          premium: {
+            title: 'Platinum Cultural Legacy',
+            subtitle: 'Complete cultural celebration',
+            description: `Full-day ${eventScale || 'cultural'} event documentation with complete privacy. Cinematic films, luxury albums, and perpetual respect for your traditions and values.`,
+            cta: 'Schedule Your Cultural Legacy',
+            needsGuidance: false,
+            investment
+          }
+        }
       };
       
+      // Fallback logic - maintain service type context
       if (!recommendationMap[serviceType]) {
-        recommendationMap[serviceType] = recommendationMap.wedding; // fallback
+        console.warn(`Missing recommendation map for service type: ${serviceType}, using wedding fallback`);
+        recommendationMap[serviceType] = recommendationMap.wedding;
       }
       
+      // Ensure tier exists, fallback to gold only if missing
       if (!recommendationMap[serviceType][recommendedTier]) {
+        console.warn(`Missing tier ${recommendedTier} for service ${serviceType}, falling back to gold`);
         recommendedTier = 'gold';
       }
       

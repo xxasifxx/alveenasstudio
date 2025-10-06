@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { CheckCircle } from 'lucide-react';
 import { ConsultationState } from '@/types/ConsultationTypes';
 
 interface PrivacyPreferencesStepProps {
@@ -13,9 +14,18 @@ const PrivacyPreferencesStep: React.FC<PrivacyPreferencesStepProps> = ({
   onSelection,
   onNext
 }) => {
+  const [selectedPrivacy, setSelectedPrivacy] = useState<string | null>(null);
+  const [showValidation, setShowValidation] = useState(false);
+
   const handleSelection = (preference: string) => {
+    setSelectedPrivacy(preference);
+    setShowValidation(true);
     onSelection({ privacyNeeds: preference as any });
-    setTimeout(() => onNext(), 300);
+    
+    // Show validation for 2 seconds before advancing
+    setTimeout(() => {
+      onNext();
+    }, 2000);
   };
 
   const privacyOptions = [
@@ -91,6 +101,43 @@ const PrivacyPreferencesStep: React.FC<PrivacyPreferencesStepProps> = ({
           </motion.button>
         ))}
       </div>
+
+      {showValidation && (
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-6 p-6 bg-primary/10 border border-primary/30 rounded-lg"
+        >
+          <div className="flex items-start gap-4">
+            <CheckCircle className="w-6 h-6 text-primary flex-shrink-0 mt-1" />
+            <div>
+              <h4 className="text-lg font-semibold text-primary mb-2">
+                Your Privacy is Guaranteed
+              </h4>
+              {selectedPrivacy === 'strict-gender-separation' && (
+                <p className="text-foreground/90 leading-relaxed">
+                  Alveena personally covers all ladies-only events. Female assistant photographers available for all-female gatherings. No male staff present when strict separation requested. Your comfort and modesty are our absolute priority.
+                </p>
+              )}
+              {selectedPrivacy === 'ladies-only-preferred' && (
+                <p className="text-foreground/90 leading-relaxed">
+                  We specialize in ladies-only Mehndi, Dholki, and cultural celebrations. Alveena brings years of experience understanding when to photograph and when to simply be present respectfully.
+                </p>
+              )}
+              {selectedPrivacy === 'flexible' && (
+                <p className="text-foreground/90 leading-relaxed">
+                  We respect all modesty guidelines and hijab preferences. Our photographers understand Islamic values and know exactly when to step back during sacred moments. Your family's comfort is paramount.
+                </p>
+              )}
+              {selectedPrivacy === 'not-applicable' && (
+                <p className="text-foreground/90 leading-relaxed">
+                  We'll provide standard mixed-event coverage while maintaining professionalism and cultural sensitivity throughout your celebration.
+                </p>
+              )}
+            </div>
+          </div>
+        </motion.div>
+      )}
 
       <motion.div
         initial={{ opacity: 0 }}

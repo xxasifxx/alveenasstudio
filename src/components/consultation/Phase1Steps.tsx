@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Badge } from '@/components/ui/badge';
 import { ConsultationState } from '@/types/ConsultationTypes';
 import { findTestimonialByName, getRandomTestimonial } from '@/content/ReferralTestimonials';
+import MicroConsultationModal from './MicroConsultationModal';
 
 interface Phase1StepProps {
   consultationState: ConsultationState;
@@ -484,7 +485,19 @@ export const BudgetEducationStep: React.FC<Phase1StepProps> = ({ onNext }) => {
   );
 };
 
-export const DecisionMakerStep: React.FC<Phase1StepProps> = ({ onSelection, onNext }) => {
+export const DecisionMakerStep: React.FC<Phase1StepProps> = ({ consultationState, onSelection, onNext }) => {
+  const [showFamilyApprovalModal, setShowFamilyApprovalModal] = useState(false);
+
+  const handleSelection = (makerId: string) => {
+    onSelection({ decisionMaker: makerId as ConsultationState['decisionMaker'] });
+    
+    if (makerId === 'council') {
+      setShowFamilyApprovalModal(true);
+    } else {
+      setTimeout(() => onNext(), 300);
+    }
+  };
+
   const decisionMakers = [
     {
       id: 'couple',
@@ -552,10 +565,7 @@ export const DecisionMakerStep: React.FC<Phase1StepProps> = ({ onSelection, onNe
             key={maker.id}
             className="group relative overflow-hidden rounded-xl border border-primary/30 hover:border-primary/60 bg-black/40 p-6 cursor-pointer transition-all"
             whileHover={{ scale: 1.02 }}
-            onClick={() => {
-              onSelection({ decisionMaker: maker.id as ConsultationState['decisionMaker'] });
-              onNext();
-            }}
+            onClick={() => handleSelection(maker.id)}
           >
             <div className="absolute inset-0 opacity-40 group-hover:opacity-50 transition-opacity">
               <img 
@@ -579,6 +589,16 @@ export const DecisionMakerStep: React.FC<Phase1StepProps> = ({ onSelection, onNe
           </motion.div>
         ))}
       </div>
+
+      <MicroConsultationModal 
+        type="family-approval"
+        isOpen={showFamilyApprovalModal}
+        onClose={() => {
+          setShowFamilyApprovalModal(false);
+          onNext();
+        }}
+        context={consultationState}
+      />
     </motion.div>
   );
 };

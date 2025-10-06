@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { TrendingUp, TrendingDown, CheckCircle, ChevronRight } from 'lucide-react';
 import { ConsultationState } from '@/types/ConsultationTypes';
@@ -25,9 +25,15 @@ const BudgetMismatchEducationStep: React.FC<BudgetMismatchEducationStepProps> = 
 }) => {
   const { budgetRange, expectedTier, budgetMismatch } = consultationState;
 
-  // Skip if no mismatch
+  // Skip if no mismatch - use useEffect to avoid setState during render
+  useEffect(() => {
+    if (!budgetMismatch || budgetRange === expectedTier) {
+      onNext();
+    }
+  }, [budgetMismatch, budgetRange, expectedTier, onNext]);
+
+  // Still return null during first render if no mismatch
   if (!budgetMismatch || budgetRange === expectedTier) {
-    onNext();
     return null;
   }
 

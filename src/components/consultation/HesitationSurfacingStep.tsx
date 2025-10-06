@@ -18,7 +18,9 @@ const hesitationOptions = [
     description: 'Worried about cost or value',
     icon: DollarSign,
     image: 'https://images.unsplash.com/photo-1554224311-beee460ae6a7?w=800&auto=format&fit=crop',
-    resolution: 'Every budget is honored with equal dignity. We offer Bronze tier (₨70K+) to Platinum (₨300K+), and families at every level receive the same cultural respect and professional excellence.'
+    resolution: 'Every budget is honored with equal dignity. We offer Bronze tier (₨70K+) to Platinum (₨300K+), and families at every level receive the same cultural respect and professional excellence.',
+    proofLink: null,
+    testimonialType: 'budget-dignity'
   },
   {
     id: 'quality-questions',
@@ -26,7 +28,9 @@ const hesitationOptions = [
     description: 'Need proof of expertise',
     icon: Award,
     image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop',
-    resolution: 'We document this through our extensive portfolio, technical case studies, and family testimonials. Would you like to see examples from families with similar priorities?'
+    resolution: 'Our portfolio speaks volumes. 200+ Muslim families, PCP certification, Sony professional systems. See real weddings at your budget tier to judge for yourself.',
+    proofLink: '#portfolio',
+    testimonialType: 'professional-validation'
   },
   {
     id: 'timeline-worries',
@@ -34,7 +38,9 @@ const hesitationOptions = [
     description: 'Concerned about delivery',
     icon: Clock,
     image: 'https://images.unsplash.com/photo-1501139083538-0139583c060f?w=800&auto=format&fit=crop',
-    resolution: 'Our typical delivery is 4-6 weeks for curated galleries. Rush timelines are available with guaranteed delivery dates. We\'ve never missed a deadline in our history.'
+    resolution: 'Our typical delivery is 4-6 weeks for curated galleries. Rush timelines available with guaranteed delivery dates. Contract includes automatic compensation for delays.',
+    proofLink: null,
+    testimonialType: 'delivery-guarantee'
   },
   {
     id: 'family-approval',
@@ -42,7 +48,9 @@ const hesitationOptions = [
     description: 'Need elders to agree',
     icon: Users,
     image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&auto=format&fit=crop',
-    resolution: 'We have testimonials from grandmothers, mothers, and patriarchs who can speak to our cultural understanding and respectful approach. Would you like us to send examples your family can review?'
+    resolution: 'We provide family consultation calls where Ammi, Dadi, or Abbu can ask direct questions. References available from grandmothers and patriarchs who can vouch for our cultural respect.',
+    proofLink: null,
+    testimonialType: 'elder-testimonials'
   },
   {
     id: 'vendor-trust',
@@ -210,13 +218,29 @@ const HesitationSurfacingStep: React.FC<HesitationSurfacingStepProps> = ({
                     <Card key={hesitationId} className="p-6 bg-card/50 backdrop-blur-sm border-primary/20">
                       <div className="flex gap-4">
                         <Icon className="w-8 h-8 text-primary flex-shrink-0 mt-1" />
-                        <div className="space-y-2">
+                        <div className="space-y-3">
                           <h4 className="text-xl font-semibold text-foreground">
                             {hesitation.title}
                           </h4>
                           <p className="text-muted-foreground leading-relaxed">
                             {hesitation.resolution}
                           </p>
+                          {hesitation.proofLink && (
+                            <div className="pt-2">
+                              <a 
+                                href={hesitation.proofLink}
+                                className="inline-flex items-center gap-2 text-sm text-primary hover:text-primary/80 font-semibold transition-colors"
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  // Scroll to portfolio or trigger modal
+                                  document.querySelector(hesitation.proofLink)?.scrollIntoView({ behavior: 'smooth' });
+                                }}
+                              >
+                                <Award className="w-4 h-4" />
+                                View Evidence & Case Studies →
+                              </a>
+                            </div>
+                          )}
                         </div>
                       </div>
                     </Card>

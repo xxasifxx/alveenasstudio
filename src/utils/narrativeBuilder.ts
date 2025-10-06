@@ -44,7 +44,28 @@ const buildReferralTrustTransfer = (referredBy?: string): string => {
 
 const buildTraumaValidation = (issues?: string[]): string => {
   if (!issues || issues.length === 0) return '';
-  return `I'm so glad you found us after that difficult experience with your previous photographer. You shared concerns about ${issues.slice(0, 2).join(' and ')}. I want you to know: I understand how devastating it is when cultural protocols are disregarded, and we're here to rebuild that trust.`;
+  
+  const issueResolutions: Record<string, string> = {
+    'missed-moments': 'We use multi-angle coverage and anticipatory positioning. You will never hear "we missed it."',
+    'late-delivery': 'Our contract guarantees delivery timeline. Late = automatic compensation.',
+    'unprofessional': 'Family-first approach, respectful coordination, zero drama tolerance.',
+    'poor-quality': 'See our portfolio—our technical standards are non-negotiable.',
+    'communication': 'WhatsApp direct line. Responses within 2 hours during planning phase.',
+    'cultural-insensitivity': 'Deep cultural protocol training. Prayer times, modesty framing, elder respect—we know this by heart.',
+    'overpriced': 'Transparent pricing, no hidden fees. Contract clearly states what you get.',
+    'broken-promises': 'Our contract is detailed and specific. We deliver exactly what we promise, in writing.'
+  };
+  
+  let response = `I'm so glad you found us after that difficult experience. You shared concerns about ${issues.slice(0, 2).join(' and ')}.\n\n**This won't happen again. Here's how:**\n\n`;
+  
+  issues.forEach(issue => {
+    const resolution = issueResolutions[issue] || `We have specific protocols to prevent ${issue}.`;
+    response += `• **${issue.replace(/-/g, ' ')}:** ${resolution}\n`;
+  });
+  
+  response += `\nI understand how devastating it is when cultural protocols are disregarded. We're here to rebuild that trust with specific guarantees.`;
+  
+  return response;
 };
 
 const buildUrgencyReassurance = (urgency?: string): string => {
