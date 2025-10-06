@@ -44,6 +44,11 @@ export interface ConsultationState {
   adventureStyle?: string;
   adventureDuration?: string;
   
+  // Phase 5: Recommendation & Conversion
+  lingeringConcerns?: string[];
+  recommendationNarrative?: string;
+  whatsappMessageGenerated?: string;
+  
   // Metadata
   pathTaken?: string[];
   completedSteps?: string[];
@@ -80,6 +85,9 @@ export type ConsultationStep =
   | 'tier-calculation'
   | 'budget-mismatch-education'
   | 'dignitas-qualification'
+  
+  // Phase 5 steps (NEW)
+  | 'lingering-concerns'
   
   // Existing steps (KEEP)
   | 'service-type'
