@@ -7,48 +7,100 @@ import ContinuousImageStrip from '@/components/ContinuousImageStrip';
 import { sacredMomentVisuals, budgetTierVisuals, dignitasPillarVisuals } from '@/content/ConsultationVisuals';
 import { weddingImages } from '@/content/WeddingImageAssets';
 import { AdventureDestinationStep, AdventureTravelStep, AdventureStyleStep, AdventureDurationStep } from './AdventureSteps';
-
-type ConsultationStep = 'welcome' | 'service-type' | 'event-scale' | 'coverage-style' | 'priorities' | 'timeline' | 'budget' | 'recommendation' | 'dignitas-invitation' | 'adventure-destination' | 'adventure-travel' | 'adventure-style' | 'adventure-duration';
-
-interface UserSelections {
-  serviceType?: string;
-  eventScale?: string;
-  coverageStyle?: string;
-  priorities?: string[];
-  timeline?: string;
-  budget?: string;
-  painPoints?: string[];
-  adventureDestination?: string;
-  adventureTravel?: string;
-  adventureStyle?: string;
-  adventureDuration?: string;
-}
+import { ConsultationStep, ConsultationState } from '@/types/ConsultationTypes';
+import { 
+  EntryMotivationStep, 
+  ReferralDetailsStep, 
+  TraumaResolutionStep, 
+  BudgetRealityStep, 
+  BudgetEducationStep, 
+  DecisionMakerStep 
+} from './Phase1Steps';
+import ProgressIndicator from './ProgressIndicator';
+import { getToneForDecisionMaker, getMessagingForTone } from '@/utils/toneAdapter';
 const ConsultationFlow: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<ConsultationStep>('welcome');
-  const [selections, setSelections] = useState<UserSelections>({});
-  const handleSelection = (key: keyof UserSelections, value: string) => {
-    setSelections(prev => ({
+  const [consultationState, setConsultationState] = useState<ConsultationState>({
+    pathTaken: [],
+    completedSteps: []
+  });
+  const handleSelection = (key: keyof ConsultationState, value: string) => {
+    setConsultationState(prev => ({
       ...prev,
-      [key]: value
+      [key]: value,
+      pathTaken: [...(prev.pathTaken || []), currentStep],
+      completedSteps: [...(prev.completedSteps || []), currentStep]
     }));
   };
-  const progressSteps = ['welcome', 'service-type', 'event-scale', 'coverage-style', 'priorities', 'timeline', 'budget', 'recommendation', 'dignitas-invitation'];
-  const currentStepIndex = progressSteps.indexOf(currentStep);
-  const progress = (currentStepIndex + 1) / progressSteps.length * 100;
+  
+  const handlePhase1Selection = (updates: Partial<ConsultationState>) => {
+    setConsultationState(prev => ({
+      ...prev,
+      ...updates,
+      pathTaken: [...(prev.pathTaken || []), currentStep],
+      completedSteps: [...(prev.completedSteps || []), currentStep]
+    }));
+  };
+  
+  const getNextStep = (current: ConsultationStep): ConsultationStep => {
+    // Phase 1 routing logic
+    if (current === 'welcome') return 'entry-motivation';
+    
+    if (current === 'entry-motivation') {
+      if (consultationState.entryMotivation === 'referred') return 'referral-details';
+      if (consultationState.entryMotivation === 'trauma') return 'trauma-resolution';
+      return 'budget-reality';
+    }
+    
+    if (current === 'referral-details' || current === 'trauma-resolution') {
+      return 'budget-reality';
+    }
+    
+    if (current === 'budget-reality') {
+      if (consultationState.budgetRange === 'figuring-out') return 'budget-education';
+      return 'decision-maker';
+    }
+    
+    if (current === 'budget-education') {
+      return 'budget-reality'; // Loop back to budget selection after education
+    }
+    
+    if (current === 'decision-maker') return 'service-type';
+    
+    // Existing routing
+    if (current === 'service-type') {
+      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
+    }
+    
+    if (current === 'event-scale') return 'coverage-style';
+    if (current === 'coverage-style') return 'priorities';
+    if (current === 'priorities') return 'timeline';
+    if (current === 'timeline') return 'budget';
+    if (current === 'budget') return 'recommendation';
+    
+    return current;
+  };
+  
+  const advanceToNextStep = () => {
+    const nextStep = getNextStep(currentStep);
+    setCurrentStep(nextStep);
+  };
+  // Get tone profile for messaging adaptation
+  const toneProfile = getToneForDecisionMaker(consultationState.decisionMaker);
   
   // Dignitas eligibility based on VALUES and FIT, not just budget
   const isDignatasEligible = () => {
     // Adventure users should ALWAYS see Dignitas invitation
     // They're experiencing one Dignitas product but should learn about the full Digital Heritage OS
-    if (selections.serviceType === 'adventure') {
+    if (consultationState.serviceType === 'adventure') {
       return true; // Always show - they might want Dignitas wedding/family/atelier services too
     }
     
-    const hasCulturalDepth = selections.priorities?.includes('cultural-authenticity');
-    const hasArtisticVision = selections.priorities?.includes('artistic-excellence');
-    const valuesFamilyLegacy = selections.priorities?.includes('family-inclusion');
-    const wantsComprehensiveCoverage = selections.coverageStyle === 'cinematic' || selections.coverageStyle === 'comprehensive';
-    const hasComplexEvent = selections.eventScale === 'large' || selections.eventScale === 'grand';
+    const hasCulturalDepth = consultationState.priorities?.includes('cultural-authenticity');
+    const hasArtisticVision = consultationState.priorities?.includes('artistic-excellence');
+    const valuesFamilyLegacy = consultationState.priorities?.includes('family-inclusion');
+    const wantsComprehensiveCoverage = consultationState.coverageStyle === 'cinematic' || consultationState.coverageStyle === 'comprehensive';
+    const hasComplexEvent = consultationState.eventScale === 'large' || consultationState.eventScale === 'grand';
     
     // Dignitas is about fit: cultural depth + artistic vision + comprehensive needs
     const fitScore = [hasCulturalDepth, hasArtisticVision, valuesFamilyLegacy, wantsComprehensiveCoverage, hasComplexEvent].filter(Boolean).length;
@@ -105,7 +157,7 @@ const ConsultationFlow: React.FC = () => {
           </div>)}
       </div>
 
-      <Button size="lg" onClick={() => setCurrentStep('service-type')} className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-lg font-playfair font-semibold">
+      <Button size="lg" onClick={() => setCurrentStep('entry-motivation')} className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-lg font-playfair font-semibold">
         Begin Your Journey
         <ArrowRight className="ml-2 w-5 h-5" />
       </Button>
@@ -194,7 +246,7 @@ const ConsultationFlow: React.FC = () => {
       </motion.div>;
   };
 
-  // Service-specific scales
+  // Service-specific scales with tone adaptation
   const getScaleOptions = (serviceType: string) => {
     switch(serviceType) {
       case 'wedding':
@@ -297,7 +349,8 @@ const ConsultationFlow: React.FC = () => {
 
   // Event Scale Step - Understand complexity and size
   const EventScaleStep = () => {
-    const scales = getScaleOptions(selections.serviceType || 'wedding');
+    const scales = getScaleOptions(consultationState.serviceType || 'wedding');
+    const introMessage = getMessagingForTone(toneProfile, 'event-scale-intro');
 
     return (
       <motion.div
@@ -307,10 +360,10 @@ const ConsultationFlow: React.FC = () => {
         className="max-w-4xl mx-auto"
       >
         <h2 className="text-3xl md:text-4xl font-playfair text-primary mb-3 text-center">
-          What's the scale of your {selections.serviceType || 'event'}?
+          What&apos;s the scale of your {consultationState.serviceType || 'event'}?
         </h2>
         <p className="text-muted-foreground text-center mb-10 font-playfair italic">
-          Understanding size helps us recommend the right coverage depth
+          {introMessage}
         </p>
 
         <div className="grid md:grid-cols-2 gap-6">
@@ -346,7 +399,8 @@ const ConsultationFlow: React.FC = () => {
 
   // Coverage Style Step - Understand depth vs breadth (SERVICE-SPECIFIC)
   const CoverageStyleStep = () => {
-    const serviceType = selections.serviceType || 'wedding';
+    const serviceType = consultationState.serviceType || 'wedding';
+    const introMessage = getMessagingForTone(toneProfile, 'coverage-style-intro');
     
     const getCoverageStyles = () => {
       switch(serviceType) {
@@ -505,7 +559,7 @@ const ConsultationFlow: React.FC = () => {
 
   // Priorities Step - What matters most?
   const PrioritiesStep = () => {
-    const [selectedPriorities, setSelectedPriorities] = useState<string[]>(selections.priorities || []);
+    const [selectedPriorities, setSelectedPriorities] = useState<string[]>(consultationState.priorities || []);
 
     const priorities = [
       {
@@ -621,7 +675,7 @@ const ConsultationFlow: React.FC = () => {
   const BudgetStep = () => {
     // Dynamic content based on service type
     const getBudgetContent = () => {
-      const serviceType = selections.serviceType || 'wedding';
+      const serviceType = consultationState.serviceType || 'wedding';
       
       // Service-specific image collections for each tier
       const serviceImageSets: Record<string, any> = {
@@ -1007,7 +1061,7 @@ const ConsultationFlow: React.FC = () => {
               handleSelection('budget', tier.id);
               setCurrentStep('recommendation');
             }} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground" size="lg">
-                  Continue with {tier.title} for Your {selections.serviceType === 'wedding' ? 'Wedding' : selections.serviceType === 'atelier' ? 'Session' : selections.serviceType === 'family' ? 'Family' : 'Event'}
+                  Continue with {tier.title} for Your {consultationState.serviceType === 'wedding' ? 'Wedding' : consultationState.serviceType === 'atelier' ? 'Session' : consultationState.serviceType === 'family' ? 'Family' : 'Event'}
                   <ChevronRight className="ml-2 w-4 h-4" />
                 </Button>
               </div>
@@ -1107,9 +1161,9 @@ const ConsultationFlow: React.FC = () => {
         };
       }
       
-      const eventScale = selections.eventScale || 'medium';
-      const coverageStyle = selections.coverageStyle || 'comprehensive';
-      const budget = selections.budget || 'gold';
+      const eventScale = consultationState.eventScale || 'medium';
+      const coverageStyle = consultationState.coverageStyle || 'comprehensive';
+      const budget = consultationState.budget || 'gold';
       
       // Determine recommended tier based on actual needs
       let recommendedTier = budget;
@@ -1175,7 +1229,7 @@ const ConsultationFlow: React.FC = () => {
             subtitle: wantsBasicCoverage ? 'Consider if full team matches your vision' : 'Ultimate wedding investment',
             description: wantsBasicCoverage
               ? `Platinum includes multi-photographer team, cinematic films, and unlimited coverage. You indicated preference for ${coverageStyle} coverage—Gold or Bronze may better align with your vision while saving investment.`
-              : `Your complete wedding journey—from pre-wedding atelier sessions through every ceremony. Luxury heritage albums, unlimited coverage, perfect for your ${eventScale} ${selections.serviceType} needing ${coverageStyle} documentation.`,
+              : `Your complete wedding journey—from pre-wedding atelier sessions through every ceremony. Luxury heritage albums, unlimited coverage, perfect for your ${eventScale} ${consultationState.serviceType} needing ${coverageStyle} documentation.`,
             cta: wantsBasicCoverage ? 'Discuss Right Fit' : 'Schedule Your Platinum Consultation',
             needsGuidance: wantsBasicCoverage
           }
@@ -1349,7 +1403,7 @@ const ConsultationFlow: React.FC = () => {
           {isDignatasEligible() && (
             <div className="text-center mt-8 p-6 rounded-xl border-2 border-primary/40 bg-primary/5 max-w-2xl">
               <p className="text-primary font-playfair italic mb-4">
-                {selections.serviceType === 'adventure' 
+                {consultationState.serviceType === 'adventure'
                   ? "Dignitas Adventures is one pillar of our Digital Heritage OS. Discover how Dignitas serves families across all life moments..."
                   : "Based on your priorities and values, you may qualify for something exceptional..."}
               </p>
@@ -1359,7 +1413,7 @@ const ConsultationFlow: React.FC = () => {
                 onClick={() => setCurrentStep('dignitas-invitation')}
                 className="border-primary/60 text-primary hover:bg-primary/10"
               >
-                {selections.serviceType === 'adventure' 
+                {consultationState.serviceType === 'adventure'
                   ? "Explore Full Dignitas Ecosystem"
                   : "Discover Dignitas Experience"}
                 <ChevronRight className="ml-2 w-4 h-4" />
@@ -1423,9 +1477,9 @@ const ConsultationFlow: React.FC = () => {
             Your values suggest you may be seeking something more comprehensive
           </p>
           <p className="text-base text-foreground/80 font-playfair leading-relaxed max-w-3xl mx-auto">
-            Based on your emphasis on {selections.priorities?.includes('cultural-authenticity') && 'cultural authenticity'}
-            {selections.priorities?.includes('artistic-excellence') && ', artistic excellence'}
-            {selections.priorities?.includes('family-inclusion') && ', and multi-generational legacy'}
+            Based on your emphasis on {consultationState.priorities?.includes('cultural-authenticity') && 'cultural authenticity'}
+            {consultationState.priorities?.includes('artistic-excellence') && ', artistic excellence'}
+            {consultationState.priorities?.includes('family-inclusion') && ', and multi-generational legacy'}
             —Dignitas offers an integrated experience combining three pillars:
           </p>
         </div>
@@ -1545,6 +1599,9 @@ const ConsultationFlow: React.FC = () => {
     );
   };
   return <section className="relative min-h-screen bg-gradient-to-br from-background via-charcoal to-background overflow-hidden flex items-center py-20 px-6">
+      {/* Progress Indicator */}
+      {currentStep !== 'welcome' && <ProgressIndicator currentStep={currentStep} consultationState={consultationState} />}
+      
       {/* Baroque Background Elements */}
       <div className="absolute inset-0 z-0 opacity-5">
         {/* Top right cluster - elegant composition */}
