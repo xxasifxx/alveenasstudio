@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Award, Heart, Calendar, Shield, Users, Sparkles, ArrowRight, Check, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -40,151 +40,42 @@ import ProgressIndicator from './ProgressIndicator';
 import { getToneForDecisionMaker, getMessagingForTone } from '@/utils/toneAdapter';
 import { generateRecommendation } from '@/utils/narrativeBuilder';
 import { generateIntelligentWhatsAppMessage } from '@/utils/whatsappMessageBuilder';
+
+// Phase 2: Import new services
+import { ConsultationStateManager } from '@/services/ConsultationStateManager';
+import { consultationRouter } from '@/services/ConsultationRouter';
+import { tierCalculator } from '@/services/TierCalculator';
+import { getValidatedRecommendation } from '@/config/RecommendationConfig';
+
 const ConsultationFlow: React.FC = () => {
+  // Phase 2: Use ConsultationStateManager
+  const stateManager = useRef(new ConsultationStateManager()).current;
   const [currentStep, setCurrentStep] = useState<ConsultationStep>('welcome');
-  const [consultationState, setConsultationState] = useState<ConsultationState>({
-    pathTaken: [],
-    completedSteps: []
-  });
+  const [consultationState, setConsultationState] = useState<ConsultationState>(stateManager.getState());
+  
+  // Subscribe to state changes
+  useEffect(() => {
+    return stateManager.subscribe((newState) => {
+      setConsultationState(newState);
+    });
+  }, [stateManager]);
+  
   const handleSelection = (key: keyof ConsultationState, value: string) => {
-    setConsultationState(prev => ({
-      ...prev,
-      [key]: value,
-      pathTaken: [...(prev.pathTaken || []), currentStep],
-      completedSteps: [...(prev.completedSteps || []), currentStep]
-    }));
+    stateManager.updateState({ [key]: value }, currentStep);
   };
   
   const handlePhase1Selection = (updates: Partial<ConsultationState>) => {
-    setConsultationState(prev => ({
-      ...prev,
-      ...updates,
-      pathTaken: [...(prev.pathTaken || []), currentStep],
-      completedSteps: [...(prev.completedSteps || []), currentStep]
-    }));
+    stateManager.updateState(updates, currentStep);
   };
   
-  const getNextStep = (current: ConsultationStep): ConsultationStep => {
-    // Phase 1 routing logic
-    if (current === 'welcome') return 'entry-motivation';
-    
-    if (current === 'entry-motivation') {
-      if (consultationState.entryMotivation === 'referred') return 'referral-details';
-      if (consultationState.entryMotivation === 'trauma') return 'trauma-resolution';
-      return 'budget-reality';
-    }
-    
-    if (current === 'referral-details' || current === 'trauma-resolution') {
-      return 'budget-reality';
-    }
-    
-    if (current === 'budget-reality') {
-      if (consultationState.budgetRange === 'figuring-out') return 'budget-education';
-      return 'decision-maker';
-    }
-    
-    if (current === 'budget-education') {
-      return 'budget-reality'; // Loop back to budget selection after education
-    }
-    
-    if (current === 'decision-maker') return 'service-type';
-    
-    // Phase 2 routing logic (NEW)
-    if (current === 'service-type') return 'pain-point-detection';
-    
-    if (current === 'pain-point-detection') {
-      const { primaryPainPoint } = consultationState;
-      switch (primaryPainPoint) {
-        case 'venue': return 'venue-intelligence';
-        case 'timeline': return 'timeline-urgency';
-        case 'cultural-balance': return 'cultural-approach';
-        case 'privacy': return 'privacy-preferences';
-        case 'vendor-trauma': return 'vendor-trauma-details';
-        case 'budget-concern':
-        case 'none':
-        default:
-          return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
-      }
-    }
-    
-    // Adventure steps routing
-    if (current === 'adventure-destination') return 'adventure-travel';
-    if (current === 'adventure-travel') return 'adventure-style';
-    if (current === 'adventure-style') return 'adventure-duration';
-    if (current === 'adventure-duration') return 'adventure-hesitation';
-    if (current === 'adventure-hesitation') return 'adventure-qualification';
-    if (current === 'adventure-qualification') return 'lingering-concerns';
-    
-    if (current === 'venue-intelligence') {
-      if (consultationState.venueStatus === 'challenges') return 'venue-challenges';
-      if (consultationState.venueStatus === 'looking') return 'venue-recommendations';
-      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
-    }
-    
-    if (current === 'venue-challenges' || current === 'venue-recommendations') {
-      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
-    }
-    
-    if (current === 'timeline-urgency') {
-      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
-    }
-    
-    if (current === 'cultural-approach') {
-      if (consultationState.culturalApproach === 'very-traditional') return 'religious-requirements';
-      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
-    }
-    
-    if (current === 'religious-requirements') {
-      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
-    }
-    
-    if (current === 'privacy-preferences') {
-      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
-    }
-    
-    if (current === 'vendor-trauma-details') {
-      return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
-    }
-    
-    // Phase 3 routing logic (NEW)
-    if (current === 'event-scale') {
-      // For intimate gatherings, ask about intent
-      if (consultationState.eventScale === 'Intimate gathering (up to 50 guests)') {
-        return 'scale-intent';
-      }
-      return 'family-dynamics';
-    }
-    
-    if (current === 'scale-intent') return 'family-dynamics';
-    if (current === 'family-dynamics') return 'coverage-context';
-    if (current === 'coverage-context') return 'priority-ranking';
-    if (current === 'priority-ranking') return 'hesitation-surfacing';
-    
-    // Phase 4 routing logic (NEW)
-    if (current === 'hesitation-surfacing') return 'tier-calculation';
-    if (current === 'tier-calculation') {
-      // Skip budget mismatch education if no mismatch detected
-      if (!consultationState.budgetMismatch) {
-        return 'dignitas-qualification';
-      }
-      return 'budget-mismatch-education';
-    }
-    if (current === 'budget-mismatch-education') return 'dignitas-qualification';
-    if (current === 'dignitas-qualification') return 'lingering-concerns';
-    
-    // Phase 5 routing logic (NEW)
-    if (current === 'lingering-concerns') return 'recommendation';
-    
-    // Existing routing (keep legacy path)
-    if (current === 'priorities') return 'timeline';
-    if (current === 'timeline') return 'budget';
-    if (current === 'budget') return 'recommendation';
-    
-    return current;
-  };
+  
+  // Phase 2: getNextStep is now handled by ConsultationRouter
+  // (Old inline routing logic removed - see ConsultationRouter.ts)
   
   const advanceToNextStep = () => {
-    const nextStep = getNextStep(currentStep);
+    // Phase 2: Use ConsultationRouter instead of inline getNextStep
+    const state = stateManager.getState();
+    const nextStep = consultationRouter.getNextStep(currentStep, state);
     setCurrentStep(nextStep);
   };
   
@@ -1981,17 +1872,14 @@ const ConsultationFlow: React.FC = () => {
 
       {/* Back Button for Non-Welcome Steps */}
       {currentStep !== 'welcome' && currentStep !== 'recommendation' && currentStep !== 'dignitas-invitation' && <button onClick={() => {
-      const pathTaken = consultationState.pathTaken || [];
-      if (pathTaken.length > 0) {
-        const previousStep = pathTaken[pathTaken.length - 1] as ConsultationStep;
-        setCurrentStep(previousStep);
-        // Remove the last step from pathTaken
-        setConsultationState(prev => ({
-          ...prev,
-          pathTaken: pathTaken.slice(0, -1)
-        }));
-      }
-    }} className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-gold-warm font-playfair text-sm transition-colors z-20 cursor-pointer">
+        const previousState = stateManager.goBack();
+        if (previousState) {
+          const previousStep = stateManager.getPreviousStep();
+          if (previousStep) {
+            setCurrentStep(previousStep);
+          }
+        }
+      }} className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-gold-warm font-playfair text-sm transition-colors z-20 cursor-pointer">
           ← Go back
         </button>}
     </section>;
