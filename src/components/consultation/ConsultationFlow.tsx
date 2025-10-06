@@ -1873,12 +1873,17 @@ const ConsultationFlow: React.FC = () => {
 
       {/* Back Button for Non-Welcome Steps */}
       {currentStep !== 'welcome' && currentStep !== 'recommendation' && currentStep !== 'dignitas-invitation' && <button onClick={() => {
-      const stepOrder: ConsultationStep[] = ['welcome', 'service-type', 'event-scale', 'coverage-style', 'priorities', 'timeline', 'budget', 'recommendation', 'dignitas-invitation'];
-      const currentIndex = stepOrder.indexOf(currentStep);
-      if (currentIndex > 0) {
-        setCurrentStep(stepOrder[currentIndex - 1]);
+      const pathTaken = consultationState.pathTaken || [];
+      if (pathTaken.length > 0) {
+        const previousStep = pathTaken[pathTaken.length - 1] as ConsultationStep;
+        setCurrentStep(previousStep);
+        // Remove the last step from pathTaken
+        setConsultationState(prev => ({
+          ...prev,
+          pathTaken: pathTaken.slice(0, -1)
+        }));
       }
-    }} className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-primary font-playfair text-sm transition-colors z-20">
+    }} className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-gold-warm font-playfair text-sm transition-colors z-20 cursor-pointer">
           ← Go back
         </button>}
     </section>;
