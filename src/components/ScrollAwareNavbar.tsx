@@ -6,6 +6,7 @@ import PortfolioModal from './PortfolioModal';
 import ServicesModal from './ServicesModal';
 import AboutModal from './AboutModal';
 import ContactModal from './ContactModal';
+import ConsultationModal from './consultation/ConsultationModal';
 import { Button } from '@/components/ui/button';
 import {
   NavigationMenu,
@@ -21,6 +22,7 @@ const ScrollAwareNavbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeModal, setActiveModal] = useState<string | null>(null);
+  const [isConsultationOpen, setIsConsultationOpen] = useState(false);
   const isMobile = useIsMobile();
 
   useEffect(() => {
@@ -244,13 +246,7 @@ const ScrollAwareNavbar = () => {
               </div>
               
               <button 
-                onClick={() => {
-                  if (isHomePage) {
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                  } else {
-                    window.location.href = '/';
-                  }
-                }}
+                onClick={() => setIsConsultationOpen(true)}
                 className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-6 py-2 rounded-full hover:from-yellow-600 hover:to-yellow-700 transition-all duration-300 font-semibold"
               >
                 Begin Together
@@ -403,7 +399,7 @@ const ScrollAwareNavbar = () => {
                 </div>
                 
                 <button 
-                  onClick={() => handleNavigation('contact')}
+                  onClick={() => setIsConsultationOpen(true)}
                   className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-6 py-4 rounded-full hover:from-yellow-600 hover:to-yellow-700 active:from-yellow-700 active:to-yellow-800 transition-all duration-300 font-semibold text-center text-lg min-h-[56px] shadow-lg hover:shadow-yellow-400/25"
                 >
                   Begin Together
@@ -430,6 +426,10 @@ const ScrollAwareNavbar = () => {
       <ContactModal 
         isOpen={activeModal === 'contact'} 
         onClose={() => setActiveModal(null)} 
+      />
+      <ConsultationModal 
+        isOpen={isConsultationOpen} 
+        onClose={() => setIsConsultationOpen(false)} 
       />
     </>
   );
