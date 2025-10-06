@@ -38,6 +38,11 @@ const ConsultationFlow: React.FC = () => {
   
   // Dignitas eligibility based on VALUES and FIT, not just budget
   const isDignatasEligible = () => {
+    // Adventure is already Dignitas - don't show invitation
+    if (selections.serviceType === 'adventure') {
+      return false;
+    }
+    
     const hasCulturalDepth = selections.priorities?.includes('cultural-authenticity');
     const hasArtisticVision = selections.priorities?.includes('artistic-excellence');
     const valuesFamilyLegacy = selections.priorities?.includes('family-inclusion');
@@ -1013,10 +1018,16 @@ const ConsultationFlow: React.FC = () => {
       
       // Adventure consultations handled separately
       if (serviceType === 'adventure') {
+        // Ensure adventure selections exist (in case recommendation is accessed prematurely)
+        const destination = selections.adventureDestination || 'custom destination';
+        const travel = selections.adventureTravel || 'standard';
+        const style = selections.adventureStyle || 'luxury';
+        const duration = selections.adventureDuration || 'custom';
+        
         return {
           title: 'Dignitas Luxury Adventure Experience',
           subtitle: 'Your global journey awaits',
-          description: `Your ${selections.adventureDestination || 'destination'} adventure with ${selections.adventureStyle || 'luxury'} experience requires custom planning. Our travel partners will coordinate ${selections.adventureTravel === 'none' ? 'local logistics' : 'visa assistance and international travel'}, while our team documents your ${selections.adventureDuration || 'journey'} with cinematic excellence.`,
+          description: `Your ${destination} adventure with ${style} experience requires custom planning. Our travel partners will coordinate ${travel === 'none' ? 'local logistics' : 'visa assistance and international travel'}, while our team documents your ${duration} journey with cinematic excellence.`,
           cta: 'Schedule Custom Adventure Consultation',
           type: 'adventure',
           recommendedTier: 'custom',
@@ -1158,6 +1169,28 @@ const ConsultationFlow: React.FC = () => {
           }
         }
       };
+      
+      // Ensure service type exists in recommendation map
+      if (!recommendationMap[serviceType]) {
+        console.error(`Service type "${serviceType}" not found in recommendation map`);
+        return {
+          title: 'Consultation Required',
+          subtitle: 'Let\'s discuss your unique needs',
+          description: `Your ${serviceType} service requires a custom consultation. Let's connect to create the perfect package for your needs.`,
+          cta: 'Schedule Your Consultation',
+          type: 'custom',
+          recommendedTier: 'custom',
+          selectedTier: budget,
+          mismatchWarning: false,
+          needsGuidance: false
+        };
+      }
+      
+      // Ensure tier exists for the service type
+      if (!recommendationMap[serviceType][recommendedTier]) {
+        console.error(`Tier "${recommendedTier}" not found for service type "${serviceType}"`);
+        recommendedTier = 'gold'; // fallback to gold
+      }
       
       const recommendation = recommendationMap[serviceType][recommendedTier];
       
