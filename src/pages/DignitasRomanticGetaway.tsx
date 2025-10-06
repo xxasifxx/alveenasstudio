@@ -9,7 +9,7 @@ const DignitasRomanticGetaway = () => {
   const tiers = [
     {
       name: "Signature",
-      price: "PKR 2.5M",
+      price: "Investment upon consultation",
       description: "The foundational heritage experience",
       features: [
         "2-Night Premium Hotel Stay",
@@ -23,7 +23,7 @@ const DignitasRomanticGetaway = () => {
     },
     {
       name: "Sovereign",
-      price: "PKR 4.5M",
+      price: "Investment upon consultation",
       description: "Enhanced luxury with expanded documentation",
       features: [
         "3-Night Luxury Hotel Experience",
@@ -39,7 +39,7 @@ const DignitasRomanticGetaway = () => {
     },
     {
       name: "Imperial",
-      price: "PKR 6.5M+",
+      price: "Bespoke investment",
       description: "The ultimate multi-generational legacy",
       features: [
         "5-Night Ultra-Luxury Experience",
@@ -95,7 +95,7 @@ const DignitasRomanticGetaway = () => {
     <div className="min-h-screen bg-gradient-to-br from-rose-950 via-gray-900 to-black">
       <Helmet>
         <title>Dignitas Romantic Getaway - Ultra-Premium Lahore Heritage Experience | Alveena's Photography</title>
-        <meta name="description" content="Ultra-premium romantic experiences across Lahore's heritage destinations. Three-tier packages from PKR 2.5M-6.5M+ featuring Mughal Romance, Walled City, and Modern Renaissance itineraries. Create your Seed Artifact legacy." />
+        <meta name="description" content="Ultra-premium romantic experiences across Lahore's heritage destinations. Bespoke packages featuring Mughal Romance, Walled City, and Modern Renaissance itineraries. Create your Seed Artifact legacy." />
         <meta property="og:title" content="Dignitas Lahore Heirloom Getaway - Where Romance Becomes Legacy" />
         <meta property="og:description" content="Curated luxury experience transforming romantic moments into professionally documented family heirlooms. Hotel partnerships, signature dining, complete cinematography." />
         <meta property="og:url" content="https://alveenastudio.vercel.app/dignitas-romantic-getaway" />

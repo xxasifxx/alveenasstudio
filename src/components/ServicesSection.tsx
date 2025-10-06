@@ -10,7 +10,7 @@ const ServicesSection = () => {
       title: 'Wedding Photography',
       description: 'Comprehensive wedding documentation from mehndi to reception',
       features: ['Pre-wedding shoots', 'Nikah ceremonies', 'Reception coverage', 'Cultural traditions'],
-      price: 'Starting from PKR 150,000',
+      price: 'Investment tailored to your celebration',
       popular: true,
       marketShare: 'Primary revenue stream with 200-300 annual bookings'
     },
@@ -19,7 +19,7 @@ const ServicesSection = () => {
       title: 'Corporate Services',
       description: 'Professional imagery for businesses and corporate events',
       features: ['Executive headshots', 'Corporate events', 'Brand photography', 'Annual reports'],
-      price: 'Starting from PKR 50,000',
+      price: 'Consultation required',
       popular: false,
       marketShare: 'Growing demand in Gujranwala business district'
     },
@@ -28,7 +28,7 @@ const ServicesSection = () => {
       title: 'Restaurant & F&B',
       description: 'Food photography and restaurant ambiance documentation',
       features: ['Menu photography', 'Ambiance shots', 'Social media content', 'Promotional materials'],
-      price: 'Starting from PKR 20,000',
+      price: 'Consultation required',
       popular: false,
       marketShare: 'Expanding market with social media growth'
     },
@@ -37,7 +37,7 @@ const ServicesSection = () => {
       title: 'Real Estate Photography',
       description: 'Property documentation and architectural photography',
       features: ['Property listings', 'Architectural details', 'Virtual tours', 'Commercial spaces'],
-      price: 'Starting from PKR 25,000',
+      price: 'Consultation required',
       popular: false,
       marketShare: 'Underserved market opportunity'
     },
@@ -46,7 +46,7 @@ const ServicesSection = () => {
       title: 'Personal Branding',
       description: 'Professional portraits for individuals and professionals',
       features: ['LinkedIn profiles', 'Personal portfolios', 'Social media content', 'Professional headshots'],
-      price: 'Starting from PKR 15,000',
+      price: 'Consultation required',
       popular: false,
       marketShare: 'Growing with digital presence needs'
     },
@@ -55,7 +55,7 @@ const ServicesSection = () => {
       title: 'Education & Training',
       description: 'Photography workshops and educational sessions',
       features: ['Photography courses', 'Student workshops', 'Skills development', 'Certification programs'],
-      price: 'Starting from PKR 5,000',
+      price: 'Consultation required',
       popular: false,
       marketShare: 'Community building and off-peak revenue'
     }
@@ -168,45 +168,45 @@ const ServicesSection = () => {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
-              <div className="text-2xl font-bold text-yellow-400 mb-2">PKR 9.91M</div>
+              <div className="text-2xl font-bold text-yellow-400 mb-2">63%</div>
               <div className="text-white font-medium mb-1">Wedding Services</div>
               <div className="text-gray-400 text-sm">Primary revenue stream</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
-              <div className="text-2xl font-bold text-yellow-400 mb-2">PKR 1.37M</div>
+              <div className="text-2xl font-bold text-yellow-400 mb-2">9%</div>
               <div className="text-white font-medium mb-1">Corporate Events</div>
               <div className="text-gray-400 text-sm">Growing market segment</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
-              <div className="text-2xl font-bold text-yellow-400 mb-2">PKR 1.41M</div>
+              <div className="text-2xl font-bold text-yellow-400 mb-2">9%</div>
               <div className="text-white font-medium mb-1">Real Estate</div>
               <div className="text-gray-400 text-sm">Underserved opportunity</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
-              <div className="text-2xl font-bold text-yellow-400 mb-2">PKR 1.41M</div>
+              <div className="text-2xl font-bold text-yellow-400 mb-2">9%</div>
               <div className="text-white font-medium mb-1">Personal Branding</div>
               <div className="text-gray-400 text-sm">Digital age demand</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
-              <div className="text-2xl font-bold text-yellow-400 mb-2">PKR 1.26M</div>
+              <div className="text-2xl font-bold text-yellow-400 mb-2">8%</div>
               <div className="text-white font-medium mb-1">Restaurant & F&B</div>
               <div className="text-gray-400 text-sm">Social media driven</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
-              <div className="text-2xl font-bold text-yellow-400 mb-2">PKR 0.37M</div>
+              <div className="text-2xl font-bold text-yellow-400 mb-2">2%</div>
               <div className="text-white font-medium mb-1">Education & Training</div>
               <div className="text-gray-400 text-sm">Community building</div>
             </div>
           </div>
           
           <div className="text-center mt-8">
-            <div className="text-4xl font-bold text-yellow-400 mb-2">PKR 15.73M</div>
-            <div className="text-xl text-white">Total Projected Annual Revenue</div>
+            <div className="text-4xl font-bold text-yellow-400 mb-2">Diversified Portfolio</div>
+            <div className="text-xl text-white">Multi-Stream Revenue Model</div>
           </div>
         </div>
 

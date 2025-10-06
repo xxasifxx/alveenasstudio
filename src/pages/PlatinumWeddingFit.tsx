@@ -53,7 +53,7 @@ const PlatinumWeddingFit = () => {
       icon: Users,
       title: "14 Creative Professionals Managed",
       description: "Successfully coordinated 6 photographers, 4 videographers, and 4 editors across 5 intensive days",
-      proof: "Nehal's ₨370K celebration"
+      proof: "Nehal's premium celebration"
     },
     {
       icon: Crown,
@@ -180,7 +180,7 @@ const PlatinumWeddingFit = () => {
               The Answer: Yes, Absolutely
             </h2>
             <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Here's exactly how we handled a ₨370,000 five-day Platinum celebration with the cultural mastery and professional excellence your family deserves
+              Here's exactly how we handled a five-day Platinum celebration with the cultural mastery and professional excellence your family deserves
             </p>
           </motion.div>
 
@@ -289,7 +289,7 @@ const PlatinumWeddingFit = () => {
                     "{nehalPlatinumWedding.familyTestimonial}"
                   </p>
                   <p className="text-gray-400 mb-6">
-                    When Nehal's family invested ₨370,000, they weren't just paying for photography - they were investing in preserving their family's most sacred chapter for generations to come.
+                    When Nehal's family made this investment, they weren't just paying for photography - they were investing in preserving their family's most sacred chapter for generations to come.
                   </p>
                   <div className="text-center">
                     <button className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300">

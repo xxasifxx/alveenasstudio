@@ -56,7 +56,7 @@ const SmartLeadCapture: React.FC<LeadCaptureProps> = ({
       { value: 'family', label: 'Family Portraits', icon: Users },
       { value: 'commercial', label: 'Commercial/Corporate', icon: Camera }
     ],
-    budgetRanges: ['PKR 25,000 - 50,000', 'PKR 50,000 - 100,000', 'PKR 100,000 - 200,000', 'PKR 200,000+'],
+    budgetRanges: ['Modest investment', 'Standard investment', 'Premium investment', 'Bespoke investment'],
     formLabels: {
       name: 'Full Name *',
       email: 'Email *',

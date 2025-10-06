@@ -58,7 +58,7 @@ const BronzeDignity = () => {
       icon: Star,
       title: "Beautiful Intimate Results",
       description: "Stunning photography that captures authentic family love and cultural beauty",
-      proof: "₨70K celebrations, priceless memories"
+      proof: "Accessible celebrations, priceless memories"
     },
     {
       icon: Shield,
@@ -319,7 +319,7 @@ const BronzeDignity = () => {
                 </h3>
                 <div className="bg-gradient-to-r from-black/60 via-gray-900/60 to-black/60 backdrop-blur-md border border-yellow-400/20 rounded-xl p-8 ornate-border">
                   <p className="text-xl text-gray-300 mb-6 leading-relaxed">
-                    Your budget doesn't determine your dignity. Every Pakistani family - whether spending ₨70,000 or ₨370,000 - deserves to feel valued and respected.
+                    Your budget doesn't determine your dignity. Every Pakistani family - regardless of investment level - deserves to feel valued and respected.
                   </p>
                   <div className="space-y-4 mb-6">
                     <div className="border-l-4 border-yellow-400/30 pl-4">

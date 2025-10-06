@@ -56,7 +56,7 @@ const BudgetConscious: React.FC = () => {
       icon: Shield,
       title: "Beautiful Intimate Results",
       description: "Quality never compromised",
-      proof: "₨70K celebrations, premium-quality photos"
+      proof: "Intimate celebrations, premium-quality photos"
     },
     {
       icon: Crown,
@@ -100,7 +100,7 @@ const BudgetConscious: React.FC = () => {
               Every Family Deserves Dignity
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
-              Your budget doesn't determine your dignity. Here's proof from Atiqa's beautiful ₨70K celebration.
+              Your budget doesn't determine your dignity. Here's proof from Atiqa's beautiful intimate celebration.
             </p>
           </motion.div>
 
@@ -133,8 +133,8 @@ const BudgetConscious: React.FC = () => {
             <div className="relative">
               <div className="bg-gradient-to-br from-yellow-500/20 to-yellow-600/20 rounded-2xl p-8 border border-yellow-400/30 ornate-border">
                 <div className="text-center">
-                  <div className="text-6xl font-playfair text-yellow-400 mb-2">₨70K</div>
-                  <div className="text-xl text-gray-300 mb-4">Intimate but Dignified</div>
+                  <div className="text-6xl font-playfair text-yellow-400 mb-2">Intimate</div>
+                  <div className="text-xl text-gray-300 mb-4">Yet Dignified</div>
                   <div className="text-lg text-yellow-400/80">Same Cultural Honor</div>
                 </div>
               </div>
@@ -329,7 +329,7 @@ const BudgetConscious: React.FC = () => {
                 </h3>
                 <div className="bg-gradient-to-r from-black/60 via-gray-900/60 to-black/60 backdrop-blur-md border border-yellow-400/20 rounded-xl p-8 ornate-border">
                   <p className="text-xl text-gray-300 mb-6 leading-relaxed">
-                    "Alveena treated our ₨70K celebration with the same respect and cultural honor as any premium wedding. We never felt like 'budget clients' - we felt like family."
+                    "Alveena treated our intimate celebration with the same respect and cultural honor as any premium wedding. We never felt like 'budget clients' - we felt like family."
                   </p>
                   <p className="text-yellow-400 text-lg mb-8">- Bronze Family Testimonial</p>
                   <div className="space-y-6 mb-8">

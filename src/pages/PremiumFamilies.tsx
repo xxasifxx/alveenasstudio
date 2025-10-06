@@ -54,9 +54,9 @@ const PremiumFamilies: React.FC = () => {
     },
     {
       icon: Award,
-      title: "₨370K Celebration Mastery",
-      description: "Proven premium investment handling",
-      proof: "5-day luxury wedding execution"
+      title: "Premium Celebration Mastery",
+      description: "Proven luxury investment handling",
+      proof: "5-day exclusive wedding execution"
     },
     {
       icon: Calendar,
@@ -100,7 +100,7 @@ const PremiumFamilies: React.FC = () => {
               Is Alveena Right for Our Premium Wedding?
             </h1>
             <p className="text-xl md:text-2xl text-gray-300 mb-8 max-w-4xl mx-auto leading-relaxed">
-              The answer is yes. Here's proof from a family who trusted us with their ₨370K celebration.
+              The answer is yes. Here's proof from a family who trusted us with their premium celebration.
             </p>
           </motion.div>
 
@@ -133,8 +133,8 @@ const PremiumFamilies: React.FC = () => {
             <div className="relative">
               <div className="bg-gradient-to-br from-yellow-500/20 to-yellow-600/20 rounded-2xl p-8 border border-yellow-400/30 ornate-border">
                 <div className="text-center">
-                  <div className="text-6xl font-playfair text-yellow-400 mb-2">₨370K</div>
-                  <div className="text-xl text-gray-300 mb-4">5-Day Premium Celebration</div>
+                  <div className="text-6xl font-playfair text-yellow-400 mb-2">Premium</div>
+                  <div className="text-xl text-gray-300 mb-4">5-Day Exclusive Celebration</div>
                   <div className="text-lg text-yellow-400/80">14 Creative Professionals Managed</div>
                 </div>
               </div>
@@ -238,7 +238,7 @@ const PremiumFamilies: React.FC = () => {
                 </h3>
                 <div className="bg-gradient-to-r from-black/60 via-gray-900/60 to-black/60 backdrop-blur-md border border-yellow-400/20 rounded-xl p-8 ornate-border">
                   <p className="text-xl text-gray-300 mb-6 leading-relaxed">
-                    "We initially hesitated about the investment, but when we saw how Alveena captured every precious moment of our ₨370K celebration, we realized it was the best money we spent. These photos are our family's legacy."
+                    "We initially hesitated about the investment, but when we saw how Alveena captured every precious moment of our celebration, we realized it was the best decision we made. These photos are our family's legacy."
                   </p>
                   <p className="text-yellow-400 text-lg mb-8">- Nehal's Family</p>
                   <div className="grid md:grid-cols-2 gap-8 mb-8">
@@ -340,7 +340,7 @@ const PremiumFamilies: React.FC = () => {
                       <h4 className="text-xl text-yellow-400 mb-3">Elite Family Celebrations</h4>
                       <p className="text-gray-300 mb-4">Multiple premium weddings showcasing consistent excellence and cultural authenticity.</p>
                       <div className="text-yellow-400/80 text-sm">
-                        <p>• ₨200K+ celebrations</p>
+                        <p>• Exclusive celebrations</p>
                         <p>• Multi-day coverage</p>
                         <p>• Premium team coordination</p>
                       </div>

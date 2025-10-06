@@ -164,7 +164,7 @@ const PCPCertification = () => {
             </h2>
             <div className="space-y-6 text-xl text-gray-300 leading-relaxed">
               <p>
-                Pakistan's luxury event sector commands budgets exceeding <span className="text-yellow-400 font-semibold">$1 million</span>, yet lacks a standardized system for validating professional creative skills.
+                Pakistan's luxury event sector commands substantial investments, yet lacks a standardized system for validating professional creative skills.
               </p>
               <p>
                 This ambiguity hinders talent development, complicates client acquisition, and limits our industry's global competitiveness.
