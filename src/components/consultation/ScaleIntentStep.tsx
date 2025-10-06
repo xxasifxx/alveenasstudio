@@ -32,21 +32,21 @@ const ScaleIntentStep: React.FC<ScaleIntentStepProps> = ({
       title: 'Our Choice',
       description: 'We prefer intimate celebrations',
       icon: Heart,
-      color: 'from-rose-500/20 to-pink-500/20 border-rose-400/30'
+      image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop'
     },
     {
       id: 'budget',
       title: 'Budget Conscious',
       description: 'Making our celebration affordable',
       icon: DollarSign,
-      color: 'from-amber-500/20 to-yellow-500/20 border-amber-400/30'
+      image: 'https://images.unsplash.com/photo-1554224311-beee460ae6a7?w=800&auto=format&fit=crop'
     },
     {
       id: 'cultural',
       title: 'Family Preference',
       description: 'Cultural or family reasons',
       icon: Users,
-      color: 'from-purple-500/20 to-indigo-500/20 border-purple-400/30'
+      image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&auto=format&fit=crop'
     }
   ];
 
@@ -75,15 +75,23 @@ const ScaleIntentStep: React.FC<ScaleIntentStepProps> = ({
               onClick={() => handleSelection(option.id as any)}
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
-              className={`bg-gradient-to-br ${option.color} backdrop-blur-sm border rounded-xl p-8 text-left hover:shadow-lg transition-all duration-300 group`}
+              className="relative overflow-hidden backdrop-blur-sm border border-gold-warm/30 rounded-xl p-8 text-left hover:shadow-lg hover:shadow-gold-warm/20 transition-all duration-300 group"
             >
-              <Icon className="w-12 h-12 mb-4 text-primary group-hover:scale-110 transition-transform" />
-              <h4 className="text-xl font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">
-                {option.title}
-              </h4>
-              <p className="text-muted-foreground text-sm">
-                {option.description}
-              </p>
+              <div 
+                className="absolute inset-0 bg-cover bg-center opacity-20 group-hover:opacity-30 transition-opacity"
+                style={{ backgroundImage: `url(${option.image})` }}
+              />
+              <div className="absolute inset-0 bg-gradient-to-br from-gold-warm/10 to-gold-deep/10" />
+              
+              <div className="relative z-10">
+                <Icon className="w-12 h-12 mb-4 text-gold-pure group-hover:scale-110 transition-transform" />
+                <h4 className="text-xl font-semibold mb-2 text-foreground group-hover:text-gold-pure transition-colors">
+                  {option.title}
+                </h4>
+                <p className="text-muted-foreground text-sm">
+                  {option.description}
+                </p>
+              </div>
             </motion.button>
           );
         })}

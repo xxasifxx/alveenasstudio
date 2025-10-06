@@ -52,28 +52,24 @@ const tierDetails = {
     name: 'Bronze Dignity',
     range: '₨70,000 - ₨100,000',
     icon: Award,
-    color: 'from-amber-500/20 to-orange-500/20 border-amber-400/30',
     description: 'Respectful documentation with professional excellence and cultural sensitivity'
   },
   silver: {
     name: 'Silver Excellence',
     range: '₨100,000 - ₨200,000',
     icon: Sparkles,
-    color: 'from-slate-400/20 to-zinc-400/20 border-slate-400/30',
     description: 'Comprehensive coverage with artistic direction and family inclusion'
   },
   gold: {
     name: 'Gold Premium',
     range: '₨200,000 - ₨300,000',
     icon: TrendingUp,
-    color: 'from-yellow-500/20 to-amber-500/20 border-yellow-400/30',
     description: 'Cinematic storytelling with premium service and cultural mastery'
   },
   platinum: {
     name: 'Platinum Legacy',
     range: '₨300,000+',
     icon: Sparkles,
-    color: 'from-purple-500/20 to-pink-500/20 border-purple-400/30',
     description: 'Complete legacy preservation with Dignitas qualification potential'
   }
 };
@@ -127,9 +123,9 @@ const TierCalculationStep: React.FC<TierCalculationStepProps> = ({
         transition={{ delay: 0.5 }}
         className="max-w-2xl mx-auto"
       >
-        <Card className={`p-8 bg-gradient-to-br ${tierInfo.color} backdrop-blur-sm border-2`}>
+        <Card className="p-8 bg-gradient-to-br from-gold-warm/10 to-gold-deep/10 backdrop-blur-sm border-2 border-gold-warm/30">
           <div className="text-center space-y-4">
-            <TierIcon className="w-16 h-16 text-primary mx-auto" />
+            <TierIcon className="w-16 h-16 text-gold-pure mx-auto" />
             <h4 className="text-2xl font-bold text-foreground">
               {tierInfo.name}
             </h4>

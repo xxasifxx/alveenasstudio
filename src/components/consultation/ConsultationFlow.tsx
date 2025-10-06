@@ -174,27 +174,20 @@ const ConsultationFlow: React.FC = () => {
   
   // Calculate progress based on expected path
   const calculateProgress = () => {
-    const stepOrder: ConsultationStep[] = ['welcome', 'entry-motivation'];
-    
-    // Add conditional Phase 1 steps
-    if (consultationState.entryMotivation === 'referred') stepOrder.push('referral-details');
-    if (consultationState.entryMotivation === 'trauma') stepOrder.push('trauma-resolution');
-    
-    stepOrder.push('budget-reality');
-    if (consultationState.budgetRange === 'figuring-out') stepOrder.push('budget-education');
-    stepOrder.push('decision-maker', 'service-type');
-    
-    // Service-specific steps
-    if (consultationState.serviceType === 'adventure') {
-      stepOrder.push('adventure-destination', 'adventure-travel', 'adventure-style', 'adventure-duration');
-    } else {
-      stepOrder.push('event-scale', 'coverage-style', 'priorities', 'timeline', 'budget');
+    // Use actual path taken for accurate progress
+    if (!consultationState.pathTaken || consultationState.pathTaken.length === 0) {
+      return 0;
     }
     
-    stepOrder.push('recommendation', 'dignitas-invitation');
+    const currentIndex = consultationState.pathTaken.indexOf(currentStep);
+    if (currentIndex === -1) {
+      // Current step not yet in path, add it conceptually
+      return ((consultationState.pathTaken.length + 1) / (consultationState.pathTaken.length + 5)) * 100;
+    }
     
-    const currentIndex = stepOrder.indexOf(currentStep);
-    return ((currentIndex + 1) / stepOrder.length) * 100;
+    // Estimate remaining steps (rough approximation)
+    const estimatedTotal = consultationState.pathTaken.length + 5;
+    return ((currentIndex + 1) / estimatedTotal) * 100;
   };
   
   const progress = calculateProgress();

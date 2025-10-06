@@ -17,7 +17,7 @@ const hesitationOptions = [
     title: 'Budget Concerns',
     description: 'Worried about cost or value',
     icon: DollarSign,
-    color: 'from-amber-500/20 to-yellow-500/20 border-amber-400/30',
+    image: 'https://images.unsplash.com/photo-1554224311-beee460ae6a7?w=800&auto=format&fit=crop',
     resolution: 'Every budget is honored with equal dignity. We offer Bronze tier (₨70K+) to Platinum (₨300K+), and families at every level receive the same cultural respect and professional excellence.'
   },
   {
@@ -25,7 +25,7 @@ const hesitationOptions = [
     title: 'Quality Questions',
     description: 'Need proof of expertise',
     icon: Award,
-    color: 'from-purple-500/20 to-indigo-500/20 border-purple-400/30',
+    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&auto=format&fit=crop',
     resolution: 'We document this through our extensive portfolio, technical case studies, and family testimonials. Would you like to see examples from families with similar priorities?'
   },
   {
@@ -33,7 +33,7 @@ const hesitationOptions = [
     title: 'Timeline Worries',
     description: 'Concerned about delivery',
     icon: Clock,
-    color: 'from-blue-500/20 to-cyan-500/20 border-blue-400/30',
+    image: 'https://images.unsplash.com/photo-1501139083538-0139583c060f?w=800&auto=format&fit=crop',
     resolution: 'Our typical delivery is 4-6 weeks for curated galleries. Rush timelines are available with guaranteed delivery dates. We\'ve never missed a deadline in our history.'
   },
   {
@@ -41,7 +41,7 @@ const hesitationOptions = [
     title: 'Family Approval',
     description: 'Need elders to agree',
     icon: Users,
-    color: 'from-rose-500/20 to-pink-500/20 border-rose-400/30',
+    image: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&auto=format&fit=crop',
     resolution: 'We have testimonials from grandmothers, mothers, and patriarchs who can speak to our cultural understanding and respectful approach. Would you like us to send examples your family can review?'
   },
   {
@@ -49,7 +49,7 @@ const hesitationOptions = [
     title: 'Vendor Trust Issues',
     description: 'Bad past experiences',
     icon: XCircle,
-    color: 'from-red-500/20 to-orange-500/20 border-red-400/30',
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&auto=format&fit=crop',
     resolution: 'We understand vendor trauma. Our approach: clear contracts, milestone check-ins, real-time gallery previews, and a trust-rebuilding guarantee. What specifically went wrong before?'
   },
   {
@@ -57,7 +57,7 @@ const hesitationOptions = [
     title: 'None - Ready to Proceed',
     description: 'No concerns, let\'s continue',
     icon: CheckCircle,
-    color: 'from-green-500/20 to-emerald-500/20 border-green-400/30',
+    image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&auto=format&fit=crop',
     resolution: null
   }
 ];
@@ -134,27 +134,35 @@ const HesitationSurfacingStep: React.FC<HesitationSurfacingStepProps> = ({
                     onClick={() => handleToggle(option.id)}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
-                    className={`bg-gradient-to-br ${option.color} backdrop-blur-sm border rounded-xl p-6 text-left transition-all duration-300 group relative ${
-                      isSelected ? 'ring-2 ring-primary shadow-lg' : ''
+                    className={`relative overflow-hidden backdrop-blur-sm border border-gold-warm/30 rounded-xl p-6 text-left transition-all duration-300 group ${
+                      isSelected ? 'ring-2 ring-gold-pure shadow-lg shadow-gold-warm/20' : ''
                     }`}
                   >
+                    <div 
+                      className="absolute inset-0 bg-cover bg-center opacity-20 group-hover:opacity-30 transition-opacity"
+                      style={{ backgroundImage: `url(${option.image})` }}
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-br from-gold-warm/10 to-gold-deep/10" />
+                    
                     {isSelected && (
                       <motion.div
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
-                        className="absolute -top-2 -right-2 w-8 h-8 bg-primary rounded-full flex items-center justify-center"
+                        className="absolute -top-2 -right-2 w-8 h-8 bg-gold-pure rounded-full flex items-center justify-center shadow-lg"
                       >
-                        <CheckCircle className="w-5 h-5 text-primary-foreground" />
+                        <CheckCircle className="w-5 h-5 text-gold-deep" />
                       </motion.div>
                     )}
                     
-                    <Icon className="w-10 h-10 mb-4 text-primary group-hover:scale-110 transition-transform" />
-                    <h4 className="text-lg font-semibold mb-2 text-foreground group-hover:text-primary transition-colors">
-                      {option.title}
-                    </h4>
-                    <p className="text-muted-foreground text-sm">
-                      {option.description}
-                    </p>
+                    <div className="relative z-10">
+                      <Icon className="w-10 h-10 mb-4 text-gold-pure group-hover:scale-110 transition-transform" />
+                      <h4 className="text-lg font-semibold mb-2 text-foreground group-hover:text-gold-pure transition-colors">
+                        {option.title}
+                      </h4>
+                      <p className="text-muted-foreground text-sm">
+                        {option.description}
+                      </p>
+                    </div>
                   </motion.button>
                 );
               })}
