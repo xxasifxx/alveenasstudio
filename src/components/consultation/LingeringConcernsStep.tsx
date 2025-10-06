@@ -268,7 +268,7 @@ Reply with "Contract" and we'll send complete terms before any commitment.`
       className="max-w-4xl mx-auto"
     >
       <div className="text-center mb-12">
-        <h2 className="text-3xl md:text-4xl font-playfair text-primary mb-4">
+        <h2 className="text-3xl md:text-4xl font-playfair gold-text-gradient mb-4">
           Before we finalize your recommendation...
         </h2>
         <p className="text-lg text-muted-foreground font-playfair">
@@ -289,28 +289,28 @@ Reply with "Contract" and we'll send complete terms before any commitment.`
               whileTap={{ scale: 0.98 }}
               className={`text-left p-6 rounded-lg border-2 transition-all ${
                 concern.action
-                  ? 'bg-primary/10 border-primary hover:bg-primary/20'
+                  ? 'bg-gold-warm/10 border-gold-warm hover:bg-gold-warm/20'
                   : isSelected
-                  ? 'bg-accent/20 border-accent'
-                  : 'bg-card border-border hover:border-primary/50'
+                  ? 'bg-gold-pure/20 border-gold-pure'
+                  : 'bg-card border-border hover:border-gold-warm/50'
               }`}
             >
               <div className="flex items-start gap-4">
                 <div className={`p-3 rounded-full ${
-                  concern.action ? 'bg-primary/20' : 'bg-accent/20'
+                  concern.action ? 'bg-gold-warm/20' : 'bg-gold-pure/20'
                 }`}>
                   <Icon className={`w-6 h-6 ${
-                    concern.action ? 'text-primary' : 'text-accent'
+                    concern.action ? 'text-gold-warm' : 'text-gold-pure'
                   }`} />
                 </div>
                 <div className="flex-1">
                   <h3 className="text-lg font-playfair font-semibold text-foreground mb-1 flex items-center justify-between">
                     {concern.title}
                     {isSelected && !concern.action && (
-                      <Check className="w-5 h-5 text-accent" />
+                      <Check className="w-5 h-5 text-gold-pure" />
                     )}
                     {concern.action && (
-                      <ChevronRight className="w-5 h-5 text-primary" />
+                      <ChevronRight className="w-5 h-5 text-gold-warm" />
                     )}
                   </h3>
                   <p className="text-sm text-muted-foreground">
@@ -328,7 +328,7 @@ Reply with "Contract" and we'll send complete terms before any commitment.`
           <Button
             onClick={() => onSelection(selectedConcerns)}
             size="lg"
-            className="bg-primary hover:bg-primary/90 text-primary-foreground px-8"
+            className="gold-gradient-primary text-background hover:opacity-90 px-8 font-semibold"
           >
             Continue to Final Recommendation
             <ChevronRight className="ml-2 w-5 h-5" />
@@ -340,7 +340,7 @@ Reply with "Contract" and we'll send complete terms before any commitment.`
       <Dialog open={!!activeModal} onOpenChange={handleModalClose}>
         <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
           <DialogHeader>
-            <DialogTitle className="text-2xl font-playfair text-primary">
+            <DialogTitle className="text-2xl font-playfair gold-text-gradient">
               {activeModalData?.modalContent?.title}
             </DialogTitle>
           </DialogHeader>

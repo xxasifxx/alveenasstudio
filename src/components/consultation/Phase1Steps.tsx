@@ -557,7 +557,7 @@ export const DecisionMakerStep: React.FC<Phase1StepProps> = ({ onSelection, onNe
               onNext();
             }}
           >
-            <div className="absolute inset-0 opacity-20 group-hover:opacity-30 transition-opacity">
+            <div className="absolute inset-0 opacity-40 group-hover:opacity-50 transition-opacity">
               <img 
                 src={maker.image} 
                 alt={maker.title}

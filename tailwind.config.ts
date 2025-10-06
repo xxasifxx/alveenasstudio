@@ -68,6 +68,19 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
+				},
+				gold: {
+					pure: 'hsl(var(--pure-gold))',
+					warm: 'hsl(var(--warm-gold))',
+					antique: 'hsl(var(--antique-gold))',
+					rose: 'hsl(var(--rose-gold))',
+					champagne: 'hsl(var(--champagne))',
+					bronze: 'hsl(var(--bronze))'
+				},
+				baroque: {
+					rose: 'hsl(var(--dusty-rose))',
+					teal: 'hsl(var(--aged-teal))',
+					burgundy: 'hsl(var(--burgundy))'
 				}
 			},
 			borderRadius: {
