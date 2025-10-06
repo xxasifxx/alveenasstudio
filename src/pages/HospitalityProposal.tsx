@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ProposalNavbar from '@/components/ProposalNavbar';
+import ScrollAwareNavbar from '@/components/ScrollAwareNavbar';
 import { 
   TrendingUp, 
   Shield, 
@@ -23,9 +23,10 @@ const HospitalityProposal = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-stone-50 to-stone-100">
-      <ProposalNavbar />
+      <ScrollAwareNavbar />
       
-      {/* Hero Section: The Invitation */}
+      <div className="pt-20">
+        {/* Hero Section: The Invitation */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
         {/* Background overlay */}
         <div className="absolute inset-0 bg-gradient-to-br from-stone-900/40 to-stone-800/60"></div>
@@ -395,6 +396,7 @@ const HospitalityProposal = () => {
           </motion.p>
         </div>
       </section>
+      </div>
     </div>
   );
 };

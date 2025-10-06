@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ProposalNavbar from '@/components/ProposalNavbar';
+import ScrollAwareNavbar from '@/components/ScrollAwareNavbar';
 import { Users, Palette, Code, MessageCircle, Clock, DollarSign, TrendingUp, Target, Award } from 'lucide-react';
 
 const JoinDignitas = () => {
@@ -66,9 +66,10 @@ const JoinDignitas = () => {
         <meta property="og:url" content="https://alveenastudio.vercel.app/join-dignitas" />
         <link rel="canonical" href="https://alveenastudio.vercel.app/join-dignitas" />
       </Helmet>
-      <ProposalNavbar />
+      <ScrollAwareNavbar />
       
-      {/* Hero Section */}
+      <div className="pt-20">
+        {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden pt-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-emerald-900/20 via-gray-900/50 to-black"></div>
         
@@ -414,6 +415,7 @@ const JoinDignitas = () => {
           </motion.p>
         </div>
       </section>
+      </div>
     </div>
   );
 };

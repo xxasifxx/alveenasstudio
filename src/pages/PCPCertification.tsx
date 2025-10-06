@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ProposalNavbar from '@/components/ProposalNavbar';
+import ScrollAwareNavbar from '@/components/ScrollAwareNavbar';
 import { Award, Camera, Film, Palette, CheckCircle, Star, GraduationCap, Briefcase } from 'lucide-react';
 
 const PCPCertification = () => {
@@ -108,9 +108,10 @@ const PCPCertification = () => {
         <meta property="og:url" content="https://alveenastudio.vercel.app/pcp-certification" />
         <link rel="canonical" href="https://alveenastudio.vercel.app/pcp-certification" />
       </Helmet>
-      <ProposalNavbar />
+      <ScrollAwareNavbar />
       
-      {/* Hero Section */}
+      <div className="pt-20">
+        {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden pt-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/20 via-gray-900/50 to-black"></div>
         
@@ -360,6 +361,7 @@ const PCPCertification = () => {
           </motion.div>
         </div>
       </section>
+      </div>
     </div>
   );
 };

@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ProposalNavbar from '@/components/ProposalNavbar';
+import ScrollAwareNavbar from '@/components/ScrollAwareNavbar';
 import { 
   Settings, 
   Code, 
@@ -32,9 +32,10 @@ const PartnershipProposal = () => {
         <meta property="og:url" content="https://alveenastudio.vercel.app/partnership-proposal" />
         <link rel="canonical" href="https://alveenastudio.vercel.app/partnership-proposal" />
       </Helmet>
-      <ProposalNavbar />
+      <ScrollAwareNavbar />
       
-      {/* Hero Section: Partnership Confirmed */}
+      <div className="pt-20">
+        {/* Hero Section: Partnership Confirmed */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
         {/* Background particles effect */}
         <div className="absolute inset-0 opacity-20">
@@ -456,6 +457,7 @@ const PartnershipProposal = () => {
           </motion.p>
         </div>
       </section>
+      </div>
     </div>
   );
 };

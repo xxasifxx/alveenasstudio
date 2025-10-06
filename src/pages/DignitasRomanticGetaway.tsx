@@ -2,7 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ProposalNavbar from '@/components/ProposalNavbar';
+import ScrollAwareNavbar from '@/components/ScrollAwareNavbar';
 import { Heart, Camera, Hotel, UtensilsCrossed, Crown, Star, Sparkles, MapPin } from 'lucide-react';
 
 const DignitasRomanticGetaway = () => {
@@ -101,9 +101,10 @@ const DignitasRomanticGetaway = () => {
         <meta property="og:url" content="https://alveenastudio.vercel.app/dignitas-romantic-getaway" />
         <link rel="canonical" href="https://alveenastudio.vercel.app/dignitas-romantic-getaway" />
       </Helmet>
-      <ProposalNavbar />
+      <ScrollAwareNavbar />
       
-      {/* Hero Section */}
+      <div className="pt-20">
+        {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden pt-20">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-rose-900/20 via-gray-900/50 to-black"></div>
         
@@ -368,6 +369,7 @@ const DignitasRomanticGetaway = () => {
           </motion.div>
         </div>
       </section>
+      </div>
     </div>
   );
 };
