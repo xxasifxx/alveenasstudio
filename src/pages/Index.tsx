@@ -45,7 +45,8 @@ const Index = () => {
       <ScrollAwareNavbar />
       <FloatingContactButton onContactClick={handleContactClick} />
       
-      <HeroConsultation />
+      <div className="pt-20">
+        <HeroConsultation />
       
       <Suspense fallback={<ComponentSkeleton />}>
         <HesitationDisambiguation 
@@ -56,10 +57,11 @@ const Index = () => {
         />
       </Suspense>
 
-      <div ref={contactSectionRef}>
-        <Suspense fallback={<ComponentSkeleton />}>
-          <SocialIntegration />
-        </Suspense>
+        <div ref={contactSectionRef}>
+          <Suspense fallback={<ComponentSkeleton />}>
+            <SocialIntegration />
+          </Suspense>
+        </div>
       </div>
     </div>
   );
