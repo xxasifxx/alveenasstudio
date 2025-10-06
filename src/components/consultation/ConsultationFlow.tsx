@@ -6,12 +6,16 @@ import FilmReel from '@/components/FilmReel';
 import ContinuousImageStrip from '@/components/ContinuousImageStrip';
 import { sacredMomentVisuals, budgetTierVisuals, dignitasPillarVisuals } from '@/content/ConsultationVisuals';
 import { weddingImages } from '@/content/WeddingImageAssets';
-type ConsultationStep = 'welcome' | 'service-type' | 'budget' | 'timeline' | 'values' | 'recommendation';
+type ConsultationStep = 'welcome' | 'service-type' | 'event-scale' | 'coverage-style' | 'priorities' | 'timeline' | 'budget' | 'recommendation';
+
 interface UserSelections {
   serviceType?: string;
-  budget?: string;
+  eventScale?: string; // intimate, medium, large, grand
+  coverageStyle?: string; // essential, comprehensive, cinematic
+  priorities?: string[]; // cultural-authenticity, artistic-excellence, family-inclusion, privacy, speed
   timeline?: string;
-  values?: string[];
+  budget?: string;
+  painPoints?: string[]; // time-pressure, venue-constraints, family-approval, budget-conscious
 }
 const ConsultationFlow: React.FC = () => {
   const [currentStep, setCurrentStep] = useState<ConsultationStep>('welcome');
@@ -22,10 +26,22 @@ const ConsultationFlow: React.FC = () => {
       [key]: value
     }));
   };
-  const progressSteps = ['welcome', 'service-type', 'budget', 'timeline', 'recommendation'];
+  const progressSteps = ['welcome', 'service-type', 'event-scale', 'coverage-style', 'priorities', 'timeline', 'budget', 'recommendation'];
   const currentStepIndex = progressSteps.indexOf(currentStep);
   const progress = (currentStepIndex + 1) / progressSteps.length * 100;
-  const isDignatasEligible = selections.budget === 'premium' || selections.budget === 'gold' && selections.values?.includes('multi-pillar');
+  
+  // Dignitas eligibility based on VALUES and FIT, not just budget
+  const isDignatasEligible = () => {
+    const hasCulturalDepth = selections.priorities?.includes('cultural-authenticity');
+    const hasArtisticVision = selections.priorities?.includes('artistic-excellence');
+    const valuesFamilyLegacy = selections.priorities?.includes('family-inclusion');
+    const wantsComprehensiveCoverage = selections.coverageStyle === 'cinematic' || selections.coverageStyle === 'comprehensive';
+    const hasComplexEvent = selections.eventScale === 'large' || selections.eventScale === 'grand';
+    
+    // Dignitas is about fit: cultural depth + artistic vision + comprehensive needs
+    const fitScore = [hasCulturalDepth, hasArtisticVision, valuesFamilyLegacy, wantsComprehensiveCoverage, hasComplexEvent].filter(Boolean).length;
+    return fitScore >= 3; // Need at least 3 of these qualities
+  };
 
   // Welcome Step
   const WelcomeStep = () => <motion.div initial={{
@@ -149,7 +165,7 @@ const ConsultationFlow: React.FC = () => {
 
                 <Button onClick={() => {
               handleSelection('serviceType', service.id);
-              setCurrentStep('budget');
+              setCurrentStep('event-scale');
             }} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
                   Explore This Journey
                   <ChevronRight className="ml-2 w-4 h-4" />
@@ -158,6 +174,316 @@ const ConsultationFlow: React.FC = () => {
             </motion.div>)}
         </div>
       </motion.div>;
+  };
+
+  // Event Scale Step - Understand complexity and size
+  const EventScaleStep = () => {
+    const scales = [
+      {
+        id: 'intimate',
+        title: 'Intimate Gathering',
+        subtitle: 'Close family and friends',
+        description: 'Up to 50 guests, single location, focused moments with your inner circle',
+        icon: Heart,
+        examples: selections.serviceType === 'wedding' 
+          ? 'Simple Nikah ceremony, close family Walima'
+          : selections.serviceType === 'atelier'
+          ? 'Couple or nuclear family session'
+          : selections.serviceType === 'family'
+          ? 'Immediate family (up to 8 members)'
+          : 'Private ladies gathering, 30-50 guests'
+      },
+      {
+        id: 'medium',
+        title: 'Family Celebration',
+        subtitle: 'Extended family and community',
+        description: '50-150 guests, 1-2 locations, traditional ceremonies with extended relatives',
+        icon: Users,
+        examples: selections.serviceType === 'wedding'
+          ? 'Mehndi + Nikah + Walima, extended family present'
+          : selections.serviceType === 'atelier'
+          ? 'Extended family groupings, multiple generations'
+          : selections.serviceType === 'family'
+          ? '10-20 family members across generations'
+          : 'Cultural event with multiple family groups'
+      },
+      {
+        id: 'large',
+        title: 'Grand Celebration',
+        subtitle: 'Community-wide event',
+        description: '150-300 guests, multiple venues, comprehensive multi-day celebrations',
+        icon: Sparkles,
+        examples: selections.serviceType === 'wedding'
+          ? 'Full wedding: Dholki + Mehndi + Nikah + Baraat + Walima'
+          : selections.serviceType === 'atelier'
+          ? 'Full family reunion, 20+ members, complex groupings'
+          : selections.serviceType === 'family'
+          ? '20+ family members, multi-location heritage session'
+          : 'Major cultural celebration, 150+ ladies attending'
+      },
+      {
+        id: 'grand',
+        title: 'Legendary Event',
+        subtitle: 'Prestigious family occasion',
+        description: '300+ guests, luxury venues, multi-day celebrations requiring comprehensive documentation',
+        icon: Award,
+        examples: selections.serviceType === 'wedding'
+          ? 'Destination wedding, 5+ events, VIP guests, multiple venues'
+          : selections.serviceType === 'atelier'
+          ? 'Dynasty documentation: entire extended family, professional styling'
+          : selections.serviceType === 'family'
+          ? 'Family reunion spanning 30+ members, legacy project'
+          : 'Prestigious cultural gala, 300+ guests, high-profile families'
+      }
+    ];
+
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -20 }}
+        className="max-w-4xl mx-auto"
+      >
+        <h2 className="text-3xl md:text-4xl font-playfair text-primary mb-3 text-center">
+          What's the scale of your {selections.serviceType || 'event'}?
+        </h2>
+        <p className="text-muted-foreground text-center mb-10 font-playfair italic">
+          Understanding size helps us recommend the right coverage depth
+        </p>
+
+        <div className="grid md:grid-cols-2 gap-6">
+          {scales.map((scale) => (
+            <motion.div
+              key={scale.id}
+              className="group relative overflow-hidden rounded-xl border border-primary/30 hover:border-primary/60 bg-black/40 backdrop-blur-sm p-6 cursor-pointer transition-all"
+              whileHover={{ scale: 1.02 }}
+              onClick={() => {
+                handleSelection('eventScale', scale.id);
+                setCurrentStep('coverage-style');
+              }}
+            >
+              <scale.icon className="w-8 h-8 text-primary mb-4" />
+              <h3 className="text-xl font-playfair text-primary mb-2 font-semibold">
+                {scale.title}
+              </h3>
+              <p className="text-sm text-primary/70 font-playfair italic mb-3">
+                {scale.subtitle}
+              </p>
+              <p className="text-sm text-foreground/80 font-playfair mb-4">
+                {scale.description}
+              </p>
+              <p className="text-xs text-muted-foreground font-playfair italic border-t border-primary/10 pt-3">
+                Example: {scale.examples}
+              </p>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    );
+  };
+
+  // Coverage Style Step - Understand depth vs breadth
+  const CoverageStyleStep = () => {
+    const styles = [
+      {
+        id: 'essential',
+        title: 'Essential Documentation',
+        subtitle: 'Key moments captured',
+        description: 'Single photographer, documentary style. Focus on major moments: vows, family portraits, key traditions. Efficient, professional, dignified.',
+        features: ['Single Photographer', 'Documentary Style', 'Key Moments Only', '4-6 Hour Coverage'],
+        bestFor: 'Budget-conscious families, simple ceremonies, straightforward documentation'
+      },
+      {
+        id: 'comprehensive',
+        title: 'Comprehensive Coverage',
+        subtitle: 'Full story documented',
+        description: 'Primary photographer + assistant. Artistic direction, detail shots, candid moments, complete ceremony coverage. Professional storytelling.',
+        features: ['Lead + Assistant', 'Artistic Direction', 'Detail & Candid Shots', '8-10 Hour Coverage'],
+        bestFor: 'Multi-ceremony events, families wanting complete albums, artistic documentation'
+      },
+      {
+        id: 'cinematic',
+        title: 'Cinematic Experience',
+        subtitle: 'Multi-angle mastery',
+        description: 'Full team: multiple photographers + videographer. Simultaneous angles of key moments, drone footage, cinematic films, luxury albums.',
+        features: ['Multi-Photographer Team', 'Simultaneous Angles', 'Cinematic Video', 'Unlimited Coverage'],
+        bestFor: 'Grand celebrations, families wanting legacy films, events requiring multi-location coverage'
+      }
+    ];
+
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -20 }}
+        className="max-w-5xl mx-auto"
+      >
+        <h2 className="text-3xl md:text-4xl font-playfair text-primary mb-3 text-center">
+          What kind of coverage do you envision?
+        </h2>
+        <p className="text-muted-foreground text-center mb-10 font-playfair italic">
+          Different styles for different storytelling needs
+        </p>
+
+        <div className="space-y-6">
+          {styles.map((style) => (
+            <motion.div
+              key={style.id}
+              className="group relative overflow-hidden rounded-xl border border-primary/30 hover:border-primary/60 bg-black/40 backdrop-blur-sm p-6 cursor-pointer transition-all"
+              whileHover={{ scale: 1.01 }}
+              onClick={() => {
+                handleSelection('coverageStyle', style.id);
+                setCurrentStep('priorities');
+              }}
+            >
+              <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+                <div className="flex-1">
+                  <h3 className="text-2xl font-playfair text-primary mb-2 font-semibold">
+                    {style.title}
+                  </h3>
+                  <p className="text-sm text-primary/70 font-playfair italic mb-3">
+                    {style.subtitle}
+                  </p>
+                  <p className="text-sm text-foreground/80 font-playfair mb-4">
+                    {style.description}
+                  </p>
+                  <p className="text-xs text-muted-foreground font-playfair italic">
+                    Best for: {style.bestFor}
+                  </p>
+                </div>
+                <div className="md:w-1/3">
+                  <div className="bg-black/60 rounded-lg p-4 border border-primary/20">
+                    <p className="text-xs text-primary/70 font-playfair mb-2 font-semibold">Includes:</p>
+                    <ul className="space-y-1">
+                      {style.features.map((feature, idx) => (
+                        <li key={idx} className="flex items-center gap-2 text-xs text-foreground/80">
+                          <Check className="w-3 h-3 text-primary" />
+                          <span className="font-playfair">{feature}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </motion.div>
+    );
+  };
+
+  // Priorities Step - What matters most?
+  const PrioritiesStep = () => {
+    const [selectedPriorities, setSelectedPriorities] = useState<string[]>(selections.priorities || []);
+
+    const priorities = [
+      {
+        id: 'cultural-authenticity',
+        title: 'Cultural Authenticity',
+        description: 'Prayer times honored, modesty respected, traditions documented with deep understanding',
+        icon: Shield
+      },
+      {
+        id: 'artistic-excellence',
+        title: 'Artistic Excellence',
+        description: 'Baroque compositions, museum-quality prints, heirloom albums that become family treasures',
+        icon: Award
+      },
+      {
+        id: 'family-inclusion',
+        title: 'Multi-Generational Legacy',
+        description: 'Dadi to grandchildren—every generation honored, family bonds preserved beautifully',
+        icon: Users
+      },
+      {
+        id: 'privacy',
+        title: 'Privacy & Discretion',
+        description: 'Ladies-only options, family-first approach, your boundaries respected completely',
+        icon: Heart
+      },
+      {
+        id: 'speed',
+        title: 'Quick Delivery',
+        description: 'Fast turnaround for albums, sneak peeks within 48 hours, digital galleries expedited',
+        icon: Sparkles
+      }
+    ];
+
+    const togglePriority = (id: string) => {
+      setSelectedPriorities(prev => 
+        prev.includes(id) ? prev.filter(p => p !== id) : [...prev, id]
+      );
+    };
+
+    const handleContinue = () => {
+      handleSelection('priorities', selectedPriorities as any);
+      setCurrentStep('timeline');
+    };
+
+    return (
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        exit={{ opacity: 0, y: -20 }}
+        className="max-w-4xl mx-auto"
+      >
+        <h2 className="text-3xl md:text-4xl font-playfair text-primary mb-3 text-center">
+          What matters most to your family?
+        </h2>
+        <p className="text-muted-foreground text-center mb-10 font-playfair italic">
+          Select all that resonate with you (minimum 2)
+        </p>
+
+        <div className="grid md:grid-cols-2 gap-4 mb-8">
+          {priorities.map((priority) => (
+            <motion.div
+              key={priority.id}
+              className={`group relative overflow-hidden rounded-xl border cursor-pointer transition-all p-5 ${
+                selectedPriorities.includes(priority.id)
+                  ? 'border-primary bg-primary/10'
+                  : 'border-primary/30 hover:border-primary/60 bg-black/40'
+              } backdrop-blur-sm`}
+              whileHover={{ scale: 1.02 }}
+              onClick={() => togglePriority(priority.id)}
+            >
+              <div className="flex items-start gap-3">
+                <priority.icon className={`w-6 h-6 mt-1 ${
+                  selectedPriorities.includes(priority.id) ? 'text-primary' : 'text-primary/60'
+                }`} />
+                <div className="flex-1">
+                  <h3 className="text-lg font-playfair text-primary mb-2 font-semibold">
+                    {priority.title}
+                  </h3>
+                  <p className="text-sm text-foreground/70 font-playfair">
+                    {priority.description}
+                  </p>
+                </div>
+                {selectedPriorities.includes(priority.id) && (
+                  <Check className="w-5 h-5 text-primary" />
+                )}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <Button
+            size="lg"
+            onClick={handleContinue}
+            disabled={selectedPriorities.length < 2}
+            className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-lg font-playfair font-semibold"
+          >
+            Continue to Timeline
+            <ArrowRight className="ml-2 w-5 h-5" />
+          </Button>
+          {selectedPriorities.length < 2 && (
+            <p className="text-xs text-muted-foreground mt-3 font-playfair italic">
+              Please select at least 2 priorities
+            </p>
+          )}
+        </div>
+      </motion.div>
+    );
   };
 
   // Budget Step with Service-Specific Context
@@ -553,7 +879,7 @@ const ConsultationFlow: React.FC = () => {
 
                 <Button onClick={() => {
               handleSelection('budget', tier.id);
-              setCurrentStep('timeline');
+              setCurrentStep('recommendation');
             }} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground" size="lg">
                   Continue with {tier.title} for Your {selections.serviceType === 'wedding' ? 'Wedding' : selections.serviceType === 'atelier' ? 'Session' : selections.serviceType === 'family' ? 'Family' : 'Event'}
                   <ChevronRight className="ml-2 w-4 h-4" />
@@ -603,7 +929,7 @@ const ConsultationFlow: React.FC = () => {
         urgency: 'Plenty of time to plan perfectly'
       }].map(option => <motion.button key={option.id} onClick={() => {
         handleSelection('timeline', option.id);
-        setCurrentStep('recommendation');
+        setCurrentStep('budget');
       }} className="w-full p-6 rounded-lg border border-primary/30 bg-black/40 hover:border-primary/60 hover:bg-black/50 backdrop-blur-sm transition-all duration-300 text-left" whileHover={{
         scale: 1.02
       }} whileTap={{
@@ -631,112 +957,175 @@ const ConsultationFlow: React.FC = () => {
   // Immersive Recommendation with Visual Showcase
   const RecommendationStep = () => {
     const getRecommendation = () => {
-      if (isDignatasEligible) {
+      // Check Dignitas eligibility based on values and fit
+      if (isDignatasEligible()) {
         return {
-          title: 'You\'re Eligible for Dignitas Premium',
-          subtitle: 'An exclusive experience beyond traditional photography',
-          description: 'Based on your investment level and vision, you qualify for Dignitas—our integrated luxury experience combining The Atelier studio sessions, curated Encounters, and perpetual Digital Vault heritage preservation.',
+          title: 'You\'re Dignitas-Eligible',
+          subtitle: 'Your values align with our premium integrated experience',
+          description: `Based on your priorities (${selections.priorities?.join(', ')}), event scale (${selections.eventScale}), and desire for ${selections.coverageStyle} coverage, you qualify for Dignitas—our integrated luxury experience combining The Atelier studio sessions, curated Encounters, and perpetual Digital Vault heritage preservation.`,
           cta: 'Explore Dignitas Experience',
           secondary: 'Or schedule standard consultation',
           type: 'dignitas'
         };
       }
       
+      // Smart matching based on needs, not just budget
       const serviceType = selections.serviceType || 'wedding';
+      const eventScale = selections.eventScale || 'medium';
+      const coverageStyle = selections.coverageStyle || 'comprehensive';
       const budget = selections.budget || 'gold';
       
-      // Service-specific recommendations
+      // Determine recommended tier based on actual needs
+      let recommendedTier = budget;
+      
+      // Override budget if needs don't match
+      if (eventScale === 'grand' || eventScale === 'large') {
+        if (coverageStyle === 'cinematic' && budget === 'bronze') {
+          recommendedTier = 'gold'; // Grand event + cinematic needs comprehensive at minimum
+        } else if (coverageStyle === 'cinematic') {
+          recommendedTier = 'premium'; // Cinematic grand events need premium
+        }
+      }
+      
+      if (coverageStyle === 'essential' && (budget === 'premium' || budget === 'gold')) {
+        // They want simple coverage but selected high budget - suggest they could save
+        recommendedTier = 'bronze';
+      }
+      
+      // Service-specific recommendations with honest guidance
       const recommendationMap: Record<string, Record<string, any>> = {
         wedding: {
           bronze: {
             title: 'Bronze Dignity Wedding Package',
-            subtitle: 'Budget-conscious with professional excellence',
-            description: 'Perfect for families who value quality within constraints. Your sacred Nikah or Walima deserves professional documentation that honors both your celebration and your budget with dignity.',
-            cta: 'Schedule Your Wedding Consultation'
+            subtitle: eventScale === 'intimate' ? 'Perfect fit for intimate celebrations' : 'Budget-conscious with professional excellence',
+            description: eventScale === 'intimate' 
+              ? `Your intimate ${eventScale} wedding with ${coverageStyle} coverage is beautifully suited to Bronze Dignity. We'll document your sacred Nikah or Walima with professional excellence while honoring your budget.`
+              : eventScale === 'grand' 
+              ? `Given your ${eventScale} event scale, Bronze Dignity covers essential moments but may miss some celebrations. Consider Gold for complete multi-ceremony coverage.`
+              : `Perfect for families who value quality within constraints. Your sacred Nikah or Walima deserves professional documentation that honors both your celebration and your budget with dignity.`,
+            cta: recommendedTier !== 'bronze' && budget === 'bronze' ? 'Discuss Your Options' : 'Schedule Your Wedding Consultation',
+            needsGuidance: eventScale === 'grand' && budget === 'bronze'
           },
           gold: {
             title: 'Gold Excellence Wedding Package',
             subtitle: 'Comprehensive multi-ceremony coverage',
-            description: 'Complete wedding journey from Mehndi to Walima. Artistic albums, video highlights, and cultural styling support ensure every sacred tradition is beautifully preserved.',
-            cta: 'Schedule Your Wedding Consultation'
+            description: eventScale === 'grand' && coverageStyle === 'cinematic'
+              ? `Your ${eventScale} celebration with ${coverageStyle} coverage desires may benefit from Platinum—multi-angle documentation, full team, unlimited coverage. Gold provides comprehensive single-photographer coverage.`
+              : coverageStyle === 'essential'
+              ? `You selected ${coverageStyle} coverage. Gold Excellence includes artistic albums and multi-ceremony documentation. If you prefer simpler delivery, Bronze Dignity may better fit your needs.`
+              : `Complete wedding journey from Mehndi to Walima. Artistic albums, video highlights, and cultural styling support ensure every sacred tradition is beautifully preserved.`,
+            cta: 'Schedule Your Wedding Consultation',
+            needsGuidance: (eventScale === 'grand' && coverageStyle === 'cinematic') || coverageStyle === 'essential'
           },
           premium: {
             title: 'Platinum Wedding Perfection',
-            subtitle: 'Ultimate wedding investment',
-            description: 'Your complete wedding journey—from pre-wedding atelier sessions through every ceremony. Luxury heritage albums, unlimited coverage, and Dignitas access for perpetual preservation.',
-            cta: 'Schedule Your Platinum Consultation'
+            subtitle: coverageStyle === 'essential' ? 'Consider if full team matches your vision' : 'Ultimate wedding investment',
+            description: coverageStyle === 'essential'
+              ? `Platinum includes multi-photographer team, cinematic films, and unlimited coverage. You indicated preference for ${coverageStyle} coverage—Gold or Bronze may better align with your vision while saving investment.`
+              : `Your complete wedding journey—from pre-wedding atelier sessions through every ceremony. Luxury heritage albums, unlimited coverage, perfect for your ${eventScale} ${selections.serviceType} needing ${coverageStyle} documentation.`,
+            cta: coverageStyle === 'essential' ? 'Discuss Right Fit' : 'Schedule Your Platinum Consultation',
+            needsGuidance: coverageStyle === 'essential'
           }
         },
         atelier: {
           bronze: {
             title: 'Bronze Atelier Session',
-            subtitle: 'Classic studio elegance',
-            description: 'Professional studio session in our baroque setting. Perfect for executive portraits, couple moments, or family memories with artistic direction and timeless styling.',
-            cta: 'Book Your Atelier Session'
+            subtitle: eventScale === 'intimate' ? 'Ideal for couples or small families' : 'Classic studio elegance',
+            description: eventScale === 'large' || eventScale === 'grand'
+              ? `Your ${eventScale} family size may need extended session time. Bronze covers up to 8 members with 2-3 hour session. Consider Gold for ${eventScale} family groupings.`
+              : `Professional studio session in our baroque setting. Perfect for executive portraits, couple moments, or family memories with artistic direction and timeless styling.`,
+            cta: eventScale === 'large' || eventScale === 'grand' ? 'Discuss Family Size Needs' : 'Book Your Atelier Session',
+            needsGuidance: eventScale === 'large' || eventScale === 'grand'
           },
           gold: {
             title: 'Gold Atelier Experience',
             subtitle: 'Extended family portrait session',
-            description: 'Extended session with premium backdrops and family groupings. Artistic direction ensures every generation is beautifully captured in our ornate studio setting.',
+            description: `Extended session with premium backdrops and family groupings. Perfect for your ${eventScale} family wanting ${coverageStyle} coverage with artistic direction ensuring every generation is beautifully captured.`,
             cta: 'Book Your Atelier Experience'
           },
           premium: {
             title: 'Platinum Atelier Journey',
-            subtitle: 'Complete portrait artistry',
-            description: 'Full-day atelier experience with wardrobe consultation, professional styling, and luxury framing. Your family legacy preserved with museum-quality artistry.',
-            cta: 'Book Your Platinum Session'
+            subtitle: coverageStyle === 'essential' ? 'Full-day may exceed your needs' : 'Complete portrait artistry',
+            description: coverageStyle === 'essential'
+              ? `Platinum includes full-day session, wardrobe consultation, and luxury framing. You prefer ${coverageStyle} coverage—Gold or Bronze offers quality portraits at better value for simpler sessions.`
+              : `Full-day atelier experience with wardrobe consultation, professional styling, and luxury framing. Your family legacy preserved with museum-quality artistry fitting your ${eventScale} vision.`,
+            cta: coverageStyle === 'essential' ? 'Discuss Session Length' : 'Book Your Platinum Session',
+            needsGuidance: coverageStyle === 'essential'
           }
         },
         family: {
           bronze: {
             title: 'Bronze Family Heritage',
-            subtitle: 'Essential family portraits',
-            description: 'Core family session capturing up to 8 members. Beautiful portraits honoring your family bonds with professional artistry and cultural sensitivity.',
-            cta: 'Schedule Your Family Session'
+            subtitle: eventScale === 'intimate' ? 'Perfect for immediate family' : 'Essential family portraits',
+            description: eventScale === 'large' || eventScale === 'grand'
+              ? `Bronze covers up to 8 family members. Your ${eventScale} family gathering may need Gold (15 members) or Platinum (unlimited). Bronze beautifully documents core family if focusing on immediate relatives.`
+              : `Core family session capturing up to 8 members. Beautiful portraits honoring your family bonds with professional artistry and cultural sensitivity.`,
+            cta: eventScale === 'large' || eventScale === 'grand' ? 'Discuss Family Size' : 'Schedule Your Family Session',
+            needsGuidance: eventScale === 'large' || eventScale === 'grand'
           },
           gold: {
             title: 'Gold Family Heritage',
             subtitle: 'Multi-generational documentation',
-            description: 'Extended family session including grandparents. Multiple groupings and settings ensure every family connection is beautifully preserved.',
-            cta: 'Schedule Your Family Session'
+            description: eventScale === 'grand'
+              ? `Gold accommodates up to 15 family members with extended session. Your ${eventScale} gathering may benefit from Platinum's unlimited family capacity and full-day coverage.`
+              : `Extended family session including grandparents. Multiple groupings and settings ensure every family connection is beautifully preserved across generations.`,
+            cta: eventScale === 'grand' ? 'Discuss Extended Family Needs' : 'Schedule Your Family Session',
+            needsGuidance: eventScale === 'grand'
           },
           premium: {
             title: 'Platinum Family Legacy',
             subtitle: 'Complete heritage project',
-            description: 'From Dadi to grandchildren—complete family legacy project. Individual portraits, groupings, and heirloom albums create treasured family archives.',
+            description: `From Dadi to grandchildren—complete family legacy project. Unlimited family members, full-day session, perfect for your ${eventScale} reunion wanting ${coverageStyle} documentation creating treasured family archives.`,
             cta: 'Schedule Your Legacy Project'
           }
         },
         cultural: {
           bronze: {
             title: 'Bronze Ladies Event',
-            subtitle: 'Private celebration coverage',
-            description: 'Ladies-only event coverage with female photographer. Privacy guaranteed while professionally documenting your Mehndi, Dholki, or family gathering.',
-            cta: 'Schedule Your Event Coverage'
+            subtitle: eventScale === 'intimate' ? 'Perfect for small gatherings' : 'Private celebration coverage',
+            description: eventScale === 'grand' || eventScale === 'large'
+              ? `Bronze provides 4-6 hour coverage. Your ${eventScale} ladies event with ${coverageStyle} needs may benefit from Gold's full-day coverage or Platinum's multi-day options.`
+              : `Ladies-only event coverage with female photographer. Privacy guaranteed while professionally documenting your Mehndi, Dholki, or family gathering.`,
+            cta: eventScale === 'grand' || eventScale === 'large' ? 'Discuss Event Duration' : 'Schedule Your Event Coverage',
+            needsGuidance: eventScale === 'grand' || eventScale === 'large'
           },
           gold: {
             title: 'Gold Ladies Celebration',
             subtitle: 'Complete ladies event',
-            description: 'Full-day ladies celebration coverage with video highlights. Prayer time honored, privacy respected, and every joyful moment beautifully preserved.',
+            description: `Full-day ladies celebration coverage with video highlights. Prayer time honored, privacy respected, fitting your ${eventScale} event with ${coverageStyle} documentation preserving every joyful moment.`,
             cta: 'Schedule Your Celebration Coverage'
           },
           premium: {
             title: 'Platinum Ladies Experience',
             subtitle: 'Ultimate ladies event',
-            description: 'Multi-day ladies celebration with artistic direction. Complete documentation with luxury presentation and cultural consultation throughout.',
+            description: `Multi-day ladies celebration with artistic direction. Complete ${coverageStyle} documentation with luxury presentation and cultural consultation throughout your ${eventScale} celebration.`,
             cta: 'Schedule Your Premium Event'
           }
         }
       };
       
+      const recommendation = recommendationMap[serviceType][recommendedTier];
+      
       return {
-        ...recommendationMap[serviceType][budget],
-        type: 'standard'
+        ...recommendation,
+        type: 'standard',
+        recommendedTier,
+        selectedTier: budget,
+        mismatchWarning: recommendedTier !== budget
       };
     };
     const recommendation = getRecommendation();
     const handleWhatsAppContact = () => {
-      const message = isDignatasEligible ? `Hi Alveena! I completed the consultation and I am interested in learning more about the Dignitas Premium experience. My timeline is ${selections.timeline}.` : `Hi Alveena! I am interested in the ${recommendation.title} for my ${selections.serviceType}. Timeline: ${selections.timeline}. I would love to discuss how you can capture our family's special moments.`;
+      const priorities = selections.priorities?.join(', ') || 'not specified';
+      const eventScale = selections.eventScale || 'not specified';
+      const coverageStyle = selections.coverageStyle || 'not specified';
+      const timeline = selections.timeline || 'not specified';
+      const budget = selections.budget || 'not specified';
+      
+      const message = isDignatasEligible() 
+        ? `Hi Alveena! I completed the consultation and I am Dignitas-eligible. My priorities: ${priorities}. Event scale: ${eventScale}. Coverage style: ${coverageStyle}. Timeline: ${timeline}. I'm interested in learning more about the Dignitas experience.`
+        : `Hi Alveena! I'm interested in the ${recommendation.title} for my ${selections.serviceType}. Event scale: ${eventScale}, Coverage: ${coverageStyle}, Priorities: ${priorities}, Timeline: ${timeline}, Budget: ${budget}. ${recommendation.mismatchWarning ? `Note: Based on my needs, you recommended ${recommendation.recommendedTier} tier.` : ''} I'd love to discuss how you can capture our family's special moments.`;
+      
       const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
       window.open(whatsappUrl, '_blank');
     };
@@ -941,8 +1330,11 @@ const ConsultationFlow: React.FC = () => {
         <AnimatePresence mode="wait">
           {currentStep === 'welcome' && <WelcomeStep key="welcome" />}
           {currentStep === 'service-type' && <ServiceTypeStep key="service-type" />}
-          {currentStep === 'budget' && <BudgetStep key="budget" />}
+          {currentStep === 'event-scale' && <EventScaleStep key="event-scale" />}
+          {currentStep === 'coverage-style' && <CoverageStyleStep key="coverage-style" />}
+          {currentStep === 'priorities' && <PrioritiesStep key="priorities" />}
           {currentStep === 'timeline' && <TimelineStep key="timeline" />}
+          {currentStep === 'budget' && <BudgetStep key="budget" />}
           {currentStep === 'recommendation' && <RecommendationStep key="recommendation" />}
         </AnimatePresence>
       </div>
