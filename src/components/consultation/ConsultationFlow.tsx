@@ -28,6 +28,9 @@ import ScaleIntentStep from './ScaleIntentStep';
 import FamilyDynamicsStep from './FamilyDynamicsStep';
 import PriorityRankingStep from './PriorityRankingStep';
 import HesitationSurfacingStep from './HesitationSurfacingStep';
+import TierCalculationStep from './TierCalculationStep';
+import BudgetMismatchEducationStep from './BudgetMismatchEducationStep';
+import DignitasQualificationStep from './DignitasQualificationStep';
 import ProgressIndicator from './ProgressIndicator';
 import { getToneForDecisionMaker, getMessagingForTone } from '@/utils/toneAdapter';
 const ConsultationFlow: React.FC = () => {
@@ -140,7 +143,12 @@ const ConsultationFlow: React.FC = () => {
     if (current === 'family-dynamics') return 'coverage-style';
     if (current === 'coverage-style') return 'priority-ranking';
     if (current === 'priority-ranking') return 'hesitation-surfacing';
-    if (current === 'hesitation-surfacing') return 'timeline';
+    
+    // Phase 4 routing logic (NEW)
+    if (current === 'hesitation-surfacing') return 'tier-calculation';
+    if (current === 'tier-calculation') return 'budget-mismatch-education';
+    if (current === 'budget-mismatch-education') return 'dignitas-qualification';
+    if (current === 'dignitas-qualification') return 'recommendation';
     
     // Existing routing (keep legacy path)
     if (current === 'priorities') return 'timeline';
@@ -1850,6 +1858,26 @@ const ConsultationFlow: React.FC = () => {
           />}
           {currentStep === 'hesitation-surfacing' && <HesitationSurfacingStep 
             key="hesitation-surfacing"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          
+          {/* Phase 4: Budget Qualification & Dignitas */}
+          {currentStep === 'tier-calculation' && <TierCalculationStep 
+            key="tier-calculation"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'budget-mismatch-education' && <BudgetMismatchEducationStep 
+            key="budget-mismatch-education"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
+          {currentStep === 'dignitas-qualification' && <DignitasQualificationStep 
+            key="dignitas-qualification"
             consultationState={consultationState}
             onSelection={handlePhase1Selection}
             onNext={advanceToNextStep}

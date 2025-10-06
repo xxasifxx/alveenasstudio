@@ -25,6 +25,12 @@ export interface ConsultationState {
   prioritiesRanked?: string[];
   hesitations?: string[];
   
+  // Phase 4: Budget Qualification & Mismatch
+  expectedTier?: 'bronze' | 'silver' | 'gold' | 'platinum';
+  budgetMismatch?: boolean;
+  dignitasScore?: number;
+  dignitasQualified?: boolean;
+  
   // Existing fields (to preserve)
   serviceType?: string;
   eventScale?: string;
@@ -69,6 +75,11 @@ export type ConsultationStep =
   | 'coverage-context'
   | 'priority-ranking'
   | 'hesitation-surfacing'
+  
+  // Phase 4 steps (NEW)
+  | 'tier-calculation'
+  | 'budget-mismatch-education'
+  | 'dignitas-qualification'
   
   // Existing steps (KEEP)
   | 'service-type'
