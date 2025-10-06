@@ -1,4 +1,4 @@
-import { ConsultationFlow } from "@/components/consultation/ConsultationFlow";
+import ConsultationFlow from "@/components/consultation/ConsultationFlow";
 import FloatingContactButton from '../components/FloatingContactButton';
 
 const Index = () => {

@@ -1,598 +1,492 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { Award, Heart, Calendar, Shield, Users, Sparkles, ArrowRight, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
-import { ArrowRight, ArrowLeft, Sparkles } from 'lucide-react';
 
-type ConsultationType = 'wedding' | 'portrait' | 'event' | 'preservation' | null;
-type BudgetRange = 'accessible' | 'elevated' | 'premium' | null;
-type CeremonyTypes = string[];
-type TimelineUrgency = 'flexible' | 'moderate' | 'urgent' | null;
+type ConsultationStep = 'welcome' | 'service-type' | 'budget' | 'timeline' | 'values' | 'recommendation';
 
-interface ConsultationState {
-  type: ConsultationType;
-  budgetRange: BudgetRange;
-  ceremonies: CeremonyTypes;
-  timeline: TimelineUrgency;
-  atelierInterest: boolean;
-  vaultInterest: boolean;
-  encountersInterest: boolean;
+interface UserSelections {
+  serviceType?: string;
+  budget?: string;
+  timeline?: string;
+  values?: string[];
 }
 
-interface PackageRecommendation {
-  tier: string;
-  includes: string[];
-  investment: string;
-  dignitasEligible: boolean;
-  description: string;
-}
+const ConsultationFlow: React.FC = () => {
+  const [currentStep, setCurrentStep] = useState<ConsultationStep>('welcome');
+  const [selections, setSelections] = useState<UserSelections>({});
 
-export const ConsultationFlow = () => {
-  const [step, setStep] = useState(0);
-  const [state, setState] = useState<ConsultationState>({
-    type: null,
-    budgetRange: null,
-    ceremonies: [],
-    timeline: null,
-    atelierInterest: false,
-    vaultInterest: false,
-    encountersInterest: false
-  });
-  const [showResults, setShowResults] = useState(false);
-
-  // Hardcoded intelligent routing logic
-  const getRecommendations = (): PackageRecommendation[] => {
-    const recommendations: PackageRecommendation[] = [];
-
-    // Wedding Photography Packages
-    if (state.type === 'wedding') {
-      if (state.budgetRange === 'accessible') {
-        recommendations.push({
-          tier: 'Bronze Dignity',
-          includes: [
-            '6-8 hours coverage',
-            'Single photographer',
-            '200+ edited images',
-            'Online gallery',
-            'Same cultural honor'
-          ],
-          investment: '₨70,000 - ₨120,000',
-          dignitasEligible: false,
-          description: 'Respectful, beautiful coverage for intimate celebrations'
-        });
-      }
-
-      if (state.budgetRange === 'elevated') {
-        recommendations.push({
-          tier: 'Gold Excellence',
-          includes: [
-            '10-12 hours coverage',
-            'Lead photographer + assistant',
-            '400+ edited images',
-            'Premium album (30 pages)',
-            'Highlight video (3-5 min)',
-            'Online gallery'
-          ],
-          investment: '₨150,000 - ₨250,000',
-          dignitasEligible: false,
-          description: 'Comprehensive coverage with cinematic storytelling'
-        });
-      }
-
-      if (state.budgetRange === 'premium') {
-        recommendations.push({
-          tier: 'Platinum Perfection',
-          includes: [
-            'Full day coverage (14+ hours)',
-            'Team of 3 photographers',
-            '600+ edited images',
-            'Premium heirloom album (60 pages)',
-            'Cinematic film (8-12 min)',
-            'Same-day highlights',
-            'Online gallery + USB'
-          ],
-          investment: '₨300,000 - ₨500,000',
-          dignitasEligible: true,
-          description: 'Ultimate comprehensive documentation with luxury presentation'
-        });
-      }
-    }
-
-    // Atelier Portrait Sessions
-    if (state.type === 'portrait' || state.atelierInterest) {
-      recommendations.push({
-        tier: 'Atelier Portrait Experience',
-        includes: [
-          'Private studio session (2-3 hours)',
-          'Professional makeup and styling',
-          'Baroque/vintage backdrop selection',
-          '30+ edited images',
-          'Consultation and wardrobe guidance',
-          'Same-week gallery delivery'
-        ],
-        investment: '₨45,000 - ₨85,000',
-        dignitasEligible: state.budgetRange === 'premium',
-        description: 'Intimate studio experience with our signature ornate aesthetic'
-      });
-    }
-
-    // The Encounters (Events)
-    if (state.type === 'event' || state.encountersInterest) {
-      recommendations.push({
-        tier: 'Encounters Experience',
-        includes: [
-          'Private event planning consultation',
-          'Venue coordination support',
-          'Photography coverage',
-          'Event styling direction',
-          'Digital gallery for all attendees',
-          'Optional: Ladies-only arrangement'
-        ],
-        investment: '₨150,000+ (varies by scope)',
-        dignitasEligible: true,
-        description: 'Exclusive curated experiences for your community'
-      });
-    }
-
-    // Digital Vault
-    if (state.vaultInterest || state.type === 'preservation') {
-      recommendations.push({
-        tier: 'Digital Vault Preservation',
-        includes: [
-          'Lifetime cloud storage',
-          'Multi-generational access',
-          'Organized family galleries',
-          'Private sharing links',
-          'Archive of all events',
-          'Annual family updates'
-        ],
-        investment: '₨25,000 setup + ₨8,000/year',
-        dignitasEligible: false,
-        description: 'Preserve your family memories for generations'
-      });
-    }
-
-    // Dignitas Premium Bundle (if eligible)
-    if (isDignitasEligible()) {
-      recommendations.push({
-        tier: 'Dignitas Premium Experience',
-        includes: [
-          '✦ The Atelier: Exclusive studio preparation',
-          '✦ The Encounters: Private celebration event',
-          '✦ The Digital Vault: Lifetime preservation',
-          'Complete photography coverage',
-          'Dedicated creative team',
-          'Premium heirloom album',
-          'Cinematic documentary film',
-          'Multi-generational legacy'
-        ],
-        investment: '₨650,000 - ₨1,200,000',
-        dignitasEligible: true,
-        description: 'The ultimate three-pillar heritage experience'
-      });
-    }
-
-    return recommendations;
+  const handleSelection = (key: keyof UserSelections, value: string) => {
+    setSelections(prev => ({ ...prev, [key]: value }));
   };
 
-  // Dignitas eligibility logic (hardcoded)
-  const isDignitasEligible = (): boolean => {
-    // Premium budget + any multi-component interest = Dignitas eligible
-    if (state.budgetRange === 'premium') return true;
-    
-    // Multiple pillar interest = Dignitas eligible
-    const pillarsInterested = [
-      state.atelierInterest,
-      state.encountersInterest,
-      state.vaultInterest
-    ].filter(Boolean).length;
-    
-    if (pillarsInterested >= 2) return true;
+  const progressSteps = ['welcome', 'service-type', 'budget', 'timeline', 'recommendation'];
+  const currentStepIndex = progressSteps.indexOf(currentStep);
+  const progress = ((currentStepIndex + 1) / progressSteps.length) * 100;
 
-    // Wedding + Atelier + Vault = Dignitas eligible
-    if (state.type === 'wedding' && state.atelierInterest && state.vaultInterest) {
-      return true;
-    }
+  const isDignatasEligible = selections.budget === 'premium' || 
+    (selections.budget === 'gold' && selections.values?.includes('multi-pillar'));
 
-    return false;
-  };
+  // Welcome Step
+  const WelcomeStep = () => (
+    <motion.div
+      initial={{ opacity: 0, y: 30 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -30 }}
+      className="text-center max-w-3xl mx-auto"
+    >
+      <div className="inline-flex items-center gap-2 bg-black/40 backdrop-blur-sm border border-primary/30 rounded-full px-6 py-3 mb-8">
+        <Award className="w-5 h-5 text-primary" />
+        <span className="text-primary font-playfair text-sm font-semibold">
+          Founding Member, Dignitas Professional Network
+        </span>
+      </div>
 
-  const nextStep = () => setStep(prev => prev + 1);
-  const prevStep = () => setStep(prev => prev - 1);
-  
-  const selectType = (type: ConsultationType) => {
-    setState(prev => ({ ...prev, type }));
-    nextStep();
-  };
+      <h1 className="text-5xl md:text-7xl font-ballet gold-text-gradient mb-6 overflow-visible leading-relaxed py-4">
+        Alveena Asif
+      </h1>
 
-  const selectBudget = (budget: BudgetRange) => {
-    setState(prev => ({ ...prev, budgetRange: budget }));
-    nextStep();
-  };
+      <h2 className="text-2xl md:text-3xl font-playfair text-primary mb-4 font-semibold">
+        Where Your Sacred Moments Become Timeless Heritage
+      </h2>
 
-  const toggleCeremony = (ceremony: string) => {
-    setState(prev => ({
-      ...prev,
-      ceremonies: prev.ceremonies.includes(ceremony)
-        ? prev.ceremonies.filter(c => c !== ceremony)
-        : [...prev.ceremonies, ceremony]
-    }));
-  };
+      <p className="text-lg md:text-xl text-muted-foreground font-playfair italic mb-12 leading-relaxed">
+        Courtier-level photography for Pakistan's modern families—where cultural authenticity meets artistic excellence
+      </p>
 
-  const selectTimeline = (timeline: TimelineUrgency) => {
-    setState(prev => ({ ...prev, timeline }));
-    nextStep();
-  };
+      {/* Cultural Trust Indicators */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
+        {[
+          { icon: Shield, text: 'Modesty Respected' },
+          { icon: Heart, text: 'Prayer Time Aware' },
+          { icon: Users, text: 'Ladies-Only Options' },
+          { icon: Sparkles, text: '200+ Families Trust Us' }
+        ].map((indicator, idx) => (
+          <div key={idx} className="flex flex-col items-center gap-2 p-4 bg-black/20 backdrop-blur-sm rounded-lg border border-primary/10">
+            <indicator.icon className="w-6 h-6 text-primary" />
+            <span className="text-xs text-muted-foreground font-playfair">{indicator.text}</span>
+          </div>
+        ))}
+      </div>
 
-  const completeConsultation = () => {
-    setShowResults(true);
-  };
+      <Button 
+        size="lg"
+        onClick={() => setCurrentStep('service-type')}
+        className="bg-primary hover:bg-primary/90 text-primary-foreground px-12 py-6 text-lg font-playfair font-semibold"
+      >
+        Begin Your Journey
+        <ArrowRight className="ml-2 w-5 h-5" />
+      </Button>
 
-  // Step rendering
-  const renderStep = () => {
-    switch (step) {
-      case 0:
-        return (
-          <div className="space-y-8">
-            <div className="text-center space-y-4">
-              <h2 className="text-4xl font-playfair gold-text-gradient">
-                What brings you here today?
-              </h2>
-              <p className="text-gray-300 text-lg">
-                Let's find the perfect way to preserve your precious moments
+      <button
+        onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
+        className="block mt-6 text-muted-foreground hover:text-primary font-playfair italic text-sm transition-colors"
+      >
+        Or view our portfolio first
+      </button>
+    </motion.div>
+  );
+
+  // Service Type Step
+  const ServiceTypeStep = () => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      className="max-w-4xl mx-auto"
+    >
+      <h2 className="text-3xl md:text-4xl font-playfair text-primary mb-3 text-center">
+        What brings your family to us today?
+      </h2>
+      <p className="text-muted-foreground text-center mb-10 font-playfair italic">
+        Let us understand your sacred moment
+      </p>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {[
+          {
+            id: 'wedding',
+            title: 'Wedding Photography',
+            subtitle: 'Sacred Nikah through joyful Walima',
+            image: '/lovable-uploads/nikah-ceremony-prayer.jpg',
+            description: 'Complete coverage honoring every tradition—from Mehndi henna to Baraat celebration'
+          },
+          {
+            id: 'atelier',
+            title: 'The Atelier Studio',
+            subtitle: 'Baroque elegance, intimate sessions',
+            image: '/lovable-uploads/bride-elegant-pose.jpg',
+            description: 'Professional portraits in our ornate studio with vintage backdrops and natural light'
+          },
+          {
+            id: 'family',
+            title: 'Family Heritage Portraits',
+            subtitle: 'Multi-generational memories',
+            image: '/lovable-uploads/three-generations-women.jpg',
+            description: 'From Dadi\'s wisdom to your children\'s dreams—preserving family bonds beautifully'
+          },
+          {
+            id: 'cultural',
+            title: 'Cultural Celebrations',
+            subtitle: 'Ladies-only events, gatherings',
+            image: '/lovable-uploads/wedding-celebration-dance.jpg',
+            description: 'Honoring traditions with privacy and cultural sensitivity you deserve'
+          }
+        ].map((service) => (
+          <motion.button
+            key={service.id}
+            onClick={() => {
+              handleSelection('serviceType', service.id);
+              setCurrentStep('budget');
+            }}
+            className="group relative overflow-hidden rounded-lg border border-primary/30 hover:border-primary/60 bg-black/40 backdrop-blur-sm transition-all duration-300"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <div className="aspect-video overflow-hidden">
+              <img 
+                src={service.image} 
+                alt={service.title}
+                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+            </div>
+            <div className="p-6 text-left">
+              <h3 className="text-xl font-playfair text-primary mb-1 group-hover:text-primary/80 transition-colors">
+                {service.title}
+              </h3>
+              <p className="text-sm text-muted-foreground font-playfair italic mb-3">
+                {service.subtitle}
+              </p>
+              <p className="text-sm text-foreground/80 font-playfair leading-relaxed">
+                {service.description}
               </p>
             </div>
-
-            <div className="grid md:grid-cols-2 gap-6">
-              <Card 
-                className="p-8 cursor-pointer hover:border-yellow-400/60 transition-all duration-300 bg-gradient-to-br from-gray-900/80 to-black/60 border-yellow-400/30"
-                onClick={() => selectType('wedding')}
-              >
-                <h3 className="text-2xl font-playfair text-yellow-400 mb-3">
-                  Wedding Photography
-                </h3>
-                <p className="text-gray-300">
-                  From Mehndi to Walima, honor every sacred ceremony of your celebration
-                </p>
-              </Card>
-
-              <Card 
-                className="p-8 cursor-pointer hover:border-yellow-400/60 transition-all duration-300 bg-gradient-to-br from-gray-900/80 to-black/60 border-yellow-400/30"
-                onClick={() => selectType('portrait')}
-              >
-                <h3 className="text-2xl font-playfair text-yellow-400 mb-3">
-                  Atelier Portrait Session
-                </h3>
-                <p className="text-gray-300">
-                  Intimate studio experience with professional styling and baroque elegance
-                </p>
-              </Card>
-
-              <Card 
-                className="p-8 cursor-pointer hover:border-yellow-400/60 transition-all duration-300 bg-gradient-to-br from-gray-900/80 to-black/60 border-yellow-400/30"
-                onClick={() => selectType('event')}
-              >
-                <h3 className="text-2xl font-playfair text-yellow-400 mb-3">
-                  Exclusive Event
-                </h3>
-                <p className="text-gray-300">
-                  Private celebrations, ladies-only gatherings, and curated experiences
-                </p>
-              </Card>
-
-              <Card 
-                className="p-8 cursor-pointer hover:border-yellow-400/60 transition-all duration-300 bg-gradient-to-br from-gray-900/80 to-black/60 border-yellow-400/30"
-                onClick={() => selectType('preservation')}
-              >
-                <h3 className="text-2xl font-playfair text-yellow-400 mb-3">
-                  Digital Preservation
-                </h3>
-                <p className="text-gray-300">
-                  Lifetime vault for your family memories across generations
-                </p>
-              </Card>
+            <div className="absolute top-4 right-4 w-8 h-8 rounded-full bg-primary/20 backdrop-blur-sm flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+              <ArrowRight className="w-4 h-4 text-primary" />
             </div>
-          </div>
-        );
+          </motion.button>
+        ))}
+      </div>
+    </motion.div>
+  );
 
-      case 1:
-        if (state.type === 'wedding') {
-          return (
-            <div className="space-y-8">
-              <div className="text-center space-y-4">
-                <h2 className="text-4xl font-playfair gold-text-gradient">
-                  What's your investment range?
-                </h2>
-                <p className="text-gray-300 text-lg">
-                  Every budget receives the same cultural honor and professional excellence
+  // Budget Step
+  const BudgetStep = () => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      className="max-w-3xl mx-auto"
+    >
+      <h2 className="text-3xl md:text-4xl font-playfair text-primary mb-3 text-center">
+        What's your investment range?
+      </h2>
+      <p className="text-muted-foreground text-center mb-10 font-playfair italic">
+        We honor every family's budget with dignity
+      </p>
+
+      <div className="space-y-4">
+        {[
+          {
+            id: 'bronze',
+            title: 'Bronze Dignity',
+            range: '₨70,000 - ₨120,000',
+            description: 'Budget-conscious families deserve the same respect. Single-ceremony coverage with professional excellence.',
+            features: ['1-2 Ceremonies', 'Professional Photos', 'Digital Delivery', 'Family Honor Respected']
+          },
+          {
+            id: 'gold',
+            title: 'Gold Excellence',
+            range: '₨150,000 - ₨250,000',
+            description: 'Comprehensive wedding coverage across multiple ceremonies with artistic storytelling.',
+            features: ['3-4 Ceremonies', 'Premium Album', 'Video Highlights', 'Styling Support']
+          },
+          {
+            id: 'premium',
+            title: 'Platinum Perfection',
+            range: '₨300,000 - ₨500,000',
+            description: 'Ultimate investment with complete documentation, atelier sessions, and Dignitas eligibility.',
+            features: ['Full Wedding Journey', 'Atelier Sessions', 'Luxury Albums', 'Dignitas Access'],
+            highlight: true
+          }
+        ].map((tier) => (
+          <motion.button
+            key={tier.id}
+            onClick={() => {
+              handleSelection('budget', tier.id);
+              setCurrentStep('timeline');
+            }}
+            className={`w-full text-left p-6 rounded-lg border transition-all duration-300 ${
+              tier.highlight 
+                ? 'border-primary/60 bg-primary/5 hover:bg-primary/10' 
+                : 'border-primary/30 bg-black/40 hover:border-primary/50'
+            } backdrop-blur-sm`}
+            whileHover={{ scale: 1.01 }}
+            whileTap={{ scale: 0.99 }}
+          >
+            <div className="flex items-start justify-between mb-3">
+              <div>
+                <h3 className="text-xl font-playfair text-primary mb-1">{tier.title}</h3>
+                <p className="text-lg text-primary/80 font-semibold">{tier.range}</p>
+              </div>
+              {tier.highlight && (
+                <span className="bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-semibold">
+                  Dignitas Eligible
+                </span>
+              )}
+            </div>
+            <p className="text-sm text-foreground/80 font-playfair leading-relaxed mb-4">
+              {tier.description}
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              {tier.features.map((feature, idx) => (
+                <div key={idx} className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <Check className="w-3 h-3 text-primary" />
+                  <span>{feature}</span>
+                </div>
+              ))}
+            </div>
+          </motion.button>
+        ))}
+      </div>
+    </motion.div>
+  );
+
+  // Timeline Step
+  const TimelineStep = () => (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -20 }}
+      className="max-w-2xl mx-auto"
+    >
+      <h2 className="text-3xl md:text-4xl font-playfair text-primary mb-3 text-center">
+        What's your timeline?
+      </h2>
+      <p className="text-muted-foreground text-center mb-10 font-playfair italic">
+        This helps us provide the right planning support
+      </p>
+
+      <div className="space-y-4">
+        {[
+          {
+            id: 'immediate',
+            title: 'Within 3 Months',
+            subtitle: 'High-priority booking',
+            icon: Calendar,
+            urgency: 'Urgent—limited availability'
+          },
+          {
+            id: 'moderate',
+            title: '3-6 Months',
+            subtitle: 'Advance planning window',
+            icon: Calendar,
+            urgency: 'Good timeline for coordination'
+          },
+          {
+            id: 'flexible',
+            title: '6+ Months',
+            subtitle: 'Flexible scheduling',
+            icon: Calendar,
+            urgency: 'Plenty of time to plan perfectly'
+          }
+        ].map((option) => (
+          <motion.button
+            key={option.id}
+            onClick={() => {
+              handleSelection('timeline', option.id);
+              setCurrentStep('recommendation');
+            }}
+            className="w-full p-6 rounded-lg border border-primary/30 bg-black/40 hover:border-primary/60 hover:bg-black/50 backdrop-blur-sm transition-all duration-300 text-left"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
+          >
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+                <option.icon className="w-6 h-6 text-primary" />
+              </div>
+              <div className="flex-1">
+                <h3 className="text-xl font-playfair text-primary mb-1">{option.title}</h3>
+                <p className="text-sm text-muted-foreground font-playfair italic mb-2">
+                  {option.subtitle}
+                </p>
+                <p className="text-xs text-foreground/60">
+                  {option.urgency}
                 </p>
               </div>
-
-              <div className="grid md:grid-cols-3 gap-6">
-                <Card 
-                  className="p-8 cursor-pointer hover:border-yellow-400/60 transition-all duration-300 bg-gradient-to-br from-gray-900/80 to-black/60 border-yellow-400/30"
-                  onClick={() => selectBudget('accessible')}
-                >
-                  <h3 className="text-2xl font-playfair text-yellow-400 mb-2">
-                    Bronze Dignity
-                  </h3>
-                  <p className="text-3xl font-bold text-white mb-3">
-                    ₨70K - ₨120K
-                  </p>
-                  <p className="text-gray-300">
-                    Beautiful, respectful coverage for intimate celebrations
-                  </p>
-                </Card>
-
-                <Card 
-                  className="p-8 cursor-pointer hover:border-yellow-400/60 transition-all duration-300 bg-gradient-to-br from-gray-900/80 to-black/60 border-yellow-400/30"
-                  onClick={() => selectBudget('elevated')}
-                >
-                  <h3 className="text-2xl font-playfair text-yellow-400 mb-2">
-                    Gold Excellence
-                  </h3>
-                  <p className="text-3xl font-bold text-white mb-3">
-                    ₨150K - ₨250K
-                  </p>
-                  <p className="text-gray-300">
-                    Comprehensive coverage with cinematic storytelling
-                  </p>
-                </Card>
-
-                <Card 
-                  className="p-8 cursor-pointer hover:border-yellow-400/60 transition-all duration-300 bg-gradient-to-br from-gray-900/80 to-black/60 border-yellow-400/30 relative overflow-hidden"
-                  onClick={() => selectBudget('premium')}
-                >
-                  <div className="absolute top-4 right-4">
-                    <Sparkles className="h-6 w-6 text-yellow-400" />
-                  </div>
-                  <h3 className="text-2xl font-playfair text-yellow-400 mb-2">
-                    Platinum Perfection
-                  </h3>
-                  <p className="text-3xl font-bold text-white mb-3">
-                    ₨300K - ₨500K
-                  </p>
-                  <p className="text-gray-300">
-                    Ultimate luxury with Dignitas eligibility
-                  </p>
-                </Card>
-              </div>
-
-              <div className="flex justify-center">
-                <Button
-                  variant="outline"
-                  onClick={prevStep}
-                  className="border-yellow-400/30 text-yellow-400 hover:bg-yellow-400/10"
-                >
-                  <ArrowLeft className="mr-2 h-4 w-4" />
-                  Back
-                </Button>
-              </div>
+              <ArrowRight className="w-5 h-5 text-primary/50 group-hover:text-primary transition-colors" />
             </div>
-          );
+          </motion.button>
+        ))}
+      </div>
+    </motion.div>
+  );
+
+  // Recommendation Step
+  const RecommendationStep = () => {
+    const getRecommendation = () => {
+      if (isDignatasEligible) {
+        return {
+          title: 'You\'re Eligible for Dignitas Premium',
+          subtitle: 'An exclusive experience beyond traditional photography',
+          description: 'Based on your investment level and vision, you qualify for Dignitas—our integrated luxury experience combining The Atelier studio sessions, curated Encounters, and perpetual Digital Vault heritage preservation.',
+          cta: 'Explore Dignitas Experience',
+          secondary: 'Or schedule standard consultation'
+        };
+      }
+
+      const tierMap: Record<string, any> = {
+        bronze: {
+          title: 'Bronze Dignity Package',
+          subtitle: 'Budget-conscious with professional excellence',
+          description: 'Perfect for families who value quality within constraints. Your celebration deserves professional documentation, and we honor your budget with dignity.',
+          cta: 'Schedule Bronze Consultation',
+          secondary: 'View bronze portfolio examples'
+        },
+        gold: {
+          title: 'Gold Excellence Package',
+          subtitle: 'Comprehensive multi-ceremony coverage',
+          description: 'Ideal for families wanting complete wedding documentation across ceremonies. Includes artistic albums, video highlights, and professional styling support.',
+          cta: 'Schedule Gold Consultation',
+          secondary: 'View gold portfolio examples'
+        },
+        premium: {
+          title: 'Platinum Perfection Package',
+          subtitle: 'Ultimate wedding investment',
+          description: 'Complete journey documentation from atelier preparation to final celebration. Includes luxury albums, unlimited coverage, and priority access.',
+          cta: 'Schedule Platinum Consultation',
+          secondary: 'View platinum portfolio examples'
         }
-        
-        // For non-wedding types, ask about additional interests
-        return (
-          <div className="space-y-8">
-            <div className="text-center space-y-4">
-              <h2 className="text-4xl font-playfair gold-text-gradient">
-                Are you interested in any of these experiences?
-              </h2>
-              <p className="text-gray-300 text-lg">
-                Select all that interest you
-              </p>
-            </div>
+      };
 
-            <div className="space-y-4 max-w-2xl mx-auto">
-              <Card 
-                className={`p-6 cursor-pointer transition-all duration-300 ${
-                  state.atelierInterest 
-                    ? 'border-yellow-400 bg-yellow-400/10' 
-                    : 'border-yellow-400/30 hover:border-yellow-400/60 bg-gradient-to-br from-gray-900/80 to-black/60'
-                }`}
-                onClick={() => setState(prev => ({ ...prev, atelierInterest: !prev.atelierInterest }))}
-              >
-                <h3 className="text-xl font-playfair text-yellow-400 mb-2">
-                  The Atelier Studio Experience
-                </h3>
-                <p className="text-gray-300">
-                  Professional makeup, styling, and baroque backdrop portraits
-                </p>
-              </Card>
+      return tierMap[selections.budget || 'gold'];
+    };
 
-              <Card 
-                className={`p-6 cursor-pointer transition-all duration-300 ${
-                  state.encountersInterest 
-                    ? 'border-yellow-400 bg-yellow-400/10' 
-                    : 'border-yellow-400/30 hover:border-yellow-400/60 bg-gradient-to-br from-gray-900/80 to-black/60'
-                }`}
-                onClick={() => setState(prev => ({ ...prev, encountersInterest: !prev.encountersInterest }))}
-              >
-                <h3 className="text-xl font-playfair text-yellow-400 mb-2">
-                  Exclusive Encounters Events
-                </h3>
-                <p className="text-gray-300">
-                  Private celebrations and curated community experiences
-                </p>
-              </Card>
+    const recommendation = getRecommendation();
 
-              <Card 
-                className={`p-6 cursor-pointer transition-all duration-300 ${
-                  state.vaultInterest 
-                    ? 'border-yellow-400 bg-yellow-400/10' 
-                    : 'border-yellow-400/30 hover:border-yellow-400/60 bg-gradient-to-br from-gray-900/80 to-black/60'
-                }`}
-                onClick={() => setState(prev => ({ ...prev, vaultInterest: !prev.vaultInterest }))}
-              >
-                <h3 className="text-xl font-playfair text-yellow-400 mb-2">
-                  Digital Vault Preservation
-                </h3>
-                <p className="text-gray-300">
-                  Lifetime storage and multi-generational family access
-                </p>
-              </Card>
-            </div>
-
-            <div className="flex justify-center gap-4">
-              <Button
-                variant="outline"
-                onClick={prevStep}
-                className="border-yellow-400/30 text-yellow-400 hover:bg-yellow-400/10"
-              >
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back
-              </Button>
-              <Button
-                onClick={completeConsultation}
-                className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black"
-              >
-                See Your Recommendations
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </div>
-          </div>
-        );
-
-      default:
-        return null;
-    }
-  };
-
-  const renderResults = () => {
-    const recommendations = getRecommendations();
-    const dignitasEligible = isDignitasEligible();
+    const handleWhatsAppContact = () => {
+      const message = isDignatasEligible
+        ? `Hi Alveena! I completed the consultation and I am interested in learning more about the Dignitas Premium experience. My timeline is ${selections.timeline}.`
+        : `Hi Alveena! I am interested in the ${recommendation.title} for my ${selections.serviceType}. Timeline: ${selections.timeline}. I would love to discuss how you can capture our family's special moments.`;
+      
+      const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    };
 
     return (
-      <div className="space-y-12">
-        <div className="text-center space-y-4">
-          <h2 className="text-5xl font-playfair gold-text-gradient">
-            Your Personalized Recommendations
-          </h2>
-          <p className="text-gray-300 text-xl max-w-3xl mx-auto">
-            Based on your consultation, here are the perfect packages to preserve your precious moments
-          </p>
-        </div>
-
-        {dignitasEligible && (
-          <Card className="p-8 border-yellow-400 bg-gradient-to-br from-yellow-900/20 via-black/60 to-yellow-900/20 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-32 h-32 bg-yellow-400/10 rounded-full blur-3xl"></div>
-            <div className="relative z-10">
-              <div className="flex items-center gap-3 mb-4">
-                <Sparkles className="h-8 w-8 text-yellow-400" />
-                <h3 className="text-3xl font-playfair text-yellow-400">
-                  You're Dignitas Eligible
-                </h3>
-              </div>
-              <p className="text-gray-200 text-lg mb-6">
-                Based on your interests, you qualify for our premium Dignitas experience—a comprehensive three-pillar offering combining The Atelier, The Encounters, and The Digital Vault.
-              </p>
-              <Button className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black">
-                Explore Dignitas Premium
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        className="max-w-3xl mx-auto text-center"
+      >
+        {isDignatasEligible && (
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", duration: 0.8 }}
+            className="mb-8"
+          >
+            <div className="inline-block p-8 rounded-2xl bg-gradient-to-br from-primary/20 via-primary/10 to-transparent border-2 border-primary/40">
+              <Award className="w-16 h-16 text-primary mx-auto mb-4" />
+              <span className="text-primary font-playfair text-sm font-semibold uppercase tracking-wider">
+                Exclusive Invitation
+              </span>
             </div>
-          </Card>
+          </motion.div>
         )}
 
-        <div className="grid lg:grid-cols-2 gap-8">
-          {recommendations.map((rec, index) => (
-            <Card 
-              key={index}
-              className={`p-8 bg-gradient-to-br from-gray-900/80 to-black/60 border transition-all duration-300 hover:scale-105 ${
-                rec.dignitasEligible 
-                  ? 'border-yellow-400 shadow-2xl shadow-yellow-400/20' 
-                  : 'border-yellow-400/30 hover:border-yellow-400/60'
-              }`}
-            >
-              {rec.dignitasEligible && (
-                <div className="flex items-center gap-2 mb-4">
-                  <Sparkles className="h-5 w-5 text-yellow-400" />
-                  <span className="text-yellow-400 text-sm font-semibold">DIGNITAS ELIGIBLE</span>
-                </div>
-              )}
-              
-              <h3 className="text-3xl font-playfair text-yellow-400 mb-2">
-                {rec.tier}
-              </h3>
-              <p className="text-2xl font-bold text-white mb-4">
-                {rec.investment}
-              </p>
-              <p className="text-gray-300 mb-6 italic">
-                {rec.description}
-              </p>
-              
-              <div className="space-y-3 mb-6">
-                {rec.includes.map((item, idx) => (
-                  <div key={idx} className="flex items-start text-gray-300">
-                    <span className="text-yellow-400 mr-3">✦</span>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
+        <h2 className="text-3xl md:text-5xl font-playfair text-primary mb-4 font-semibold">
+          {recommendation.title}
+        </h2>
+        <p className="text-xl text-primary/80 font-playfair italic mb-6">
+          {recommendation.subtitle}
+        </p>
+        <p className="text-lg text-foreground/80 font-playfair leading-relaxed mb-12 max-w-2xl mx-auto">
+          {recommendation.description}
+        </p>
 
-              <Button 
-                className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black"
-              >
-                Request This Package
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
-            </Card>
-          ))}
-        </div>
-
-        <div className="text-center">
-          <Button
-            variant="outline"
-            onClick={() => {
-              setShowResults(false);
-              setStep(0);
-              setState({
-                type: null,
-                budgetRange: null,
-                ceremonies: [],
-                timeline: null,
-                atelierInterest: false,
-                vaultInterest: false,
-                encountersInterest: false
-              });
-            }}
-            className="border-yellow-400/30 text-yellow-400 hover:bg-yellow-400/10"
+        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+          <Button 
+            size="lg"
+            onClick={handleWhatsAppContact}
+            className="bg-green-600 hover:bg-green-700 text-white px-10 py-6 text-lg font-playfair font-semibold"
           >
-            Start New Consultation
+            {recommendation.cta} via WhatsApp
+          </Button>
+          <Button 
+            size="lg"
+            variant="outline"
+            onClick={() => document.getElementById('portfolio')?.scrollIntoView({ behavior: 'smooth' })}
+            className="border-primary text-primary hover:bg-primary/10 px-10 py-6 text-lg font-playfair"
+          >
+            {recommendation.secondary}
           </Button>
         </div>
-      </div>
+
+        <button
+          onClick={() => setCurrentStep('welcome')}
+          className="text-muted-foreground hover:text-primary font-playfair text-sm transition-colors"
+        >
+          ← Start over
+        </button>
+      </motion.div>
     );
   };
 
   return (
-    <div className="min-h-screen py-20 px-6">
-      <div className="max-w-6xl mx-auto">
+    <section className="relative min-h-screen bg-gradient-to-br from-background via-charcoal to-background overflow-hidden flex items-center py-20 px-6">
+      {/* Baroque Background Elements */}
+      <div className="absolute inset-0 z-0 opacity-5">
+        <div className="absolute top-1/4 right-1/4 w-64 h-64 border border-primary rounded-full" />
+        <div className="absolute bottom-1/3 left-1/4 w-40 h-40 border-2 border-primary rounded-full" />
+        <div className="absolute top-1/2 left-1/6 w-24 h-24 border border-primary rounded-full" />
+      </div>
+
+      {/* Progress Bar */}
+      {currentStep !== 'welcome' && (
+        <div className="absolute top-8 left-0 right-0 px-6 z-20">
+          <div className="max-w-2xl mx-auto">
+            <div className="h-1 bg-black/40 backdrop-blur-sm rounded-full overflow-hidden border border-primary/20">
+              <motion.div
+                className="h-full bg-primary"
+                initial={{ width: 0 }}
+                animate={{ width: `${progress}%` }}
+                transition={{ duration: 0.5 }}
+              />
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Main Content */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto">
         <AnimatePresence mode="wait">
-          {!showResults ? (
-            <motion.div
-              key="consultation"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-            >
-              {renderStep()}
-            </motion.div>
-          ) : (
-            <motion.div
-              key="results"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              transition={{ duration: 0.5 }}
-            >
-              {renderResults()}
-            </motion.div>
-          )}
+          {currentStep === 'welcome' && <WelcomeStep key="welcome" />}
+          {currentStep === 'service-type' && <ServiceTypeStep key="service-type" />}
+          {currentStep === 'budget' && <BudgetStep key="budget" />}
+          {currentStep === 'timeline' && <TimelineStep key="timeline" />}
+          {currentStep === 'recommendation' && <RecommendationStep key="recommendation" />}
         </AnimatePresence>
       </div>
-    </div>
+
+      {/* Back Button for Non-Welcome Steps */}
+      {currentStep !== 'welcome' && currentStep !== 'recommendation' && (
+        <button
+          onClick={() => {
+            const stepOrder: ConsultationStep[] = ['welcome', 'service-type', 'budget', 'timeline'];
+            const currentIndex = stepOrder.indexOf(currentStep);
+            if (currentIndex > 0) {
+              setCurrentStep(stepOrder[currentIndex - 1]);
+            }
+          }}
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-muted-foreground hover:text-primary font-playfair text-sm transition-colors z-20"
+        >
+          ← Go back
+        </button>
+      )}
+    </section>
   );
 };
+
+export default ConsultationFlow;

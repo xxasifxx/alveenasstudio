@@ -62,35 +62,42 @@
     --sidebar-ring: 51 100% 54%;
 
     /* ========================================
-     * SACRED MOMENTS BLACK & GOLD PALETTE
-     * Pakistani Wedding Inspired Colors
+     * BAROQUE HERITAGE PALETTE
+     * Atelier-Inspired Luxury Colors
      * ======================================== */
     
     /* Rich Blacks & Darks - Sophisticated, not harsh */
-    --rich-black: #0a0a0a;
-    --charcoal: #1a1a1a;
-    --warm-dark: #2a2a2a;
-    --deep-charcoal: #1f1f1f;
+    --rich-black: 0 0% 4%;
+    --charcoal: 0 0% 10%;
+    --warm-dark: 0 0% 16%;
+    --deep-charcoal: 0 0% 12%;
     
     /* Elegant Golds - Pakistani Jewelry Inspired */
-    --pure-gold: #d4af37;
-    --warm-gold: #f4d03f;
-    --champagne: #f7e7ce;
-    --bronze: #cd7f32;
-    --antique-gold: #b8941f;
-    --rose-gold: #e8b4a0;
+    --pure-gold: 43 74% 53%;
+    --warm-gold: 48 89% 60%;
+    --champagne: 39 59% 89%;
+    --bronze: 25 60% 50%;
+    --antique-gold: 45 74% 43%;
+    --rose-gold: 18 59% 74%;
+    
+    /* Baroque Accent Colors */
+    --dusty-rose: 0 40% 75%;
+    --aged-teal: 180 25% 45%;
+    --burgundy: 0 60% 35%;
+    --vintage-cream: 40 50% 95%;
     
     /* Supporting Neutrals - Warm undertones */
-    --cream: #faf8f3;
-    --warm-white: #fefefe;
-    --soft-gray: #8a8a8a;
-    --pearl: #f8f6f0;
+    --cream: 45 67% 97%;
+    --warm-white: 0 0% 99%;
+    --soft-gray: 0 0% 54%;
+    --pearl: 40 33% 97%;
     
     /* Gradient Combinations for Consistent Usage */
-    --gold-gradient-primary: linear-gradient(135deg, var(--warm-gold), var(--pure-gold));
-    --gold-gradient-secondary: linear-gradient(135deg, var(--champagne), var(--bronze));
-    --gold-gradient-accent: linear-gradient(135deg, var(--pure-gold), var(--antique-gold));
-    --black-gold-gradient: linear-gradient(135deg, var(--rich-black), var(--warm-dark), var(--pure-gold));
+    --gold-gradient-primary: linear-gradient(135deg, hsl(48 89% 60%), hsl(43 74% 53%));
+    --gold-gradient-secondary: linear-gradient(135deg, hsl(39 59% 89%), hsl(25 60% 50%));
+    --gold-gradient-accent: linear-gradient(135deg, hsl(43 74% 53%), hsl(45 74% 43%));
+    --black-gold-gradient: linear-gradient(135deg, hsl(0 0% 4%), hsl(0 0% 16%), hsl(43 74% 53%));
+    --baroque-gradient: linear-gradient(135deg, hsl(0 0% 10%), hsl(0 40% 75% / 0.2), hsl(43 74% 53% / 0.3));
   }
 }
 

@@ -12,6 +12,7 @@ import { PageLoader } from "./components/LoadingFallbacks";
 
 // Lazy load heavy components
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
+const Atelier = lazy(() => import("./pages/Atelier"));
 
 // Package Builder Demo
 const PackageBuilderDemo = lazy(() => import("./pages/PackageBuilderDemo"));
@@ -54,6 +55,7 @@ const App = () => (
           <Suspense fallback={<PageLoader />}>
             <Routes>
             <Route path="/" element={<Index />} />
+            <Route path="/atelier" element={<Atelier />} />
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/package-builder-demo" element={<PackageBuilderDemo />} />
             
