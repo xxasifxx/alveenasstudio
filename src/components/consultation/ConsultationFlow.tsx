@@ -45,7 +45,7 @@ const ConsultationFlow: React.FC = () => {
         </span>
       </div>
 
-      <h1 className="text-5xl md:text-7xl font-ballet gold-text-gradient mb-6 overflow-visible leading-relaxed py-4">
+      <h1 className="text-5xl md:text-7xl font-ballet gold-text-gradient mb-6 overflow-visible leading-loose py-6">
         Alveena Asif
       </h1>
 
