@@ -519,14 +519,16 @@ export const DecisionMakerStep: React.FC<Phase1StepProps> = ({ onSelection, onNe
       title: 'Extended family council',
       description: 'Multiple family members will decide together',
       icon: UsersRound,
-      tone: 'Multi-generational coordination'
+      tone: 'Multi-generational coordination',
+      image: 'https://images.unsplash.com/photo-1511-c8-d-fc-c8?w=600&q=80'
     },
     {
       id: 'discussing',
       title: 'Still discussing among family',
       description: 'We haven\'t decided who will finalize',
       icon: Users,
-      tone: 'Flexible, balanced messaging'
+      tone: 'Flexible, balanced messaging',
+      image: 'https://images.unsplash.com/photo-1573-c8-d-fc-c8?w=600&q=80'
     }
   ];
 
