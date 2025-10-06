@@ -2,8 +2,7 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ScrollAwareNavbar from '@/components/ScrollAwareNavbar';
-import { 
+import {
   Settings, 
   Code, 
   CheckCircle, 
@@ -33,7 +32,6 @@ const PartnershipProposal = () => {
         <meta property="og:url" content="https://alveenastudio.vercel.app/partnership-proposal" />
         <link rel="canonical" href="https://alveenastudio.vercel.app/partnership-proposal" />
       </Helmet>
-      <ScrollAwareNavbar />
       
       <div className="pt-20">
         {/* Hero Section: Partnership Confirmed */}

@@ -1,5 +1,4 @@
 import React, { Suspense, lazy, useRef } from 'react';
-import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import HeroConsultation from '../components/HeroConsultation';
 import FloatingContactButton from '../components/FloatingContactButton';
 import { ComponentSkeleton } from '../components/LoadingFallbacks';
@@ -42,7 +41,6 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
-      <ScrollAwareNavbar />
       <FloatingContactButton onContactClick={handleContactClick} />
       
       <div className="pt-20">

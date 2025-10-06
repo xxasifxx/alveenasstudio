@@ -2,7 +2,6 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ScrollAwareNavbar from '@/components/ScrollAwareNavbar';
 import { Mountain, Camera, Car, UtensilsCrossed, MapPin, Phone, QrCode, Instagram } from 'lucide-react';
 
 const DignitasLuxuryAdventures = () => {
@@ -16,7 +15,6 @@ const DignitasLuxuryAdventures = () => {
         <meta property="og:url" content="https://alveenastudio.vercel.app/dignitas-luxury-adventures" />
         <link rel="canonical" href="https://alveenastudio.vercel.app/dignitas-luxury-adventures" />
       </Helmet>
-      <ScrollAwareNavbar />
       
       <div className="pt-20">
         {/* Hero Section */}

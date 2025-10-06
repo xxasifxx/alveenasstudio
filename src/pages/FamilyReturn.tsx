@@ -245,8 +245,7 @@ const FamilyReturn: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black">
-      <ScrollAwareNavbar />
+    <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black pt-20">
       
       {/* Personal Hero Section */}
       <section className="pt-24 pb-16 px-8 relative overflow-hidden">

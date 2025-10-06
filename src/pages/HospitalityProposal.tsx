@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ScrollAwareNavbar from '@/components/ScrollAwareNavbar';
-import { 
+import {
   TrendingUp, 
   Shield, 
   Calendar, 
@@ -23,8 +22,6 @@ const HospitalityProposal = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-950 via-black to-gray-900">
-      <ScrollAwareNavbar />
-      
       <div className="pt-20">
         {/* Hero Section: The Invitation */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">

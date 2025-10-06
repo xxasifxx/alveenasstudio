@@ -1,5 +1,4 @@
 import React, { Suspense, lazy } from 'react';
-import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import ImprovedHero from '../components/ImprovedHero';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -44,8 +43,7 @@ const LadiesOnlyEvents = () => {
   };
 
   return (
-    <div className="min-h-screen">
-      <ScrollAwareNavbar />
+    <div className="min-h-screen pt-20">
       
       {/* Hero Section for Ladies-Only Events */}
       <ImprovedHero content={ladiesOnlyHeroContent} />

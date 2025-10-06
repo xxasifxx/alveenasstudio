@@ -2,7 +2,6 @@ import React from 'react';
 import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
-import ScrollAwareNavbar from '@/components/ScrollAwareNavbar';
 import { TrendingUp, Shield, Users, Database, Code, Target, Award, Briefcase } from 'lucide-react';
 
 const DignitasVision = () => {
@@ -47,7 +46,6 @@ const DignitasVision = () => {
         <meta property="og:url" content="https://alveenastudio.vercel.app/dignitas-vision" />
         <link rel="canonical" href="https://alveenastudio.vercel.app/dignitas-vision" />
       </Helmet>
-      <ScrollAwareNavbar />
       
       <div className="pt-20">
         {/* Hero Section */}

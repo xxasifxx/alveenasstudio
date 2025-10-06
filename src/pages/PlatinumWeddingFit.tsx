@@ -1,5 +1,4 @@
 import React, { useState, Suspense, lazy } from 'react';
-import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import PhotographerStory from '../components/PhotographerStory';
 import EmotionalBridge from '../components/EmotionalBridge';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
@@ -93,8 +92,7 @@ const PlatinumWeddingFit = () => {
   ];
 
   return (
-    <div className="min-h-screen">
-      <ScrollAwareNavbar />
+    <div className="min-h-screen pt-20">
       
       {/* Question-Focused Hero - Maintaining Index page aesthetic */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-black via-gray-900 to-black">

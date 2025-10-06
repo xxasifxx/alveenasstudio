@@ -1,5 +1,4 @@
 import React, { Suspense, lazy, useState, useEffect } from 'react';
-import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
 import ImprovedHero from '../components/ImprovedHero';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -75,8 +74,7 @@ const TimePressures = () => {
   };
 
   return (
-    <div className="min-h-screen">
-      <ScrollAwareNavbar />
+    <div className="min-h-screen pt-20">
       
       {/* Scroll Progress Indicator */}
       <div className="fixed top-0 left-0 w-full h-1 bg-gray-800 z-50">
