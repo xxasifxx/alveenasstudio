@@ -18,30 +18,36 @@ const calculateDignitasScore = (state: ConsultationState): { score: number; crit
     },
     {
       met: state.coverageStyle?.toLowerCase().includes('cinematic') || 
-           state.coverageStyle?.toLowerCase().includes('comprehensive'),
-      label: 'Cinematic or Comprehensive Coverage'
+           state.coverageStyle?.toLowerCase().includes('comprehensive') ||
+           state.coverageStyle?.toLowerCase().includes('storytelling'),
+      label: 'Comprehensive or Cinematic Coverage'
     },
     {
-      met: state.timelineUrgency === 'comfortable' || state.timelineUrgency === 'planning-ahead',
-      label: 'Thoughtful Timeline (3+ months)'
+      met: state.prioritiesRanked?.slice(0, 3).includes('cultural-authenticity') ||
+           state.culturalApproach === 'very-traditional' ||
+           (state.religiousRequirements && state.religiousRequirements.length > 0),
+      label: 'Cultural Depth (Authenticity priority, traditional values, or religious requirements)'
     },
     {
-      met: state.prioritiesRanked?.slice(0, 3).includes('cultural-authenticity') &&
-           state.prioritiesRanked?.slice(0, 3).includes('artistic-excellence'),
-      label: 'Cultural Authenticity + Artistic Excellence in Top 3'
+      met: state.prioritiesRanked?.slice(0, 3).includes('artistic-excellence') ||
+           state.prioritiesRanked?.slice(0, 3).includes('family-inclusion'),
+      label: 'Artistic Excellence or Family Legacy Focus'
     },
     {
       met: state.eventScale?.includes('Grand') || 
+           state.eventScale?.includes('large') ||
            state.familyDynamics === 'multiple-branches' ||
            state.familyDynamics === 'professional-community' ||
+           state.familyDynamics === 'community-standing' ||
            (state.venueChallenges && state.venueChallenges.length >= 2),
-      label: 'Complexity (Large event, multi-branch family, or significant venue challenges)'
+      label: 'Complexity (Large/Grand event, multi-generational family, or venue challenges)'
     },
     {
-      met: state.decisionMaker !== 'discussing' && 
-           !state.hesitations?.includes('budget-concerns') &&
-           !state.hesitations?.includes('quality-questions'),
-      label: 'Value-Aligned (Not price-focused)'
+      met: state.decisionMaker === 'grandmother' || 
+           state.decisionMaker === 'mother' ||
+           state.decisionMaker === 'council' ||
+           state.familyDynamics === 'elder-led',
+      label: 'Multi-Generational Decision Making (Elder wisdom valued)'
     }
   ];
 

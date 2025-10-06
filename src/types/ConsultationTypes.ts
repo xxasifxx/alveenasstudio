@@ -13,6 +13,7 @@ export interface ConsultationState {
   venueName?: string;
   venueType?: 'home' | 'banquet' | 'outdoor' | 'hotel' | 'mosque' | 'unique';
   venueChallenges?: string[];
+  venueRecommendationsSeen?: boolean;
   timelineUrgency?: 'emergency' | 'rushed' | 'comfortable' | 'planning-ahead';
   culturalApproach?: 'very-traditional' | 'mixed' | 'mostly-modern' | 'progressive';
   religiousRequirements?: string[];
@@ -20,7 +21,7 @@ export interface ConsultationState {
   
   // Phase 3: Deep Qualification
   scaleReason?: 'choice' | 'budget' | 'cultural';
-  familyDynamics?: 'close-immediate' | 'large-extended' | 'multiple-branches' | 'professional-community' | 'community-standing';
+  familyDynamics?: 'close-immediate' | 'large-extended' | 'multiple-branches' | 'professional-community' | 'community-standing' | 'elder-led';
   coverageContext?: string;
   coverageDetails?: string[];
   prioritiesRanked?: string[];
@@ -70,6 +71,7 @@ export type ConsultationStep =
   | 'pain-point-detection'
   | 'venue-intelligence'
   | 'venue-challenges'
+  | 'venue-recommendations'
   | 'timeline-urgency'
   | 'cultural-approach'
   | 'religious-requirements'
@@ -104,4 +106,6 @@ export type ConsultationStep =
   | 'adventure-destination'
   | 'adventure-travel'
   | 'adventure-style'
-  | 'adventure-duration';
+  | 'adventure-duration'
+  | 'adventure-hesitation'
+  | 'adventure-qualification';

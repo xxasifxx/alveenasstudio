@@ -20,6 +20,7 @@ import PainPointDetectionStep from './PainPointDetectionStep';
 import VenueIntelligenceStep from './VenueIntelligenceStep';
 import EnhancedVenueIntelligenceStep from './EnhancedVenueIntelligenceStep';
 import VenueChallengesStep from './VenueChallengesStep';
+import VenueRecommendationsStep from './VenueRecommendationsStep';
 import TimelineUrgencyStep from './TimelineUrgencyStep';
 import CulturalApproachStep from './CulturalApproachStep';
 import ReligiousRequirementsStep from './ReligiousRequirementsStep';
@@ -106,12 +107,21 @@ const ConsultationFlow: React.FC = () => {
       }
     }
     
+    // Adventure steps routing
+    if (current === 'adventure-destination') return 'adventure-travel';
+    if (current === 'adventure-travel') return 'adventure-style';
+    if (current === 'adventure-style') return 'adventure-duration';
+    if (current === 'adventure-duration') return 'adventure-hesitation';
+    if (current === 'adventure-hesitation') return 'adventure-qualification';
+    if (current === 'adventure-qualification') return 'lingering-concerns';
+    
     if (current === 'venue-intelligence') {
       if (consultationState.venueStatus === 'challenges') return 'venue-challenges';
+      if (consultationState.venueStatus === 'looking') return 'venue-recommendations';
       return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
     }
     
-    if (current === 'venue-challenges') {
+    if (current === 'venue-challenges' || current === 'venue-recommendations') {
       return consultationState.serviceType === 'adventure' ? 'adventure-destination' : 'event-scale';
     }
     
@@ -1745,6 +1755,12 @@ const ConsultationFlow: React.FC = () => {
             onSelection={handlePhase1Selection}
             onNext={advanceToNextStep}
           />}
+          {currentStep === 'venue-recommendations' && <VenueRecommendationsStep 
+            key="venue-recommendations"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={advanceToNextStep}
+          />}
           {currentStep === 'timeline-urgency' && <TimelineUrgencyStep 
             key="timeline-urgency"
             consultationState={consultationState}
@@ -1857,8 +1873,20 @@ const ConsultationFlow: React.FC = () => {
           }} />}
           {currentStep === 'adventure-duration' && <AdventureDurationStep key="adventure-duration" onSelect={(value) => {
             setConsultationState(prev => ({ ...prev, adventureDuration: value }));
-            setCurrentStep('recommendation');
+            setCurrentStep('adventure-hesitation');
           }} />}
+          {currentStep === 'adventure-hesitation' && <HesitationSurfacingStep 
+            key="adventure-hesitation"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={() => setCurrentStep('adventure-qualification')}
+          />}
+          {currentStep === 'adventure-qualification' && <DignitasQualificationStep 
+            key="adventure-qualification"
+            consultationState={consultationState}
+            onSelection={handlePhase1Selection}
+            onNext={() => setCurrentStep('lingering-concerns')}
+          />}
           {currentStep === 'recommendation' && <RecommendationStep key="recommendation" />}
           {currentStep === 'dignitas-invitation' && <DignitasInvitationStep key="dignitas-invitation" />}
         </AnimatePresence>
