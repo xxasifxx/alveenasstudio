@@ -47,6 +47,10 @@ import {
   AdventureDurationStep
 } from './AdventureSteps';
 
+// Import missing step components
+import MicroConsultationStep from './steps/MicroConsultationStep';
+import DignitasInvitationStep from './steps/DignitasInvitationStep';
+
 export interface StepProps {
   consultationState: ConsultationState;
   onSelection: (updates: Partial<ConsultationState>) => void;
@@ -190,7 +194,7 @@ export const STEP_REGISTRY: Record<ConsultationStep, StepConfig> = {
     showProgress: true
   },
   'micro-consultation': {
-    component: () => <div>Micro consultation modal (inline)</div>, // Handled by modals
+    component: MicroConsultationStep,
     showBackButton: true,
     showProgress: true
   },
@@ -224,7 +228,7 @@ export const STEP_REGISTRY: Record<ConsultationStep, StepConfig> = {
     showProgress: false
   },
   'dignitas-invitation': {
-    component: () => <div>Dignitas invitation (inline)</div>,
+    component: DignitasInvitationStep,
     showBackButton: false,
     showProgress: false
   },
