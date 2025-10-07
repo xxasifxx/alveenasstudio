@@ -54,6 +54,10 @@ import LocationDetectionStep from './steps/LocationDetectionStep';
 import ProfessionalFamilyAssessmentStep from './steps/ProfessionalFamilyAssessmentStep';
 import CommunityStandingAssessmentStep from './steps/CommunityStandingAssessmentStep';
 import MultiEventDetectionStep from './steps/MultiEventDetectionStep';
+import FamilyNetworkAssessmentStep from './steps/FamilyNetworkAssessmentStep';
+import AtelierSessionPlanningStep from './steps/AtelierSessionPlanningStep';
+import CulturalEventTypeStep from './steps/CulturalEventTypeStep';
+import FamilyPortraitTraditionStep from './steps/FamilyPortraitTraditionStep';
 
 export interface StepProps {
   consultationState: ConsultationState;
@@ -282,6 +286,48 @@ export const STEP_REGISTRY: Record<ConsultationStep, StepConfig> = {
   },
   'budget': {
     component: BudgetStep,
+    showBackButton: true,
+    showProgress: true
+  },
+  
+  // New context-aware steps
+  'location-detection': {
+    component: LocationDetectionStep,
+    showBackButton: true,
+    showProgress: true
+  },
+  'professional-family-assessment': {
+    component: ProfessionalFamilyAssessmentStep,
+    showBackButton: true,
+    showProgress: true
+  },
+  'community-standing-assessment': {
+    component: CommunityStandingAssessmentStep,
+    showBackButton: true,
+    showProgress: true
+  },
+  'multi-event-detection': {
+    component: MultiEventDetectionStep,
+    showBackButton: true,
+    showProgress: true
+  },
+  'family-network-assessment': {
+    component: FamilyNetworkAssessmentStep,
+    showBackButton: true,
+    showProgress: true
+  },
+  'atelier-session-planning': {
+    component: AtelierSessionPlanningStep,
+    showBackButton: true,
+    showProgress: true
+  },
+  'cultural-event-type': {
+    component: CulturalEventTypeStep,
+    showBackButton: true,
+    showProgress: true
+  },
+  'family-portrait-tradition': {
+    component: FamilyPortraitTraditionStep,
     showBackButton: true,
     showProgress: true
   }
