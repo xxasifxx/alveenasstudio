@@ -50,6 +50,10 @@ import {
 // Import missing step components
 import MicroConsultationStep from './steps/MicroConsultationStep';
 import DignitasInvitationStep from './steps/DignitasInvitationStep';
+import LocationDetectionStep from './steps/LocationDetectionStep';
+import ProfessionalFamilyAssessmentStep from './steps/ProfessionalFamilyAssessmentStep';
+import CommunityStandingAssessmentStep from './steps/CommunityStandingAssessmentStep';
+import MultiEventDetectionStep from './steps/MultiEventDetectionStep';
 
 export interface StepProps {
   consultationState: ConsultationState;
