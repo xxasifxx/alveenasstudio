@@ -1,13 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Calendar, Clock, AlertCircle } from 'lucide-react';
+import { ConsultationState } from '@/types/ConsultationTypes';
 
 interface TimelineStepProps {
-  onSelect: (timeline: string) => void;
+  consultationState: ConsultationState;
+  onSelection: (updates: Partial<ConsultationState>) => void;
   onNext: () => void;
 }
 
-const TimelineStep: React.FC<TimelineStepProps> = ({ onSelect, onNext }) => {
+const TimelineStep: React.FC<TimelineStepProps> = ({ onSelection, onNext }) => {
   const timelines = [
     {
       id: 'emergency',
@@ -44,7 +46,7 @@ const TimelineStep: React.FC<TimelineStepProps> = ({ onSelect, onNext }) => {
   ];
 
   const handleTimelineSelect = (timelineId: string) => {
-    onSelect(timelineId);
+    onSelection({ timeline: timelineId });
     onNext();
   };
 

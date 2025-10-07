@@ -12,6 +12,8 @@ import { budgetTierVisuals } from '@/content/ConsultationVisuals';
 
 interface RecommendationStepProps {
   consultationState: ConsultationState;
+  onSelection: (updates: Partial<ConsultationState>) => void;
+  onNext: () => void;
 }
 
 const RecommendationStep: React.FC<RecommendationStepProps> = ({ consultationState }) => {

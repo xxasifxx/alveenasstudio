@@ -6,11 +6,11 @@ import { ConsultationState } from '@/types/ConsultationTypes';
 
 interface PrioritiesStepProps {
   consultationState: ConsultationState;
-  onSelect: (priorities: string[]) => void;
+  onSelection: (updates: Partial<ConsultationState>) => void;
   onNext: () => void;
 }
 
-const PrioritiesStep: React.FC<PrioritiesStepProps> = ({ consultationState, onSelect, onNext }) => {
+const PrioritiesStep: React.FC<PrioritiesStepProps> = ({ consultationState, onSelection, onNext }) => {
   const [selectedPriorities, setSelectedPriorities] = useState<string[]>(consultationState.priorities || []);
 
   const priorities = [
@@ -53,7 +53,7 @@ const PrioritiesStep: React.FC<PrioritiesStepProps> = ({ consultationState, onSe
   };
 
   const handleContinue = () => {
-    onSelect(selectedPriorities);
+    onSelection({ priorities: selectedPriorities });
     onNext();
   };
 

@@ -5,18 +5,18 @@ import { ConsultationState } from '@/types/ConsultationTypes';
 
 interface EventScaleStepProps {
   consultationState: ConsultationState;
-  onSelect: (scale: string) => void;
+  onSelection: (updates: Partial<ConsultationState>) => void;
   onNext: () => void;
 }
 
-const EventScaleStep: React.FC<EventScaleStepProps> = ({ consultationState, onSelect, onNext }) => {
+const EventScaleStep: React.FC<EventScaleStepProps> = ({ consultationState, onSelection, onNext }) => {
   const getScaleOptions = (serviceType: string) => {
     switch(serviceType) {
       case 'wedding':
       case 'cultural':
         return [
           {
-            id: 'Intimate gathering (up to 50 guests)',
+            id: 'intimate',
             title: 'Intimate Gathering',
             subtitle: 'Close family and friends',
             description: 'Up to 50 guests, single location, focused moments',
@@ -24,7 +24,7 @@ const EventScaleStep: React.FC<EventScaleStepProps> = ({ consultationState, onSe
             examples: serviceType === 'wedding' ? 'Simple Nikah ceremony, close family Walima' : 'Private ladies gathering, 30-50 guests'
           },
           {
-            id: 'Family celebration (50-150 guests)',
+            id: 'medium',
             title: 'Family Celebration',
             subtitle: 'Extended family and community',
             description: '50-150 guests, 1-2 locations, traditional ceremonies',
@@ -32,7 +32,7 @@ const EventScaleStep: React.FC<EventScaleStepProps> = ({ consultationState, onSe
             examples: serviceType === 'wedding' ? 'Mehndi + Nikah + Walima, extended family' : 'Cultural event with multiple family groups'
           },
           {
-            id: 'Large celebration (150-300 guests)',
+            id: 'large',
             title: 'Grand Celebration',
             subtitle: 'Community-wide event',
             description: '150-300 guests, multiple venues, multi-day celebrations',
@@ -40,7 +40,7 @@ const EventScaleStep: React.FC<EventScaleStepProps> = ({ consultationState, onSe
             examples: serviceType === 'wedding' ? 'Full wedding: Dholki + Mehndi + Nikah + Baraat + Walima' : 'Major cultural celebration, 150+ ladies'
           },
           {
-            id: 'Grand celebration (300+ guests)',
+            id: 'grand',
             title: 'Legendary Event',
             subtitle: 'Prestigious family occasion',
             description: '300+ guests, luxury venues, comprehensive documentation',
@@ -60,7 +60,7 @@ const EventScaleStep: React.FC<EventScaleStepProps> = ({ consultationState, onSe
             examples: 'Bridal portraits, couple session, individual headshots'
           },
           {
-            id: 'small-family',
+            id: 'small',
             title: 'Small Family',
             subtitle: 'Nuclear family grouping',
             description: '3-6 members, multiple setups, family dynamics',
@@ -76,7 +76,7 @@ const EventScaleStep: React.FC<EventScaleStepProps> = ({ consultationState, onSe
             examples: 'Three generations, extended family reunion portraits'
           },
           {
-            id: 'multi-generational',
+            id: 'grand',
             title: 'Multi-Generational Legacy',
             subtitle: 'Complete family archive',
             description: '15+ members, full-day session, legacy documentation',
@@ -121,7 +121,7 @@ const EventScaleStep: React.FC<EventScaleStepProps> = ({ consultationState, onSe
   const scales = getScaleOptions(consultationState.serviceType || 'wedding');
 
   const handleScaleSelect = (scaleId: string) => {
-    onSelect(scaleId);
+    onSelection({ eventScale: scaleId });
     onNext();
   };
 

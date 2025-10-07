@@ -5,12 +5,15 @@ import { ChevronRight } from 'lucide-react';
 import FilmReel from '@/components/FilmReel';
 import { sacredMomentVisuals } from '@/content/ConsultationVisuals';
 
+import { ConsultationState } from '@/types/ConsultationTypes';
+
 interface ServiceTypeStepProps {
-  onSelect: (serviceType: string) => void;
+  consultationState: ConsultationState;
+  onSelection: (updates: Partial<ConsultationState>) => void;
   onNext: () => void;
 }
 
-const ServiceTypeStep: React.FC<ServiceTypeStepProps> = ({ onSelect, onNext }) => {
+const ServiceTypeStep: React.FC<ServiceTypeStepProps> = ({ onSelection, onNext }) => {
   const services = [
     {
       id: 'wedding',
@@ -50,7 +53,7 @@ const ServiceTypeStep: React.FC<ServiceTypeStepProps> = ({ onSelect, onNext }) =
   ];
 
   const handleServiceSelect = (serviceId: string) => {
-    onSelect(serviceId);
+    onSelection({ serviceType: serviceId });
     onNext();
   };
 

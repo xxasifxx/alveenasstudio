@@ -5,11 +5,11 @@ import { ConsultationState } from '@/types/ConsultationTypes';
 
 interface CoverageStyleStepProps {
   consultationState: ConsultationState;
-  onSelect: (style: string) => void;
+  onSelection: (updates: Partial<ConsultationState>) => void;
   onNext: () => void;
 }
 
-const CoverageStyleStep: React.FC<CoverageStyleStepProps> = ({ consultationState, onSelect, onNext }) => {
+const CoverageStyleStep: React.FC<CoverageStyleStepProps> = ({ consultationState, onSelection, onNext }) => {
   const getCoverageStyles = () => {
     const serviceType = consultationState.serviceType || 'wedding';
     
@@ -81,7 +81,7 @@ const CoverageStyleStep: React.FC<CoverageStyleStepProps> = ({ consultationState
   const styles = getCoverageStyles();
 
   const handleStyleSelect = (styleId: string) => {
-    onSelect(styleId);
+    onSelection({ coverageStyle: styleId });
     onNext();
   };
 

@@ -3,7 +3,11 @@ import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Heart, Camera, Sparkles } from 'lucide-react';
 
+import { ConsultationState } from '@/types/ConsultationTypes';
+
 interface WelcomeStepProps {
+  consultationState: ConsultationState;
+  onSelection: (updates: Partial<ConsultationState>) => void;
   onNext: () => void;
 }
 

@@ -1,14 +1,23 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Award, Sparkles, Crown } from 'lucide-react';
+import { ConsultationState } from '@/types/ConsultationTypes';
 
 interface BudgetStepProps {
-  onSelect: (budget: string) => void;
+  consultationState: ConsultationState;
+  onSelection: (updates: Partial<ConsultationState>) => void;
   onNext: () => void;
 }
 
-const BudgetStep: React.FC<BudgetStepProps> = ({ onSelect, onNext }) => {
-  const budgets = [
+const BudgetStep: React.FC<BudgetStepProps> = ({ onSelection, onNext }) => {
+  const budgets: Array<{
+    id: 'bronze' | 'silver' | 'gold' | 'platinum' | 'figuring-out';
+    title: string;
+    subtitle: string;
+    description: string;
+    icon: typeof Heart;
+    color: string;
+  }> = [
     {
       id: 'bronze',
       title: 'Bronze Dignity',
@@ -42,7 +51,7 @@ const BudgetStep: React.FC<BudgetStepProps> = ({ onSelect, onNext }) => {
       color: 'text-purple-400'
     },
     {
-      id: 'unsure',
+      id: 'figuring-out',
       title: 'Help Me Understand',
       subtitle: 'Not sure yet',
       description: 'Let us guide you to the right investment for your celebration.',
@@ -51,8 +60,8 @@ const BudgetStep: React.FC<BudgetStepProps> = ({ onSelect, onNext }) => {
     }
   ];
 
-  const handleBudgetSelect = (budgetId: string) => {
-    onSelect(budgetId);
+  const handleBudgetSelect = (budgetId: 'bronze' | 'silver' | 'gold' | 'platinum' | 'figuring-out') => {
+    onSelection({ budgetRange: budgetId });
     onNext();
   };
 

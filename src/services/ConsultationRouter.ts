@@ -60,7 +60,7 @@ const WEDDING_FLOW: ServiceFlowConfig = {
     { from: 'vendor-trauma-details', to: () => 'event-scale' },
     {
       from: 'event-scale',
-      to: (state) => state.eventScale === 'Intimate gathering (up to 50 guests)' ? 'scale-intent' : 'family-dynamics'
+      to: (state) => state.eventScale === 'intimate' ? 'scale-intent' : 'family-dynamics'
     },
     { from: 'scale-intent', to: () => 'family-dynamics' },
     { from: 'family-dynamics', to: () => 'coverage-context' },
