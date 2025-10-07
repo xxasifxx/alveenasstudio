@@ -289,7 +289,7 @@ export const STEP_REGISTRY: Record<ConsultationStep, StepConfig> = {
     showBackButton: true,
     showProgress: true
   },
-  
+
   // New context-aware steps
   'location-detection': {
     component: LocationDetectionStep,
