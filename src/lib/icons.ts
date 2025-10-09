@@ -45,6 +45,10 @@ export {
   Brain,
   ArrowRight,
   ArrowLeft,
+  Plane,
+  Home,
+  Sunset,
+  Video,
 } from 'lucide-react';
 
 // Icon size constants for consistency

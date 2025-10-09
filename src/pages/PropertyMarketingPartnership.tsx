@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Phone, Check, Drone, Home, Sunset, Video, MapPin, Clock, Camera, Star } from 'lucide-react';
+import { Phone, Check, Plane, Home, Sunset, Video, MapPin, Clock, Camera, Star } from '@/lib/icons';
 import { propertyMarketingContent } from '@/content/PropertyMarketingContent';
 
 const PropertyMarketingPartnership = () => {
@@ -158,7 +158,7 @@ const PropertyMarketingPartnership = () => {
 
             <div className="grid md:grid-cols-2 gap-8">
               {propertyMarketingContent.upsells.map((upsell, idx) => {
-                const icons = { drone: Drone, home: Home, sunset: Sunset, video: Video };
+                const icons = { drone: Plane, home: Home, sunset: Sunset, video: Video };
                 const Icon = icons[upsell.icon as keyof typeof icons];
                 
                 return (
