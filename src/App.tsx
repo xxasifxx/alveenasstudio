@@ -34,6 +34,9 @@ const DignitasVision = lazy(() => import("./pages/DignitasVision"));
 const PCPCertification = lazy(() => import("./pages/PCPCertification"));
 const JoinDignitas = lazy(() => import("./pages/JoinDignitas"));
 
+// Property marketing page
+const PropertyMarketingPartnership = lazy(() => import("./pages/PropertyMarketingPartnership"));
+
 // Legacy focused landing pages (keeping for backward compatibility)
 const PlatinumWeddingFit = lazy(() => import("./pages/PlatinumWeddingFit"));
 const BronzeDignity = lazy(() => import("./pages/BronzeDignity"));
@@ -75,6 +78,9 @@ const App = () => (
             <Route path="/dignitas-vision" element={<DignitasVision />} />
             <Route path="/pcp-certification" element={<PCPCertification />} />
             <Route path="/join-dignitas" element={<JoinDignitas />} />
+            
+            {/* Property Marketing Partnership */}
+            <Route path="/property-marketing-partnership" element={<PropertyMarketingPartnership />} />
             
             {/* Legacy Focused Landing Pages - Backward Compatibility */}
             <Route path="/platinum-wedding-fit" element={<PlatinumWeddingFit />} />
