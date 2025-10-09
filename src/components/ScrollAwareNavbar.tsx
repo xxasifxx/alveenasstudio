@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Menu, X, Phone, MessageCircle } from 'lucide-react';
+import { Menu, X, Phone, MessageCircle, Building2 } from 'lucide-react';
 import { useIsMobile } from '@/hooks/use-mobile';
 import PortfolioModal from './PortfolioModal';
 import ServicesModal from './ServicesModal';
@@ -219,14 +219,34 @@ const ScrollAwareNavbar = () => {
                       Strategic Partners
                     </NavigationMenuTrigger>
                     <NavigationMenuContent className="bg-black/95 backdrop-blur-sm border border-yellow-400/20">
-                      <div className="w-64 p-4">
+                      <div className="w-72 p-4">
+                        {/* Property Marketing - FIRST & PROMINENT */}
+                        <Link
+                          to="/property-marketing-partnership"
+                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair group"
+                        >
+                          <div className="flex items-center gap-2">
+                            <Building2 className="h-4 w-4 text-yellow-400" />
+                            <span>Real Estate Photography</span>
+                          </div>
+                        </Link>
+                        <p className="px-4 py-1 text-xs text-gray-400">
+                          Volume Partnerships for Agents & Dealers
+                        </p>
+                        
+                        {/* Divider */}
+                        <div className="h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-3"></div>
+                        
+                        {/* Digital Heritage OS - SECOND */}
                         <Link
                           to="/partnership-proposal"
                           className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
                         >
                           Digital Heritage OS
                         </Link>
-                        <p className="px-4 py-1 text-xs text-gray-400">Odoo Infrastructure Partnership</p>
+                        <p className="px-4 py-1 text-xs text-gray-400">
+                          Odoo Infrastructure Partnership
+                        </p>
                       </div>
                     </NavigationMenuContent>
                   </NavigationMenuItem>
@@ -378,6 +398,26 @@ const ScrollAwareNavbar = () => {
                 {/* Mobile Strategic Partners Section */}
                 <div className="space-y-2">
                   <p className="text-yellow-400 font-playfair font-semibold text-sm uppercase tracking-wider">Strategic Partners</p>
+                  
+                  {/* Property Marketing - FIRST */}
+                  <Link
+                    to="/property-marketing-partnership"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block pl-4 text-white hover:text-yellow-400 transition-colors py-2 font-playfair"
+                  >
+                    <div className="flex items-center gap-2">
+                      <Building2 className="h-4 w-4 text-yellow-400 inline" />
+                      Real Estate Photography
+                    </div>
+                  </Link>
+                  <p className="pl-4 text-xs text-gray-400">
+                    Volume Partnerships for Agents & Dealers
+                  </p>
+                  
+                  {/* Divider */}
+                  <div className="h-px bg-gradient-to-r from-transparent via-yellow-400/20 to-transparent my-2 ml-4"></div>
+                  
+                  {/* Digital Heritage OS - SECOND */}
                   <Link
                     to="/partnership-proposal"
                     onClick={() => setIsMobileMenuOpen(false)}
@@ -385,7 +425,9 @@ const ScrollAwareNavbar = () => {
                   >
                     Digital Heritage OS
                   </Link>
-                  <p className="pl-4 text-xs text-gray-400">Odoo Infrastructure Partnership</p>
+                  <p className="pl-4 text-xs text-gray-400">
+                    Odoo Infrastructure Partnership
+                  </p>
                 </div>
                 
                 <div className="w-full h-px bg-gradient-to-r from-transparent via-yellow-400/30 to-transparent my-2"></div>

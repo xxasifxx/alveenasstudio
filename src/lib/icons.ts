@@ -49,6 +49,7 @@ export {
   Home,
   Sunset,
   Video,
+  Building2,
 } from 'lucide-react';
 
 // Icon size constants for consistency
