@@ -27,19 +27,11 @@ const Hero = () => {
   }, []);
 
   const handlePortfolioClick = () => {
-    if (isMobile) {
-      openModal('portfolio');
-    } else {
-      scrollToElement('portfolio');
-    }
+    window.open('https://instagram.com/alveenasphotography', '_blank', 'noopener,noreferrer');
   };
 
   const handleContactClick = () => {
-    if (isMobile) {
-      openModal('contact');
-    } else {
-      scrollToElement('contact');
-    }
+    window.open('https://wa.me/923460346072?text=Assalam%20o%20Alaikum!%20I%20would%20like%20to%20book%20a%20photography%20session.', '_blank', 'noopener,noreferrer');
   };
 
   return (
