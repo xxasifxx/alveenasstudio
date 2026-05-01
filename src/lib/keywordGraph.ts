@@ -380,3 +380,141 @@ export const buildHubLandings = (): LandingPageDescriptor[] =>
     h1: ct.label,
     keywords: ct.keywords.slice(0, 12),
   }));
+
+// ============================================================
+// Phase 2 — Programmatic long-tail expansion
+// city × event × modifier  →  LandingPageDescriptor[]
+// ============================================================
+
+const slugify = (s: string): string =>
+  normalize(s).replace(/\s+/g, '-').replace(/-+/g, '-');
+
+/**
+ * Per-pillar config controlling which combinatorial axes get expanded into
+ * long-tail landing slugs. Tuned to keep the sitemap focused (≈ 60–120 URLs)
+ * rather than blowing up to thousands of thin pages.
+ */
+interface PillarExpansion {
+  /** Which event ids inside the pillar deserve their own city pages. */
+  cityExpandEventIds: string[];
+  /** Which intent modifiers we want to attach (kept tight to avoid spam). */
+  modifiers: IntentModifierId[];
+  /** Slug template: tokens {modifier} {event} {city} are replaced. */
+  template: (parts: { modifier?: string; event: string; city: string }) => string;
+}
+
+const PILLAR_EXPANSION: Record<ClientTypeId, PillarExpansion> = {
+  wedding: {
+    cityExpandEventIds: ['wedding-full', 'mehndi', 'barat', 'walima', 'nikkah', 'engagement'],
+    modifiers: ['best', 'luxury', 'affordable', 'ladies-only', 'halal-friendly'],
+    template: ({ modifier, event, city }) =>
+      modifier ? `/${modifier}-${event}-photographer-${city}` : `/${event}-photographer-${city}`,
+  },
+  family: {
+    cityExpandEventIds: ['maternity', 'newborn', 'birthday', 'anniversary', 'aqiqah'],
+    modifiers: ['best', 'affordable'],
+    template: ({ modifier, event, city }) =>
+      modifier ? `/${modifier}-${event}-photographer-${city}` : `/${event}-photographer-${city}`,
+  },
+  property: {
+    cityExpandEventIds: ['real-estate', 'airbnb-hospitality', 'restaurant-cafe'],
+    modifiers: ['drone', 'luxury'],
+    template: ({ modifier, event, city }) =>
+      modifier ? `/${modifier}-${event}-photography-${city}` : `/${event}-photography-${city}`,
+  },
+  brand: {
+    cityExpandEventIds: ['product-ecom', 'fashion-lookbook', 'corporate-headshots'],
+    modifiers: ['best', 'affordable'],
+    template: ({ modifier, event, city }) =>
+      modifier ? `/${modifier}-${event}-photographer-${city}` : `/${event}-photographer-${city}`,
+  },
+  event: {
+    cityExpandEventIds: ['corporate-event', 'conference-stage', 'product-launch', 'concert-performance'],
+    modifiers: ['best'],
+    template: ({ modifier, event, city }) =>
+      modifier ? `/${modifier}-${event}-photographer-${city}` : `/${event}-photographer-${city}`,
+  },
+};
+
+/**
+ * Build the full long-tail descriptor list. Pure function — no I/O.
+ * Called by both the sitemap generator (build-time) and any future runtime
+ * landing-page renderer.
+ */
+export const buildLongTailLandings = (): LandingPageDescriptor[] => {
+  const out: LandingPageDescriptor[] = [];
+  const seen = new Set<string>();
+
+  for (const ct of CLIENT_TYPES) {
+    const cfg = PILLAR_EXPANSION[ct.id];
+    if (!cfg) continue;
+    const events = getEventsForClientType(ct.id).filter((e) =>
+      cfg.cityExpandEventIds.includes(e.id),
+    );
+    for (const ev of events) {
+      const evSlug = slugify(ev.label.replace(/photography|photographer/gi, '').trim());
+      for (const city of CITIES) {
+        // Base (no modifier)
+        const baseSlug = cfg.template({ event: evSlug, city: city.slug });
+        if (!seen.has(baseSlug)) {
+          seen.add(baseSlug);
+          out.push({
+            slug: baseSlug,
+            clientTypeId: ct.id,
+            cityId: city.id,
+            eventId: ev.id,
+            title: `${ev.label} in ${city.label} | ${ct.shortLabel}`,
+            description: `${ev.label} services across ${city.label}${city.neighbourhoods.length ? ` (${city.neighbourhoods.slice(0, 3).join(', ')})` : ''}. ${ct.tagline}`,
+            h1: `${ev.label} in ${city.label}`,
+            keywords: [
+              `${ev.label.toLowerCase()} ${city.label.toLowerCase()}`,
+              ...ct.keywords.slice(0, 4).map((k) => `${k} ${city.label.toLowerCase()}`),
+              ...city.neighbourhoods.slice(0, 3).map((n) => `${ev.label.toLowerCase()} ${n.toLowerCase()}`),
+            ],
+          });
+        }
+        // Modifier variants
+        for (const modId of cfg.modifiers) {
+          const mod = INTENT_MODIFIERS.find((m) => m.id === modId);
+          if (!mod) continue;
+          const modSlug = cfg.template({
+            modifier: mod.id,
+            event: evSlug,
+            city: city.slug,
+          });
+          if (seen.has(modSlug)) continue;
+          seen.add(modSlug);
+          out.push({
+            slug: modSlug,
+            clientTypeId: ct.id,
+            cityId: city.id,
+            eventId: ev.id,
+            modifierId: mod.id,
+            title: `${mod.phrasing} ${ev.label} in ${city.label}`,
+            description: `${mod.phrasing} ${ev.label.toLowerCase()} in ${city.label}. ${ct.tagline}`,
+            h1: `${mod.phrasing} ${ev.label} — ${city.label}`,
+            keywords: [
+              ...mod.keywords.map((k) => `${k} ${ev.label.toLowerCase()} ${city.label.toLowerCase()}`),
+              `${ev.label.toLowerCase()} ${city.label.toLowerCase()}`,
+            ],
+          });
+        }
+      }
+    }
+  }
+  return out;
+};
+
+/** Combined hubs + long-tails, deduped, used by the sitemap script. */
+export const buildAllLandings = (): LandingPageDescriptor[] => {
+  const hubs = buildHubLandings();
+  const tails = buildLongTailLandings();
+  const seen = new Set<string>();
+  const all: LandingPageDescriptor[] = [];
+  for (const d of [...hubs, ...tails]) {
+    if (seen.has(d.slug)) continue;
+    seen.add(d.slug);
+    all.push(d);
+  }
+  return all;
+};

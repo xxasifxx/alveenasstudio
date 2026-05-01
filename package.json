@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "bundle:monitor": "node scripts/bundle-monitor.cjs",
-    "bundle:check": "npm run build && npm run bundle:monitor"
+    "bundle:check": "npm run build && npm run bundle:monitor",
+    "sitemap:generate": "node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -76,6 +77,7 @@
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react-swc": "^3.5.0",
     "autoprefixer": "^10.4.20",
+    "esbuild": "^0.28.0",
     "eslint": "^9.9.0",
     "eslint-plugin-react-hooks": "^5.1.0-rc.0",
     "eslint-plugin-react-refresh": "^0.4.9",
