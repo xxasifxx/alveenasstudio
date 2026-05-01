@@ -1,26 +1,15 @@
 User-agent: *
 Allow: /
+Disallow: /admin
+Disallow: /package-builder-demo
 
-# Sitemap location
-Sitemap: https://alveenastudio.vercel.app/sitemap.xml
+# Sitemap
+Sitemap: https://photo-studio.online/sitemap.xml
 
-# Allow all photography-related content
-Allow: /family-return
-Allow: /bronze-dignity  
-Allow: /doctor-families
-Allow: /premium-families
-Allow: /professional-families
-Allow: /platinum-wedding-fit
-Allow: /budget-constraints
-Allow: /ladies-only-events
-Allow: /time-pressures
-
-# Crawl delay for bots
 Crawl-delay: 1
 
-# Block unwanted bots (optional)
 User-agent: SemrushBot
 Disallow: /
 
-User-agent: AhrefsBot  
+User-agent: AhrefsBot
 Disallow: /
