@@ -1,0 +1,293 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { Camera, Heart, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import SEO from "./SEO";
+
+export interface CityFAQ {
+  q: string;
+  a: string;
+}
+
+export interface CityLandingPageProps {
+  /** Path canonical, e.g. "/lahore-wedding-photographer" */
+  path: string;
+  /** SEO title (≤60 chars) */
+  title: string;
+  /** Meta description (≤160 chars) */
+  description: string;
+  keywords: string;
+  city: string;
+  /** Service noun: "Wedding", "Family", "Real Estate" */
+  service: string;
+  /** Heading on the page (can include line break) */
+  h1: string;
+  intro: string;
+  /** "Why families choose us" bullets */
+  benefits: { title: string; body: string }[];
+  /** Notable venues / neighborhoods covered */
+  venues: { name: string; note: string }[];
+  /** Three packages or service tiers */
+  packages: { name: string; price: string; features: string[]; highlight?: boolean }[];
+  /** Testimonials (use real client quotes — placeholder for now) */
+  testimonials: { name: string; quote: string; venue: string }[];
+  faqs: CityFAQ[];
+  /** Latitude/longitude for the city (for LocalBusiness JSON-LD) */
+  geo: { lat: string; lng: string };
+  /** Service offering type for schema */
+  serviceType?: "WeddingPhotography" | "FamilyPortraits" | "RealEstatePhotography";
+}
+
+const WHATSAPP = "923460346072";
+
+const CityLandingPage: React.FC<CityLandingPageProps> = ({
+  path,
+  title,
+  description,
+  keywords,
+  city,
+  service,
+  h1,
+  intro,
+  benefits,
+  venues,
+  packages,
+  testimonials,
+  faqs,
+  geo,
+}) => {
+  const whatsappMsg = encodeURIComponent(
+    `Assalam o Alaikum! I would like to enquire about ${service.toLowerCase()} photography in ${city}.`,
+  );
+
+  const localBusinessLd = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "@id": `https://photo-studio.online${path}#business`,
+    name: `Photo Studio — ${service} Photographer ${city}`,
+    image: "https://photo-studio.online/og-image.jpg",
+    url: `https://photo-studio.online${path}`,
+    telephone: "+92-346-034-6072",
+    priceRange: "PKR 85,000 - PKR 500,000+",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: city,
+      addressCountry: "PK",
+    },
+    geo: { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng },
+    areaServed: { "@type": "City", name: city },
+  };
+
+  const faqLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.q,
+      acceptedAnswer: { "@type": "Answer", text: f.a },
+    })),
+  };
+
+  return (
+    <>
+      <SEO
+        title={title}
+        description={description}
+        canonical={path}
+        keywords={keywords}
+        jsonLd={[localBusinessLd, faqLd]}
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: `${service} Photography`, path },
+          { name: city, path },
+        ]}
+      />
+
+      <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white pt-24">
+        {/* Hero */}
+        <section className="px-4 md:px-8 pb-16 max-w-6xl mx-auto">
+          <div className="flex items-center gap-2 text-yellow-400/80 text-sm uppercase tracking-widest font-playfair mb-4">
+            <MapPin className="h-4 w-4" />
+            <span>{city} · Pakistan</span>
+          </div>
+          <h1 className="font-ballet text-5xl md:text-7xl gold-text-gradient mb-6 leading-tight">
+            {h1}
+          </h1>
+          <p className="text-lg md:text-xl text-gray-300 max-w-3xl font-playfair leading-relaxed mb-8">
+            {intro}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Button
+              size="lg"
+              onClick={() => window.open(`https://wa.me/${WHATSAPP}?text=${whatsappMsg}`, "_blank", "noopener")}
+              className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold"
+            >
+              <MessageCircle className="mr-2 h-5 w-5" />
+              WhatsApp Enquiry
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={() => window.open("tel:+923460346072", "_self")}
+              className="border-yellow-400 text-yellow-400 hover:bg-yellow-400/10"
+            >
+              <Phone className="mr-2 h-5 w-5" />
+              0346 0346072
+            </Button>
+          </div>
+        </section>
+
+        {/* Why families choose us */}
+        <section className="px-4 md:px-8 py-16 bg-black/40 border-y border-yellow-400/10">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="font-playfair text-3xl md:text-4xl text-yellow-400 mb-10 text-center">
+              Why {city} families choose Photo Studio
+            </h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {benefits.map((b) => (
+                <div
+                  key={b.title}
+                  className="bg-gradient-to-br from-yellow-400/5 to-yellow-600/5 border border-yellow-400/20 rounded-xl p-6"
+                >
+                  <Sparkles className="h-6 w-6 text-yellow-400 mb-3" />
+                  <h3 className="font-playfair text-xl text-white mb-2">{b.title}</h3>
+                  <p className="text-gray-400 leading-relaxed">{b.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Venues / Coverage areas */}
+        <section className="px-4 md:px-8 py-16 max-w-6xl mx-auto">
+          <h2 className="font-playfair text-3xl md:text-4xl text-yellow-400 mb-3 text-center">
+            Venues & neighbourhoods we cover in {city}
+          </h2>
+          <p className="text-center text-gray-400 mb-10 max-w-2xl mx-auto">
+            From heritage estates to modern banquet halls, we know the lighting, logistics and traditions of every venue in {city}.
+          </p>
+          <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
+            {venues.map((v) => (
+              <div key={v.name} className="border border-yellow-400/15 rounded-lg p-4 bg-white/[0.02]">
+                <div className="flex items-center gap-2 mb-1">
+                  <MapPin className="h-4 w-4 text-yellow-400" />
+                  <h3 className="font-playfair text-white text-lg">{v.name}</h3>
+                </div>
+                <p className="text-sm text-gray-400">{v.note}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Packages */}
+        <section className="px-4 md:px-8 py-16 bg-black/40 border-y border-yellow-400/10">
+          <div className="max-w-6xl mx-auto">
+            <h2 className="font-playfair text-3xl md:text-4xl text-yellow-400 mb-10 text-center">
+              {service} photography packages in {city}
+            </h2>
+            <div className="grid md:grid-cols-3 gap-6">
+              {packages.map((p) => (
+                <div
+                  key={p.name}
+                  className={`rounded-xl p-6 border ${
+                    p.highlight
+                      ? "border-yellow-400 bg-gradient-to-br from-yellow-400/10 to-yellow-600/5"
+                      : "border-yellow-400/20 bg-white/[0.02]"
+                  }`}
+                >
+                  {p.highlight ? (
+                    <span className="inline-block bg-yellow-400 text-black text-xs font-semibold px-3 py-1 rounded-full mb-3">
+                      Most Popular
+                    </span>
+                  ) : null}
+                  <h3 className="font-playfair text-2xl text-white mb-1">{p.name}</h3>
+                  <p className="text-yellow-400 font-semibold text-lg mb-4">{p.price}</p>
+                  <ul className="space-y-2 text-gray-300 text-sm">
+                    {p.features.map((f) => (
+                      <li key={f} className="flex gap-2">
+                        <Star className="h-4 w-4 text-yellow-400 mt-0.5 flex-shrink-0" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials */}
+        <section className="px-4 md:px-8 py-16 max-w-6xl mx-auto">
+          <h2 className="font-playfair text-3xl md:text-4xl text-yellow-400 mb-10 text-center">
+            Loved by families across {city}
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            {testimonials.map((t) => (
+              <blockquote
+                key={t.name}
+                className="border border-yellow-400/15 rounded-xl p-6 bg-white/[0.02]"
+              >
+                <Heart className="h-5 w-5 text-yellow-400 mb-3" />
+                <p className="text-gray-300 italic mb-4 leading-relaxed">"{t.quote}"</p>
+                <footer className="text-sm">
+                  <div className="text-white font-semibold">{t.name}</div>
+                  <div className="text-gray-500">{t.venue}</div>
+                </footer>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+
+        {/* FAQ */}
+        <section className="px-4 md:px-8 py-16 bg-black/40 border-t border-yellow-400/10">
+          <div className="max-w-3xl mx-auto">
+            <h2 className="font-playfair text-3xl md:text-4xl text-yellow-400 mb-10 text-center">
+              Frequently asked questions
+            </h2>
+            <div className="space-y-6">
+              {faqs.map((f) => (
+                <details
+                  key={f.q}
+                  className="border border-yellow-400/15 rounded-lg p-5 bg-white/[0.02] group"
+                >
+                  <summary className="font-playfair text-lg text-white cursor-pointer">
+                    {f.q}
+                  </summary>
+                  <p className="mt-3 text-gray-300 leading-relaxed">{f.a}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* CTA */}
+        <section className="px-4 md:px-8 py-20 text-center">
+          <h2 className="font-ballet text-5xl gold-text-gradient mb-4">
+            Ready when you are
+          </h2>
+          <p className="text-gray-300 mb-8 max-w-xl mx-auto font-playfair">
+            Tell us about your event in {city}. We'll respond within a few hours with availability and a tailored quote.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button
+              size="lg"
+              onClick={() => window.open(`https://wa.me/${WHATSAPP}?text=${whatsappMsg}`, "_blank", "noopener")}
+              className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold"
+            >
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Start a WhatsApp chat
+            </Button>
+            <Link to="/">
+              <Button size="lg" variant="outline" className="border-yellow-400 text-yellow-400 hover:bg-yellow-400/10">
+                <Camera className="mr-2 h-5 w-5" />
+                Explore the studio
+              </Button>
+            </Link>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+};
+
+export default CityLandingPage;
