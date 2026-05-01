@@ -67,6 +67,70 @@ const EVENT_PRICING = {
   Anniversary: { average: 35000, bookings: 1, percentage: 2 }
 };
 
+// Event-driven config — single source of truth for what shows downstream.
+// Prevents nonsense combos like "5 Days · Mehndi/Nikah/Walima" for an Anniversary,
+// or "Bridal Preparation Coverage" for a Nikkah-only ceremony.
+type DayOption = {
+  days: number;
+  title: string;
+  description: string;
+  image: string;
+  recommended?: boolean;
+};
+
+const WEDDING_DAY_OPTIONS: DayOption[] = [
+  { days: 1, title: 'Single Day Coverage', description: 'One key event (e.g. Walima only)', image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=300&fit=crop&crop=center' },
+  { days: 2, title: 'Two-Day Journey', description: 'Mehndi & Main Event', image: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400&h=300&fit=crop&crop=center' },
+  { days: 3, title: 'Traditional Trilogy', description: 'Mehndi, Nikah & Walima', image: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=400&h=300&fit=crop&crop=center', recommended: true },
+  { days: 4, title: 'Extended Celebration', description: 'Complete wedding festivities', image: 'https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=400&h=300&fit=crop&crop=center' },
+  { days: 5, title: 'Grand Celebration', description: 'Ultimate wedding experience', image: 'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=400&h=300&fit=crop&crop=center' },
+];
+
+const SINGLE_DAY_OPTION = (description: string): DayOption => ({
+  days: 1,
+  title: 'Single Day Coverage',
+  description,
+  image: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=300&fit=crop&crop=center',
+  recommended: true,
+});
+
+interface EventConfig {
+  defaultTier: 'Bronze' | 'Silver' | 'Gold' | 'Platinum';
+  defaultDays: number;
+  dayOptions: DayOption[];
+  allowedAddons: string[];
+}
+
+const EVENT_CONFIG: Record<string, EventConfig> = {
+  Wedding: {
+    defaultTier: 'Silver',
+    defaultDays: 3,
+    dayOptions: WEDDING_DAY_OPTIONS,
+    allowedAddons: ['Drone Coverage', 'Same-day Highlights', 'Premium Album', 'Extended Family Portraits', 'Bridal Preparation Coverage'],
+  },
+  Engagement: {
+    defaultTier: 'Bronze',
+    defaultDays: 1,
+    dayOptions: [SINGLE_DAY_OPTION('Engagement ceremony coverage')],
+    allowedAddons: ['Same-day Highlights', 'Premium Album', 'Extended Family Portraits'],
+  },
+  Nikkah: {
+    defaultTier: 'Bronze',
+    defaultDays: 1,
+    dayOptions: [SINGLE_DAY_OPTION('Nikkah ceremony coverage')],
+    allowedAddons: ['Same-day Highlights', 'Premium Album', 'Extended Family Portraits'],
+  },
+  Anniversary: {
+    defaultTier: 'Bronze',
+    defaultDays: 1,
+    dayOptions: [SINGLE_DAY_OPTION('Intimate anniversary session')],
+    allowedAddons: ['Premium Album', 'Extended Family Portraits'],
+  },
+};
+
+const getEventConfig = (event: string): EventConfig | null =>
+  EVENT_CONFIG[event] ?? null;
+
 interface PackageBuilderProps {
   audience?: string;
   onPackageSelect?: (packageData: PackageSelection) => void;
@@ -91,7 +155,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
 }) => {
   const [selectedEvent, setSelectedEvent] = useState<string>('');
   const [selectedTier, setSelectedTier] = useState<string>('');
-  const [selectedDays, setSelectedDays] = useState<number>(3);
+  const [selectedDays, setSelectedDays] = useState<number>(0);
   const [selectedServices, setSelectedServices] = useState<string[]>([]);
   const [showEstimateModal, setShowEstimateModal] = useState(false);
   const [showConsultationModal, setShowConsultationModal] = useState(false);
@@ -113,8 +177,14 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
       'Nikkah': 0.8,       // Religious ceremony
       'Anniversary': 0.6   // Usually smaller, intimate
     };
-    
-    basePrice = basePrice * (eventMultipliers[selectedEvent as keyof typeof eventMultipliers] || 1.0);
+
+    const multiplier = eventMultipliers[selectedEvent as keyof typeof eventMultipliers];
+    if (multiplier === undefined && import.meta.env.DEV) {
+      // Surfaces drift if a new event type is added without pricing logic.
+      // eslint-disable-next-line no-console
+      console.warn(`[PackageBuilder] No event multiplier configured for "${selectedEvent}"`);
+    }
+    basePrice = basePrice * (multiplier || 1.0);
 
     // Add cost for selected add-ons (but don't show the breakdown)
     let addOnCost = 0;
@@ -174,7 +244,20 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
   };
 
   const handleEventSelect = (event: string) => {
+    const cfg = getEventConfig(event);
     setSelectedEvent(event);
+    if (cfg) {
+      // Reset downstream selections to the new event's sensible defaults so
+      // stale wedding choices (e.g. Platinum + 5 days + Drone) don't carry
+      // over into an Anniversary or Nikkah flow.
+      setSelectedTier(cfg.defaultTier);
+      setSelectedDays(cfg.defaultDays);
+      setSelectedServices((prev) => prev.filter((s) => cfg.allowedAddons.includes(s)));
+    } else {
+      setSelectedTier('');
+      setSelectedDays(0);
+      setSelectedServices([]);
+    }
   };
 
   const handleTierSelect = (tier: string) => {
