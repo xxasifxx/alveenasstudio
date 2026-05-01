@@ -387,7 +387,12 @@ export const buildHubLandings = (): LandingPageDescriptor[] =>
 // ============================================================
 
 const slugify = (s: string): string =>
-  normalize(s).replace(/\s+/g, '-').replace(/-+/g, '-');
+  normalize(s)
+    // Strip filler/disambiguation suffixes that make for ugly URLs.
+    .replace(/\b(only|shoot|coverage|photography|photographer)\b/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
 
 /**
  * Per-pillar config controlling which combinatorial axes get expanded into
