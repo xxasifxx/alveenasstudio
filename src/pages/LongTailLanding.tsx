@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useLocation, Navigate, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Camera, MapPin, ArrowRight } from 'lucide-react';
@@ -6,6 +6,7 @@ import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
 import EnhancedContactSection from '@/components/EnhancedContactSection';
 import ClientTypeRail from '@/components/ClientTypeRail';
+import PackageBuilder, { type PackageSelection } from '@/components/PackageBuilder';
 import {
   findLongTailLanding,
   getClientType,
@@ -14,76 +15,7 @@ import {
   type ClientTypeId,
 } from '@/lib/keywordGraph';
 import { EVENTS } from '@/lib/packageOptions';
-
-/**
- * Per-pillar mapping from the package-options EVENT id to the schema enum
- * value used by EnhancedContactSection's `eventType` / `sessionType` /
- * `propertyType` / `shootType` / `eventKind` field. If a mapping is missing
- * we just omit the prefill — the rest of the form still works.
- */
-const EVENT_TO_SCHEMA: Record<ClientTypeId, { fieldName: string; map: Record<string, string> }> = {
-  wedding: {
-    fieldName: 'eventType',
-    map: {
-      'wedding-full': 'full-wedding',
-      'mehndi': 'mehndi',
-      'barat': 'barat',
-      'walima': 'walima',
-      'nikkah': 'nikkah',
-      'engagement': 'engagement',
-      'dholki': 'dholki',
-    },
-  },
-  family: {
-    fieldName: 'sessionType',
-    map: {
-      'family-portraits': 'family-portraits',
-      'couple-shoot': 'couple-shoot',
-      'anniversary': 'anniversary',
-      'birthday': 'birthday',
-      'maternity': 'maternity',
-      'newborn-aqiqah': 'newborn-aqiqah',
-      'aqiqah': 'newborn-aqiqah',
-    },
-  },
-  property: {
-    fieldName: 'propertyType',
-    map: {
-      'real-estate': 'real-estate',
-      'airbnb-hospitality': 'airbnb',
-      'restaurant-cafe': 'restaurant-cafe',
-      'food-photography': 'restaurant-cafe',
-    },
-  },
-  brand: {
-    fieldName: 'shootType',
-    map: {
-      'product-ecom': 'product-ecom',
-      'fashion-lookbook': 'fashion-lookbook',
-      'corporate-headshots': 'corporate-headshots',
-      'social-content': 'social-content',
-      'commercial-video': 'commercial-video',
-    },
-  },
-  event: {
-    fieldName: 'eventKind',
-    map: {
-      'corporate-event': 'corporate-event',
-      'conference-stage': 'conference-stage',
-      'product-launch': 'product-launch',
-      'school-graduation': 'school-graduation',
-      'sports-event': 'sports-event',
-      'ngo-documentary': 'ngo-documentary',
-      'political-rally': 'political-rally',
-      'concert-performance': 'concert-performance',
-    },
-  },
-};
-
-const MODIFIER_TO_FLAGS: Record<string, Record<string, unknown>> = {
-  'ladies-only': { ladiesOnly: true },
-  'drone': { droneOk: true },
-};
+import { descriptorToFormInitialValues } from '@/lib/landingContext';
 
 const LongTailLanding: React.FC = () => {
   const { pathname } = useLocation();
@@ -105,16 +37,16 @@ const LongTailLanding: React.FC = () => {
     : undefined;
 
   // Build prefill values for the contact form so submissions are meaningful.
-  const initialValues: Record<string, unknown> = {};
-  if (city) initialValues.cityId = city.id;
-  if (event && descriptor.clientTypeId) {
-    const mapping = EVENT_TO_SCHEMA[descriptor.clientTypeId];
-    const mapped = mapping?.map[event.id];
-    if (mapped && mapping) initialValues[mapping.fieldName] = mapped;
-  }
-  if (modifier && MODIFIER_TO_FLAGS[modifier.id]) {
-    Object.assign(initialValues, MODIFIER_TO_FLAGS[modifier.id]);
-  }
+  const initialValues = descriptorToFormInitialValues(descriptor);
+
+  // Selected package state — bridges PackageBuilder → contact form.
+  const [selectedPackage, setSelectedPackage] = useState<PackageSelection | undefined>();
+  const handlePackageSelect = (pkg: PackageSelection) => {
+    setSelectedPackage(pkg);
+    setTimeout(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 250);
+  };
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
@@ -168,10 +100,10 @@ const LongTailLanding: React.FC = () => {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
-              href="#contact"
+              href="#packages"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold hover:from-yellow-400 hover:to-yellow-500 transition"
             >
-              <Camera className="h-4 w-4" /> Request a quote
+              <Camera className="h-4 w-4" /> Build your package
             </a>
             <Link
               to={ct.path}
@@ -228,12 +160,30 @@ const LongTailLanding: React.FC = () => {
         </section>
       )}
 
+      {/* Route-aware Package Builder — pre-resolved from URL intent */}
+      <section id="packages" className="py-12 px-4 md:px-8 bg-gradient-to-b from-background to-background/95">
+        <div className="max-w-6xl mx-auto">
+          <PackageBuilder
+            audience={descriptor.slug}
+            context={{
+              clientType: descriptor.clientTypeId,
+              cityId: descriptor.cityId,
+              eventId: descriptor.eventId,
+              modifierId: descriptor.modifierId,
+              sourcePath: descriptor.slug,
+            }}
+            onPackageSelect={handlePackageSelect}
+          />
+        </div>
+      </section>
+
       {/* Tuned, prefilled contact form */}
       <div id="contact">
         <EnhancedContactSection
           clientType={descriptor.clientTypeId}
           audience={descriptor.slug}
           initialValues={initialValues}
+          packageSelection={selectedPackage}
         />
       </div>
 

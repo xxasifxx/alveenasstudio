@@ -109,6 +109,7 @@ const Index = () => {
         <div className="max-w-6xl mx-auto">
           <PackageBuilder
             audience="general"
+            context={{ clientType: 'wedding', sourcePath: '/' }}
             onPackageSelect={handlePackageSelect}
           />
         </div>

@@ -22,11 +22,18 @@ import {
   type EventDefinition,
   type TierId,
 } from '@/lib/packageOptions';
+import { resolveBuilderSeed, type BuilderContext } from '@/lib/landingContext';
+import { type ClientTypeId } from '@/lib/keywordGraph';
 
 interface PackageBuilderProps {
   audience?: string;
   onPackageSelect?: (packageData: PackageSelection) => void;
   variant?: 'full' | 'compact' | 'embedded';
+  /**
+   * Structured route/persona intent. Drives which events the matrix exposes
+   * and which steps are pre-resolved. Replaces ad-hoc `audience` strings.
+   */
+  context?: BuilderContext;
 }
 
 export interface PackageSelection {
@@ -61,14 +68,20 @@ const roundEstimate = (price: number) => {
 const PackageBuilder: React.FC<PackageBuilderProps> = ({
   audience = 'general',
   onPackageSelect,
+  context,
 }) => {
   const { toast } = useToast();
 
-  const [step, setStep] = useState<StepId>('event');
-  const [eventId, setEventId] = useState<string>('');
-  const [tier, setTier] = useState<TierId | ''>('');
-  const [days, setDays] = useState<number>(0);
-  const [addons, setAddons] = useState<AddonId[]>([]);
+  // Resolve route/persona context once. Used to seed initial state and to
+  // filter the event picker so e.g. /family-photographer-lahore never shows
+  // commercial/property/wedding cards.
+  const seed = useMemo(() => resolveBuilderSeed(context ?? {}), [context]);
+
+  const [step, setStep] = useState<StepId>(seed.initialStep);
+  const [eventId, setEventId] = useState<string>(seed.initialEvent?.id ?? '');
+  const [tier, setTier] = useState<TierId | ''>(seed.initialTier ?? '');
+  const [days, setDays] = useState<number>(seed.initialDays ?? 0);
+  const [addons, setAddons] = useState<AddonId[]>(seed.initialAddons ?? []);
   const [showEstimate, setShowEstimate] = useState(false);
   const [showConsultation, setShowConsultation] = useState(false);
 
@@ -79,9 +92,12 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
     const groups: Record<EventCategory, EventDefinition[]> = {
       wedding: [], ceremony: [], family: [], commercial: [],
     };
-    for (const e of EVENTS) groups[e.category].push(e);
+    for (const e of seed.allowedEvents) groups[e.category].push(e);
     return groups;
-  }, []);
+  }, [seed.allowedEvents]);
+
+  const isContextual = !!context?.clientType;
+  const lockedToContext = !!seed.initialEvent && isContextual;
 
   const handleSelectEvent = (next: EventDefinition) => {
     // Reconcile previous downstream state against the new event.
@@ -121,6 +137,9 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
   const goBack = () => {
     const idx = STEPS_ORDER.indexOf(step);
     if (idx <= 0) return;
+    // When the URL pre-resolved an event, never let the user navigate back
+    // to the event picker — the route already declared intent.
+    if (lockedToContext && STEPS_ORDER[idx - 1] === 'event') return;
     // Skip duration when not applicable
     let prevIdx = idx - 1;
     if (STEPS_ORDER[prevIdx] === 'duration' && event && event.durationOptions.length <= 1) {
@@ -167,6 +186,17 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
   };
 
   const audienceMessage = (() => {
+    // Contextual messages take priority — they reflect the URL intent.
+    if (context?.clientType) {
+      const persona: Record<ClientTypeId, string> = {
+        wedding: 'Wedding & ceremony coverage — pick the function and tier that fits.',
+        family: 'Family & life-moment sessions — choose the moment we are capturing.',
+        property: 'Property & hospitality shoots — built for real estate, Airbnb and venues.',
+        brand: 'Brand & commercial production — product, fashion, headshots & content.',
+        event: 'Event & institutional coverage — conferences, launches and stages.',
+      };
+      return persona[context.clientType];
+    }
     switch (audience) {
       case 'bronze-dignity': return 'Every celebration deserves dignified documentation, regardless of budget.';
       case 'doctor-families': return 'Professional families trust us with their most important moments.';
@@ -187,12 +217,16 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
         {event && (
           <button
             type="button"
-            onClick={() => setStep('event')}
+            onClick={() => {
+              // Don't let route-locked context jump back to the event picker.
+              if (lockedToContext) return;
+              setStep('event');
+            }}
             className="group inline-flex items-center gap-1 px-3 py-1 rounded-full bg-yellow-500/15 text-yellow-300 border border-yellow-500/40 hover:bg-yellow-500/25"
           >
             {CATEGORY_ICON[event.category]}
             <span className="font-medium">{event.label}</span>
-            <Pencil className="h-3 w-3 opacity-60 group-hover:opacity-100" />
+            {!lockedToContext && <Pencil className="h-3 w-3 opacity-60 group-hover:opacity-100" />}
           </button>
         )}
         {tier && (
@@ -255,20 +289,36 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
   };
 
   // ---------- panels ----------
+  const eventPanelTitle = (() => {
+    if (context?.clientType === 'family') return 'What kind of family session?';
+    if (context?.clientType === 'property') return 'What kind of property shoot?';
+    if (context?.clientType === 'brand') return 'What kind of brand shoot?';
+    if (context?.clientType === 'event') return 'What kind of event?';
+    if (context?.clientType === 'wedding') return 'Which function are we covering?';
+    return 'What are we capturing?';
+  })();
+
+  const visibleCategories = (Object.keys(groupedEvents) as EventCategory[])
+    .filter((cat) => groupedEvents[cat].length > 0);
+
   const EventPanel = (
     <div>
       <h3 className="text-2xl font-playfair text-center text-white mb-6">
-        What are we capturing?
+        {eventPanelTitle}
       </h3>
       <div className="space-y-6">
-        {(Object.keys(groupedEvents) as EventCategory[]).map((cat) => (
+        {visibleCategories.map((cat) => (
           <div key={cat}>
-            <div className="flex items-center gap-2 mb-3">
-              {CATEGORY_ICON[cat]}
-              <h4 className="text-sm uppercase tracking-wider text-gray-400">
-                {EVENT_CATEGORY_LABEL[cat]}
-              </h4>
-            </div>
+            {/* Hide category banner when only one category is on screen — it
+                becomes redundant and adds visual noise. */}
+            {visibleCategories.length > 1 && (
+              <div className="flex items-center gap-2 mb-3">
+                {CATEGORY_ICON[cat]}
+                <h4 className="text-sm uppercase tracking-wider text-gray-400">
+                  {EVENT_CATEGORY_LABEL[cat]}
+                </h4>
+              </div>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {groupedEvents[cat].map((e) => {
                 const selected = e.id === eventId;

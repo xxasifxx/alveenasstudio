@@ -45,10 +45,15 @@ export interface CityLandingPageProps {
 
 const WHATSAPP = "923460346072";
 
-const SERVICE_MAP: Record<string, { audience: string; clientType: ClientTypeId }> = {
-  Wedding: { audience: "wedding", clientType: "wedding" },
-  Family: { audience: "family", clientType: "family" },
-  "Real Estate": { audience: "property", clientType: "property" },
+const SERVICE_MAP: Record<
+  string,
+  { audience: string; clientType: ClientTypeId; preferredEventId: string }
+> = {
+  // Each city landing has a single dominant intent — preselect it so the
+  // builder opens at tier instead of the persona event chooser.
+  Wedding: { audience: "wedding", clientType: "wedding", preferredEventId: "wedding-full" },
+  Family: { audience: "family", clientType: "family", preferredEventId: "family-portraits" },
+  "Real Estate": { audience: "property", clientType: "property", preferredEventId: "real-estate" },
 };
 
 const CityLandingPage: React.FC<CityLandingPageProps> = ({
@@ -66,7 +71,10 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
   faqs,
   geo,
 }) => {
-  const { audience, clientType } = SERVICE_MAP[service] ?? SERVICE_MAP.Wedding;
+  const { audience, clientType, preferredEventId } =
+    SERVICE_MAP[service] ?? SERVICE_MAP.Wedding;
+  // City prop is a label like "Lahore" — map back to the registry id.
+  const cityId = city.toLowerCase() as "lahore" | "islamabad" | "rawalpindi";
   const [selectedPackage, setSelectedPackage] = React.useState<PackageSelection | undefined>();
 
   const handlePackageSelect = (pkg: PackageSelection) => {
@@ -164,7 +172,16 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
         {/* Interactive Package Builder — primary conversion surface */}
         <section id="packages" className="px-4 md:px-8 py-12 bg-gradient-to-b from-background to-background/95">
           <div className="max-w-6xl mx-auto">
-            <PackageBuilder audience={audience} onPackageSelect={handlePackageSelect} />
+            <PackageBuilder
+              audience={audience}
+              context={{
+                clientType,
+                cityId,
+                eventId: preferredEventId,
+                sourcePath: path,
+              }}
+              onPackageSelect={handlePackageSelect}
+            />
           </div>
         </section>
 
