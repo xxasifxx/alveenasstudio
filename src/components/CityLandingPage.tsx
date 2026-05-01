@@ -182,6 +182,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
                 clientType,
                 cityId,
                 eventId: preferredEventId,
+                modifierId,
                 sourcePath: path,
               }}
               onPackageSelect={handlePackageSelect}
