@@ -8,6 +8,7 @@ import EnhancedContactSection from "./EnhancedContactSection";
 import ClientTypeRail from "./ClientTypeRail";
 import SiteFooter from "./SiteFooter";
 import type { ClientTypeId } from "@/lib/keywordGraph";
+import type { IntentModifierId } from "@/lib/keywordGraph";
 
 export interface CityFAQ {
   q: string;
@@ -41,6 +42,8 @@ export interface CityLandingPageProps {
   geo: { lat: string; lng: string };
   /** Service offering type for schema */
   serviceType?: "WeddingPhotography" | "FamilyPortraits" | "RealEstatePhotography";
+  /** Optional URL intent modifier (e.g. 'luxury', 'drone') — biases tier/add-ons. */
+  modifierId?: IntentModifierId;
 }
 
 const WHATSAPP = "923460346072";
@@ -70,6 +73,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
   testimonials,
   faqs,
   geo,
+  modifierId,
 }) => {
   const { audience, clientType, preferredEventId } =
     SERVICE_MAP[service] ?? SERVICE_MAP.Wedding;
