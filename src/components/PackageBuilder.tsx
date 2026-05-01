@@ -552,39 +552,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
             <div className="mb-8">
               <h4 className="text-xl font-playfair text-white text-center mb-6">Choose Your Celebration Journey</h4>
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                {[
-                  { 
-                    days: 1, 
-                    title: "Single Day Magic", 
-                    description: "Perfect for intimate celebrations",
-                    image: "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=300&fit=crop&crop=center"
-                  },
-                  { 
-                    days: 2, 
-                    title: "Two-Day Journey", 
-                    description: "Mehndi & Main Event",
-                    image: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=400&h=300&fit=crop&crop=center"
-                  },
-                  { 
-                    days: 3, 
-                    title: "Traditional Trilogy", 
-                    description: "Mehndi, Nikah & Walima",
-                    image: "https://images.unsplash.com/photo-1606800052052-a08af7148866?w=400&h=300&fit=crop&crop=center",
-                    recommended: true
-                  },
-                  { 
-                    days: 4, 
-                    title: "Extended Celebration", 
-                    description: "Complete wedding festivities",
-                    image: "https://images.unsplash.com/photo-1594736797933-d0401ba2fe65?w=400&h=300&fit=crop&crop=center"
-                  },
-                  { 
-                    days: 5, 
-                    title: "Grand Celebration", 
-                    description: "Ultimate wedding experience",
-                    image: "https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=400&h=300&fit=crop&crop=center"
-                  }
-                ].map((option) => (
+                {(getEventConfig(selectedEvent)?.dayOptions ?? []).map((option) => (
                   <Card
                     key={option.days}
                     className={`cursor-pointer transition-all duration-300 hover:scale-105 ${
