@@ -6,6 +6,7 @@ import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
 import EnhancedContactSection from '@/components/EnhancedContactSection';
 import ClientTypeRail from '@/components/ClientTypeRail';
+import PackageBuilder, { type PackageSelection } from '@/components/PackageBuilder';
 import {
   CITIES,
   getClientType,
@@ -23,6 +24,14 @@ const PillarHub: React.FC<PillarHubProps> = ({ clientTypeId, faqs = [] }) => {
   const ct = getClientType(clientTypeId);
   if (!ct) return null;
   const events = getEventsForClientType(clientTypeId);
+
+  const [selectedPackage, setSelectedPackage] = React.useState<PackageSelection | undefined>();
+  const handlePackageSelect = (pkg: PackageSelection) => {
+    setSelectedPackage(pkg);
+    setTimeout(() => {
+      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 250);
+  };
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
@@ -91,10 +100,10 @@ const PillarHub: React.FC<PillarHubProps> = ({ clientTypeId, faqs = [] }) => {
           </p>
           <div className="flex flex-wrap justify-center gap-3">
             <a
-              href="#contact"
+              href="#packages"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold hover:from-yellow-400 hover:to-yellow-500 transition"
             >
-              <Camera className="h-4 w-4" /> Get a quote
+              <Camera className="h-4 w-4" /> Build your package
             </a>
             {cityLinks.length > 0 && (
               <a
@@ -107,6 +116,22 @@ const PillarHub: React.FC<PillarHubProps> = ({ clientTypeId, faqs = [] }) => {
           </div>
         </div>
       </section>
+
+      {/* Interactive Package Builder — primary conversion surface */}
+      <section id="packages" className="py-12 px-4 md:px-8 bg-gradient-to-b from-background to-background/95">
+        <div className="max-w-6xl mx-auto">
+          <PackageBuilder audience={ct.id} onPackageSelect={handlePackageSelect} />
+        </div>
+      </section>
+
+      {/* Tuned contact form */}
+      <div id="contact">
+        <EnhancedContactSection
+          clientType={clientTypeId}
+          audience={ct.id}
+          packageSelection={selectedPackage}
+        />
+      </div>
 
       {/* Sub-events */}
       <section className="py-16 px-4 md:px-8">
@@ -183,11 +208,6 @@ const PillarHub: React.FC<PillarHubProps> = ({ clientTypeId, faqs = [] }) => {
           </div>
         </section>
       )}
-
-      {/* Tuned contact form */}
-      <div id="contact">
-        <EnhancedContactSection clientType={clientTypeId} audience={ct.id} />
-      </div>
 
       {/* Cross-link to other pillars */}
       <ClientTypeRail excludeId={clientTypeId} />
