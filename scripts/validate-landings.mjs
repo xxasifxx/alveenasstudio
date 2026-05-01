@@ -167,13 +167,14 @@ async function main() {
   const resolveBuilderSeed = lc.resolveBuilderSeed;
   const descriptorToFormInitialValues = lc.descriptorToFormInitialValues;
 
-  // Verify EVENT_TO_SCHEMA still appears verbatim in LongTailLanding.tsx —
-  // catches drift between this validator and the runtime mapping.
-  const ltSrc = readFileSync(join(ROOT, 'src/pages/LongTailLanding.tsx'), 'utf8');
+  // EVENT_TO_SCHEMA now lives in landingContext.ts (extracted to share with
+  // the Package Builder seed). Verify the fieldNames still appear there so
+  // drift between this validator and the runtime mapping is caught.
+  const ltSrc = readFileSync(join(ROOT, 'src/lib/landingContext.ts'), 'utf8');
   const driftWarnings = [];
   for (const [pillar, cfg] of Object.entries(EVENT_TO_SCHEMA)) {
     if (!ltSrc.includes(`fieldName: '${cfg.fieldName}'`)) {
-      driftWarnings.push(`pillar=${pillar}: fieldName '${cfg.fieldName}' not found in LongTailLanding.tsx`);
+      driftWarnings.push(`pillar=${pillar}: fieldName '${cfg.fieldName}' not found in landingContext.ts`);
     }
   }
 
