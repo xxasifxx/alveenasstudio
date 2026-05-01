@@ -1,79 +1,82 @@
-## The problem
+I agree: the current builder is still structurally wrong. It should not reveal lower sections or auto-scroll. It should behave like a single in-place guided decision flow with explicit back/edit controls, and the available choices must be generated from a valid event matrix so impossible combinations cannot appear.
 
-The Package Builder (which is the actual lead capture on the home page) is built naively. The four downstream steps — **tier**, **days**, **add‑ons**, and the **contact form** — are completely independent of the **event type** the user picked. That produces nonsense combinations:
+Plan:
 
-- Pick **Anniversary** → still offered "5 Days · Grand Celebration" and "Mehndi, Nikah & Walima" copy.
-- Pick **Nikkah** → can choose Platinum + 5 days + Drone + Bridal Preparation. A nikkah is a single ceremony.
-- Pick **Engagement** → "Bridal Preparation Coverage" is shown as if it were a wedding day.
-- Default **3 days** is preselected before the user ever picks an event, and the day card #3 is hard-labelled "Mehndi, Nikah & Walima" as the "Recommended" option for *everything*.
-- "Bronze · Most Popular" is ring-highlighted as the default for every event, even though business data shows Weddings average ₨186K (Silver/Gold) and Anniversaries average ₨35K (Bronze).
-- Switching event mid-flow (Wedding → Anniversary) silently keeps Platinum, 5 days, and all wedding-only add-ons. The estimate quietly recomputes against an event the user no longer wants.
-- `EnhancedContactSection`'s event dropdown lists Wedding/Engagement/Nikkah/Anniversary, but `SmartLeadCapture` exposes 6 categories (religious, cultural, commercial…) that the package builder has no pricing for — leading to broken estimates if those forms ever feed into it.
+1. Replace stacked scroll flow with a single active-step interface
+- Remove the `scrollIntoView` effects and step refs from `PackageBuilder.tsx`.
+- Show only one decision panel at a time inside the same card area:
+  - Step 1: Event
+  - Step 2: Package tier
+  - Step 3: Duration / coverage details when relevant
+  - Step 4: Add-ons when relevant
+  - Step 5: Review / estimate
+- Add clear Back and Start over controls.
+- Add an always-visible compact summary row for completed choices, with “Edit” actions that jump back to that exact step.
+- If the user edits an earlier answer, downstream selections will be cleared or reconciled according to the event matrix, not silently retained.
 
-## The fix
+2. Model the builder as a finite-state logic puzzle
+- Create a single source-of-truth configuration for valid event types and their valid follow-up choices.
+- Each event will define:
+  - Whether it is a standalone event or part of a wedding sequence.
+  - Valid day/coverage options.
+  - Valid tiers.
+  - Valid add-ons.
+  - Default/recommended choices.
+  - Event-specific copy and price multiplier.
+- The UI will render only choices allowed by the current state. No hidden stale values. No nonsensical leftovers.
 
-Make event type the **single source of truth** for what's shown next, and reset any selections that no longer apply when the event changes.
+3. Expand event taxonomy so “every truly possible event exists”
+- Replace the four broad events with a fuller Pakistan wedding/family/event set, grouped so users can find the right thing without being overwhelmed:
+  - Wedding sequence / multi-day: Full Wedding, Mehndi, Barat/Rukhsati, Walima, Nikah + Walima, Mehndi + Barat, Barat + Walima, Full 3-day Wedding, Extended 4–5 day Wedding.
+  - Standalone ceremonies: Nikkah, Engagement, Dholki, Mayun, Bridal Shower, Reception/Walima-only.
+  - Family / portrait: Family Portraits, Couple Shoot, Anniversary, Birthday, Maternity, Newborn/Aqiqah.
+  - Commercial where relevant to the site: Real Estate / Property Shoot.
+- Each event will have its own allowed duration pattern. For example:
+  - Anniversary cannot show 3–5 wedding days.
+  - Standalone Nikkah cannot show bridal prep unless explicitly allowed.
+  - Real estate cannot show wedding albums or bridal prep.
+  - Multi-day wedding combinations can show 2–5 day choices and wedding-specific add-ons.
 
-### 1. Event-driven config (single source of truth)
+4. Make changing choices sane
+- Selecting an option advances the active step in place, not by scrolling.
+- Clicking an already-completed choice summary lets the user edit it.
+- Back returns to the previous step without losing earlier answers.
+- Changing event recalculates the rest of the path:
+  - Keep compatible selections only if still valid.
+  - Clear incompatible selections.
+  - Show the user they are choosing again rather than quietly mutating state.
 
-Add a small config map in `PackageBuilder.tsx` keyed by event type:
+5. Align contact form options with the same event matrix
+- Update `EnhancedContactSection.tsx` so its event type dropdown uses the same valid event labels as the builder.
+- When a package selection exists, keep the package details locked as a summary rather than allowing contradictory contact form values.
+- If there is no package selection, the form should still only show valid event types from the shared matrix.
 
-```text
-Wedding     → days: [1,2,3,4,5], default 3, recommended 3, default tier Silver
-              addons: Drone, Same-day Highlights, Premium Album,
-                      Extended Family Portraits, Bridal Preparation
-Engagement  → days: [1],          default 1, recommended 1, default tier Bronze
-              addons: Same-day Highlights, Premium Album,
-                      Extended Family Portraits
-Nikkah      → days: [1],          default 1, recommended 1, default tier Bronze
-              addons: Same-day Highlights, Premium Album,
-                      Extended Family Portraits
-Anniversary → days: [1],          default 1, recommended 1, default tier Bronze
-              addons: Premium Album, Extended Family Portraits
-```
+6. Technical implementation details
+- Introduce typed constants in `PackageBuilder.tsx` or a small shared module such as `src/lib/packageOptions.ts` for:
+  - event definitions
+  - tiers
+  - add-ons
+  - pricing multipliers
+  - validation helpers
+- Add a `currentStep` state instead of using DOM position as the progress mechanism.
+- Add helper functions like:
+  - `getAllowedTiers(eventId)`
+  - `getAllowedDurationOptions(eventId)`
+  - `getAllowedAddons(eventId, tier)`
+  - `sanitizeSelection(previousSelection, nextEventId)`
+  - `canReview(selection)`
+- Use `AnimatePresence` for in-place panel transitions, but avoid page scrolling.
 
-Each day option also gets event-specific copy so we stop showing "Mehndi, Nikah & Walima" to anniversary clients. Wedding keeps the multi-day journey cards; the others just show "Single Day Coverage" with relevant description.
+7. Verification checklist
+- Wedding events can show multi-day options; non-wedding events cannot.
+- Standalone events never show impossible wedding-specific choices.
+- Commercial/property shoots never show wedding/family add-ons.
+- Changing the event from a complex wedding package to a simple event clears incompatible tier/duration/add-ons.
+- Back/edit works without visual disorientation.
+- The builder never renders multiple active decision components below each other.
+- The final estimate cannot be generated unless the current state is valid.
 
-### 2. Reset state when event changes
-
-`handleEventSelect` becomes:
-
-- set the new event
-- reset `selectedTier` to the event's default
-- reset `selectedDays` to the event's default
-- filter `selectedServices` to only those allowed for the new event
-- recompute "Most Popular" ring on the tier card based on the event's default tier
-
-This is the core of the fix — no stale wedding selections survive an event change.
-
-### 3. Conditional rendering
-
-- Days section: only render the day cards listed in the event's config. For non-wedding events that's a single card, so we can collapse the "Choose Your Celebration Journey" section into a one-line confirmation ("Single day coverage") and skip the grid entirely.
-- Add-ons section: only render add-ons in the event's whitelist; "Bridal Preparation" is gone for everything except Wedding.
-- Tier "Most Popular" badge moves dynamically based on event default.
-
-### 4. Align downstream forms
-
-- `EnhancedContactSection` event-type `<select>` reads the same 4 event types from the shared config (no more drift).
-- When the contact form is opened from a package selection, the event type is locked (read-only) so the user can't change it to something incompatible with the package they're about to send.
-- `SmartLeadCapture`'s 6 marketing categories stay for non-package contexts but are mapped down to the 4 priced events before any estimate logic runs (or routed to a "general inquiry" path with no estimate).
-
-### 5. Guardrails
-
-- The "Get My Package Estimate" CTA stays disabled until event + tier are both chosen (today it relies on `selectedTier` rendering, but a defensive check on the calculator is cheap).
-- Add a tiny `console.warn` (dev only) if `calculateEstimate` is ever called with an event type that has no multiplier — surfaces drift if someone adds a new event later.
-
-## Files to touch
-
-- `src/components/PackageBuilder.tsx` — config map, event-driven days/addons/tier defaults, reset-on-event-change, conditional rendering.
-- `src/components/EnhancedContactSection.tsx` — share event list, lock event when package is preselected.
-- `src/components/SmartLeadCapture.tsx` — map marketing categories → priced events before estimate handoff (only relevant if/when this form feeds the package flow).
-
-No new dependencies. No data model change. Pure UX/logic cleanup.
-
-## What the user will notice
-
-- Picking Anniversary no longer shows a 5-day wedding journey or Bridal Prep.
-- Switching from Wedding to Nikkah resets days/tier/add-ons instead of carrying over Platinum + drone.
-- "Most Popular" tier matches the event's actual booking average.
-- The contact form's event type matches what they built — no more mismatches between the package they configured and the inquiry that gets sent.
+Files to update:
+- `src/components/PackageBuilder.tsx`
+- `src/components/EnhancedContactSection.tsx`
+- Optionally add `src/lib/packageOptions.ts` if extracting the shared event matrix keeps the logic cleaner.
