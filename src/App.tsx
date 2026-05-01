@@ -9,6 +9,7 @@ import ScrollAwareNavbar from "./components/ScrollAwareNavbar";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { PageLoader } from "./components/LoadingFallbacks";
+import ErrorBoundary from "./components/ErrorBoundary";
 
 // Lazy load heavy components
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
@@ -37,6 +38,14 @@ const JoinDignitas = lazy(() => import("./pages/JoinDignitas"));
 // Property marketing page
 const PropertyMarketingPartnership = lazy(() => import("./pages/PropertyMarketingPartnership"));
 
+// City landing pages (Golden Triangle SEO)
+const LahoreWedding = lazy(() => import("./pages/cities/LahoreWedding"));
+const IslamabadWedding = lazy(() => import("./pages/cities/IslamabadWedding"));
+const RawalpindiWedding = lazy(() => import("./pages/cities/RawalpindiWedding"));
+const LahoreFamily = lazy(() => import("./pages/cities/LahoreFamily"));
+const IslamabadFamily = lazy(() => import("./pages/cities/IslamabadFamily"));
+const RealEstateIslamabad = lazy(() => import("./pages/cities/RealEstateIslamabad"));
+
 // Legacy focused landing pages (keeping for backward compatibility)
 const PlatinumWeddingFit = lazy(() => import("./pages/PlatinumWeddingFit"));
 const BronzeDignity = lazy(() => import("./pages/BronzeDignity"));
@@ -54,10 +63,20 @@ const App = () => (
         <Toaster />
         <Sonner />
         <BrowserRouter>
-          <ScrollAwareNavbar />
-          <Suspense fallback={<PageLoader />}>
-            <Routes>
-            <Route path="/" element={<Index />} />
+          <ErrorBoundary>
+            <ScrollAwareNavbar />
+            <Suspense fallback={<PageLoader />}>
+              <Routes>
+              <Route path="/" element={<Index />} />
+
+              {/* Golden Triangle SEO City Pages */}
+              <Route path="/lahore-wedding-photographer" element={<LahoreWedding />} />
+              <Route path="/islamabad-wedding-photographer" element={<IslamabadWedding />} />
+              <Route path="/rawalpindi-wedding-photographer" element={<RawalpindiWedding />} />
+              <Route path="/family-photographer-lahore" element={<LahoreFamily />} />
+              <Route path="/family-photographer-islamabad" element={<IslamabadFamily />} />
+              <Route path="/real-estate-photography-islamabad" element={<RealEstateIslamabad />} />
+
             <Route path="/atelier" element={<Atelier />} />
             <Route path="/admin" element={<AdminDashboard />} />
             <Route path="/package-builder-demo" element={<PackageBuilderDemo />} />
@@ -91,8 +110,9 @@ const App = () => (
             <Route path="/time-pressures" element={<TimePressures />} />
             {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
             <Route path="*" element={<NotFound />} />
-            </Routes>
-          </Suspense>
+              </Routes>
+            </Suspense>
+          </ErrorBoundary>
         </BrowserRouter>
       </TooltipProvider>
     </QueryClientProvider>
