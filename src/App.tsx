@@ -52,6 +52,10 @@ const PropertyPhotographyHub = lazy(() => import("./pages/hubs/PropertyPhotograp
 const BrandCommercialHub = lazy(() => import("./pages/hubs/BrandCommercial"));
 const EventsInstitutionalHub = lazy(() => import("./pages/hubs/EventsInstitutional"));
 
+// Programmatic long-tail landing (city × event × modifier)
+const LongTailLanding = lazy(() => import("./pages/LongTailLanding"));
+import { buildLongTailLandings } from "./lib/keywordGraph";
+
 // Legacy focused landing pages (keeping for backward compatibility)
 const PlatinumWeddingFit = lazy(() => import("./pages/PlatinumWeddingFit"));
 const BronzeDignity = lazy(() => import("./pages/BronzeDignity"));
@@ -88,6 +92,11 @@ const App = () => (
               <Route path="/property-photography" element={<PropertyPhotographyHub />} />
               <Route path="/brand-commercial" element={<BrandCommercialHub />} />
               <Route path="/events-institutional" element={<EventsInstitutionalHub />} />
+
+              {/* Programmatic long-tail landings — one Route per registry slug */}
+              {buildLongTailLandings().map((d) => (
+                <Route key={d.slug} path={d.slug} element={<LongTailLanding />} />
+              ))}
 
             <Route path="/atelier" element={<Atelier />} />
             <Route path="/admin" element={<AdminDashboard />} />
