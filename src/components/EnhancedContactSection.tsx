@@ -7,6 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { sendInquiryEmail } from '@/services/emailService';
+import { EVENTS, EVENT_CATEGORY_LABEL, type EventCategory } from '@/lib/packageOptions';
 
 interface PackageSelection {
   eventType: string;
@@ -347,10 +348,13 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
                           className="w-full bg-gray-700 border-gray-600 text-white rounded-md px-3 py-2"
                         >
                           <option value="">Select event type</option>
-                          <option value="Wedding">Wedding</option>
-                          <option value="Engagement">Engagement</option>
-                          <option value="Nikkah">Nikkah</option>
-                          <option value="Anniversary">Anniversary</option>
+                          {(['wedding','ceremony','family','commercial'] as EventCategory[]).map((cat) => (
+                            <optgroup key={cat} label={EVENT_CATEGORY_LABEL[cat]}>
+                              {EVENTS.filter((e) => e.category === cat).map((e) => (
+                                <option key={e.id} value={e.label}>{e.label}</option>
+                              ))}
+                            </optgroup>
+                          ))}
                         </select>
                       </div>
                       <div>
