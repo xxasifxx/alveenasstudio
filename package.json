@@ -10,7 +10,8 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "bundle:monitor": "node scripts/bundle-monitor.cjs",
-    "bundle:check": "npm run build && npm run bundle:monitor"
+    "bundle:check": "npm run build && npm run bundle:monitor",
+    "sitemap:generate": "node scripts/generate-sitemap.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
