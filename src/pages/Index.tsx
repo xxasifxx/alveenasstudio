@@ -3,9 +3,12 @@ import Hero from '@/components/Hero';
 import PackageBuilder from '@/components/PackageBuilder';
 import EnhancedContactSection from '@/components/EnhancedContactSection';
 import FloatingContactButton from '@/components/FloatingContactButton';
+import SEO from '@/components/SEO';
+import SiteFooter from '@/components/SiteFooter';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Sparkles } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 interface PackageSelection {
   eventType: string;
@@ -56,10 +59,46 @@ const Index = () => {
 
   return (
     <div className="min-h-screen">
+      <SEO
+        title="Wedding Photographer Lahore, Islamabad & Rawalpindi | Photo Studio"
+        description="Award-winning wedding & family photographer serving Pakistan's Golden Triangle. Nikah, mehndi, baraat & walima coverage across Lahore, Islamabad and Rawalpindi."
+        canonical="/"
+        keywords="wedding photographer Lahore, wedding photographer Islamabad, wedding photographer Rawalpindi, family photographer Pakistan, nikah photographer, mehndi photographer, walima photographer, DHA Lahore, Bahria Town, F-7 Islamabad"
+      />
       <FloatingContactButton onContactClick={handleContactClick} />
 
       {/* Hero */}
       <Hero />
+
+      {/* City quick-links — keyword-rich internal linking */}
+      <section aria-label="Service areas" className="bg-black/60 border-y border-yellow-400/10 py-10 px-4">
+        <div className="max-w-6xl mx-auto text-center">
+          <p className="text-yellow-400/80 text-xs uppercase tracking-widest font-playfair mb-3">Now booking</p>
+          <h2 className="font-playfair text-2xl md:text-3xl text-white mb-6">
+            Wedding & Family Photography across the Golden Triangle
+          </h2>
+          <div className="flex flex-wrap justify-center gap-3 text-sm">
+            <Link to="/lahore-wedding-photographer" className="px-4 py-2 border border-yellow-400/30 rounded-full text-gray-200 hover:bg-yellow-400/10 hover:text-yellow-400 transition">
+              Wedding Photographer · Lahore
+            </Link>
+            <Link to="/islamabad-wedding-photographer" className="px-4 py-2 border border-yellow-400/30 rounded-full text-gray-200 hover:bg-yellow-400/10 hover:text-yellow-400 transition">
+              Wedding Photographer · Islamabad
+            </Link>
+            <Link to="/rawalpindi-wedding-photographer" className="px-4 py-2 border border-yellow-400/30 rounded-full text-gray-200 hover:bg-yellow-400/10 hover:text-yellow-400 transition">
+              Wedding Photographer · Rawalpindi
+            </Link>
+            <Link to="/family-photographer-lahore" className="px-4 py-2 border border-yellow-400/30 rounded-full text-gray-200 hover:bg-yellow-400/10 hover:text-yellow-400 transition">
+              Family Portraits · Lahore
+            </Link>
+            <Link to="/family-photographer-islamabad" className="px-4 py-2 border border-yellow-400/30 rounded-full text-gray-200 hover:bg-yellow-400/10 hover:text-yellow-400 transition">
+              Family Portraits · Islamabad
+            </Link>
+            <Link to="/real-estate-photography-islamabad" className="px-4 py-2 border border-yellow-400/30 rounded-full text-gray-200 hover:bg-yellow-400/10 hover:text-yellow-400 transition">
+              Real Estate · Islamabad
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Package Builder — straight to the point */}
       <section id="packages" className="py-16 px-4 md:px-8 bg-gradient-to-b from-background to-background/95">
@@ -116,6 +155,8 @@ const Index = () => {
           />
         </div>
       )}
+
+      <SiteFooter />
     </div>
   );
 };
