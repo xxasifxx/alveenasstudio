@@ -1,14 +1,16 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Phone, MessageCircle, Instagram, Mail, Check, Camera, Heart, Star } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
+import { MessageCircle, Phone, Instagram, Mail, Star, Camera, Heart, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { sendInquiryEmail } from '@/services/emailService';
-import { EVENTS, EVENT_CATEGORY_LABEL, type EventCategory } from '@/lib/packageOptions';
+import { getFormConfig, type FieldDef } from '@/lib/contactFormSchemas';
+import type { ClientTypeId } from '@/lib/keywordGraph';
 
+// Backwards-compatible package selection shape (set by PackageBuilder).
 interface PackageSelection {
   eventType: string;
   tier: string;
@@ -20,186 +22,242 @@ interface PackageSelection {
 
 interface EnhancedContactSectionProps {
   audience?: string;
+  /** Tunes the form fields to a specific persona pillar. Defaults to wedding. */
+  clientType?: ClientTypeId;
   packageSelection?: PackageSelection;
-  onSubmit?: (formData: ContactFormData) => void;
+  onSubmit?: (formData: Record<string, unknown>) => void;
 }
 
-interface ContactFormData {
-  name: string;
-  phone: string;
-  email: string;
-  eventDate: string;
-  eventType: string;
-  packageTier: string;
-  estimatedBudget: string;
-  message: string;
-  referralSource: string;
-}
+const WHATSAPP_NUMBER = '923460346072';
+
+const formatValue = (v: unknown): string => {
+  if (v === undefined || v === null || v === '') return '';
+  if (Array.isArray(v)) return v.join(', ');
+  if (typeof v === 'boolean') return v ? 'Yes' : 'No';
+  return String(v);
+};
 
 const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
   audience = 'general',
+  clientType = 'wedding',
   packageSelection,
-  onSubmit
+  onSubmit,
 }) => {
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: '',
-    phone: '',
-    email: '',
-    eventDate: '',
-    eventType: packageSelection?.eventType || '',
-    packageTier: packageSelection?.tier || '',
-    estimatedBudget: packageSelection ? `₨${packageSelection.estimatedPrice.toLocaleString()}` : '',
-    message: '',
-    referralSource: 'website'
-  });
-
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [showWhatsApp, setShowWhatsApp] = useState(false);
   const { toast } = useToast();
+  const config = useMemo(() => getFormConfig(clientType), [clientType]);
 
-  const getAudienceContent = () => {
-    switch (audience) {
-      case 'bronze-dignity':
-        return {
-          title: "Get Your Dignified Photography Quote",
-          subtitle: "Every celebration deserves beautiful documentation, regardless of budget.",
-          ctaText: "Request Bronze Package Quote",
-          whatsappMessage: "Hi! I'm interested in your Bronze tier photography services. I'd like to discuss dignified coverage options for my event."
-        };
-      case 'doctor-families':
-        return {
-          title: "Professional Family Consultation",
-          subtitle: "Trusted by medical professionals for sophisticated family celebrations.",
-          ctaText: "Schedule Professional Consultation",
-          whatsappMessage: "Hello! As a medical professional, I'm looking for sophisticated photography services for my family event. I'd like to discuss your premium packages."
-        };
-      case 'family-return':
-        return {
-          title: "Welcome Back - Extended Family Booking",
-          subtitle: "Thank you for trusting us again! Let's capture your extended family's next chapter.",
-          ctaText: "Book Extended Family Session",
-          whatsappMessage: "Hi! I'm a returning client and would like to book photography services for my extended family. I'd appreciate any loyalty discounts available."
-        };
-      case 'islamic-values':
-        return {
-          title: "Respectful Islamic Wedding Photography",
-          subtitle: "Photography that honors Islamic traditions and family values.",
-          ctaText: "Discuss Islamic Wedding Coverage",
-          whatsappMessage: "Assalamu Alaikum! I'm looking for photography services that respect Islamic traditions for my wedding. I'd like to discuss your approach to modest coverage."
-        };
-      default:
-        return {
-          title: "Let's Create Magic Together",
-          subtitle: "Ready to preserve your precious moments? We're here to bring your vision to life.",
-          ctaText: "Get Your Photography Quote",
-          whatsappMessage: "Hi! I'm interested in your photography services and would like to discuss package options for my event."
-        };
+  // State holds raw values keyed by field name. Submit time runs zod.
+  const [values, setValues] = useState<Record<string, unknown>>({});
+  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const setField = (name: string, value: unknown) => {
+    setValues((v) => ({ ...v, [name]: value }));
+    if (errors[name]) setErrors((e) => ({ ...e, [name]: '' }));
+  };
+
+  const renderField = (f: FieldDef) => {
+    const id = `field-${f.name}`;
+    const err = errors[f.name];
+    const labelEl = (
+      <label htmlFor={id} className="block text-sm font-medium text-gray-300 mb-2">
+        {f.label}{f.required && <span className="text-yellow-400 ml-1">*</span>}
+      </label>
+    );
+
+    let control: React.ReactNode;
+    if (f.kind === 'textarea') {
+      control = (
+        <Textarea
+          id={id}
+          value={(values[f.name] as string) ?? ''}
+          maxLength={f.maxLength}
+          onChange={(e) => setField(f.name, e.target.value)}
+          className="bg-gray-700 border-gray-600 text-white"
+          placeholder={f.placeholder}
+          rows={4}
+        />
+      );
+    } else if (f.kind === 'checkbox') {
+      control = (
+        <label htmlFor={id} className="inline-flex items-center gap-2 text-gray-200 text-sm cursor-pointer">
+          <input
+            id={id}
+            type="checkbox"
+            checked={!!values[f.name]}
+            onChange={(e) => setField(f.name, e.target.checked)}
+            className="h-4 w-4 rounded border-gray-500 bg-gray-700 accent-yellow-500"
+          />
+          <span>{f.label}</span>
+        </label>
+      );
+    } else if (f.kind === 'select') {
+      control = (
+        <select
+          id={id}
+          value={(values[f.name] as string) ?? ''}
+          onChange={(e) => setField(f.name, e.target.value || undefined)}
+          className="w-full bg-gray-700 border border-gray-600 text-white rounded-md px-3 py-2"
+        >
+          <option value="">Select…</option>
+          {f.options?.map((o) => (
+            <option key={o.value} value={o.value}>{o.label}</option>
+          ))}
+        </select>
+      );
+    } else if (f.kind === 'multiselect') {
+      const selected = (values[f.name] as string[]) ?? [];
+      control = (
+        <div className="flex flex-wrap gap-2">
+          {f.options?.map((o) => {
+            const active = selected.includes(o.value);
+            return (
+              <button
+                key={o.value}
+                type="button"
+                onClick={() => {
+                  setField(
+                    f.name,
+                    active ? selected.filter((s) => s !== o.value) : [...selected, o.value],
+                  );
+                }}
+                className={`px-3 py-1.5 rounded-full text-xs border transition ${
+                  active
+                    ? 'bg-yellow-500/20 border-yellow-500 text-yellow-300'
+                    : 'bg-gray-700 border-gray-600 text-gray-200 hover:border-yellow-500/60'
+                }`}
+              >
+                {active && <Check className="inline h-3 w-3 mr-1" />}
+                {o.label}
+              </button>
+            );
+          })}
+        </div>
+      );
+    } else {
+      control = (
+        <Input
+          id={id}
+          type={f.kind === 'tel' ? 'tel' : f.kind === 'email' ? 'email' : f.kind === 'date' ? 'date' : f.kind === 'number' ? 'number' : 'text'}
+          value={(values[f.name] as string) ?? ''}
+          maxLength={f.maxLength}
+          onChange={(e) => setField(f.name, e.target.value)}
+          className="bg-gray-700 border-gray-600 text-white"
+          placeholder={f.placeholder}
+          required={f.required}
+          autoComplete={f.kind === 'tel' ? 'tel' : f.kind === 'email' ? 'email' : 'off'}
+        />
+      );
     }
+
+    return (
+      <div key={f.name} className={f.half ? '' : 'md:col-span-2'}>
+        {f.kind !== 'checkbox' && labelEl}
+        {control}
+        {err && <p className="mt-1 text-xs text-red-400">{err}</p>}
+      </div>
+    );
   };
 
-  const content = getAudienceContent();
-
-  const handleInputChange = (field: keyof ContactFormData, value: string) => {
-    setFormData(prev => ({ ...prev, [field]: value }));
-  };
-
-  const generateWhatsAppMessage = () => {
-    let message = content.whatsappMessage;
-    
+  const buildWhatsAppMessage = (parsed: Record<string, unknown>) => {
+    const lines: string[] = [config.whatsappIntro, ''];
+    lines.push(`Inquiry type: ${config.title}`);
+    if (parsed.name) lines.push(`Name: ${parsed.name}`);
+    if (parsed.phone) lines.push(`Phone: ${parsed.phone}`);
+    if (parsed.cityId) lines.push(`City: ${parsed.cityId}`);
     if (packageSelection) {
-      message += `\n\nPackage Details:\n`;
-      message += `• Event: ${packageSelection.eventType}\n`;
-      message += `• Tier: ${packageSelection.tier}\n`;
-      message += `• Duration: ${packageSelection.days} days\n`;
-      message += `• Estimated Budget: ₨${packageSelection.estimatedPrice.toLocaleString()}\n`;
-      
-      if (formData.eventDate) {
-        message += `• Event Date: ${formData.eventDate}\n`;
-      }
+      lines.push('', 'Package:');
+      lines.push(`• ${packageSelection.tier} — ${packageSelection.eventType}`);
+      lines.push(`• ${packageSelection.days} day(s)`);
+      lines.push(`• Estimated ₨${packageSelection.estimatedPrice.toLocaleString()}`);
     }
-    
-    if (formData.name) {
-      message += `\nName: ${formData.name}`;
+    // Only relevant fields, never raw boolean false noise.
+    for (const f of config.fields) {
+      if (['name', 'phone', 'email', 'cityId'].includes(f.name)) continue;
+      const v = parsed[f.name];
+      if (v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)) continue;
+      lines.push(`${f.label}: ${formatValue(v)}`);
     }
-    
-    return encodeURIComponent(message);
+    return encodeURIComponent(lines.join('\n').slice(0, 1800));
   };
 
-  const handleWhatsAppClick = () => {
-    const message = generateWhatsAppMessage();
-    const whatsappUrl = `https://wa.me/923460346072?text=${message}`;
-    window.open(whatsappUrl, '_blank');
-    
-    toast({
-      title: "WhatsApp Opened! 📱",
-      description: "Your package details have been pre-filled in the message.",
-    });
+  const handleWhatsApp = () => {
+    // Validate enough to make the WhatsApp message useful, but don't block if user
+    // wants to chat directly.
+    const intro = encodeURIComponent(config.whatsappIntro);
+    const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${intro}`;
+    window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const handleFormSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsSubmitting(true);
-
     try {
-      // Send email using EmailJS
-      const emailData = {
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        eventType: formData.eventType,
-        eventDate: formData.eventDate,
-        budget: formData.estimatedBudget,
-        message: formData.message,
-        source: `Enhanced Contact Section - ${audience}`,
-        packageDetails: packageSelection ? 
-          `Package: ${packageSelection.tier} - ${packageSelection.eventType}, ${packageSelection.days} days, ₨${packageSelection.estimatedPrice.toLocaleString()}` : 
-          'General inquiry'
-      };
-
-      const result = await sendInquiryEmail(emailData);
-      
-      if (result.success) {
-        onSubmit?.(formData);
-        
+      const candidate = { ...values, clientType };
+      const result = config.schema.safeParse(candidate);
+      if (!result.success) {
+        const fieldErrors: Record<string, string> = {};
+        for (const issue of result.error.issues) {
+          const key = issue.path[0];
+          if (typeof key === 'string' && !fieldErrors[key]) {
+            fieldErrors[key] = issue.message;
+          }
+        }
+        setErrors(fieldErrors);
         toast({
-          title: "Inquiry Submitted Successfully! ✨",
-          description: result.message,
+          title: 'Please fix the highlighted fields',
+          description: 'A few entries need attention before we can send this.',
+          variant: 'destructive',
         });
-
-        // Reset form
-        setFormData({
-          name: '',
-          phone: '',
-          email: '',
-          eventDate: '',
-          eventType: packageSelection?.eventType || '',
-          packageTier: packageSelection?.tier || '',
-          estimatedBudget: packageSelection ? `₨${packageSelection.estimatedPrice.toLocaleString()}` : '',
-          message: '',
-          referralSource: 'website'
-        });
-      } else {
-        throw new Error(result.message);
+        return;
       }
 
-    } catch (error) {
-      console.error('Form submission error:', error);
+      const parsed = result.data as Record<string, unknown>;
+
+      // Build a flat string for the email service.
+      const detailLines = config.fields
+        .filter((f) => !['name', 'phone', 'email', 'cityId', 'message'].includes(f.name))
+        .map((f) => {
+          const v = parsed[f.name];
+          if (v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0)) return null;
+          return `${f.label}: ${formatValue(v)}`;
+        })
+        .filter(Boolean)
+        .join(' | ');
+
+      const emailData = {
+        name: String(parsed.name ?? ''),
+        email: String(parsed.email ?? ''),
+        phone: String(parsed.phone ?? ''),
+        eventType: String(
+          parsed.eventType ?? parsed.sessionType ?? parsed.propertyType ??
+          parsed.shootType ?? parsed.eventKind ?? clientType,
+        ),
+        eventDate: String(parsed.eventDate ?? parsed.deliveryDeadline ?? ''),
+        message: String(parsed.message ?? ''),
+        budget: packageSelection ? `₨${packageSelection.estimatedPrice.toLocaleString()}` : '',
+        source: `Contact (${clientType}) — ${audience}`,
+        packageDetails: packageSelection
+          ? `Package: ${packageSelection.tier} - ${packageSelection.eventType}, ${packageSelection.days} days`
+          : detailLines || 'General inquiry',
+      };
+
+      const sendResult = await sendInquiryEmail(emailData);
+      if (!sendResult.success) throw new Error(sendResult.message);
+
+      onSubmit?.(parsed);
+      toast({ title: 'Inquiry sent', description: sendResult.message });
+      setValues({});
+    } catch {
       toast({
-        title: "Submission Error",
-        description: "Please try WhatsApp or call directly for immediate assistance.",
-        variant: "destructive",
+        title: 'Submission error',
+        description: 'Please try WhatsApp or call directly for immediate assistance.',
+        variant: 'destructive',
         action: (
-          <Button
-            onClick={() => {
-              const message = generateWhatsAppMessage();
-              window.open(`https://wa.me/923460346072?text=${message}`, '_blank');
-            }}
-            variant="outline"
-            size="sm"
-          >
-            WhatsApp Now
+          <Button onClick={handleWhatsApp} variant="outline" size="sm">
+            WhatsApp
           </Button>
-        )
+        ),
       });
     } finally {
       setIsSubmitting(false);
@@ -207,270 +265,125 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
   };
 
   return (
-    <section id="contact" className="py-20 px-8 bg-gradient-to-br from-black via-gray-900 to-black relative overflow-hidden">
-      {/* Background decorations */}
-      <div className="absolute top-20 right-20 w-40 h-40 border border-yellow-400/10 rounded-full" aria-hidden="true"></div>
-      <div className="absolute bottom-20 left-20 w-28 h-28 border-2 border-yellow-400/15 rounded-full" aria-hidden="true"></div>
-      
+    <section id="contact" className="py-20 px-4 md:px-8 bg-gradient-to-br from-black via-gray-900 to-black relative overflow-hidden">
+      <div className="absolute top-20 right-20 w-40 h-40 border border-yellow-400/10 rounded-full" aria-hidden="true" />
+      <div className="absolute bottom-20 left-20 w-28 h-28 border-2 border-yellow-400/15 rounded-full" aria-hidden="true" />
+
       <div className="max-w-6xl mx-auto relative">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <motion.h2 
-            className="text-5xl md:text-6xl font-ballet gold-text-gradient mb-6"
+        <div className="text-center mb-12">
+          <motion.h2
+            className="text-4xl md:text-5xl font-ballet gold-text-gradient mb-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            {content.title}
+            {config.title}
           </motion.h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent mx-auto mb-6"></div>
-          <p className="text-xl md:text-2xl text-gray-300 font-playfair italic max-w-3xl mx-auto">
-            {content.subtitle}
+          <p className="text-lg text-gray-300 font-playfair italic max-w-3xl mx-auto">
+            {config.subtitle}
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-          {/* Package Summary (if available) */}
-          {packageSelection && (
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="lg:col-span-2 mb-8"
-            >
-              <Card className="bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 border border-yellow-500/30">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {/* Form */}
+          <div className="lg:col-span-2">
+            {packageSelection && (
+              <Card className="mb-6 bg-gradient-to-r from-yellow-500/10 to-yellow-600/10 border border-yellow-500/30">
                 <CardHeader>
                   <CardTitle className="text-white flex items-center gap-2">
                     <Star className="h-5 w-5 text-yellow-400" />
-                    Your Selected Package
+                    Your selected package
                   </CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                    <div className="text-center">
-                      <div className="text-2xl font-bold gold-text-gradient mb-1">
-                        {packageSelection.tier}
-                      </div>
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                    <div>
+                      <div className="text-2xl font-bold gold-text-gradient">{packageSelection.tier}</div>
                       <div className="text-gray-300 text-sm">{packageSelection.eventType}</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-white mb-1">
-                        ₨{packageSelection.estimatedPrice.toLocaleString()}
-                      </div>
-                      <div className="text-gray-300 text-sm">Estimated Price</div>
+                    <div>
+                      <div className="text-2xl font-bold text-white">₨{packageSelection.estimatedPrice.toLocaleString()}</div>
+                      <div className="text-gray-300 text-sm">Estimated</div>
                     </div>
-                    <div className="text-center">
-                      <div className="text-2xl font-bold text-white mb-1">
+                    <div>
+                      <div className="text-2xl font-bold text-white">
                         {packageSelection.days} {packageSelection.days === 1 ? 'Day' : 'Days'}
                       </div>
-                      <div className="text-gray-300 text-sm">Coverage Duration</div>
+                      <div className="text-gray-300 text-sm">Coverage</div>
                     </div>
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
-          )}
+            )}
 
-          {/* Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="space-y-6"
-          >
             <Card className="bg-gray-800 border-gray-700">
               <CardHeader>
-                <CardTitle className="text-white">Contact Information</CardTitle>
+                <CardTitle className="text-white">Contact information</CardTitle>
               </CardHeader>
               <CardContent>
-                <form onSubmit={handleFormSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        Full Name *
-                      </label>
-                      <Input
-                        type="text"
-                        value={formData.name}
-                        onChange={(e) => handleInputChange('name', e.target.value)}
-                        className="bg-gray-700 border-gray-600 text-white"
-                        placeholder="Your full name"
-                        required
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        Phone Number *
-                      </label>
-                      <Input
-                        type="tel"
-                        value={formData.phone}
-                        onChange={(e) => handleInputChange('phone', e.target.value)}
-                        className="bg-gray-700 border-gray-600 text-white"
-                        placeholder="+92 300 1234567"
-                        required
-                      />
-                    </div>
+                <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4" noValidate>
+                  {config.fields.map(renderField)}
+                  <div className="md:col-span-2">
+                    <Button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black font-semibold py-3"
+                    >
+                      {isSubmitting ? (
+                        <>
+                          <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-black mr-2 inline-block" />
+                          Submitting…
+                        </>
+                      ) : (
+                        <><Mail className="mr-2 h-4 w-4" />{config.ctaLabel}</>
+                      )}
+                    </Button>
                   </div>
-
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        Email Address
-                      </label>
-                      <Input
-                        type="email"
-                        value={formData.email}
-                        onChange={(e) => handleInputChange('email', e.target.value)}
-                        className="bg-gray-700 border-gray-600 text-white"
-                        placeholder="your.email@example.com"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-sm font-medium text-gray-300 mb-2">
-                        Event Date
-                      </label>
-                      <Input
-                        type="date"
-                        value={formData.eventDate}
-                        onChange={(e) => handleInputChange('eventDate', e.target.value)}
-                        className="bg-gray-700 border-gray-600 text-white"
-                      />
-                    </div>
-                  </div>
-
-                  {!packageSelection && (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
-                          Event Type
-                        </label>
-                        <select
-                          value={formData.eventType}
-                          onChange={(e) => handleInputChange('eventType', e.target.value)}
-                          className="w-full bg-gray-700 border-gray-600 text-white rounded-md px-3 py-2"
-                        >
-                          <option value="">Select event type</option>
-                          {(['wedding','ceremony','family','commercial'] as EventCategory[]).map((cat) => (
-                            <optgroup key={cat} label={EVENT_CATEGORY_LABEL[cat]}>
-                              {EVENTS.filter((e) => e.category === cat).map((e) => (
-                                <option key={e.id} value={e.label}>{e.label}</option>
-                              ))}
-                            </optgroup>
-                          ))}
-                        </select>
-                      </div>
-                      <div>
-                        <label className="block text-sm font-medium text-gray-300 mb-2">
-                          Preferred Package
-                        </label>
-                        <select
-                          value={formData.packageTier}
-                          onChange={(e) => handleInputChange('packageTier', e.target.value)}
-                          className="w-full bg-gray-700 border-gray-600 text-white rounded-md px-3 py-2"
-                        >
-                          <option value="">Select package tier</option>
-                          <option value="Bronze">Bronze</option>
-                          <option value="Silver">Silver</option>
-                          <option value="Gold">Gold</option>
-                          <option value="Platinum">Platinum</option>
-                        </select>
-                      </div>
-                    </div>
-                  )}
-
-                  <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">
-                      Additional Details
-                    </label>
-                    <Textarea
-                      value={formData.message}
-                      onChange={(e) => handleInputChange('message', e.target.value)}
-                      className="bg-gray-700 border-gray-600 text-white"
-                      placeholder="Tell us about your event, special requirements, or any questions you have..."
-                      rows={4}
-                    />
-                  </div>
-
-                  <Button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black font-semibold py-3"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-black mr-2"></div>
-                        Submitting...
-                      </>
-                    ) : (
-                      <>
-                        <Mail className="mr-2 h-4 w-4" />
-                        {content.ctaText}
-                      </>
-                    )}
-                  </Button>
                 </form>
               </CardContent>
             </Card>
-          </motion.div>
+          </div>
 
-          {/* Quick Contact Options */}
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="space-y-6"
-          >
+          {/* Quick contact + trust */}
+          <div className="space-y-6">
             <Card className="bg-gray-800 border-gray-700">
-              <CardHeader>
-                <CardTitle className="text-white">Quick Contact</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <Button
-                  onClick={handleWhatsAppClick}
-                  className="w-full bg-green-600 hover:bg-green-700 text-white"
-                >
-                  <MessageCircle className="mr-2 h-4 w-4" />
-                  WhatsApp Now
+              <CardHeader><CardTitle className="text-white">Quick contact</CardTitle></CardHeader>
+              <CardContent className="space-y-3">
+                <Button onClick={handleWhatsApp} className="w-full bg-green-600 hover:bg-green-700 text-white">
+                  <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp now
                 </Button>
-
                 <Button
-                  onClick={() => window.open('tel:+923334567890', '_self')}
+                  onClick={() => window.open('tel:+923460346072', '_self')}
                   className="w-full bg-blue-600 hover:bg-blue-700 text-white"
                 >
-                  <Phone className="mr-2 h-4 w-4" />
-                  Call Directly
+                  <Phone className="mr-2 h-4 w-4" /> Call directly
                 </Button>
-
                 <Button
-                  onClick={() => window.open('https://instagram.com/alveenaasif', '_blank')}
+                  onClick={() => window.open('https://instagram.com/alveenaasif', '_blank', 'noopener,noreferrer')}
                   className="w-full bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white"
                 >
-                  <Instagram className="mr-2 h-4 w-4" />
-                  View Portfolio
+                  <Instagram className="mr-2 h-4 w-4" /> View portfolio
                 </Button>
               </CardContent>
             </Card>
 
-            {/* Trust Indicators */}
             <Card className="bg-gray-800 border-gray-700">
               <CardContent className="pt-6">
-                <div className="text-center space-y-4">
+                <div className="text-center space-y-3">
                   <div className="flex justify-center items-center gap-2">
                     <Heart className="h-5 w-5 text-red-400" />
-                    <span className="text-white font-semibold">44+ Happy Families</span>
+                    <span className="text-white font-semibold">44+ happy families</span>
                   </div>
                   <div className="flex justify-center items-center gap-2">
                     <Camera className="h-5 w-5 text-yellow-400" />
-                    <span className="text-white font-semibold">3+ Years Experience</span>
-                  </div>
-                  <div className="flex justify-center items-center gap-2">
-                    <Check className="h-5 w-5 text-green-400" />
-                    <span className="text-white font-semibold">100% Satisfaction</span>
+                    <span className="text-white font-semibold">3+ years experience</span>
                   </div>
                   <p className="text-gray-300 text-sm italic">
-                    "Trusted by families across Gujranwala for capturing life's most precious moments"
+                    Trusted across Lahore, Islamabad and Rawalpindi for capturing life's defining moments.
                   </p>
                 </div>
               </CardContent>
             </Card>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>
@@ -478,4 +391,3 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
 };
 
 export default EnhancedContactSection;
-
