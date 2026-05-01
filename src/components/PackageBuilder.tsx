@@ -482,7 +482,9 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                 <Card
                   key={tier}
                   className={`bg-gray-800 border-gray-700 hover:border-yellow-500 cursor-pointer transition-all duration-300 hover:scale-105 ${
-                    tier === 'Bronze' ? 'ring-2 ring-yellow-500/50' : ''
+                    tier === (getEventConfig(selectedEvent)?.defaultTier ?? 'Bronze')
+                      ? 'ring-2 ring-yellow-500/50'
+                      : ''
                   }`}
                   onClick={() => handleTierSelect(tier)}
                 >
@@ -492,12 +494,14 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                       <Badge 
                         variant="secondary" 
                         className={`${
-                          tier === 'Bronze' 
-                            ? 'bg-yellow-500/20 text-yellow-400' 
+                          tier === (getEventConfig(selectedEvent)?.defaultTier ?? 'Bronze')
+                            ? 'bg-yellow-500/20 text-yellow-400'
                             : 'bg-gray-600/20 text-gray-400'
                         }`}
                       >
-                        {data.popularity}
+                        {tier === (getEventConfig(selectedEvent)?.defaultTier ?? 'Bronze')
+                          ? 'Most Popular'
+                          : data.popularity}
                       </Badge>
                     </div>
                   </CardHeader>
