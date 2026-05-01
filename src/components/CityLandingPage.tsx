@@ -172,7 +172,16 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
         {/* Interactive Package Builder — primary conversion surface */}
         <section id="packages" className="px-4 md:px-8 py-12 bg-gradient-to-b from-background to-background/95">
           <div className="max-w-6xl mx-auto">
-            <PackageBuilder audience={audience} onPackageSelect={handlePackageSelect} />
+            <PackageBuilder
+              audience={audience}
+              context={{
+                clientType,
+                cityId,
+                eventId: preferredEventId,
+                sourcePath: path,
+              }}
+              onPackageSelect={handlePackageSelect}
+            />
           </div>
         </section>
 
