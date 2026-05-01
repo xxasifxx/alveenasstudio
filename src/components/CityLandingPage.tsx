@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Camera, Heart, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react";
+import { Camera, Heart, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "./SEO";
 import PackageBuilder, { type PackageSelection } from "./PackageBuilder";
