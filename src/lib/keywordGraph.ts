@@ -450,9 +450,15 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
   const out: LandingPageDescriptor[] = [];
   const seen = new Set<string>();
 
-  // Display-friendly event label (strip ugly disambiguators like " Only").
+  // Display-friendly event label (strip ugly disambiguators like
+  // " Only", " (only)", " (full)" that exist in the source matrix only to
+  // disambiguate package SKUs but read poorly in landing-page H1s/URLs).
   const displayLabel = (label: string): string =>
-    label.replace(/\s+\bOnly\b\s*/i, ' ').replace(/\s{2,}/g, ' ').trim();
+    label
+      .replace(/\s*\((?:only|full)\)\s*/gi, ' ')
+      .replace(/\s+\bOnly\b\s*/gi, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
 
   for (const ct of CLIENT_TYPES) {
     const cfg = PILLAR_EXPANSION[ct.id];
