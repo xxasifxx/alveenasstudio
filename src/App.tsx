@@ -10,6 +10,7 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { PageLoader } from "./components/LoadingFallbacks";
 import ErrorBoundary from "./components/ErrorBoundary";
+import { buildLongTailLandings } from "./lib/keywordGraph";
 
 // Lazy load heavy components
 const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
@@ -54,7 +55,6 @@ const EventsInstitutionalHub = lazy(() => import("./pages/hubs/EventsInstitution
 
 // Programmatic long-tail landing (city × event × modifier)
 const LongTailLanding = lazy(() => import("./pages/LongTailLanding"));
-import { buildLongTailLandings } from "./lib/keywordGraph";
 
 // Legacy focused landing pages (keeping for backward compatibility)
 const PlatinumWeddingFit = lazy(() => import("./pages/PlatinumWeddingFit"));
