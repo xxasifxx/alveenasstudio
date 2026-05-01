@@ -46,6 +46,12 @@ const LahoreFamily = lazy(() => import("./pages/cities/LahoreFamily"));
 const IslamabadFamily = lazy(() => import("./pages/cities/IslamabadFamily"));
 const RealEstateIslamabad = lazy(() => import("./pages/cities/RealEstateIslamabad"));
 
+// Pillar hubs (client-type taxonomy)
+const FamilyPhotographyHub = lazy(() => import("./pages/hubs/FamilyPhotography"));
+const PropertyPhotographyHub = lazy(() => import("./pages/hubs/PropertyPhotography"));
+const BrandCommercialHub = lazy(() => import("./pages/hubs/BrandCommercial"));
+const EventsInstitutionalHub = lazy(() => import("./pages/hubs/EventsInstitutional"));
+
 // Legacy focused landing pages (keeping for backward compatibility)
 const PlatinumWeddingFit = lazy(() => import("./pages/PlatinumWeddingFit"));
 const BronzeDignity = lazy(() => import("./pages/BronzeDignity"));
@@ -76,6 +82,12 @@ const App = () => (
               <Route path="/family-photographer-lahore" element={<LahoreFamily />} />
               <Route path="/family-photographer-islamabad" element={<IslamabadFamily />} />
               <Route path="/real-estate-photography-islamabad" element={<RealEstateIslamabad />} />
+
+              {/* Pillar Hubs (client-type taxonomy) */}
+              <Route path="/family-photography" element={<FamilyPhotographyHub />} />
+              <Route path="/property-photography" element={<PropertyPhotographyHub />} />
+              <Route path="/brand-commercial" element={<BrandCommercialHub />} />
+              <Route path="/events-institutional" element={<EventsInstitutionalHub />} />
 
             <Route path="/atelier" element={<Atelier />} />
             <Route path="/admin" element={<AdminDashboard />} />
