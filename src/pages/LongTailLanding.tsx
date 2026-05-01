@@ -160,6 +160,23 @@ const LongTailLanding: React.FC = () => {
         </section>
       )}
 
+      {/* Route-aware Package Builder — pre-resolved from URL intent */}
+      <section id="packages" className="py-12 px-4 md:px-8 bg-gradient-to-b from-background to-background/95">
+        <div className="max-w-6xl mx-auto">
+          <PackageBuilder
+            audience={descriptor.slug}
+            context={{
+              clientType: descriptor.clientTypeId,
+              cityId: descriptor.cityId,
+              eventId: descriptor.eventId,
+              modifierId: descriptor.modifierId,
+              sourcePath: descriptor.slug,
+            }}
+            onPackageSelect={handlePackageSelect}
+          />
+        </div>
+      </section>
+
       {/* Tuned, prefilled contact form */}
       <div id="contact">
         <EnhancedContactSection
