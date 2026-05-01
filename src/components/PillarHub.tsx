@@ -120,7 +120,11 @@ const PillarHub: React.FC<PillarHubProps> = ({ clientTypeId, faqs = [] }) => {
       {/* Interactive Package Builder — primary conversion surface */}
       <section id="packages" className="py-12 px-4 md:px-8 bg-gradient-to-b from-background to-background/95">
         <div className="max-w-6xl mx-auto">
-          <PackageBuilder audience={ct.id} onPackageSelect={handlePackageSelect} />
+          <PackageBuilder
+            audience={ct.id}
+            context={{ clientType: clientTypeId, sourcePath: ct.path }}
+            onPackageSelect={handlePackageSelect}
+          />
         </div>
       </section>
 
