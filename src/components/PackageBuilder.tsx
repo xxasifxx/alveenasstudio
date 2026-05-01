@@ -593,7 +593,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
               <div>
                 <h4 className="text-xl font-playfair text-white text-center mb-6">Enhance Your Story</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {[
+                  {([
                     {
                       service: 'Drone Coverage',
                       description: 'Breathtaking aerial perspectives',
@@ -629,7 +629,12 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
                       icon: <Camera className="h-5 w-5" />,
                       price: ADDON_PRICING['Bridal Preparation Coverage']
                     }
-                  ].map((addon) => {
+                  ])
+                    .filter((addon) => {
+                      const allowed = getEventConfig(selectedEvent)?.allowedAddons;
+                      return !allowed || allowed.includes(addon.service);
+                    })
+                    .map((addon) => {
                     const tierData = PRICING_DATA[selectedTier as keyof typeof PRICING_DATA];
                     const isIncluded = tierData?.includedServices.includes(addon.service);
                     
