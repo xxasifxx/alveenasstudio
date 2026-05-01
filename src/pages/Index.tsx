@@ -5,6 +5,7 @@ import EnhancedContactSection from '@/components/EnhancedContactSection';
 import FloatingContactButton from '@/components/FloatingContactButton';
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
+import ClientTypeRail from '@/components/ClientTypeRail';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Sparkles } from 'lucide-react';
@@ -60,15 +61,18 @@ const Index = () => {
   return (
     <div className="min-h-screen">
       <SEO
-        title="Wedding Photographer Lahore, Islamabad & Rawalpindi | Photo Studio"
-        description="Award-winning wedding & family photographer serving Pakistan's Golden Triangle. Nikah, mehndi, baraat & walima coverage across Lahore, Islamabad and Rawalpindi."
+        title="Wedding Photographer in Lahore, Islamabad & Rawalpindi | Photo Studio"
+        description="Pakistan's Golden Triangle wedding photographer — Mehndi, Nikkah, Barat & Walima coverage in Lahore, Islamabad and Rawalpindi. Ladies-only and halal-friendly options available."
         canonical="/"
-        keywords="wedding photographer Lahore, wedding photographer Islamabad, wedding photographer Rawalpindi, family photographer Pakistan, nikah photographer, mehndi photographer, walima photographer, DHA Lahore, Bahria Town, F-7 Islamabad"
+        keywords="wedding photographer Lahore, wedding photographer Islamabad, wedding photographer Rawalpindi, shaadi photographer, mehndi photographer, barat photographer, nikkah photographer, walima photographer, ladies only wedding photographer, halal friendly wedding photographer, DHA Lahore, Bahria Town, F-7 Islamabad"
       />
       <FloatingContactButton onContactClick={handleContactClick} />
 
       {/* Hero */}
       <Hero />
+
+      {/* Are you here for something else? — exposes other pillars */}
+      <ClientTypeRail excludeId="wedding" />
 
       {/* City quick-links — keyword-rich internal linking */}
       <section aria-label="Service areas" className="bg-black/60 border-y border-yellow-400/10 py-10 px-4">
