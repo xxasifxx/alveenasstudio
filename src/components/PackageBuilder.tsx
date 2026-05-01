@@ -65,6 +65,17 @@ const roundEstimate = (price: number) => {
   return Math.round(price / 5000) * 5000;
 };
 
+/**
+ * Single source of truth for "after the event is chosen, where do we land?".
+ * Kept here so resolveBuilderSeed (initial mount) and handleSelectEvent
+ * (interactive) cannot drift.
+ */
+const nextStepAfterEvent = (e: EventDefinition): StepId => {
+  if (e.allowedTiers.length > 1) return 'tier';
+  if (e.durationOptions.length > 1) return 'duration';
+  return 'addons';
+};
+
 const PackageBuilder: React.FC<PackageBuilderProps> = ({
   audience = 'general',
   onPackageSelect,
@@ -106,10 +117,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
     setTier(sanitized.tier);
     setDays(sanitized.days);
     setAddons(sanitized.addons);
-
-    // If event has a single duration option, skip the duration step.
-    const onlyOneDuration = next.durationOptions.length <= 1;
-    setStep(onlyOneDuration ? 'tier' : 'tier');
+    setStep(nextStepAfterEvent(next));
   };
 
   const handleSelectTier = (next: TierId) => {
@@ -214,19 +222,24 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
     if (!event && step === 'event') return null;
     return (
       <div className="flex flex-wrap items-center justify-center gap-2 mb-6 text-xs">
-        {event && (
+        {event && lockedToContext && (
+          <div
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-yellow-500/10 text-yellow-300 border border-yellow-500/30"
+            aria-label={`Selected event: ${event.label}`}
+          >
+            {CATEGORY_ICON[event.category]}
+            <span className="font-medium">{event.label}</span>
+          </div>
+        )}
+        {event && !lockedToContext && (
           <button
             type="button"
-            onClick={() => {
-              // Don't let route-locked context jump back to the event picker.
-              if (lockedToContext) return;
-              setStep('event');
-            }}
+            onClick={() => setStep('event')}
             className="group inline-flex items-center gap-1 px-3 py-1 rounded-full bg-yellow-500/15 text-yellow-300 border border-yellow-500/40 hover:bg-yellow-500/25"
           >
             {CATEGORY_ICON[event.category]}
             <span className="font-medium">{event.label}</span>
-            {!lockedToContext && <Pencil className="h-3 w-3 opacity-60 group-hover:opacity-100" />}
+            <Pencil className="h-3 w-3 opacity-60 group-hover:opacity-100" />
           </button>
         )}
         {tier && (
