@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Phone, Instagram, Mail, Star, Camera, Heart, Check } from 'lucide-react';
+import { MessageCircle, Phone, Instagram, Mail, Star, Camera, Heart, Check, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { sendInquiryEmail } from '@/services/emailService';
-import { getFormConfig, type FieldDef } from '@/lib/contactFormSchemas';
-import type { ClientTypeId } from '@/lib/keywordGraph';
+import { getFormConfig, FORM_CONFIGS, type FieldDef } from '@/lib/contactFormSchemas';
+import { CLIENT_TYPES, type ClientTypeId } from '@/lib/keywordGraph';
 
 // Backwards-compatible package selection shape (set by PackageBuilder).
 interface PackageSelection {
@@ -47,12 +47,33 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
   onSubmit,
 }) => {
   const { toast } = useToast();
-  const config = useMemo(() => getFormConfig(clientType), [clientType]);
+  // Visitor may override the persona at any time. Tracked separately so a
+  // wrong-pillar landing still converts without losing the SEO-tuned default.
+  const [activeClientType, setActiveClientType] = useState<ClientTypeId>(clientType);
+  const config = useMemo(() => getFormConfig(activeClientType), [activeClientType]);
+  const personaSwitched = activeClientType !== clientType;
 
   // State holds raw values keyed by field name. Submit time runs zod.
   const [values, setValues] = useState<Record<string, unknown>>(() => ({ ...(initialValues ?? {}) }));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // When the persona changes, drop fields not in the new schema so stale
+  // values don't leak into a different zod parse. Common fields are kept.
+  const switchPersona = (next: ClientTypeId) => {
+    if (next === activeClientType) return;
+    const nextConfig = FORM_CONFIGS[next];
+    const allowed = new Set(nextConfig.fields.map((f) => f.name));
+    setValues((prev) => {
+      const carried: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(prev)) {
+        if (allowed.has(k)) carried[k] = v;
+      }
+      return carried;
+    });
+    setErrors({});
+    setActiveClientType(next);
+  };
 
   const setField = (name: string, value: unknown) => {
     setValues((v) => ({ ...v, [name]: value }));
