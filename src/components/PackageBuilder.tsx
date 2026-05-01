@@ -139,6 +139,15 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
   };
 
   const handleReset = () => {
+    if (lockedToContext && seed.initialEvent) {
+      // Reset to the URL-declared baseline rather than the global picker.
+      setEventId(seed.initialEvent.id);
+      setTier(seed.initialTier ?? '');
+      setDays(seed.initialDays ?? 0);
+      setAddons(seed.initialAddons ?? []);
+      setStep(seed.initialStep);
+      return;
+    }
     setEventId(''); setTier(''); setDays(0); setAddons([]); setStep('event');
   };
 
