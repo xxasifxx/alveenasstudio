@@ -25,6 +25,8 @@ interface EnhancedContactSectionProps {
   /** Tunes the form fields to a specific persona pillar. Defaults to wedding. */
   clientType?: ClientTypeId;
   packageSelection?: PackageSelection;
+  /** Pre-fill specific form fields (e.g. cityId, eventType from a long-tail landing). */
+  initialValues?: Record<string, unknown>;
   onSubmit?: (formData: Record<string, unknown>) => void;
 }
 
@@ -41,13 +43,14 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
   audience = 'general',
   clientType = 'wedding',
   packageSelection,
+  initialValues,
   onSubmit,
 }) => {
   const { toast } = useToast();
   const config = useMemo(() => getFormConfig(clientType), [clientType]);
 
   // State holds raw values keyed by field name. Submit time runs zod.
-  const [values, setValues] = useState<Record<string, unknown>>({});
+  const [values, setValues] = useState<Record<string, unknown>>(() => ({ ...(initialValues ?? {}) }));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
