@@ -1,8 +1,13 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Camera, Heart, MapPin, MessageCircle, Phone, Sparkles, Star } from "lucide-react";
+import { Camera, Heart, MapPin, MessageCircle, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEO from "./SEO";
+import PackageBuilder, { type PackageSelection } from "./PackageBuilder";
+import EnhancedContactSection from "./EnhancedContactSection";
+import ClientTypeRail from "./ClientTypeRail";
+import SiteFooter from "./SiteFooter";
+import type { ClientTypeId } from "@/lib/keywordGraph";
 
 export interface CityFAQ {
   q: string;
@@ -27,8 +32,8 @@ export interface CityLandingPageProps {
   benefits: { title: string; body: string }[];
   /** Notable venues / neighborhoods covered */
   venues: { name: string; note: string }[];
-  /** Three packages or service tiers */
-  packages: { name: string; price: string; features: string[]; highlight?: boolean }[];
+  /** @deprecated Static tiers — replaced by interactive PackageBuilder. Still accepted for compatibility. */
+  packages?: { name: string; price: string; features: string[]; highlight?: boolean }[];
   /** Testimonials (use real client quotes — placeholder for now) */
   testimonials: { name: string; quote: string; venue: string }[];
   faqs: CityFAQ[];
@@ -39,6 +44,12 @@ export interface CityLandingPageProps {
 }
 
 const WHATSAPP = "923460346072";
+
+const SERVICE_MAP: Record<string, { audience: string; clientType: ClientTypeId }> = {
+  Wedding: { audience: "wedding", clientType: "wedding" },
+  Family: { audience: "family", clientType: "family" },
+  "Real Estate": { audience: "property", clientType: "property" },
+};
 
 const CityLandingPage: React.FC<CityLandingPageProps> = ({
   path,
@@ -51,11 +62,24 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
   intro,
   benefits,
   venues,
-  packages,
   testimonials,
   faqs,
   geo,
 }) => {
+  const { audience, clientType } = SERVICE_MAP[service] ?? SERVICE_MAP.Wedding;
+  const [selectedPackage, setSelectedPackage] = React.useState<PackageSelection | undefined>();
+
+  const handlePackageSelect = (pkg: PackageSelection) => {
+    setSelectedPackage(pkg);
+    setTimeout(() => {
+      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 250);
+  };
+
+  const scrollToBuilder = () => {
+    document.getElementById("packages")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+
   const whatsappMsg = encodeURIComponent(
     `Assalam o Alaikum! I would like to enquire about ${service.toLowerCase()} photography in ${city}.`,
   );
@@ -104,59 +128,54 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
       />
 
       <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white pt-24">
-        {/* Hero */}
-        <section className="px-4 md:px-8 pb-16 max-w-6xl mx-auto">
+        {/* Compact hero — gets the visitor to the builder fast */}
+        <section className="px-4 md:px-8 pb-10 max-w-6xl mx-auto">
           <div className="flex items-center gap-2 text-yellow-400/80 text-sm uppercase tracking-widest font-playfair mb-4">
             <MapPin className="h-4 w-4" />
             <span>{city} · Pakistan</span>
           </div>
-          <h1 className="font-ballet text-5xl md:text-7xl gold-text-gradient mb-6 leading-tight">
+          <h1 className="font-ballet text-4xl md:text-6xl gold-text-gradient mb-5 leading-tight">
             {h1}
           </h1>
-          <p className="text-lg md:text-xl text-gray-300 max-w-3xl font-playfair leading-relaxed mb-8">
+          <p className="text-base md:text-lg text-gray-300 max-w-3xl font-playfair leading-relaxed mb-6">
             {intro}
           </p>
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row gap-3">
             <Button
               size="lg"
-              onClick={() => window.open(`https://wa.me/${WHATSAPP}?text=${whatsappMsg}`, "_blank", "noopener")}
+              onClick={scrollToBuilder}
               className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold"
             >
-              <MessageCircle className="mr-2 h-5 w-5" />
-              WhatsApp Enquiry
+              <Sparkles className="mr-2 h-5 w-5" />
+              Build your package
             </Button>
             <Button
               size="lg"
               variant="outline"
-              onClick={() => window.open("tel:+923460346072", "_self")}
+              onClick={() => window.open(`https://wa.me/${WHATSAPP}?text=${whatsappMsg}`, "_blank", "noopener")}
               className="border-yellow-400 text-yellow-400 hover:bg-yellow-400/10"
             >
-              <Phone className="mr-2 h-5 w-5" />
-              0346 0346072
+              <MessageCircle className="mr-2 h-5 w-5" />
+              Or chat on WhatsApp
             </Button>
           </div>
         </section>
 
-        {/* Why families choose us */}
-        <section className="px-4 md:px-8 py-16 bg-black/40 border-y border-yellow-400/10">
+        {/* Interactive Package Builder — primary conversion surface */}
+        <section id="packages" className="px-4 md:px-8 py-12 bg-gradient-to-b from-background to-background/95">
           <div className="max-w-6xl mx-auto">
-            <h2 className="font-playfair text-3xl md:text-4xl text-yellow-400 mb-10 text-center">
-              Why {city} families choose Photo Studio
-            </h2>
-            <div className="grid md:grid-cols-3 gap-6">
-              {benefits.map((b) => (
-                <div
-                  key={b.title}
-                  className="bg-gradient-to-br from-yellow-400/5 to-yellow-600/5 border border-yellow-400/20 rounded-xl p-6"
-                >
-                  <Sparkles className="h-6 w-6 text-yellow-400 mb-3" />
-                  <h3 className="font-playfair text-xl text-white mb-2">{b.title}</h3>
-                  <p className="text-gray-400 leading-relaxed">{b.body}</p>
-                </div>
-              ))}
-            </div>
+            <PackageBuilder audience={audience} onPackageSelect={handlePackageSelect} />
           </div>
         </section>
+
+        {/* Tuned contact form — persona pre-set for this page */}
+        <div id="contact">
+          <EnhancedContactSection
+            audience={audience}
+            clientType={clientType}
+            packageSelection={selectedPackage}
+          />
+        </div>
 
         {/* Venues / Coverage areas */}
         <section className="px-4 md:px-8 py-16 max-w-6xl mx-auto">
@@ -179,37 +198,21 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
           </div>
         </section>
 
-        {/* Packages */}
+        {/* Why families choose us */}
         <section className="px-4 md:px-8 py-16 bg-black/40 border-y border-yellow-400/10">
           <div className="max-w-6xl mx-auto">
             <h2 className="font-playfair text-3xl md:text-4xl text-yellow-400 mb-10 text-center">
-              {service} photography packages in {city}
+              Why {city} families choose Photo Studio
             </h2>
             <div className="grid md:grid-cols-3 gap-6">
-              {packages.map((p) => (
+              {benefits.map((b) => (
                 <div
-                  key={p.name}
-                  className={`rounded-xl p-6 border ${
-                    p.highlight
-                      ? "border-yellow-400 bg-gradient-to-br from-yellow-400/10 to-yellow-600/5"
-                      : "border-yellow-400/20 bg-white/[0.02]"
-                  }`}
+                  key={b.title}
+                  className="bg-gradient-to-br from-yellow-400/5 to-yellow-600/5 border border-yellow-400/20 rounded-xl p-6"
                 >
-                  {p.highlight ? (
-                    <span className="inline-block bg-yellow-400 text-black text-xs font-semibold px-3 py-1 rounded-full mb-3">
-                      Most Popular
-                    </span>
-                  ) : null}
-                  <h3 className="font-playfair text-2xl text-white mb-1">{p.name}</h3>
-                  <p className="text-yellow-400 font-semibold text-lg mb-4">{p.price}</p>
-                  <ul className="space-y-2 text-gray-300 text-sm">
-                    {p.features.map((f) => (
-                      <li key={f} className="flex gap-2">
-                        <Star className="h-4 w-4 text-yellow-400 mt-0.5 flex-shrink-0" />
-                        <span>{f}</span>
-                      </li>
-                    ))}
-                  </ul>
+                  <Sparkles className="h-6 w-6 text-yellow-400 mb-3" />
+                  <h3 className="font-playfair text-xl text-white mb-2">{b.title}</h3>
+                  <p className="text-gray-400 leading-relaxed">{b.body}</p>
                 </div>
               ))}
             </div>
@@ -285,6 +288,11 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
             </Link>
           </div>
         </section>
+
+        {/* Cross-link other pillars */}
+        <ClientTypeRail excludeId={clientType} />
+
+        <SiteFooter />
       </div>
     </>
   );
