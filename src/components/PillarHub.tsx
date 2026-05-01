@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Camera, ArrowRight, MapPin } from 'lucide-react';
 import SEO from '@/components/SEO';
@@ -24,6 +25,7 @@ const PillarHub: React.FC<PillarHubProps> = ({ clientTypeId, faqs = [] }) => {
   const ct = getClientType(clientTypeId);
   if (!ct) return null;
   const events = getEventsForClientType(clientTypeId);
+  const location = useLocation();
 
   const [selectedPackage, setSelectedPackage] = React.useState<PackageSelection | undefined>();
   const handlePackageSelect = (pkg: PackageSelection) => {
@@ -121,8 +123,7 @@ const PillarHub: React.FC<PillarHubProps> = ({ clientTypeId, faqs = [] }) => {
       <section id="packages" className="py-12 px-4 md:px-8 bg-gradient-to-b from-background to-background/95">
         <div className="max-w-6xl mx-auto">
           <PackageBuilder
-            audience={ct.id}
-            context={{ clientType: clientTypeId, sourcePath: ct.path }}
+            context={{ clientType: clientTypeId, sourcePath: location.pathname }}
             onPackageSelect={handlePackageSelect}
           />
         </div>
