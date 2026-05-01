@@ -387,7 +387,12 @@ export const buildHubLandings = (): LandingPageDescriptor[] =>
 // ============================================================
 
 const slugify = (s: string): string =>
-  normalize(s).replace(/\s+/g, '-').replace(/-+/g, '-');
+  normalize(s)
+    // Strip filler/disambiguation suffixes that make for ugly URLs.
+    .replace(/\b(only|shoot|coverage|photography|photographer)\b/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
 
 /**
  * Per-pillar config controlling which combinatorial axes get expanded into
@@ -445,6 +450,16 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
   const out: LandingPageDescriptor[] = [];
   const seen = new Set<string>();
 
+  // Display-friendly event label (strip ugly disambiguators like
+  // " Only", " (only)", " (full)" that exist in the source matrix only to
+  // disambiguate package SKUs but read poorly in landing-page H1s/URLs).
+  const displayLabel = (label: string): string =>
+    label
+      .replace(/\s*\((?:only|full)\)\s*/gi, ' ')
+      .replace(/\s+\bOnly\b\s*/gi, ' ')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+
   for (const ct of CLIENT_TYPES) {
     const cfg = PILLAR_EXPANSION[ct.id];
     if (!cfg) continue;
@@ -452,7 +467,8 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
       cfg.cityExpandEventIds.includes(e.id),
     );
     for (const ev of events) {
-      const evSlug = slugify(ev.label.replace(/photography|photographer/gi, '').trim());
+      const evDisplay = displayLabel(ev.label);
+      const evSlug = slugify(evDisplay.replace(/photography|photographer/gi, '').trim());
       for (const city of CITIES) {
         // Base (no modifier)
         const baseSlug = cfg.template({ event: evSlug, city: city.slug });
@@ -463,13 +479,13 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
             clientTypeId: ct.id,
             cityId: city.id,
             eventId: ev.id,
-            title: `${ev.label} in ${city.label} | ${ct.shortLabel}`,
-            description: `${ev.label} services across ${city.label}${city.neighbourhoods.length ? ` (${city.neighbourhoods.slice(0, 3).join(', ')})` : ''}. ${ct.tagline}`,
-            h1: `${ev.label} in ${city.label}`,
+            title: `${evDisplay} in ${city.label} | ${ct.shortLabel}`,
+            description: `${evDisplay} services across ${city.label}${city.neighbourhoods.length ? ` (${city.neighbourhoods.slice(0, 3).join(', ')})` : ''}. ${ct.tagline}`,
+            h1: `${evDisplay} in ${city.label}`,
             keywords: [
-              `${ev.label.toLowerCase()} ${city.label.toLowerCase()}`,
+              `${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`,
               ...ct.keywords.slice(0, 4).map((k) => `${k} ${city.label.toLowerCase()}`),
-              ...city.neighbourhoods.slice(0, 3).map((n) => `${ev.label.toLowerCase()} ${n.toLowerCase()}`),
+              ...city.neighbourhoods.slice(0, 3).map((n) => `${evDisplay.toLowerCase()} ${n.toLowerCase()}`),
             ],
           });
         }
@@ -490,12 +506,12 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
             cityId: city.id,
             eventId: ev.id,
             modifierId: mod.id,
-            title: `${mod.phrasing} ${ev.label} in ${city.label}`,
-            description: `${mod.phrasing} ${ev.label.toLowerCase()} in ${city.label}. ${ct.tagline}`,
-            h1: `${mod.phrasing} ${ev.label} — ${city.label}`,
+            title: `${mod.phrasing} ${evDisplay} in ${city.label}`,
+            description: `${mod.phrasing} ${evDisplay.toLowerCase()} in ${city.label}. ${ct.tagline}`,
+            h1: `${mod.phrasing} ${evDisplay} — ${city.label}`,
             keywords: [
-              ...mod.keywords.map((k) => `${k} ${ev.label.toLowerCase()} ${city.label.toLowerCase()}`),
-              `${ev.label.toLowerCase()} ${city.label.toLowerCase()}`,
+              ...mod.keywords.map((k) => `${k} ${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`),
+              `${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`,
             ],
           });
         }
@@ -517,4 +533,20 @@ export const buildAllLandings = (): LandingPageDescriptor[] => {
     all.push(d);
   }
   return all;
+};
+
+// Lazy memoized index for runtime slug → descriptor lookup.
+let _slugIndex: Map<string, LandingPageDescriptor> | null = null;
+const getSlugIndex = (): Map<string, LandingPageDescriptor> => {
+  if (!_slugIndex) {
+    _slugIndex = new Map();
+    for (const d of buildLongTailLandings()) _slugIndex.set(d.slug, d);
+  }
+  return _slugIndex;
+};
+
+/** Resolve a long-tail landing descriptor by URL path (e.g. "/best-mehndi-photographer-lahore"). */
+export const findLongTailLanding = (path: string): LandingPageDescriptor | undefined => {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return getSlugIndex().get(normalized);
 };
