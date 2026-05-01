@@ -518,3 +518,19 @@ export const buildAllLandings = (): LandingPageDescriptor[] => {
   }
   return all;
 };
+
+// Lazy memoized index for runtime slug → descriptor lookup.
+let _slugIndex: Map<string, LandingPageDescriptor> | null = null;
+const getSlugIndex = (): Map<string, LandingPageDescriptor> => {
+  if (!_slugIndex) {
+    _slugIndex = new Map();
+    for (const d of buildLongTailLandings()) _slugIndex.set(d.slug, d);
+  }
+  return _slugIndex;
+};
+
+/** Resolve a long-tail landing descriptor by URL path (e.g. "/best-mehndi-photographer-lahore"). */
+export const findLongTailLanding = (path: string): LandingPageDescriptor | undefined => {
+  const normalized = path.startsWith('/') ? path : `/${path}`;
+  return getSlugIndex().get(normalized);
+};
