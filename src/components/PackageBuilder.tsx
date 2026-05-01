@@ -498,7 +498,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
 
       {/* Tier Selection - Shows when event is selected */}
       {selectedEvent && (
-        <div className="space-y-6 mb-8">
+        <div ref={tierStepRef} className="space-y-6 mb-8 scroll-mt-24">
           <motion.div
             key="step2"
             initial={{ opacity: 0, x: 20 }}
@@ -506,6 +506,22 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
             exit={{ opacity: 0, x: -20 }}
             className="space-y-6"
           >
+            <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
+              <span className="text-gray-400">Event:</span>
+              <span className="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 font-medium">
+                {selectedEvent}
+              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={handleReset}
+                className="text-gray-400 hover:text-yellow-400 h-7 px-2"
+              >
+                <RotateCcw className="h-3 w-3 mr-1" />
+                Change event
+              </Button>
+            </div>
             <h3 className="text-2xl font-playfair text-center text-white mb-6">
               Choose your {selectedEvent} package tier
             </h3>
@@ -571,7 +587,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
 
       {/* Customization - Shows when tier is selected */}
       {selectedTier && (
-        <div className="space-y-6 mb-8">
+        <div ref={customizeStepRef} className="space-y-6 mb-8 scroll-mt-24">
           <motion.div
             key="step3"
             initial={{ opacity: 0, x: 20 }}
@@ -579,6 +595,34 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
             exit={{ opacity: 0, x: -20 }}
             className="space-y-6"
           >
+            <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
+              <span className="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 font-medium">
+                {selectedEvent}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 font-medium">
+                {selectedTier}
+              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setSelectedTier('')}
+                className="text-gray-400 hover:text-yellow-400 h-7 px-2"
+              >
+                <RotateCcw className="h-3 w-3 mr-1" />
+                Change tier
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={handleReset}
+                className="text-gray-400 hover:text-yellow-400 h-7 px-2"
+              >
+                <RotateCcw className="h-3 w-3 mr-1" />
+                Start over
+              </Button>
+            </div>
             <h3 className="text-2xl font-playfair text-center text-white mb-6">
               Customize your {selectedTier} {selectedEvent} package
             </h3>
