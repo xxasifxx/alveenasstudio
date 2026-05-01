@@ -1,14 +1,14 @@
 import React, { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { MessageCircle, Phone, Instagram, Mail, Star, Camera, Heart, Check } from 'lucide-react';
+import { MessageCircle, Phone, Instagram, Mail, Star, Camera, Heart, Check, Users } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { sendInquiryEmail } from '@/services/emailService';
-import { getFormConfig, type FieldDef } from '@/lib/contactFormSchemas';
-import type { ClientTypeId } from '@/lib/keywordGraph';
+import { getFormConfig, FORM_CONFIGS, type FieldDef } from '@/lib/contactFormSchemas';
+import { CLIENT_TYPES, type ClientTypeId } from '@/lib/keywordGraph';
 
 // Backwards-compatible package selection shape (set by PackageBuilder).
 interface PackageSelection {
@@ -47,12 +47,33 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
   onSubmit,
 }) => {
   const { toast } = useToast();
-  const config = useMemo(() => getFormConfig(clientType), [clientType]);
+  // Visitor may override the persona at any time. Tracked separately so a
+  // wrong-pillar landing still converts without losing the SEO-tuned default.
+  const [activeClientType, setActiveClientType] = useState<ClientTypeId>(clientType);
+  const config = useMemo(() => getFormConfig(activeClientType), [activeClientType]);
+  const personaSwitched = activeClientType !== clientType;
 
   // State holds raw values keyed by field name. Submit time runs zod.
   const [values, setValues] = useState<Record<string, unknown>>(() => ({ ...(initialValues ?? {}) }));
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  // When the persona changes, drop fields not in the new schema so stale
+  // values don't leak into a different zod parse. Common fields are kept.
+  const switchPersona = (next: ClientTypeId) => {
+    if (next === activeClientType) return;
+    const nextConfig = FORM_CONFIGS[next];
+    const allowed = new Set(nextConfig.fields.map((f) => f.name));
+    setValues((prev) => {
+      const carried: Record<string, unknown> = {};
+      for (const [k, v] of Object.entries(prev)) {
+        if (allowed.has(k)) carried[k] = v;
+      }
+      return carried;
+    });
+    setErrors({});
+    setActiveClientType(next);
+  };
 
   const setField = (name: string, value: unknown) => {
     setValues((v) => ({ ...v, [name]: value }));
@@ -196,7 +217,7 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
     e.preventDefault();
     setIsSubmitting(true);
     try {
-      const candidate = { ...values, clientType };
+      const candidate = { ...values, clientType: activeClientType };
       const result = config.schema.safeParse(candidate);
       if (!result.success) {
         const fieldErrors: Record<string, string> = {};
@@ -239,7 +260,7 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
         eventDate: String(parsed.eventDate ?? parsed.deliveryDeadline ?? ''),
         message: String(parsed.message ?? ''),
         budget: packageSelection ? `₨${packageSelection.estimatedPrice.toLocaleString()}` : '',
-        source: `Contact (${clientType}) — ${audience}`,
+        source: `Contact (${activeClientType}${personaSwitched ? ` ← ${clientType}` : ''}) — ${audience}`,
         packageDetails: packageSelection
           ? `Package: ${packageSelection.tier} - ${packageSelection.eventType}, ${packageSelection.days} days`
           : detailLines || 'General inquiry',
@@ -323,6 +344,42 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
                 <CardTitle className="text-white">Contact information</CardTitle>
               </CardHeader>
               <CardContent>
+                {/* Persona switcher — lets visitor change the form's client type */}
+                <div className="mb-6 p-4 rounded-lg border border-yellow-400/20 bg-black/30">
+                  <div className="flex items-center gap-2 mb-3 text-yellow-300/90 text-xs uppercase tracking-widest">
+                    <Users className="h-3.5 w-3.5" />
+                    <span>I'm here for…</span>
+                    {personaSwitched && (
+                      <button
+                        type="button"
+                        onClick={() => switchPersona(clientType)}
+                        className="ml-auto text-[11px] normal-case tracking-normal text-gray-400 hover:text-yellow-300 underline-offset-2 hover:underline"
+                      >
+                        reset
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    {CLIENT_TYPES.map((ct) => {
+                      const active = ct.id === activeClientType;
+                      return (
+                        <button
+                          key={ct.id}
+                          type="button"
+                          onClick={() => switchPersona(ct.id)}
+                          aria-pressed={active}
+                          className={`px-3 py-1.5 rounded-full text-xs border transition ${
+                            active
+                              ? 'bg-yellow-500/20 border-yellow-500 text-yellow-300'
+                              : 'bg-gray-700/60 border-gray-600 text-gray-200 hover:border-yellow-500/60'
+                          }`}
+                        >
+                          {ct.shortLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
                 <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-4" noValidate>
                   {config.fields.map(renderField)}
                   <div className="md:col-span-2">
