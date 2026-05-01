@@ -182,9 +182,17 @@ async function main() {
   const warnings = [...driftWarnings];
   let prefillCount = 0;
   let preResolvedEvents = 0;
+  let modifierBiased = 0;
+  /** Per-pillar counters for the CI summary. */
+  const perPillar = {};
+  const bumpPillar = (id, key) => {
+    if (!perPillar[id]) perPillar[id] = { total: 0, prefilled: 0, preResolved: 0, modifierBiased: 0 };
+    perPillar[id][key] = (perPillar[id][key] || 0) + 1;
+  };
 
   for (const d of landings) {
     const ctx = `[${d.slug}]`;
+    bumpPillar(d.clientTypeId, 'total');
 
     // 1. clientType
     const fc = FORM_CONFIGS[d.clientTypeId];
@@ -224,6 +232,7 @@ async function main() {
           warnings.push(`${ctx} eventId="${d.eventId}" not pre-filled (no entry in EVENT_TO_SCHEMA.${d.clientTypeId}.map) — form opens unprefilled`);
         } else {
           prefillCount++;
+          bumpPillar(d.clientTypeId, 'prefilled');
           // 5a. value exists in zod enum
           const zEnum = getZodEnumValues(fc.schema, eventCfg.fieldName);
           if (!zEnum) {
@@ -277,6 +286,7 @@ async function main() {
         errors.push(`${ctx} builder pre-resolved event="${seed.initialEvent.id}" but still starts on 'event' step`);
       } else {
         preResolvedEvents++;
+        bumpPillar(d.clientTypeId, 'preResolved');
         // tier must be in allowedTiers
         if (seed.initialTier && !seed.initialEvent.allowedTiers.includes(seed.initialTier)) {
           errors.push(`${ctx} initialTier="${seed.initialTier}" not in event.allowedTiers=[${seed.initialEvent.allowedTiers.join(',')}]`);
@@ -291,6 +301,45 @@ async function main() {
         if (!seed.allowedEvents.some((e) => e.id === seed.initialEvent.id)) {
           errors.push(`${ctx} pre-resolved event="${seed.initialEvent.id}" is outside clientType="${d.clientTypeId}" pillar`);
         }
+
+        // 8b. Modifier must actually bias the seed when feasible.
+        if (d.modifierId && seed.initialEvent) {
+          const ev = seed.initialEvent;
+          const tiers = ev.allowedTiers;
+          if ((d.modifierId === 'luxury' || d.modifierId === 'best') && tiers.includes('Gold')) {
+            const expected = tiers.includes('Platinum') ? 'Platinum' : 'Gold';
+            if (seed.initialTier !== expected) {
+              errors.push(`${ctx} modifier="${d.modifierId}" should seed top tier "${expected}", got "${seed.initialTier}"`);
+            } else {
+              modifierBiased++;
+              bumpPillar(d.clientTypeId, 'modifierBiased');
+            }
+          } else if (d.modifierId === 'affordable') {
+            const cheapest = ['Bronze', 'Silver', 'Gold', 'Platinum'].find((t) => tiers.includes(t));
+            if (cheapest && seed.initialTier !== cheapest) {
+              errors.push(`${ctx} modifier="affordable" should seed cheapest tier "${cheapest}", got "${seed.initialTier}"`);
+            } else {
+              modifierBiased++;
+              bumpPillar(d.clientTypeId, 'modifierBiased');
+            }
+          } else if (d.modifierId === 'drone' && (ev.allowedAddons).includes('Drone Coverage')) {
+            if (!seed.initialAddons.includes('Drone Coverage')) {
+              errors.push(`${ctx} modifier="drone" should seed 'Drone Coverage' add-on`);
+            } else {
+              modifierBiased++;
+              bumpPillar(d.clientTypeId, 'modifierBiased');
+            }
+          }
+        }
+      }
+    } else {
+      // No eventId on the URL → builder MUST start on the event step with a
+      // non-empty filtered grid so visitors can pick.
+      if (seed.initialStep !== 'event') {
+        errors.push(`${ctx} no eventId yet builder skips event step (initialStep="${seed.initialStep}")`);
+      }
+      if (!seed.allowedEvents || seed.allowedEvents.length === 0) {
+        errors.push(`${ctx} no eventId and 0 allowedEvents → empty picker`);
       }
     }
 
@@ -309,6 +358,11 @@ async function main() {
   console.log(`  modifiers: ${new Set(landings.map((d) => d.modifierId).filter(Boolean)).size}`);
   console.log(`  prefilled: ${prefillCount}/${landings.length} (${((prefillCount / landings.length) * 100).toFixed(1)}%)`);
   console.log(`  builder pre-resolved: ${preResolvedEvents}/${landings.filter((d) => d.eventId).length} (event step skipped)`);
+  console.log(`  modifier-biased seeds: ${modifierBiased}`);
+  console.log('\n  per-pillar:');
+  for (const [pillar, c] of Object.entries(perPillar)) {
+    console.log(`    ${pillar.padEnd(10)} total=${c.total}  prefilled=${c.prefilled || 0}  preResolved=${c.preResolved || 0}  modifierBiased=${c.modifierBiased || 0}`);
+  }
 
   if (warnings.length) {
     console.log(`\n⚠️  ${warnings.length} warning(s):`);
