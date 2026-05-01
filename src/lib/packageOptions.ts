@@ -11,7 +11,19 @@ export type AddonId =
   | 'Bridal Preparation Coverage'
   | 'Cinematic Reel'
   | 'Twilight / Dusk Shots'
-  | 'Floor Plan Capture';
+  | 'Floor Plan Capture'
+  | 'Virtual Tour (360°)'
+  | 'Product Styling'
+  | 'Model / Talent Coordination'
+  | 'Hair & Makeup On-set'
+  | 'Multi-camera Coverage'
+  | 'Live Streaming'
+  | 'Speaker / Stage Coverage'
+  | 'Branded Highlight Reel'
+  | 'Social Media Cutdowns'
+  | 'Interview Coverage'
+  | 'Teleprompter & Audio Kit'
+  | 'Same-day Edit Delivery';
 
 export interface DurationOption {
   days: number;
