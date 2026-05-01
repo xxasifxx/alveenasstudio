@@ -160,9 +160,12 @@ function getFieldDef(formConfig, name) {
 async function main() {
   const kg = await loadTsModule('src/lib/keywordGraph.ts');
   const cf = await loadTsModule('src/lib/contactFormSchemas.ts');
+  const lc = await loadTsModule('src/lib/landingContext.ts');
 
   const landings = kg.buildLongTailLandings();
   const FORM_CONFIGS = cf.FORM_CONFIGS;
+  const resolveBuilderSeed = lc.resolveBuilderSeed;
+  const descriptorToFormInitialValues = lc.descriptorToFormInitialValues;
 
   // Verify EVENT_TO_SCHEMA still appears verbatim in LongTailLanding.tsx —
   // catches drift between this validator and the runtime mapping.
@@ -177,6 +180,7 @@ async function main() {
   const errors = [];
   const warnings = [...driftWarnings];
   let prefillCount = 0;
+  let preResolvedEvents = 0;
 
   for (const d of landings) {
     const ctx = `[${d.slug}]`;
@@ -248,6 +252,52 @@ async function main() {
         }
       }
     }
+
+    // 8. PACKAGE BUILDER MATRIX — verify URL intent reduces the matrix.
+    //    The builder must:
+    //      a) restrict events to the descriptor's clientType pillar,
+    //      b) pre-resolve the eventId when present and start past 'event',
+    //      c) pick a tier valid for the chosen event,
+    //      d) only preselect add-ons the event allows.
+    const seed = resolveBuilderSeed({
+      clientType: d.clientTypeId,
+      cityId: d.cityId,
+      eventId: d.eventId,
+      modifierId: d.modifierId,
+      sourcePath: d.slug,
+    });
+    if (!seed.allowedEvents || seed.allowedEvents.length === 0) {
+      errors.push(`${ctx} builder seed has 0 allowed events for clientType="${d.clientTypeId}"`);
+    }
+    if (d.eventId) {
+      if (!seed.initialEvent) {
+        errors.push(`${ctx} builder did not pre-resolve eventId="${d.eventId}" — visitor would see global event picker`);
+      } else if (seed.initialStep === 'event') {
+        errors.push(`${ctx} builder pre-resolved event="${seed.initialEvent.id}" but still starts on 'event' step`);
+      } else {
+        preResolvedEvents++;
+        // tier must be in allowedTiers
+        if (seed.initialTier && !seed.initialEvent.allowedTiers.includes(seed.initialTier)) {
+          errors.push(`${ctx} initialTier="${seed.initialTier}" not in event.allowedTiers=[${seed.initialEvent.allowedTiers.join(',')}]`);
+        }
+        // add-ons must be in allowedAddons
+        for (const a of seed.initialAddons) {
+          if (!seed.initialEvent.allowedAddons.includes(a)) {
+            errors.push(`${ctx} initialAddon="${a}" not in event.allowedAddons`);
+          }
+        }
+        // event must be in the pillar's allowed list (no cross-pillar leak)
+        if (!seed.allowedEvents.some((e) => e.id === seed.initialEvent.id)) {
+          errors.push(`${ctx} pre-resolved event="${seed.initialEvent.id}" is outside clientType="${d.clientTypeId}" pillar`);
+        }
+      }
+    }
+
+    // 9. Form prefill helper agrees with inline prefill expectations.
+    const formInit = descriptorToFormInitialValues(d);
+    if (d.cityId && formInit.cityId !== d.cityId) {
+      errors.push(`${ctx} descriptorToFormInitialValues did not carry cityId`);
+    }
   }
 
   // ----- report -----
@@ -257,6 +307,7 @@ async function main() {
   console.log(`  events: ${new Set(landings.map((d) => d.eventId).filter(Boolean)).size}`);
   console.log(`  modifiers: ${new Set(landings.map((d) => d.modifierId).filter(Boolean)).size}`);
   console.log(`  prefilled: ${prefillCount}/${landings.length} (${((prefillCount / landings.length) * 100).toFixed(1)}%)`);
+  console.log(`  builder pre-resolved: ${preResolvedEvents}/${landings.filter((d) => d.eventId).length} (event step skipped)`);
 
   if (warnings.length) {
     console.log(`\n⚠️  ${warnings.length} warning(s):`);
