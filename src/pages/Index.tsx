@@ -155,6 +155,7 @@ const Index = () => {
         <div id="contact">
           <EnhancedContactSection
             audience="general"
+            clientType="wedding"
             packageSelection={selectedPackage}
           />
         </div>
