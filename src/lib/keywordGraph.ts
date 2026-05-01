@@ -450,6 +450,10 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
   const out: LandingPageDescriptor[] = [];
   const seen = new Set<string>();
 
+  // Display-friendly event label (strip ugly disambiguators like " Only").
+  const displayLabel = (label: string): string =>
+    label.replace(/\s+\bOnly\b\s*/i, ' ').replace(/\s{2,}/g, ' ').trim();
+
   for (const ct of CLIENT_TYPES) {
     const cfg = PILLAR_EXPANSION[ct.id];
     if (!cfg) continue;
@@ -457,7 +461,8 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
       cfg.cityExpandEventIds.includes(e.id),
     );
     for (const ev of events) {
-      const evSlug = slugify(ev.label.replace(/photography|photographer/gi, '').trim());
+      const evDisplay = displayLabel(ev.label);
+      const evSlug = slugify(evDisplay.replace(/photography|photographer/gi, '').trim());
       for (const city of CITIES) {
         // Base (no modifier)
         const baseSlug = cfg.template({ event: evSlug, city: city.slug });
@@ -468,13 +473,13 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
             clientTypeId: ct.id,
             cityId: city.id,
             eventId: ev.id,
-            title: `${ev.label} in ${city.label} | ${ct.shortLabel}`,
-            description: `${ev.label} services across ${city.label}${city.neighbourhoods.length ? ` (${city.neighbourhoods.slice(0, 3).join(', ')})` : ''}. ${ct.tagline}`,
-            h1: `${ev.label} in ${city.label}`,
+            title: `${evDisplay} in ${city.label} | ${ct.shortLabel}`,
+            description: `${evDisplay} services across ${city.label}${city.neighbourhoods.length ? ` (${city.neighbourhoods.slice(0, 3).join(', ')})` : ''}. ${ct.tagline}`,
+            h1: `${evDisplay} in ${city.label}`,
             keywords: [
-              `${ev.label.toLowerCase()} ${city.label.toLowerCase()}`,
+              `${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`,
               ...ct.keywords.slice(0, 4).map((k) => `${k} ${city.label.toLowerCase()}`),
-              ...city.neighbourhoods.slice(0, 3).map((n) => `${ev.label.toLowerCase()} ${n.toLowerCase()}`),
+              ...city.neighbourhoods.slice(0, 3).map((n) => `${evDisplay.toLowerCase()} ${n.toLowerCase()}`),
             ],
           });
         }
@@ -495,12 +500,12 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
             cityId: city.id,
             eventId: ev.id,
             modifierId: mod.id,
-            title: `${mod.phrasing} ${ev.label} in ${city.label}`,
-            description: `${mod.phrasing} ${ev.label.toLowerCase()} in ${city.label}. ${ct.tagline}`,
-            h1: `${mod.phrasing} ${ev.label} — ${city.label}`,
+            title: `${mod.phrasing} ${evDisplay} in ${city.label}`,
+            description: `${mod.phrasing} ${evDisplay.toLowerCase()} in ${city.label}. ${ct.tagline}`,
+            h1: `${mod.phrasing} ${evDisplay} — ${city.label}`,
             keywords: [
-              ...mod.keywords.map((k) => `${k} ${ev.label.toLowerCase()} ${city.label.toLowerCase()}`),
-              `${ev.label.toLowerCase()} ${city.label.toLowerCase()}`,
+              ...mod.keywords.map((k) => `${k} ${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`),
+              `${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`,
             ],
           });
         }
