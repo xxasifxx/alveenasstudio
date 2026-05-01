@@ -1,22 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Camera, Heart, Star } from '@/lib/icons';
 import { Button } from '@/components/ui/button';
-import { useIsMobile } from '@/hooks/use-mobile';
-import { useModal } from '@/hooks/useModal';
-import { scrollToElement } from '@/utils/dom';
-import PortfolioModal from './PortfolioModal';
-import ContactModal from './ContactModal';
 
 const Hero = () => {
   const [currentText, setCurrentText] = useState(0);
-  const { activeModal, openModal, closeModal, isModalOpen } = useModal();
-  const isMobile = useIsMobile();
 
   const heroTexts = [
-    "Capturing Life's Precious Moments",
-    "Embracing Joy Through the Lens",
-    "Where Tradition Meets Timeless Photography",
-    "Sacred Moments, Preserved Forever"
+    "Wedding Photographer · Lahore",
+    "Wedding Photographer · Islamabad",
+    "Wedding Photographer · Rawalpindi",
+    "Family Stories, Sacred Moments"
   ];
 
   useEffect(() => {
@@ -69,8 +62,8 @@ const Hero = () => {
             </div>
             
             {/* Enhanced Subtitle */}
-            <p className="text-2xl md:text-3xl text-gray-300 mb-16 font-playfair italic max-w-4xl mx-auto leading-relaxed">
-              "Connecting Hearts to the Celebration of South Asian Traditions"
+            <p className="text-xl md:text-2xl text-gray-300 mb-16 font-playfair italic max-w-4xl mx-auto leading-relaxed">
+              Award-winning wedding & family photography across Pakistan's Golden Triangle — Lahore, Islamabad and Rawalpindi.
             </p>
 
             {/* Enhanced Action Buttons */}
@@ -144,15 +137,6 @@ const Hero = () => {
         </div>
       </div>
 
-      {/* Modals */}
-      <PortfolioModal 
-        isOpen={isModalOpen('portfolio')} 
-        onClose={closeModal} 
-      />
-      <ContactModal 
-        isOpen={isModalOpen('contact')} 
-        onClose={closeModal} 
-      />
     </>
   );
 };
