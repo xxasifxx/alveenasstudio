@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, Video, Edit, Plus, Check, Star, Heart, Users, Calendar, Sparkles } from 'lucide-react';
+import { Camera, Video, Edit, Plus, Check, Star, Heart, Users, Calendar, Sparkles, RotateCcw } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -160,6 +160,35 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
   const [showEstimateModal, setShowEstimateModal] = useState(false);
   const [showConsultationModal, setShowConsultationModal] = useState(false);
   const { toast } = useToast();
+
+  // Refs to scroll the newly revealed step into view so the user actually
+  // notices that their click advanced the flow.
+  const tierStepRef = useRef<HTMLDivElement>(null);
+  const customizeStepRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (selectedEvent && tierStepRef.current) {
+      tierStepRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [selectedEvent]);
+
+  useEffect(() => {
+    if (selectedTier && customizeStepRef.current) {
+      customizeStepRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }, [selectedTier]);
+
+  const handleReset = () => {
+    setSelectedEvent('');
+    setSelectedTier('');
+    setSelectedDays(0);
+    setSelectedServices([]);
+    // Scroll back to the top of the builder.
+    requestAnimationFrame(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  };
+
 
   // Calculate estimate based on selections
   const calculateEstimate = (): PackageSelection | null => {
@@ -432,7 +461,11 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
               {Object.entries(EVENT_PRICING).map(([event, data]) => (
                 <Card
                   key={event}
-                  className="bg-gray-800 border-gray-700 hover:border-yellow-500 cursor-pointer transition-all duration-300 hover:scale-105"
+                  className={`cursor-pointer transition-all duration-300 hover:scale-105 ${
+                    selectedEvent === event
+                      ? 'bg-yellow-500/10 border-yellow-500 ring-2 ring-yellow-500'
+                      : 'bg-gray-800 border-gray-700 hover:border-yellow-500'
+                  }`}
                   onClick={() => handleEventSelect(event)}
                 >
                   <CardHeader className="pb-3">
@@ -465,7 +498,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
 
       {/* Tier Selection - Shows when event is selected */}
       {selectedEvent && (
-        <div className="space-y-6 mb-8">
+        <div ref={tierStepRef} className="space-y-6 mb-8 scroll-mt-24">
           <motion.div
             key="step2"
             initial={{ opacity: 0, x: 20 }}
@@ -473,6 +506,22 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
             exit={{ opacity: 0, x: -20 }}
             className="space-y-6"
           >
+            <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
+              <span className="text-gray-400">Event:</span>
+              <span className="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 font-medium">
+                {selectedEvent}
+              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={handleReset}
+                className="text-gray-400 hover:text-yellow-400 h-7 px-2"
+              >
+                <RotateCcw className="h-3 w-3 mr-1" />
+                Change event
+              </Button>
+            </div>
             <h3 className="text-2xl font-playfair text-center text-white mb-6">
               Choose your {selectedEvent} package tier
             </h3>
@@ -481,10 +530,12 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
               {Object.entries(PRICING_DATA).map(([tier, data]) => (
                 <Card
                   key={tier}
-                  className={`bg-gray-800 border-gray-700 hover:border-yellow-500 cursor-pointer transition-all duration-300 hover:scale-105 ${
-                    tier === (getEventConfig(selectedEvent)?.defaultTier ?? 'Bronze')
-                      ? 'ring-2 ring-yellow-500/50'
-                      : ''
+                  className={`cursor-pointer transition-all duration-300 hover:scale-105 ${
+                    selectedTier === tier
+                      ? 'bg-yellow-500/10 border-yellow-500 ring-2 ring-yellow-500'
+                      : tier === (getEventConfig(selectedEvent)?.defaultTier ?? 'Bronze')
+                        ? 'bg-gray-800 border-gray-700 hover:border-yellow-500 ring-2 ring-yellow-500/50'
+                        : 'bg-gray-800 border-gray-700 hover:border-yellow-500'
                   }`}
                   onClick={() => handleTierSelect(tier)}
                 >
@@ -536,7 +587,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
 
       {/* Customization - Shows when tier is selected */}
       {selectedTier && (
-        <div className="space-y-6 mb-8">
+        <div ref={customizeStepRef} className="space-y-6 mb-8 scroll-mt-24">
           <motion.div
             key="step3"
             initial={{ opacity: 0, x: 20 }}
@@ -544,6 +595,34 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
             exit={{ opacity: 0, x: -20 }}
             className="space-y-6"
           >
+            <div className="flex flex-wrap items-center justify-center gap-3 text-sm">
+              <span className="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 font-medium">
+                {selectedEvent}
+              </span>
+              <span className="px-3 py-1 rounded-full bg-yellow-500/20 text-yellow-400 border border-yellow-500/40 font-medium">
+                {selectedTier}
+              </span>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => setSelectedTier('')}
+                className="text-gray-400 hover:text-yellow-400 h-7 px-2"
+              >
+                <RotateCcw className="h-3 w-3 mr-1" />
+                Change tier
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={handleReset}
+                className="text-gray-400 hover:text-yellow-400 h-7 px-2"
+              >
+                <RotateCcw className="h-3 w-3 mr-1" />
+                Start over
+              </Button>
+            </div>
             <h3 className="text-2xl font-playfair text-center text-white mb-6">
               Customize your {selectedTier} {selectedEvent} package
             </h3>
