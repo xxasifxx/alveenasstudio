@@ -23,6 +23,7 @@ import {
   buildLongTailLandings,
   type LandingPageDescriptor,
 } from '../src/lib/keywordGraph';
+import { PERSONA_SEO } from '../src/lib/personaSEO';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -211,7 +212,22 @@ const seedAudit = (route: string, pageType: string, head: PageHead, shouldIndex:
 const headFromSEOJsx = (file: string): PageHead => {
   const src = read(file);
   const usesSEO = /import\s+SEO\s+from/.test(src);
+  const personaMatch = src.match(/<PersonaSEO\s+route="([^"]+)"/);
   const usesHelmet = /from\s+["']react-helmet-async["']/.test(src);
+  if (personaMatch) {
+    const entry = PERSONA_SEO[personaMatch[1]];
+    if (entry) {
+      return {
+        title: entry.title,
+        description: entry.description,
+        canonical: entry.route,
+        hasJsonLd: true,
+        jsonLdTypes: ['Service', 'BreadcrumbList'],
+        hasBreadcrumbs: true,
+        source: `${file} → PersonaSEO[${personaMatch[1]}]`,
+      };
+    }
+  }
   if (usesSEO) {
     const seoBlock = src.match(/<SEO[\s\S]*?\/>/)?.[0] ?? '';
     const noindex = /\bnoindex\b/.test(seoBlock);
