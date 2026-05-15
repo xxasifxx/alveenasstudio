@@ -1,11 +1,11 @@
 # SEO Audit Report
 
-Generated: 2026-05-15T12:25:19.016Z
+Generated: 2026-05-15T12:27:50.253Z
 
 Routes audited: **246**
-- ✅ Passing: **183**
-- ❌ Failing: **63**
-- ⚠️  Warnings only: **0**
+- ✅ Passing: **193**
+- ❌ Failing: **53**
+- ⚠️  Warnings only: **10**
 
 ## Cross-checks
 - ✅ All 213 long-tail registry slugs present in sitemap.xml — 213 / 213 present
@@ -17,14 +17,14 @@ Routes audited: **246**
 ## Failure pattern summary
 | Pattern | Routes affected |
 |---|---:|
-| description length N (need 50–160) | 22 |
-| missing canonical | 13 |
-| title length N (need 30–60): "" | 11 |
+| description length N (need 50–160) | 12 |
 | missing from sitemap.xml | 6 |
+| missing canonical | 3 |
 | indexable page that should be noindex (missing meta robots noindex) | 2 |
 | title length N (need 30–60): "Wedding Photographer in Lahore, Islamabad & Rawalpindi | Photo Studio" | 1 |
 | title length N (need 30–60): "Digital Heritage OS Partnership - Building the Governed System | Dignitas" | 1 |
 | canonical wrong domain: https://alveenastudio.vercel.app/partnership-proposal | 1 |
+| title length N (need 30–60): "" | 1 |
 | title length N (need 30–60): "Dignitas Luxury Adventures - Mountain Tourism & Cinematography | Alveena's Photography" | 1 |
 | canonical wrong domain: https://alveenastudio.vercel.app/dignitas-luxury-adventures | 1 |
 | title length N (need 30–60): "Dignitas Romantic Getaway - Ultra-Premium Lahore Heritage Experience | Alveena's Photography" | 1 |
@@ -80,7 +80,7 @@ Routes audited: **246**
 | home | 1 | 1 |
 | brand-page | 1 | 1 |
 | internal | 2 | 2 |
-| persona-wbs | 10 | 10 |
+| persona-wbs | 10 | 0 |
 | partnership | 3 | 3 |
 | dignitas | 5 | 5 |
 | city-landing | 6 | 6 |
@@ -103,30 +103,6 @@ Routes audited: **246**
 
 ### `/package-builder-demo` — internal _(file: src/pages/PackageBuilderDemo.tsx)_
 - ❌ indexable page that should be noindex (missing meta robots noindex)
-
-### `/premium-families` — persona-wbs _(file: src/pages/PremiumFamilies.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/budget-conscious` — persona-wbs _(file: src/pages/BudgetConscious.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/professional-families` — persona-wbs _(file: src/pages/ProfessionalFamilies.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/family-loyalty` — persona-wbs _(file: src/pages/FamilyLoyalty.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
 
 ### `/partnership-proposal` — partnership _(file: src/pages/PartnershipProposal.tsx)_
 - ❌ title length 73 (need 30–60): "Digital Heritage OS Partnership - Building the Governed System | Dignitas"
@@ -173,42 +149,6 @@ Routes audited: **246**
 ### `/property-marketing-partnership` — partnership _(file: src/pages/PropertyMarketingPartnership.tsx)_
 - ❌ title length 92 (need 30–60): "Real Estate Photography Lahore | PKR 2,500 Professional Property Photos | Agent Partnerships"
 - ❌ description length 179 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/platinum-wedding-fit` — persona-wbs _(file: src/pages/PlatinumWeddingFit.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/bronze-dignity` — persona-wbs _(file: src/pages/BronzeDignity.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/doctor-families` — persona-wbs _(file: src/pages/DoctorFamilies.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/family-return` — persona-wbs _(file: src/pages/FamilyReturn.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/ladies-only-events` — persona-wbs _(file: src/pages/LadiesOnlyEvents.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/time-pressures` — persona-wbs _(file: src/pages/TimePressures.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
 - ❌ missing canonical
 - ⚠️  no JSON-LD
 
@@ -345,6 +285,16 @@ Routes audited: **246**
 
 | Route | Type | Title len | Desc len |
 |---|---|---:|---:|
+| `/premium-families` | persona-wbs | 50 | 127 |
+| `/budget-conscious` | persona-wbs | 54 | 124 |
+| `/professional-families` | persona-wbs | 56 | 144 |
+| `/family-loyalty` | persona-wbs | 55 | 133 |
+| `/platinum-wedding-fit` | persona-wbs | 47 | 132 |
+| `/bronze-dignity` | persona-wbs | 46 | 142 |
+| `/doctor-families` | persona-wbs | 45 | 125 |
+| `/family-return` | persona-wbs | 47 | 127 |
+| `/ladies-only-events` | persona-wbs | 49 | 146 |
+| `/time-pressures` | persona-wbs | 41 | 127 |
 | `/full-wedding-multi-day-photographer-lahore` | long-tail | 45 | 130 |
 | `/best-full-wedding-multi-day-photographer-lahore` | long-tail | 39 | 94 |
 | `/luxury-full-wedding-multi-day-photographer-lahore` | long-tail | 41 | 96 |
