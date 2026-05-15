@@ -47,16 +47,6 @@ const EVERGREEN = [
   { loc: '/property-photography', priority: '0.9', changefreq: 'weekly' },
   { loc: '/brand-commercial', priority: '0.9', changefreq: 'weekly' },
   { loc: '/events-institutional', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/premium-families', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/professional-families', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/budget-conscious', priority: '0.75', changefreq: 'monthly' },
-  { loc: '/family-loyalty', priority: '0.75', changefreq: 'monthly' },
-  { loc: '/family-return', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/bronze-dignity', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/doctor-families', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/platinum-wedding-fit', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/ladies-only-events', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/time-pressures', priority: '0.7', changefreq: 'monthly' },
   { loc: '/partnership-proposal', priority: '0.7', changefreq: 'monthly' },
   { loc: '/hospitality-proposal', priority: '0.7', changefreq: 'monthly' },
   { loc: '/dignitas-luxury-adventures', priority: '0.7', changefreq: 'monthly' },
@@ -67,11 +57,11 @@ const EVERGREEN = [
   { loc: '/atelier', priority: '0.6', changefreq: 'monthly' },
 ];
 
-/** Bundle keywordGraph.ts into a temp ESM file using esbuild, then import it. */
-async function loadKeywordGraph() {
-  const out = join(tmpdir(), `kw-graph-${Date.now()}.mjs`);
+/** Bundle a TS module into a temp ESM file using esbuild, then import it. */
+async function loadTsModule(relPath) {
+  const out = join(tmpdir(), `mod-${Date.now()}-${Math.random().toString(36).slice(2)}.mjs`);
   await build({
-    entryPoints: [join(ROOT, 'src/lib/keywordGraph.ts')],
+    entryPoints: [join(ROOT, relPath)],
     bundle: true,
     format: 'esm',
     platform: 'node',
@@ -79,8 +69,7 @@ async function loadKeywordGraph() {
     outfile: out,
     logLevel: 'silent',
   });
-  const mod = await import(out);
-  return mod;
+  return import(out);
 }
 
 function priorityFor(d) {
@@ -99,14 +88,25 @@ function urlEntry(loc, priority, changefreq) {
 }
 
 async function main() {
-  const { buildAllLandings } = await loadKeywordGraph();
+  const [{ buildAllLandings }, { PERSONA_SEO }] = await Promise.all([
+    loadTsModule('src/lib/keywordGraph.ts'),
+    loadTsModule('src/lib/personaSEO.ts'),
+  ]);
   const landings = buildAllLandings();
+
+  // Auto-derive persona/WBS entries from the shared SEO registry so a single
+  // edit to personaSEO.ts updates both head meta and the sitemap.
+  const personaEntries = Object.values(PERSONA_SEO).map((p) => ({
+    loc: p.route,
+    priority: '0.75',
+    changefreq: 'monthly',
+  }));
 
   const seen = new Set();
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
 
-  for (const e of EVERGREEN) {
+  for (const e of [...EVERGREEN, ...personaEntries]) {
     if (seen.has(e.loc)) continue;
     seen.add(e.loc);
     lines.push(urlEntry(e.loc, e.priority, e.changefreq));
@@ -122,7 +122,7 @@ async function main() {
 
   const outPath = join(ROOT, 'public/sitemap.xml');
   writeFileSync(outPath, lines.join('\n') + '\n', 'utf8');
-  console.log(`✓ sitemap.xml written with ${seen.size} URLs (${landings.length} programmatic, ${EVERGREEN.length} evergreen)`);
+  console.log(`✓ sitemap.xml written with ${seen.size} URLs (${landings.length} programmatic, ${EVERGREEN.length} evergreen, ${personaEntries.length} persona)`);
 }
 
 main().catch((err) => {
