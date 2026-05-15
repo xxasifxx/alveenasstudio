@@ -1,4 +1,5 @@
 import React, { Suspense, lazy, useState, useEffect } from 'react';
+import SEO from '@/components/SEO';
 import ImprovedHero from '../components/ImprovedHero';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -76,6 +77,11 @@ const TimePressures = () => {
   return (
     <div className="min-h-screen pt-20">
       
+      <SEO
+        title="Last-Minute Wedding Photographer Pakistan"
+        description="Short-notice and same-week wedding photography availability across Lahore, Islamabad and Rawalpindi. Confirmed within 24 hours."
+        canonical="/time-pressures"
+      />
       {/* Scroll Progress Indicator */}
       <div className="fixed top-0 left-0 w-full h-1 bg-gray-800 z-50">
         <div 
