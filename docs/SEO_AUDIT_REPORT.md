@@ -1,11 +1,11 @@
 # SEO Audit Report
 
-Generated: 2026-05-15T12:27:50.253Z
+Generated: 2026-05-15T12:29:59.108Z
 
 Routes audited: **246**
 - ✅ Passing: **193**
 - ❌ Failing: **53**
-- ⚠️  Warnings only: **10**
+- ⚠️  Warnings only: **0**
 
 ## Cross-checks
 - ✅ All 213 long-tail registry slugs present in sitemap.xml — 213 / 213 present

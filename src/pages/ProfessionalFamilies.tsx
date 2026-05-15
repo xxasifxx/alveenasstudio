@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import SEO from '@/components/SEO';
+import PersonaSEO from '@/components/PersonaSEO';
 import { motion } from 'framer-motion';
 import { CheckCircle, ArrowRight, Stethoscope, Award, Users } from 'lucide-react';
 import { drFaisaPlatinumWedding } from '../content/HardcodedStories';
@@ -87,11 +87,7 @@ const ProfessionalFamilies: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white">
-      <SEO
-        title="Doctor & Professional Family Photographer | Photo Studio"
-        description="Discreet, time-efficient photography for doctor and professional families. Multi-generational portraits across Lahore, Islamabad and Rawalpindi."
-        canonical="/professional-families"
-      />
+      <PersonaSEO route="/professional-families" />
       {/* SINGLE FOCUS SECTION - Minimal Content Only */}
       <section className="relative py-20 px-4">
         <div className="max-w-6xl mx-auto">

@@ -1,5 +1,5 @@
 import React, { useState, Suspense, lazy } from 'react';
-import SEO from '@/components/SEO';
+import PersonaSEO from '@/components/PersonaSEO';
 import PhotographerStory from '../components/PhotographerStory';
 import EmotionalBridge from '../components/EmotionalBridge';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
@@ -95,11 +95,7 @@ const DoctorFamilies = () => {
   return (
     <div className="min-h-screen pt-20">
       
-      <SEO
-        title="Doctor Family Photographer Lahore & Islamabad"
-        description="Photography for doctor families: tight timelines, on-call sensitivity, dignified portraits. Lahore, Islamabad and Rawalpindi."
-        canonical="/doctor-families"
-      />
+      <PersonaSEO route="/doctor-families" />
       {/* Professional Trust Hero - Maintaining Index page aesthetic */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-black via-gray-900 to-black">
         {/* Background elements maintaining the same style */}
