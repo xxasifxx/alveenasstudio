@@ -123,6 +123,29 @@ async function main() {
   const outPath = join(ROOT, 'public/sitemap.xml');
   writeFileSync(outPath, lines.join('\n') + '\n', 'utf8');
   console.log(`✓ sitemap.xml written with ${seen.size} URLs (${landings.length} programmatic, ${EVERGREEN.length} evergreen, ${personaEntries.length} persona)`);
+
+  // Emit robots.txt from the same SITE base so the Sitemap: directive
+  // can never drift away from the actual sitemap location.
+  const robots = [
+    'User-agent: *',
+    'Allow: /',
+    'Disallow: /admin',
+    'Disallow: /package-builder-demo',
+    '',
+    '# Sitemap',
+    `Sitemap: ${SITE}/sitemap.xml`,
+    '',
+    'Crawl-delay: 1',
+    '',
+    'User-agent: SemrushBot',
+    'Disallow: /',
+    '',
+    'User-agent: AhrefsBot',
+    'Disallow: /',
+    '',
+  ].join('\n');
+  writeFileSync(join(ROOT, 'public/robots.txt'), robots, 'utf8');
+  console.log(`✓ robots.txt written (Sitemap: ${SITE}/sitemap.xml)`);
 }
 
 main().catch((err) => {
