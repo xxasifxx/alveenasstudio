@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import SEO from '@/components/SEO';
+import PersonaSEO from '@/components/PersonaSEO';
 import { motion } from 'framer-motion';
 import { CheckCircle, ArrowRight, Users, Award, Calendar } from 'lucide-react';
 import { nehalPlatinumWedding } from '../content/HardcodedStories';
@@ -87,11 +87,7 @@ const PremiumFamilies: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white">
-      <SEO
-        title="Premium Family Photography Pakistan | Photo Studio"
-        description="Heirloom-quality family portraits and multi-generational sessions for premium families across Lahore, Islamabad and Rawalpindi."
-        canonical="/premium-families"
-      />
+      <PersonaSEO route="/premium-families" />
       {/* SINGLE FOCUS SECTION - Minimal Content Only */}
       <section className="relative py-20 px-4">
         <div className="max-w-6xl mx-auto">

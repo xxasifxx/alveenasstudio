@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import SEO from '@/components/SEO';
+import PersonaSEO from '@/components/PersonaSEO';
 import { motion } from 'framer-motion';
 import { CheckCircle, ArrowRight, Heart, Camera, Calendar } from 'lucide-react';
 import { zainabFamilyNetwork } from '../content/HardcodedStories';
@@ -87,11 +87,7 @@ const FamilyLoyalty: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white">
-      <SEO
-        title="Returning Family Clients Loyalty Program | Photo Studio"
-        description="Loyalty pricing and priority booking for returning families. From newborn to nikah — one trusted photographer across the generations."
-        canonical="/family-loyalty"
-      />
+      <PersonaSEO route="/family-loyalty" />
       {/* SINGLE FOCUS SECTION - Minimal Content Only */}
       <section className="relative py-20 px-4">
         <div className="max-w-6xl mx-auto">
