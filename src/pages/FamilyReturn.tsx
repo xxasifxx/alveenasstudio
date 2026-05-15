@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import SEO from '@/components/SEO';
 import { motion } from 'framer-motion';
 import { Heart, Users, Camera, ArrowRight, Star, CheckCircle, MessageCircle, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import ScrollAwareNavbar from '../components/ScrollAwareNavbar';
@@ -247,6 +248,11 @@ const FamilyReturn: React.FC = () => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black pt-20">
       
+      <SEO
+        title="Family Reunion & Return Sessions | Photo Studio"
+        description="Multi-generational reunion shoots for families returning home. Coordinated wardrobe guidance, heritage venues, heirloom albums."
+        canonical="/family-return"
+      />
       {/* Personal Hero Section */}
       <section className="pt-24 pb-16 px-8 relative overflow-hidden">
         {/* Background decorations */}

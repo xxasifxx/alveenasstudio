@@ -1,4 +1,5 @@
 import React, { Suspense, lazy } from 'react';
+import SEO from '@/components/SEO';
 import ImprovedHero from '../components/ImprovedHero';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
@@ -45,6 +46,11 @@ const LadiesOnlyEvents = () => {
   return (
     <div className="min-h-screen pt-20">
       
+      <SEO
+        title="Ladies-Only Wedding & Event Photographer Pakistan"
+        description="Female-only photography crew for ladies-only mehndi, dholki and bridal events. Pardah-respectful coverage across Lahore, Islamabad and Rawalpindi."
+        canonical="/ladies-only-events"
+      />
       {/* Hero Section for Ladies-Only Events */}
       <ImprovedHero content={ladiesOnlyHeroContent} />
       

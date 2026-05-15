@@ -1,4 +1,5 @@
 import React, { useState, Suspense, lazy } from 'react';
+import SEO from '@/components/SEO';
 import PhotographerStory from '../components/PhotographerStory';
 import EmotionalBridge from '../components/EmotionalBridge';
 import { useIntersectionObserver } from '../hooks/useIntersectionObserver';
@@ -94,6 +95,11 @@ const PlatinumWeddingFit = () => {
   return (
     <div className="min-h-screen pt-20">
       
+      <SEO
+        title="Platinum Wedding Photography Lahore & Islamabad"
+        description="Platinum-tier wedding coverage for nikah, mehndi, baraat and walima. Two photographers, cinematic film and editorial album included."
+        canonical="/platinum-wedding-fit"
+      />
       {/* Question-Focused Hero - Maintaining Index page aesthetic */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-black via-gray-900 to-black">
         {/* Background elements maintaining the same style */}

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import SEO from '@/components/SEO';
 import { motion } from 'framer-motion';
 import { CheckCircle, ArrowRight, Heart, Shield, Crown } from 'lucide-react';
 import { atiqaSacredJourney } from '../content/HardcodedStories';
@@ -86,6 +87,11 @@ const BudgetConscious: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-black via-gray-900 to-black text-white">
+      <SEO
+        title="Affordable Wedding & Family Photography | Photo Studio"
+        description="Honest, dignified wedding and family photography packages from PKR 85,000 across Pakistan’s Golden Triangle. No hidden fees."
+        canonical="/budget-conscious"
+      />
       {/* SINGLE FOCUS SECTION - Minimal Content Only */}
       <section className="relative py-20 px-4">
         <div className="max-w-6xl mx-auto">
