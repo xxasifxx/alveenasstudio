@@ -66,25 +66,26 @@ const Hero = () => {
               Award-winning wedding & family photography across Pakistan's Golden Triangle — Lahore, Islamabad and Rawalpindi.
             </p>
 
-            {/* Enhanced Action Buttons */}
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-20">
-              <Button 
-                onClick={handlePortfolioClick}
-                size="lg" 
-                className="bg-gradient-to-r from-yellow-500 via-yellow-600 to-yellow-700 hover:from-yellow-600 hover:via-yellow-700 hover:to-yellow-800 text-black px-10 py-4 text-xl font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-yellow-500/25 ornate-border"
-              >
-                <Camera className="mr-2 h-5 w-5" />
-                View Portfolio →
-              </Button>
-              <Button 
+            {/* Single primary CTA + small portfolio link */}
+            <div className="flex flex-col gap-4 justify-center items-center mb-20">
+              <Button
                 onClick={handleContactClick}
-                size="lg" 
-                variant="outline" 
-                className="border-2 border-yellow-400 text-yellow-400 hover:bg-yellow-400 hover:text-black px-10 py-4 text-xl font-semibold transition-all duration-300 hover:scale-105 bg-transparent backdrop-blur-sm ornate-border"
+                size="lg"
+                className="bg-gradient-to-r from-yellow-500 via-yellow-600 to-yellow-700 hover:from-yellow-600 hover:via-yellow-700 hover:to-yellow-800 text-black px-12 py-5 text-xl font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-yellow-500/25 ornate-border"
               >
                 <Heart className="mr-2 h-5 w-5" />
-                Book Session
+                Book Your Session
               </Button>
+              <a
+                href="#portfolio-teaser"
+                onClick={(e) => {
+                  e.preventDefault();
+                  document.getElementById('portfolio-teaser')?.scrollIntoView({ behavior: 'smooth' });
+                }}
+                className="text-sm text-yellow-400/80 hover:text-yellow-400 underline underline-offset-4 transition-colors font-playfair italic"
+              >
+                or browse recent work ↓
+              </a>
             </div>
 
             {/* Enhanced Service Highlights */}
