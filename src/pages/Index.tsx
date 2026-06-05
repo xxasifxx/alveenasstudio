@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import Hero from '@/components/Hero';
+import HeroPortfolioTeaser from '@/components/HeroPortfolioTeaser';
 import PackageBuilder from '@/components/PackageBuilder';
 import EnhancedContactSection from '@/components/EnhancedContactSection';
 import FloatingContactButton from '@/components/FloatingContactButton';
@@ -70,6 +71,9 @@ const Index = () => {
 
       {/* Hero */}
       <Hero />
+
+      {/* Portfolio teaser — instant visual proof + single CTA */}
+      <HeroPortfolioTeaser />
 
       {/* Are you here for something else? — exposes other pillars */}
       <ClientTypeRail excludeId="wedding" />
