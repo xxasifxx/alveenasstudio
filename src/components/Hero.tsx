@@ -24,7 +24,7 @@ const Hero = () => {
   };
 
   const handleContactClick = () => {
-    window.open('https://wa.me/923460346072?text=Assalam%20o%20Alaikum!%20I%20would%20like%20to%20book%20a%20photography%20session.', '_blank', 'noopener,noreferrer');
+    window.open('https://wa.me/923460346072?text=Assalam%20o%20Alaikum!%20I%20would%20love%20to%20reserve%20a%20photography%20session.', '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -74,7 +74,7 @@ const Hero = () => {
                 className="bg-gradient-to-r from-yellow-500 via-yellow-600 to-yellow-700 hover:from-yellow-600 hover:via-yellow-700 hover:to-yellow-800 text-black px-12 py-5 text-xl font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-yellow-500/25 ornate-border"
               >
                 <Heart className="mr-2 h-5 w-5" />
-                Book Your Session
+                Reserve Your Date
               </Button>
               <a
                 href="#portfolio-teaser"
@@ -84,7 +84,7 @@ const Hero = () => {
                 }}
                 className="text-sm text-yellow-400/80 hover:text-yellow-400 underline underline-offset-4 transition-colors font-playfair italic"
               >
-                or browse recent work ↓
+                Explore moments we've captured ↓
               </a>
             </div>
 
