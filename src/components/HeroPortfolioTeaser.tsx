@@ -13,7 +13,7 @@ const TEASER_IMAGES: { src: string; alt: string }[] = [
 
 const handleContactClick = () => {
   window.open(
-    'https://wa.me/923460346072?text=Assalam%20o%20Alaikum!%20I%20would%20like%20to%20book%20a%20photography%20session.',
+    'https://wa.me/923460346072?text=Assalam%20o%20Alaikum!%20I%20would%20love%20to%20reserve%20a%20photography%20session.',
     '_blank',
     'noopener,noreferrer'
   );
@@ -63,7 +63,7 @@ const HeroPortfolioTeaser: React.FC = () => {
             className="bg-gradient-to-r from-yellow-500 via-yellow-600 to-yellow-700 hover:from-yellow-600 hover:via-yellow-700 hover:to-yellow-800 text-black px-12 py-5 text-xl font-semibold transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-yellow-500/25 ornate-border"
           >
             <Heart className="mr-2 h-5 w-5" />
-            Book Your Session →
+            Reserve Your Date →
           </Button>
           <a
             href="https://instagram.com/alveenasphotography"
