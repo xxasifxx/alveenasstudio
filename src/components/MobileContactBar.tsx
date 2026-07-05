@@ -41,12 +41,12 @@ const MobileContactBar: React.FC<MobileContactBarProps> = ({
 
   const handleWhatsAppClick = () => {
     const message = generateWhatsAppMessage();
-    const whatsappUrl = `https://wa.me/923334567890?text=${message}`;
+    const whatsappUrl = `https://wa.me/923275324081?text=${message}`;
     window.open(whatsappUrl, '_blank');
   };
 
   const handlePhoneCall = () => {
-    window.open('tel:+923334567890', '_self');
+    window.open('tel:+923275324081', '_self');
   };
 
   return (
@@ -82,7 +82,7 @@ const MobileContactBar: React.FC<MobileContactBarProps> = ({
       {/* Phone number display */}
       <div className="text-center mt-2">
         <span className="text-xs text-gray-400">
-          +92 333 456 7890 • Available 9 AM - 9 PM
+          +92 327 532 4081 • Available 9 AM - 9 PM
         </span>
       </div>
     </div>

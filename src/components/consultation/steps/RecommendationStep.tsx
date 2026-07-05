@@ -44,7 +44,7 @@ const RecommendationStep: React.FC<RecommendationStepProps> = ({ consultationSta
           recommendation.investment
         );
     
-    const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/923275324081?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 

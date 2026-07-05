@@ -13,7 +13,7 @@ const TEASER_IMAGES: { src: string; alt: string }[] = [
 
 const handleContactClick = () => {
   window.open(
-    'https://wa.me/923460346072?text=Assalam%20o%20Alaikum!%20I%20would%20love%20to%20reserve%20a%20photography%20session.',
+    'https://wa.me/923275324081?text=Assalam%20o%20Alaikum!%20I%20would%20love%20to%20reserve%20a%20photography%20session.',
     '_blank',
     'noopener,noreferrer'
   );

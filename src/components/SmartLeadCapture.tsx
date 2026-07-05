@@ -70,7 +70,7 @@ const SmartLeadCapture: React.FC<LeadCaptureProps> = ({
     placeholders: {
       name: 'Your full name',
       email: 'your.email@example.com',
-      phone: '+92 300 1234567',
+      phone: '+92 327 532 4081',
       notes: 'Describe your event, style preferences, special requirements...',
       budget: 'Select your budget range'
     },
@@ -189,7 +189,7 @@ const SmartLeadCapture: React.FC<LeadCaptureProps> = ({
           <Button
             onClick={() => {
               const message = encodeURIComponent(`Hi! I tried to submit an inquiry form but it failed. Here are my details:\n\nName: ${formData.name}\nPhone: ${formData.phone}\nEvent: ${formData.eventType}\nDate: ${formData.eventDate}\n\nPlease contact me to discuss photography services.`);
-              window.open(`https://wa.me/923334567890?text=${message}`, '_blank');
+              window.open(`https://wa.me/923275324081?text=${message}`, '_blank');
             }}
             variant="outline"
             size="sm"

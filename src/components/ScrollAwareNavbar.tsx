@@ -257,7 +257,7 @@ const ScrollAwareNavbar = () => {
               <div className="flex items-center space-x-2">
                 <Button
                   size="sm"
-                  onClick={() => window.open('tel:+923460346072', '_self')}
+                  onClick={() => window.open('tel:+923275324081', '_self')}
                   className="bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400/10 rounded-full"
                   title="Call Now"
                 >
@@ -266,7 +266,7 @@ const ScrollAwareNavbar = () => {
                 </Button>
                 <Button
                   size="sm"
-                  onClick={() => window.open('https://wa.me/923460346072', '_blank')}
+                  onClick={() => window.open('https://wa.me/923275324081', '_blank')}
                   className="bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400/10 rounded-full"
                   title="WhatsApp"
                 >
@@ -435,14 +435,14 @@ const ScrollAwareNavbar = () => {
                 {/* Quick Contact Options for Mobile */}
                 <div className="flex justify-between gap-2 mb-3">
                   <Button
-                    onClick={() => window.open('tel:+923334567890', '_self')}
+                    onClick={() => window.open('tel:+923275324081', '_self')}
                     className="flex-1 bg-transparent border border-yellow-400 text-yellow-400 hover:bg-yellow-400/10 rounded-lg py-3"
                   >
                     <Phone className="h-4 w-4 mr-2" />
                     Call Now
                   </Button>
                   <Button
-                    onClick={() => window.open('https://wa.me/923334567890', '_blank')}
+                    onClick={() => window.open('https://wa.me/923275324081', '_blank')}
                     className="flex-1 bg-transparent border border-green-500 text-green-500 hover:bg-green-500/10 rounded-lg py-3"
                   >
                     <MessageCircle className="h-4 w-4 mr-2" />

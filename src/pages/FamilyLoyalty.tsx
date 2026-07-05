@@ -176,7 +176,7 @@ const FamilyLoyalty: React.FC = () => {
             id="primary-cta"
           >
             <a
-              href="https://wa.me/923460346072?text=Our family has worked with Alveena before and we want to book our next celebration. I saw Zainab's family story and want to continue our family legacy."
+              href="https://wa.me/923275324081?text=Our family has worked with Alveena before and we want to book our next celebration. I saw Zainab's family story and want to continue our family legacy."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-12 py-4 rounded-full text-xl font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 transform hover:scale-105 ornate-border-deluxe"
@@ -266,7 +266,7 @@ const FamilyLoyalty: React.FC = () => {
                     </div>
                   </div>
                   <a
-                    href="https://wa.me/923460346072?text=I understand the value of consistency. Let's discuss how continuing with Alveena will build our family's photographic legacy."
+                    href="https://wa.me/923275324081?text=I understand the value of consistency. Let's discuss how continuing with Alveena will build our family's photographic legacy."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300"
@@ -316,7 +316,7 @@ const FamilyLoyalty: React.FC = () => {
                     <p className="text-yellow-400/80 text-sm">- Returning Family</p>
                   </div>
                   <a
-                    href="https://wa.me/923460346072?text=I want to discuss how you'll personalize our next celebration based on our family's history and preferences."
+                    href="https://wa.me/923275324081?text=I want to discuss how you'll personalize our next celebration based on our family's history and preferences."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300"
@@ -369,7 +369,7 @@ const FamilyLoyalty: React.FC = () => {
                     </p>
                   </div>
                   <a
-                    href="https://wa.me/923001234567?text=I'm interested in the family loyalty benefits and want to discuss the special offer for our next celebration."
+                    href="https://wa.me/923275324081?text=I'm interested in the family loyalty benefits and want to discuss the special offer for our next celebration."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300"

@@ -3,7 +3,7 @@ import { Instagram, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const SocialIntegration = () => {
-  const whatsappNumber = '+923460346072';
+  const whatsappNumber = '+923275324081';
   const instagramHandle = 'alveenas_photography'; // Replace with actual handle
   const whatsappMessage = encodeURIComponent('I found your photography work online and would love to learn more about your services.');
 

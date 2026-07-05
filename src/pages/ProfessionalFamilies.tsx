@@ -176,7 +176,7 @@ const ProfessionalFamilies: React.FC = () => {
             id="primary-cta"
           >
             <a
-              href="https://wa.me/923001234567?text=I'm a professional family interested in discussing our wedding photography needs. I saw Dr. Faisa's story and want to learn more."
+              href="https://wa.me/923275324081?text=I'm a professional family interested in discussing our wedding photography needs. I saw Dr. Faisa's story and want to learn more."
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-12 py-4 rounded-full text-xl font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300 transform hover:scale-105 ornate-border-deluxe"
@@ -266,7 +266,7 @@ const ProfessionalFamilies: React.FC = () => {
                     </div>
                   </div>
                   <a
-                    href="https://wa.me/923001234567?text=I want to discuss how you handle professional family dynamics and understand our specific cultural and professional requirements."
+                    href="https://wa.me/923275324081?text=I want to discuss how you handle professional family dynamics and understand our specific cultural and professional requirements."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300"
@@ -316,7 +316,7 @@ const ProfessionalFamilies: React.FC = () => {
                     <p className="text-yellow-400/80 text-sm">- Professional Family Network</p>
                   </div>
                   <a
-                    href="https://wa.me/923001234567?text=I want to understand how you maintain professional standards and community reputation. Can you share references from our professional community?"
+                    href="https://wa.me/923275324081?text=I want to understand how you maintain professional standards and community reputation. Can you share references from our professional community?"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300"
@@ -361,7 +361,7 @@ const ProfessionalFamilies: React.FC = () => {
                     </div>
                   </div>
                   <a
-                    href="https://wa.me/923001234567?text=I want to see examples of your technical work and understand your quality assurance processes for professional families."
+                    href="https://wa.me/923275324081?text=I want to see examples of your technical work and understand your quality assurance processes for professional families."
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center bg-gradient-to-r from-yellow-500 to-yellow-600 text-black px-8 py-3 rounded-full text-lg font-semibold hover:from-yellow-400 hover:to-yellow-500 transition-all duration-300"

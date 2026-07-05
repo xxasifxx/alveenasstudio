@@ -7,7 +7,7 @@ import { Helmet } from 'react-helmet-async';
 const Atelier = () => {
   const handleWhatsAppBooking = () => {
     const message = "Hi Alveena! I'm interested in booking an Atelier studio session. I'd love to learn more about your baroque studio experiences.";
-    const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/923275324081?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 

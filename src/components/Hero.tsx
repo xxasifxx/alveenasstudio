@@ -24,7 +24,7 @@ const Hero = () => {
   };
 
   const handleContactClick = () => {
-    window.open('https://wa.me/923460346072?text=Assalam%20o%20Alaikum!%20I%20would%20love%20to%20reserve%20a%20photography%20session.', '_blank', 'noopener,noreferrer');
+    window.open('https://wa.me/923275324081?text=Assalam%20o%20Alaikum!%20I%20would%20love%20to%20reserve%20a%20photography%20session.', '_blank', 'noopener,noreferrer');
   };
 
   return (
@@ -119,11 +119,11 @@ const Hero = () => {
             <div className="text-center">
               <div className="bg-gradient-to-r from-transparent via-yellow-400/10 to-transparent p-6 rounded-xl border border-yellow-400/20">
                 <div className="flex flex-col sm:flex-row gap-8 justify-center items-center text-gray-400">
-                  <a href="tel:+923460346072" className="hover:text-yellow-400 transition-colors flex items-center gap-2 group">
+                  <a href="tel:+923275324081" className="hover:text-yellow-400 transition-colors flex items-center gap-2 group">
                     <span className="text-xl group-hover:scale-110 transition-transform">📞</span>
                     0346 0346072
                   </a>
-                  <a href="https://wa.me/923460346072" className="hover:text-yellow-400 transition-colors flex items-center gap-2 group">
+                  <a href="https://wa.me/923275324081" className="hover:text-yellow-400 transition-colors flex items-center gap-2 group">
                     <span className="text-xl group-hover:scale-110 transition-transform">💬</span>
                     WhatsApp
                   </a>
