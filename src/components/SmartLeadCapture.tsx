@@ -70,7 +70,7 @@ const SmartLeadCapture: React.FC<LeadCaptureProps> = ({
     placeholders: {
       name: 'Your full name',
       email: 'your.email@example.com',
-      phone: '+92 327 532 4081',
+      phone: '+92 300 1234567',
       notes: 'Describe your event, style preferences, special requirements...',
       budget: 'Select your budget range'
     },

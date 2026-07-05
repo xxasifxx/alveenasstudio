@@ -47,7 +47,7 @@ const culturalMessages: CulturalValidationMessages = {
     required: "We'd love to call you to discuss your special day! Please share your phone number.",
     minLength: "That phone number seems a bit short - could you include the full number with area code?",
     maxLength: "That's quite a long number! Could you check if it includes any extra digits?",
-    pattern: "Please use a valid Pakistani phone format like +92 327 532 4081 or 0300 1234567.",
+    pattern: "Please use a valid Pakistani phone format like +92 300 1234567 or 0300 1234567.",
     custom: "We want to make sure we can reach you for your consultation - please verify your phone number."
   },
   eventType: {
@@ -191,7 +191,7 @@ export const useFormValidation = (rules: ValidationRules) => {
       "We'd love to know what to call you! Please share your beautiful name with us.": "Please enter your name",
       "We'll need your email to send you beautiful previews of your photos! Please share it with us.": "Please enter your email",
       "We'd love to call you to discuss your special day! Please share your phone number.": "Please enter your phone number",
-      "Please use a valid Pakistani phone format like +92 327 532 4081 or 0300 1234567.": "Invalid phone format",
+      "Please use a valid Pakistani phone format like +92 300 1234567 or 0300 1234567.": "Invalid phone format",
       "We want to make sure we can reach you! Please check that your email format is correct (like name@example.com).": "Invalid email format"
     };
     

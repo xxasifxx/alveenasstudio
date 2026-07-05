@@ -67,7 +67,7 @@ export const leadCaptureContent: LeadCaptureContent = {
   placeholders: {
     name: 'Name of family member we should contact',
     email: 'your.email@example.com',
-    phone: '+92 327 532 4081 (WhatsApp preferred)',
+    phone: '+92 300 1234567 (WhatsApp preferred)',
     notes: 'Tell us about your celebration, Islamic traditions important to your family, elder preferences, cultural customs we should honor...',
     budget: 'Select your family investment range'
   },
