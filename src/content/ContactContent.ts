@@ -30,8 +30,8 @@ export const contactContent: ContactContent = {
     {
       icon: Phone,
       title: 'Call for Family Consultation',
-      value: '+92 346 0346072',
-      link: 'tel:+923460346072',
+      value: '+92 327 532 4081',
+      link: 'tel:+923275324081',
       description: 'Available 9 AM - 8 PM (prayer time aware)',
       color: 'text-yellow-400',
       type: 'direct_call'
@@ -39,8 +39,8 @@ export const contactContent: ContactContent = {
     {
       icon: MessageCircle,
       title: 'WhatsApp Family Chat',
-      value: '+92 346 0346072',
-      link: 'https://wa.me/923460346072',
+      value: '+92 327 532 4081',
+      link: 'https://wa.me/923275324081',
       description: 'Family-friendly conversations, quick responses',
       color: 'text-yellow-500',
       type: 'whatsapp'

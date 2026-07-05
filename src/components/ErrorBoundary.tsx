@@ -33,7 +33,7 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State
                 Return Home
               </a>
               <a
-                href="https://wa.me/923460346072"
+                href="https://wa.me/923275324081"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="border border-yellow-400 text-yellow-400 hover:bg-yellow-400/10 px-6 py-2 rounded-full"

@@ -30,7 +30,7 @@ interface EnhancedContactSectionProps {
   onSubmit?: (formData: Record<string, unknown>) => void;
 }
 
-const WHATSAPP_NUMBER = '923460346072';
+const WHATSAPP_NUMBER = '923275324081';
 
 const formatValue = (v: unknown): string => {
   if (v === undefined || v === null || v === '') return '';
@@ -412,7 +412,7 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
                   <MessageCircle className="mr-2 h-4 w-4" /> WhatsApp now
                 </Button>
                 <Button
-                  onClick={() => window.open('tel:+923460346072', '_self')}
+                  onClick={() => window.open('tel:+923275324081', '_self')}
                   className="w-full bg-blue-600 hover:bg-blue-700 text-white"
                 >
                   <Phone className="mr-2 h-4 w-4" /> Call directly

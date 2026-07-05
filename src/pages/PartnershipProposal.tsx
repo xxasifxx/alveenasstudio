@@ -497,7 +497,7 @@ const PartnershipProposal = () => {
               size="lg"
               variant="outline"
               className="border-2 border-yellow-400/50 bg-transparent text-yellow-400 hover:bg-yellow-400/10 hover:border-yellow-400 px-8 py-4 text-lg font-semibold transition-all duration-300"
-              onClick={() => window.open('https://wa.me/923460346072?text=I%27d%20like%20to%20discuss%20the%20Digital%20Heritage%20OS%20vision', '_blank')}
+              onClick={() => window.open('https://wa.me/923275324081?text=I%27d%20like%20to%20discuss%20the%20Digital%20Heritage%20OS%20vision', '_blank')}
             >
               <Mail className="mr-2 h-5 w-5" />
               Contact Strategic Team

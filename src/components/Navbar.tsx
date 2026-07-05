@@ -34,18 +34,18 @@ const Navbar = () => {
       <div className="flex items-center gap-3">
         {/* Phone number - visible on larger screens */}
         <a 
-          href="tel:+923334567890" 
+          href="tel:+923275324081" 
           className="hidden md:flex items-center gap-2 text-gray-300 hover:text-yellow-400 transition-colors"
         >
           <Phone className="h-4 w-4" />
-          <span className="font-medium">+92 333 456 7890</span>
+          <span className="font-medium">+92 327 532 4081</span>
         </a>
         
         {/* WhatsApp Button - mobile friendly */}
         <Button
           onClick={() => {
             const message = encodeURIComponent("Hi! I'm interested in your photography services. When would be a good time to discuss my needs?");
-            window.open(`https://wa.me/923334567890?text=${message}`, '_blank');
+            window.open(`https://wa.me/923275324081?text=${message}`, '_blank');
           }}
           variant="outline"
           className="bg-green-600/10 border-green-600/30 text-green-400 hover:bg-green-600/20 px-3 py-2"

@@ -11,13 +11,13 @@ const SiteFooter: React.FC = () => (
           Wedding, family and real estate photography across Pakistan's Golden Triangle — Lahore, Islamabad and Rawalpindi.
         </p>
         <div className="mt-4 flex gap-3">
-          <a aria-label="WhatsApp" href="https://wa.me/923460346072" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:text-yellow-300">
+          <a aria-label="WhatsApp" href="https://wa.me/923275324081" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:text-yellow-300">
             <MessageCircle className="h-5 w-5" />
           </a>
           <a aria-label="Instagram" href="https://instagram.com/alveenasphotography" target="_blank" rel="noopener noreferrer" className="text-yellow-400 hover:text-yellow-300">
             <Instagram className="h-5 w-5" />
           </a>
-          <a aria-label="Phone" href="tel:+923460346072" className="text-yellow-400 hover:text-yellow-300">
+          <a aria-label="Phone" href="tel:+923275324081" className="text-yellow-400 hover:text-yellow-300">
             <Phone className="h-5 w-5" />
           </a>
         </div>

@@ -94,7 +94,7 @@ export const sendAutoReply = async (customerEmail: string, customerName: string)
       to_name: customerName,
       photographer_name: 'Alveena Asif',
       response_time: '24 hours',
-      whatsapp_number: '+92 333 456 7890',
+      whatsapp_number: '+92 327 532 4081',
       instagram: '@alveenaasif'
     };
 

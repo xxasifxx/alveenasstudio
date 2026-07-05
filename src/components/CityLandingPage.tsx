@@ -46,7 +46,7 @@ export interface CityLandingPageProps {
   modifierId?: IntentModifierId;
 }
 
-const WHATSAPP = "923460346072";
+const WHATSAPP = "923275324081";
 
 const SERVICE_MAP: Record<
   string,

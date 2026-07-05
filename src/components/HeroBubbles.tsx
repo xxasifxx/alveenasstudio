@@ -32,7 +32,7 @@ const HeroBubbles: React.FC<HeroBubblesProps> = ({
       message = `Hi Alveena! I'm interested in ${bubble.title} photography. Can we discuss my ${bubble.category} event?`;
     }
     
-    const whatsappUrl = `https://wa.me/923460346072?text=${encodeURIComponent(message)}`;
+    const whatsappUrl = `https://wa.me/923275324081?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
   };
 
