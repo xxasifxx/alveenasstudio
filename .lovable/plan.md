@@ -1,59 +1,63 @@
-# photo-studio.online → Governed Talent Marketplace
+# photo-studio.online → Accredited Talent Network
 
-Reposition the site from "book Alveena" to "book an accredited crew, vetted under the PCP Standard". Front-end only this phase: no database, no Odoo, no payments. Inquiries continue to go out by email/WhatsApp, now carrying full crew-matching detail.
+Build the front door for a new institution: a public, credible home for the PCP Standard, the Women's Wing safe-booking protocols, and the accredited creator roster. This is a launch, not a migration — there is no live booking stream to protect, so the whole site can turn toward the new framing at once.
+
+Front-end only. No database, no Odoo, no payments. Enquiries go out by WhatsApp and email, which is how trust actually gets built here.
 
 ## What the visitor will see
 
-**Homepage** becomes a talent marketplace:
-1. Hero — "Verified Creative Talent. Governed Standards." with three inline filters: city, event type, crew preference (including All-Female Crew), which jump into the directory.
-2. Institutional trust strip — PCP Standard Accredited, Women's Wing Compliant, 24-Hour Teaser Guarantee, Encrypted Media Storage, Escrow-Backed Deposits.
-3. Curated category tiles — Ladies-Only Wedding Crews, Cinematic Wedding Films, Commercial Export Catalogues, Executive Headshots, Drone Cinematography.
-4. Talent roster preview — accreditation-badged creator cards.
-5. Package builder (existing, reframed as the Production Brief builder).
-6. Institute strip — apprenticeship, association, join the guild.
+**Homepage**
+1. Hero — "Verified Creative Talent. Governed Standards." with three simple choosers: city, event type, crew preference (including all-female crew), which land on the directory pre-filtered.
+2. Trust strip — PCP Standard Accredited · Women's Wing Compliant · 24-Hour Teaser Guarantee · Encrypted Media Handling · Deposits Held Under Central Governance.
+3. Category tiles — Ladies-Only Wedding Crews, Cinematic Wedding Films, Commercial Export Catalogues, Executive Headshots, Drone Cinematography.
+4. The Standard — short, confident explanation of the three tiers: Lead Auteurs, Certified Professionals, Guild Apprentices.
+5. Roster preview — the founding cohort as accredited cards.
+6. Package builder, reframed as the Production Brief builder.
+7. Institute strip — apprenticeship, association, join the guild.
 
 **New pages**
-- `/talent` — searchable directory. Filters: city, event type, tier, all-female crew, drone, budget band. Each card shows portfolio thumbnails, PCP tier badge, gear manifest, on-time delivery figure, starting daily rate, languages, service cities.
-- `/talent/:slug` — full creator profile: reel, gear audit, reliability metrics, specialisms, availability note, "Request Crew" and "Request WhatsApp Portfolio" actions.
-- `/ladies-only-crews` — Women's Wing safe-booking portal. All-female crew booking flow, the remote-briefing policy stated as platform rule, private media handling and NDA commitments, and a directory pre-filtered to all-female teams.
-- `/institute` — hub for the PCP Standard, the Sialkot Apprenticeship Program, the association Women's Wing, and the upskilling masterclasses. Links to existing `/pcp-certification`.
-- `/join-guild` — creator onboarding: portfolio links, gear audit questionnaire, tier applied for, association membership (fast-track), apprentice intake, code-of-conduct acknowledgement. Existing `/join-dignitas` redirects here.
+- `/talent` — the roster. Light filtering only: city, category, tier, all-female crew. Chips, not a search engine. Cards show portfolio images, tier badge, gear manifest, service cities, starting day rate.
+- `/talent/:slug` — creator profile: work, gear audit, specialisms, languages, "Request This Crew" and "Request WhatsApp Portfolio".
+- `/ladies-only-crews` — the Women's Wing portal, and the strongest page on the site. States the remote-briefing rule as binding platform policy: portfolios reviewed digitally, briefings by WhatsApp voice or video, on-site direction given at the venue on the day, no non-essential studio visits. Names the double standard plainly — male freelancers are booked over a phone call, and female practitioners get the same ease. Private media handling and NDA commitments. Roster filtered to all-female teams.
+- `/institute` — the PCP Standard, the Sialkot Apprenticeship Program, the association Women's Wing, and the masterclass track. Links to the existing `/pcp-certification`.
+- `/join-guild` — creator intake: portfolio links, gear questionnaire, tier applied for, association membership (fast-track), apprentice route, code-of-conduct acknowledgement. `/join-dignitas` redirects here.
 
-**Alveena's position** — named across the site as accreditation authority and Women's Wing President-designate who sets the aesthetic canon. She also holds a Tier 1 Lead Auteur card in the roster, flagged capacity-capped, whose enquiry button links out to dignitas-events.com rather than into the standard booking flow.
+**Alveena** — named across the site as the authority who sets the aesthetic and technical canon, and as Women's Wing President-designate of the All Sialkot Videography & Photography Association. She also holds a Tier 1 Lead Auteur card, marked capacity-capped, whose enquiry button goes out to dignitas-events.com rather than into the standard flow. Her personal scarcity stays intact; the network scales around her.
 
-**Existing SEO pages** — the 213 long-tail landings, six city pages, four pillar hubs and ten persona pages keep their URLs and keywords. Their copy and CTAs change from "book our studio" to "matched accredited crews in {city} for {event}", each gaining a filtered strip of local talent and the trust badges. Package builder seeding from URL context stays exactly as built.
+**The 213 long-tail pages, 6 city pages, 4 hubs, 10 persona pages** — dormant real estate, repurposed. Same URLs and keywords, new copy: accredited crews in that city for that event, trust badges, a local talent strip, and the Production Brief CTA. The URL-context seeding already built into the package builder stays as-is.
 
-## Creator data
+## Roster data
 
-You said you will supply the roster. I will build a typed registry at `src/data/talentRoster.ts` holding one real entry (Alveena, Tier 1) and the full field structure documented, so adding creators is one object each. The directory renders an honest empty state per filter until you send the list — no invented photographers, no fabricated ratings or delivery percentages. Anything unavoidably illustrative gets marked as sample.
+You'll supply the list. I'll build a typed registry at `src/data/talentRoster.ts` with the full field structure and one real entry (Alveena, Tier 1). Empty states read as "roster opening — applications under review" rather than looking broken. No invented photographers, no fabricated delivery percentages or ratings.
 
-## Escrow and Partner OS
+## Deposits
 
-Escrow is presented as stated policy: a trust badge plus a short explainer page section describing 50% held centrally and released on verified delivery. No payment integration. Partner OS / Odoo is out of scope; the enquiry payload is structured so it can later be posted to a CRM without reshaping the forms.
+Stated as studio policy in plain words: a deposit is retained under central governance and released to the crew on verified delivery. No escrow theatre, no third-party facility implied, no payment integration.
 
 ## Technical notes
 
-- New: `src/data/talentRoster.ts` (types + registry), `src/lib/talentSearch.ts` (filter/sort), `src/components/talent/TalentCard.tsx`, `TalentFilters.tsx`, `TalentGrid.tsx`, `TrustStrip.tsx`, `AccreditationBadge.tsx`, `CategoryTiles.tsx`.
-- New pages: `Talent.tsx`, `TalentProfile.tsx`, `LadiesOnlyCrews.tsx`, `Institute.tsx`, `JoinGuild.tsx`; routes added in `App.tsx`, `/join-dignitas` redirected.
-- Filter state lives in the URL query string so filtered directory views are linkable and indexable.
-- `EnhancedContactSection` gains optional crew-requirement fields (all-female crew, crew size, drone, days) via a new zod schema variant; existing persona schemas untouched.
-- `CityLandingPage` and `PillarHub` gain a talent strip and marketplace CTA copy; `PackageBuilder` output labelled "Production Brief" with a matched-crew summary block.
-- `personaSEO.ts` descriptions rewritten to marketplace framing; new routes added to `PERSONA_SEO` so `generate-sitemap.mjs` picks them up automatically. Directory and profile pages get Helmet meta plus `ProfessionalService` / `Person` JSON-LD.
-- `scripts/validate-landings.mjs` extended to assert every roster entry has required fields and every talent route resolves; `scripts/seo-audit.ts` run after.
-- Navbar and footer restructured around Talent, Ladies-Only Crews, Institute, Join the Guild, with a link out to dignitas-events.com.
+- New: `src/data/talentRoster.ts` (types + registry), `src/lib/talentFilters.ts` (simple predicate filtering), `src/components/talent/TalentCard.tsx`, `TalentFilterChips.tsx`, `TalentGrid.tsx`, `AccreditationBadge.tsx`, `TrustStrip.tsx`, `CategoryTiles.tsx`, `StandardTiers.tsx`.
+- New pages: `Talent.tsx`, `TalentProfile.tsx`, `LadiesOnlyCrews.tsx`, `Institute.tsx`, `JoinGuild.tsx`; routed in `App.tsx`, `/join-dignitas` redirected.
+- Filter state in the URL query string so filtered views are linkable.
+- `/join-guild` uses a zod schema alongside the existing contact schemas; submits via the current email/WhatsApp path.
+- `EnhancedContactSection` gains optional crew fields (all-female crew, crew size, drone, days); existing persona schemas untouched.
+- `CityLandingPage` and `PillarHub` gain the trust strip, a talent strip and network CTA copy.
+- Head meta for all new routes; `PERSONA_SEO` entries so `generate-sitemap.mjs` picks them up; `ProfessionalService` / `Person` JSON-LD on directory and profiles.
+- Existing `validate-landings.mjs` extended to check roster entries and talent routes; `seo-audit.ts` run at the end.
+- Navbar and footer rebuilt around Talent · Ladies-Only Crews · Institute · Join the Guild, with an outbound link to dignitas-events.com.
 
 ## Order of work
 
-1. Roster types, search lib, badge and card components.
+1. Roster types, filters, badge and card components.
 2. `/talent` and `/talent/:slug`.
-3. Homepage rebuild.
+3. Homepage.
 4. `/ladies-only-crews`.
 5. `/institute` and `/join-guild`.
-6. Reframe city, hub and persona pages; contact form crew fields.
-7. Nav/footer, SEO, sitemap, validators.
+6. Reframe city, hub and persona pages.
+7. Nav, footer, head meta, sitemap, validators.
 
 ## Open items
 
-- The creator roster itself — everything renders empty-state until you supply it.
-- Real delivery/reliability statistics; I will not invent figures.
-- Odoo credentials and a payment provider, if you later want lead injection and real escrow.
+- The founding roster — everything shows an "opening" state until you send it.
+- Real delivery and reliability figures; I won't invent them.
+- Odoo and payments if and when the volume justifies them.
