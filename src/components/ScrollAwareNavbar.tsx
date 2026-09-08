@@ -178,38 +178,33 @@ const ScrollAwareNavbar = () => {
                 </NavigationMenuList>
               </NavigationMenu>
 
-              {/* About Dignitas Dropdown */}
-              <NavigationMenu>
-                <NavigationMenuList>
-                  <NavigationMenuItem>
-                    <NavigationMenuTrigger className="bg-transparent text-white hover:text-yellow-400 hover:bg-white/5 data-[state=open]:bg-white/5 font-playfair">
-                      About Dignitas
-                    </NavigationMenuTrigger>
-                    <NavigationMenuContent className="bg-black/95 backdrop-blur-sm border border-yellow-400/20">
-                      <div className="w-64 p-4">
-                        <Link
-                          to="/dignitas-vision"
-                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
-                        >
-                          Vision & Strategy
-                        </Link>
-                        <Link
-                          to="/pcp-certification"
-                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
-                        >
-                          PCP Certification
-                        </Link>
-                        <Link
-                          to="/join-dignitas"
-                          className="block px-4 py-3 text-white hover:text-yellow-400 hover:bg-white/5 rounded transition-colors font-playfair"
-                        >
-                          Careers
-                        </Link>
-                      </div>
-                    </NavigationMenuContent>
-                  </NavigationMenuItem>
-                </NavigationMenuList>
-              </NavigationMenu>
+              {/* The Network — institutional direct links */}
+              <Link
+                to="/talent"
+                className="text-white hover:text-yellow-400 transition-colors font-playfair text-sm whitespace-nowrap"
+              >
+                Talent
+              </Link>
+              <Link
+                to="/ladies-only-crews"
+                className="text-white hover:text-yellow-400 transition-colors font-playfair text-sm whitespace-nowrap"
+              >
+                Ladies-Only Crews
+              </Link>
+              <Link
+                to="/institute"
+                className="text-white hover:text-yellow-400 transition-colors font-playfair text-sm whitespace-nowrap"
+              >
+                The Institute
+              </Link>
+              <a
+                href="https://dignitas-events.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-white hover:text-yellow-400 transition-colors font-playfair text-sm whitespace-nowrap"
+              >
+                Atelier <ExternalLink className="h-3 w-3" />
+              </a>
 
               {/* Strategic Partners Dropdown */}
               <NavigationMenu>

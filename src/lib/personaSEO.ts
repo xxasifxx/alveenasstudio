@@ -109,6 +109,58 @@ export const PERSONA_SEO: Record<string, PersonaSEOEntry> = {
     serviceType: 'WeddingPhotography',
     serviceName: 'Last-Minute Wedding Photography',
   },
+
+  // ============================================================
+  // Institutional layer — governed network delivery routes
+  // ============================================================
+  '/talent': {
+    route: '/talent',
+    title: 'Accredited Talent Directory | Photo Studio',
+    description:
+      'Browse PCP Standard accredited photographers and videographers across Sialkot, Lahore, Islamabad and Rawalpindi — booked through the governed network desk.',
+    keywords: 'accredited photographer directory, PCP Standard crew, certified videographer Pakistan, governed photo booking',
+    serviceName: 'Accredited Talent Directory',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Talent Directory', path: '/talent' },
+    ],
+  },
+  '/ladies-only-crews': {
+    route: '/ladies-only-crews',
+    title: "Ladies-Only Crews — Women's Wing | Photo Studio",
+    description:
+      'All-female crews delivered under the Women\u2019s Wing safe-booking protocol: remote-first planning, NDA default, air-gapped media custody, tier-level rate parity.',
+    keywords: 'ladies only photographer, all female camera crew, women wing safe booking, pardah photography protocol',
+    serviceName: "Women's Wing Ladies-Only Crews",
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Ladies-Only Crews', path: '/ladies-only-crews' },
+    ],
+  },
+  '/institute': {
+    route: '/institute',
+    title: 'The Institute — PCP Standard | Photo Studio',
+    description:
+      'The standard-setting arm of the network: PCP accreditation audits, the Sialkot Apprenticeship Program, and the guild masterclass directory.',
+    keywords: 'PCP Standard institute, photography apprenticeship Sialkot, Punjab Apprenticeship Act 2021, photo masterclass Pakistan',
+    serviceName: 'The Institute',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'The Institute', path: '/institute' },
+    ],
+  },
+  '/join-guild': {
+    route: '/join-guild',
+    title: 'Join the Guild — Apply | Photo Studio',
+    description:
+      'Apply for accreditation: camera audit, dual-card verification, and ethics sign-off. Reviewed by the guild desk within 5 business days.',
+    keywords: 'join photography guild, photographer accreditation apply, videographer certification Pakistan, PCP application',
+    serviceName: 'Guild Intake Application',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Join the Guild', path: '/join-guild' },
+    ],
+  },
 };
 
 export const getPersonaSEO = (route: string): PersonaSEOEntry | undefined =>

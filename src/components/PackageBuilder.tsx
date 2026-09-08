@@ -578,7 +578,7 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
         >
-          Build Your Perfect Package
+          Compile Your Production Brief
         </motion.h2>
         <p className="text-gray-300 text-lg font-playfair italic">{audienceMessage}</p>
       </div>
@@ -609,13 +609,13 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
         <DialogContent className="max-w-xl bg-gray-900 border-gray-700">
           <DialogHeader>
             <DialogTitle className="text-2xl font-playfair text-white">
-              Package saved
+              Production Brief saved
             </DialogTitle>
           </DialogHeader>
           {estimate && (
             <div className="space-y-4">
               <p className="text-gray-300">
-                We have saved your <strong>{estimate.tier} {estimate.eventType}</strong> package
+                We have saved your <strong>{estimate.tier} {estimate.eventType}</strong> production brief
                 for the next step. Would you like to schedule a consultation?
               </p>
               <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -649,14 +649,14 @@ const PackageBuilder: React.FC<PackageBuilderProps> = ({
             </DialogTitle>
           </DialogHeader>
           <p className="text-gray-300">
-            Please scroll down to the contact form below — your package details are pre-filled.
+            Please scroll down to the contact form below — your production brief details are pre-filled.
           </p>
           <div className="text-center mt-4">
             <Button
               className="bg-gradient-to-r from-yellow-500 to-yellow-600 hover:from-yellow-600 hover:to-yellow-700 text-black"
               onClick={() => {
                 setShowConsultation(false);
-                toast({ title: 'Package saved', description: 'Continue with the contact form below.' });
+                toast({ title: 'Production Brief saved', description: 'Continue with the contact form below.' });
                 requestAnimationFrame(() => {
                   document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                 });

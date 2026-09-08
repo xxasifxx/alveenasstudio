@@ -2,12 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Camera, ArrowRight, MapPin } from 'lucide-react';
+import { Camera, ArrowRight, MapPin, Users } from 'lucide-react';
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
 import EnhancedContactSection from '@/components/EnhancedContactSection';
 import ClientTypeRail from '@/components/ClientTypeRail';
 import PackageBuilder, { type PackageSelection } from '@/components/PackageBuilder';
+import TrustStrip from '@/components/TrustStrip';
+import TalentGrid from '@/components/talent/TalentGrid';
+import { TALENT_ROSTER } from '@/data/talentRoster';
 import {
   CITIES,
   getClientType,
@@ -116,6 +119,34 @@ const PillarHub: React.FC<PillarHubProps> = ({ clientTypeId, faqs = [] }) => {
               </a>
             )}
           </div>
+        </div>
+      </section>
+
+      {/* Governance guarantees — institutional trust signals */}
+      <TrustStrip />
+
+      {/* Accredited crews behind this service */}
+      <section className="px-4 md:px-8 py-14 max-w-6xl mx-auto">
+        <div className="text-center mb-8">
+          <p className="text-yellow-400/80 text-xs uppercase tracking-widest font-playfair mb-2">
+            Governed network delivery
+          </p>
+          <h2 className="font-playfair text-3xl md:text-4xl text-white mb-3">
+            Accredited crews behind this service
+          </h2>
+          <p className="text-gray-400 max-w-2xl mx-auto">
+            {ct.label} work is delivered by PCP Standard accredited crews — audited gear,
+            dual-media recording, and delivery benchmarks, booked through the guild desk.
+          </p>
+        </div>
+        <TalentGrid profiles={TALENT_ROSTER} />
+        <div className="text-center mt-8">
+          <Link
+            to="/talent"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-yellow-400/40 text-yellow-300 hover:bg-yellow-400/10 transition"
+          >
+            <Users className="h-4 w-4" /> Open the talent directory
+          </Link>
         </div>
       </section>
 

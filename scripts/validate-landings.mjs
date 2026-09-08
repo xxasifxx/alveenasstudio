@@ -27,9 +27,9 @@
  */
 
 import { build } from 'esbuild';
-import { readFileSync } from 'node:fs';
-import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname, relative } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -48,7 +48,7 @@ async function loadTsModule(relPath) {
     logLevel: 'silent',
     // zod ships ESM, esbuild can resolve from node_modules.
   });
-  return import(out);
+  return import(pathToFileURL(out).href);
 }
 
 /**
@@ -157,6 +157,111 @@ function getFieldDef(formConfig, name) {
   return formConfig.fields.find((x) => x.name === name);
 }
 
+// ---------------------------------------------------------------------------
+// Institutional layer — the Accredited Talent Network
+// ---------------------------------------------------------------------------
+
+/** Validator-side copies of the roster enums. Drift between these and
+ *  src/data/talentRoster.ts (or an out-of-enum profile value) is an error. */
+const ROSTER_CITIES = ['sialkot', 'lahore', 'islamabad', 'rawalpindi'];
+const ROSTER_CATEGORIES = [
+  'ladies-only-wedding',
+  'cinematic-wedding-film',
+  'commercial-catalogue',
+  'executive-headshots',
+  'drone-cinematography',
+];
+const ROSTER_TIERS = ['lead-auteur', 'certified-professional', 'guild-apprentice'];
+const INSTITUTIONAL_ROUTES = ['/talent', '/talent/:slug', '/ladies-only-crews', '/institute', '/join-guild'];
+const INSTITUTIONAL_PAGES = ['Talent', 'TalentProfile', 'LadiesOnlyCrews', 'Institute', 'JoinGuild'];
+
+/** Recursively collect .ts/.tsx files under a directory. */
+function walkFiles(dir, acc = []) {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) walkFiles(p, acc);
+    else if (/\.(ts|tsx)$/.test(entry.name)) acc.push(p);
+  }
+  return acc;
+}
+
+/**
+ * Validates the institutional layer:
+ *   10a. Roster enum integrity (cities / categories / tiers, unique kebab slugs).
+ *   10b. Every portfolio image resolves on disk under public/.
+ *   10c. Institutional routes + the /join-dignitas redirect exist in App.tsx,
+ *        page files exist, and the retired JoinDignitas.tsx is gone.
+ *   10d. Zero occurrences of the banned term "escrow" anywhere in src/
+ *        (case-insensitive, recursive).
+ */
+async function validateInstitutionalLayer(errors) {
+  const tr = await loadTsModule('src/data/talentRoster.ts');
+  const roster = tr.TALENT_ROSTER;
+
+  // 10a. Roster enum integrity.
+  const seenSlugs = new Set();
+  for (const p of roster) {
+    const ctx = `[roster:${p.slug}]`;
+    if (seenSlugs.has(p.slug)) errors.push(`${ctx} duplicate slug`);
+    seenSlugs.add(p.slug);
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.slug)) errors.push(`${ctx} slug is not kebab-case`);
+    if (!ROSTER_TIERS.includes(p.tier)) {
+      errors.push(`${ctx} tier="${p.tier}" outside enum [${ROSTER_TIERS.join(', ')}]`);
+    }
+    for (const c of p.cities) {
+      if (!ROSTER_CITIES.includes(c)) errors.push(`${ctx} city="${c}" outside enum [${ROSTER_CITIES.join(', ')}]`);
+    }
+    for (const c of p.categories) {
+      if (!ROSTER_CATEGORIES.includes(c)) errors.push(`${ctx} category="${c}" outside enum [${ROSTER_CATEGORIES.join(', ')}]`);
+    }
+
+    // 10b. Portfolio images resolve on disk.
+    for (const img of p.portfolioImages || []) {
+      if (!existsSync(join(ROOT, 'public', img.replace(/^\//, '')))) {
+        errors.push(`${ctx} portfolio image not found on disk: public${img}`);
+      }
+    }
+  }
+
+  // Registry constants must agree with the validator-side copies.
+  for (const c of tr.SERVICE_CITIES || []) {
+    if (!ROSTER_CITIES.includes(c)) errors.push(`talentRoster.ts SERVICE_CITIES drift: "${c}"`);
+  }
+  for (const c of tr.TALENT_CATEGORIES || []) {
+    if (!ROSTER_CATEGORIES.includes(c)) errors.push(`talentRoster.ts TALENT_CATEGORIES drift: "${c}"`);
+  }
+  for (const t of tr.TALENT_TIERS || []) {
+    if (!ROSTER_TIERS.includes(t)) errors.push(`talentRoster.ts TALENT_TIERS drift: "${t}"`);
+  }
+
+  // 10c. Active route resolution.
+  const appSrc = readFileSync(join(ROOT, 'src/App.tsx'), 'utf8');
+  for (const route of INSTITUTIONAL_ROUTES) {
+    if (!appSrc.includes(`path="${route}"`)) errors.push(`App.tsx is missing route "${route}"`);
+  }
+  if (!appSrc.includes('<Navigate to="/join-guild" replace />')) {
+    errors.push('App.tsx is missing the /join-dignitas → /join-guild redirect');
+  }
+  for (const page of INSTITUTIONAL_PAGES) {
+    if (!existsSync(join(ROOT, 'src', 'pages', `${page}.tsx`))) {
+      errors.push(`institutional page missing on disk: src/pages/${page}.tsx`);
+    }
+  }
+  if (existsSync(join(ROOT, 'src', 'pages', 'JoinDignitas.tsx'))) {
+    errors.push('legacy src/pages/JoinDignitas.tsx still exists — the redirect is live, retire the file');
+  }
+
+  // 10d. Escrow terminology ban across src/.
+  for (const f of walkFiles(join(ROOT, 'src'))) {
+    const src = readFileSync(f, 'utf8');
+    if (src.toLowerCase().includes('escrow')) {
+      errors.push(`banned term "escrow" found in ${relative(ROOT, f)}`);
+    }
+  }
+
+  return { rosterSize: roster.length };
+}
+
 async function main() {
   const kg = await loadTsModule('src/lib/keywordGraph.ts');
   const cf = await loadTsModule('src/lib/contactFormSchemas.ts');
@@ -180,6 +285,10 @@ async function main() {
 
   const errors = [];
   const warnings = [...driftWarnings];
+
+  // 10. Institutional layer — roster enums, portfolio images, active routes,
+  //     and the escrow terminology ban (merges into `errors`).
+  const inst = await validateInstitutionalLayer(errors);
   let prefillCount = 0;
   let preResolvedEvents = 0;
   let modifierBiased = 0;
@@ -352,6 +461,7 @@ async function main() {
 
   // ----- report -----
   console.log(`\nValidated ${landings.length} long-tail descriptors.`);
+  console.log(`  roster entries: ${inst.rosterSize} · institutional routes: ${INSTITUTIONAL_ROUTES.length} · escrow scan: clean`);
   console.log(`  pillars: ${new Set(landings.map((d) => d.clientTypeId)).size}`);
   console.log(`  cities: ${new Set(landings.map((d) => d.cityId).filter(Boolean)).size}`);
   console.log(`  events: ${new Set(landings.map((d) => d.eventId).filter(Boolean)).size}`);

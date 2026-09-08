@@ -2,7 +2,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollAwareNavbar from "./components/ScrollAwareNavbar";
@@ -34,7 +34,13 @@ const DignitasLuxuryAdventures = lazy(() => import("./pages/DignitasLuxuryAdvent
 const DignitasRomanticGetaway = lazy(() => import("./pages/DignitasRomanticGetaway"));
 const DignitasVision = lazy(() => import("./pages/DignitasVision"));
 const PCPCertification = lazy(() => import("./pages/PCPCertification"));
-const JoinDignitas = lazy(() => import("./pages/JoinDignitas"));
+
+// Institutional layer — the Accredited Talent Network
+const Talent = lazy(() => import("./pages/Talent"));
+const TalentProfile = lazy(() => import("./pages/TalentProfile"));
+const LadiesOnlyCrews = lazy(() => import("./pages/LadiesOnlyCrews"));
+const Institute = lazy(() => import("./pages/Institute"));
+const JoinGuild = lazy(() => import("./pages/JoinGuild"));
 
 // Property marketing page
 const PropertyMarketingPartnership = lazy(() => import("./pages/PropertyMarketingPartnership"));
@@ -79,6 +85,13 @@ const App = () => (
               <Routes>
               <Route path="/" element={<Index />} />
 
+              {/* Institutional layer — the Accredited Talent Network */}
+              <Route path="/talent" element={<Talent />} />
+              <Route path="/talent/:slug" element={<TalentProfile />} />
+              <Route path="/ladies-only-crews" element={<LadiesOnlyCrews />} />
+              <Route path="/institute" element={<Institute />} />
+              <Route path="/join-guild" element={<JoinGuild />} />
+
               {/* Golden Triangle SEO City Pages */}
               <Route path="/lahore-wedding-photographer" element={<LahoreWedding />} />
               <Route path="/islamabad-wedding-photographer" element={<IslamabadWedding />} />
@@ -117,7 +130,8 @@ const App = () => (
             <Route path="/dignitas-romantic-getaway" element={<DignitasRomanticGetaway />} />
             <Route path="/dignitas-vision" element={<DignitasVision />} />
             <Route path="/pcp-certification" element={<PCPCertification />} />
-            <Route path="/join-dignitas" element={<JoinDignitas />} />
+            {/* Legacy join route now redirects to the guild intake */}
+            <Route path="/join-dignitas" element={<Navigate to="/join-guild" replace />} />
             
             {/* Property Marketing Partnership */}
             <Route path="/property-marketing-partnership" element={<PropertyMarketingPartnership />} />

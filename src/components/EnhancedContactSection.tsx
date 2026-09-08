@@ -190,10 +190,12 @@ const EnhancedContactSection: React.FC<EnhancedContactSectionProps> = ({
     if (parsed.phone) lines.push(`Phone: ${parsed.phone}`);
     if (parsed.cityId) lines.push(`City: ${parsed.cityId}`);
     if (packageSelection) {
-      lines.push('', 'Package:');
-      lines.push(`• ${packageSelection.tier} — ${packageSelection.eventType}`);
-      lines.push(`• ${packageSelection.days} day(s)`);
-      lines.push(`• Estimated ₨${packageSelection.estimatedPrice.toLocaleString()}`);
+      lines.push('', '📋 PCP PRODUCTION BRIEF');
+      lines.push(`• Production: ${packageSelection.eventType}`);
+      lines.push(`• Crew Tier: ${packageSelection.tier}`);
+      lines.push(`• Coverage: ${packageSelection.days} day(s)`);
+      lines.push(`• Add-ons: ${packageSelection.services.length ? packageSelection.services.join(' / ') : 'None'}`);
+      lines.push(`• Budget Indication: PKR ${packageSelection.estimatedPrice.toLocaleString()}`);
     }
     // Only relevant fields, never raw boolean false noise.
     for (const f of config.fields) {

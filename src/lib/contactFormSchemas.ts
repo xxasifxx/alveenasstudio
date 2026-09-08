@@ -373,3 +373,78 @@ export const FORM_CONFIGS: Record<ClientTypeId, FormConfig> = {
 
 export const getFormConfig = (clientType: ClientTypeId): FormConfig =>
   FORM_CONFIGS[clientType] ?? FORM_CONFIGS.wedding;
+
+// ============================================================
+// Guild intake — join the Accredited Talent Network
+// Enums are self-contained (not imported from the roster) so the
+// esbuild-bundled validator stays decoupled from runtime UI data.
+// ============================================================
+const GUILD_CITY_IDS = ['sialkot', 'lahore', 'islamabad', 'rawalpindi', 'other'] as const;
+const GUILD_CATEGORIES = [
+  'ladies-only-wedding',
+  'cinematic-wedding-film',
+  'commercial-catalogue',
+  'executive-headshots',
+  'drone-cinematography',
+] as const;
+
+export const joinGuildSchema = z.object({
+  name,
+  phone,
+  email,
+  basedIn: z.enum(GUILD_CITY_IDS, {
+    errorMap: () => ({ message: 'Select the city you are based in' }),
+  }),
+  languagesSpoken: z
+    .string()
+    .trim()
+    .min(2, 'List the languages you work in')
+    .max(200, 'Keep the language list under 200 characters'),
+  portfolioLinks: z
+    .string()
+    .trim()
+    .min(10, 'Paste at least one portfolio, reel, or gallery link')
+    .max(2000, 'Portfolio links must be under 2000 characters'),
+  tierApplied: z.enum(['guild-apprentice', 'certified-professional'], {
+    errorMap: () => ({ message: 'Select the tier you are applying for' }),
+  }),
+  categories: z
+    .array(z.enum(GUILD_CATEGORIES))
+    .min(1, 'Select at least one discipline'),
+  primaryCameraBody: z
+    .string()
+    .trim()
+    .min(2, 'Enter your primary camera body')
+    .max(120, 'Keep it under 120 characters'),
+  backupCameraBody: z
+    .string()
+    .trim()
+    .min(2, 'A redundant second body is a hard PCP requirement')
+    .max(120, 'Keep it under 120 characters'),
+  dualCardRecording: z.boolean().refine((v) => v === true, {
+    message: 'Dual-card redundant recording is a hard requirement of the PCP Standard',
+  }),
+  lensesSummary: z
+    .string()
+    .trim()
+    .min(2, 'Summarise your lens set')
+    .max(500, 'Keep the lens summary under 500 characters'),
+  lightingManifest: z
+    .string()
+    .trim()
+    .max(500, 'Keep the lighting manifest under 500 characters')
+    .optional()
+    .or(z.literal('').transform(() => undefined)),
+  droneOperator: z.boolean().optional(),
+  caaClearance: z.boolean().optional(),
+  associationMember: z.boolean().optional(),
+  womensWing: z.boolean().optional(),
+  codeOfConduct: z.boolean().refine((v) => v === true, {
+    message: 'You must accept the guild code of conduct to apply',
+  }),
+  message,
+});
+
+export type JoinGuildInput = z.infer<typeof joinGuildSchema>;
+export const GUILD_CITY_OPTIONS = GUILD_CITY_IDS;
+export const GUILD_CATEGORY_OPTIONS = GUILD_CATEGORIES;

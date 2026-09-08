@@ -7,6 +7,10 @@ import PackageBuilder, { type PackageSelection } from "./PackageBuilder";
 import EnhancedContactSection from "./EnhancedContactSection";
 import ClientTypeRail from "./ClientTypeRail";
 import SiteFooter from "./SiteFooter";
+import TrustStrip from "./TrustStrip";
+import TalentGrid from "@/components/talent/TalentGrid";
+import { TALENT_ROSTER } from "@/data/talentRoster";
+import { applyTalentFilters } from "@/lib/talentFilters";
 import type { ClientTypeId } from "@/lib/keywordGraph";
 import type { IntentModifierId } from "@/lib/keywordGraph";
 
@@ -79,6 +83,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
     SERVICE_MAP[service] ?? SERVICE_MAP.Wedding;
   // City prop is a label like "Lahore" — map back to the registry id.
   const cityId = city.toLowerCase() as "lahore" | "islamabad" | "rawalpindi";
+  const localCreators = applyTalentFilters(TALENT_ROSTER, { city: cityId });
   const [selectedPackage, setSelectedPackage] = React.useState<PackageSelection | undefined>();
 
   const handlePackageSelect = (pkg: PackageSelection) => {
@@ -159,7 +164,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
               className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-black font-semibold"
             >
               <Sparkles className="mr-2 h-5 w-5" />
-              Build your package
+              Compile a Production Brief
             </Button>
             <Button
               size="lg"
@@ -170,6 +175,34 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
               <MessageCircle className="mr-2 h-5 w-5" />
               Or chat on WhatsApp
             </Button>
+          </div>
+        </section>
+
+        {/* Governance guarantees — institutional trust signals */}
+        <TrustStrip />
+
+        {/* Accredited local talent — governed network delivery */}
+        <section className="px-4 md:px-8 py-14 max-w-6xl mx-auto">
+          <div className="text-center mb-8">
+            <p className="text-yellow-400/80 text-xs uppercase tracking-widest font-playfair mb-2">
+              The Accredited Talent Network
+            </p>
+            <h2 className="font-playfair text-3xl md:text-4xl text-white mb-3">
+              Accredited crews covering {city}
+            </h2>
+            <p className="text-gray-400 max-w-2xl mx-auto text-sm">
+              Every crew below is audited to the PCP Standard and booked through the guild desk —
+              deposits held under central governance, released on verified delivery.
+            </p>
+          </div>
+          <TalentGrid profiles={localCreators} emptyStateContext={city} />
+          <div className="mt-8 text-center">
+            <Link
+              to={`/talent?city=${cityId}`}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-yellow-400/40 text-yellow-300 hover:bg-yellow-400/10 transition text-sm font-semibold"
+            >
+              <Users className="h-4 w-4" /> See all accredited crews in {city}
+            </Link>
           </div>
         </section>
 

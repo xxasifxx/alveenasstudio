@@ -30,7 +30,7 @@
 import { build } from 'esbuild';
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -53,7 +53,11 @@ const EVERGREEN = [
   { loc: '/dignitas-romantic-getaway', priority: '0.7', changefreq: 'monthly' },
   { loc: '/dignitas-vision', priority: '0.6', changefreq: 'monthly' },
   { loc: '/pcp-certification', priority: '0.6', changefreq: 'monthly' },
-  { loc: '/join-dignitas', priority: '0.6', changefreq: 'monthly' },
+  // Institutional layer — the Accredited Talent Network
+  { loc: '/talent', priority: '1.0', changefreq: 'daily' },
+  { loc: '/ladies-only-crews', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/institute', priority: '0.8', changefreq: 'monthly' },
+  { loc: '/join-guild', priority: '0.8', changefreq: 'weekly' },
   { loc: '/atelier', priority: '0.6', changefreq: 'monthly' },
 ];
 
@@ -69,7 +73,7 @@ async function loadTsModule(relPath) {
     outfile: out,
     logLevel: 'silent',
   });
-  return import(out);
+  return import(pathToFileURL(out).href);
 }
 
 function priorityFor(d) {
