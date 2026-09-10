@@ -166,7 +166,7 @@ export const usePerformanceMonitor = () => {
 
   // Log performance metrics (development only)
   const logMetrics = () => {
-    if (process.env.NODE_ENV === 'development') {
+    if (import.meta.env.DEV) {
       console.group('🚀 Performance Metrics');
       console.log('First Contentful Paint:', metrics.firstContentfulPaint ? `${metrics.firstContentfulPaint.toFixed(2)}ms` : 'Not measured');
       console.log('Largest Contentful Paint:', metrics.largestContentfulPaint ? `${metrics.largestContentfulPaint.toFixed(2)}ms` : 'Not measured');
