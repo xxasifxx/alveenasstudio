@@ -3,17 +3,19 @@ import CityLandingPage from "@/components/CityLandingPage";
 const RawalpindiWedding = () => (
   <CityLandingPage
     path="/rawalpindi-wedding-photographer"
-    title="Wedding Photographer Rawalpindi | Pearl Continental & Bahria"
-    description="Trusted wedding photographer in Rawalpindi. Pearl Continental Rwp, Army Auditorium, Bahria Town & Saddar coverage. Nikah, mehndi & walima from PKR 85,000."
+    title="Wedding Photographer Rawalpindi | PC & Bahria Town"
+    description="Verified wedding photographers in Rawalpindi. Pearl Continental, Army Auditorium, Bahria Town coverage. Nikah, mehndi & walima — deposit held until delivery."
     keywords="wedding photographer Rawalpindi, Rawalpindi wedding photography, Pearl Continental Rawalpindi wedding, Army Auditorium photographer, Saddar wedding photographer, Bahria Town Rawalpindi photographer, mehndi photographer Pindi, nikah photographer Rawalpindi"
     city="Rawalpindi"
     service="Wedding"
     h1="Wedding Photography in Rawalpindi"
-    intro="Rawalpindi weddings carry a deep-rooted family pride that we know how to honour — from the regimental dignity of the Army Auditorium to the close-knit warmth of Saddar's old family homes. Whether your celebration is at Pearl Continental Rawalpindi, a banquet hall in Bahria Town, or a heritage residence in Cantt, we bring cinematic photography rooted in Punjabi tradition and Islamic respect."
+    heroImage="/lovable-uploads/groom-sherwani-turban.jpg"
+    intro="Rawalpindi weddings carry a deep-rooted family pride that the network knows how to honour — from the regimental dignity of the Army Auditorium to the close-knit warmth of Saddar's old family homes. Whether your celebration is at Pearl Continental Rawalpindi, a banquet hall in Bahria Town, or a heritage residence in Cantt, verified members of the Photo Studio Network bring cinematic photography rooted in Punjabi tradition and Islamic respect."
+    quoteIds={["syed-wedding-2023", "malik-mehndi-2024", "qureshi-bridal-2024"]}
     benefits={[
-      { title: "Military-family savvy", body: "We've covered numerous Army Auditorium and PAF Officers' Mess weddings. We respect protocol, ranks and ceremony." },
-      { title: "Twin-city coverage", body: "Mehndi in Pindi, walima in Islamabad? One team, unified style — and no extra travel charges within the twin cities." },
-      { title: "Old-Pindi craftsmanship", body: "We know the alleyways, lighting and family dynamics of Saddar, Lalkurti and the cantonment by heart." },
+      { title: "Military-family savvy", body: "Members have covered numerous Army Auditorium and PAF Officers' Mess weddings. They respect protocol, ranks and ceremony." },
+      { title: "Twin-city coverage", body: "Mehndi in Pindi, walima in Islamabad? One member team, unified style — and no extra travel charges within the twin cities." },
+      { title: "Booked with confidence", body: "Every booking runs through the network desk. Your deposit is held centrally and released only on delivery — no handshake risk." },
     ]}
     venues={[
       { name: "Pearl Continental Rawalpindi", note: "The Mall — premier ballroom and outdoor lawn coverage" },
@@ -26,38 +28,14 @@ const RawalpindiWedding = () => (
       { name: "Ayub Park", note: "Outdoor pre-wedding shoots with greenery" },
       { name: "Adyala Road farmhouses", note: "Large-capacity destination-style celebrations" },
     ]}
-    packages={[
-      {
-        name: "Essential Nikah",
-        price: "PKR 85,000",
-        features: ["4-hour Nikah coverage", "150 edited photos", "Online gallery", "USB delivery"],
-      },
-      {
-        name: "Pindi Signature",
-        price: "PKR 165,000",
-        features: ["Mehndi + Nikah/Baraat", "400 edited photos", "Highlight reel (3 min)", "Premium album", "Two photographers"],
-        highlight: true,
-      },
-      {
-        name: "Heritage Collection",
-        price: "PKR 285,000+",
-        features: ["Full 3-event coverage", "800+ edited photos", "Cinematic 8-min film", "Designer hardcover album", "Drone (where permitted)", "Same-day social previews"],
-      },
-    ]}
-    testimonials={[
-      { name: "Maham & Zain", venue: "Pearl Continental, Rawalpindi", quote: "They captured the joy of three days without us ever feeling watched. True craftsmen." },
-      { name: "Captain & Mrs. Raza", venue: "Army Auditorium, Rawalpindi", quote: "Protocol-aware, respectful, and the photos are simply stunning. Highly recommended for military families." },
-      { name: "Aisha & Hamza", venue: "Bahria Town, Rawalpindi", quote: "From mehndi henna closeups to baraat dance shots — every emotion preserved." },
-    ]}
     faqs={[
-      { q: "Do you cover military-family weddings at Army Auditorium or Officers' Messes?", a: "Yes — we have extensive experience with regimental protocol, including dress codes, seating arrangements, and the ceremonial moments unique to military weddings." },
+      { q: "Do you cover military-family weddings at Army Auditorium or Officers' Messes?", a: "Yes — network members have extensive experience with regimental protocol, including dress codes, seating arrangements, and the ceremonial moments unique to military weddings." },
       { q: "Are Rawalpindi and Islamabad covered as twin cities?", a: "Yes. Travel between Rawalpindi and Islamabad within the same wedding is included at no extra charge." },
-      { q: "Do you offer ladies-only photographers in Pindi?", a: "Yes — our female team is available for purdah-observing functions throughout Rawalpindi." },
-      { q: "What's the deposit and cancellation policy?", a: "30% deposit secures your date. Full refund if cancelled 60+ days before; 50% retained for 30–60 day cancellations. We're always reasonable for genuine emergencies." },
-      { q: "Do you have backup photographers if there's an emergency?", a: "Always. Every booking has a designated backup team and full equipment redundancy. Your day will be covered." },
+      { q: "Do you offer ladies-only photographers in Pindi?", a: "Yes — the network's women-only crews are available for purdah-observing functions throughout Rawalpindi." },
+      { q: "How does booking, deposit and cancellation work?", a: "Bookings run through the network desk. Your deposit secures the date and is held by the network — released only on delivery. Cancellation terms are confirmed in writing with your match, and genuine emergencies are always handled fairly." },
+      { q: "Do you have backup photographers if there's an emergency?", a: "Always. The desk keeps verified backup members on call, and every member carries full equipment redundancy. Your day will be covered." },
     ]}
     geo={{ lat: "33.5651", lng: "73.0169" }}
-    serviceType="WeddingPhotography"
   />
 );
 

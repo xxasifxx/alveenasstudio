@@ -1,652 +1,644 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
-import { useForm, Controller, type Resolver } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import type { z } from "zod";
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import {
-  UserPlus,
-  Send,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  Camera,
+  BadgeCheck,
+  Clock3,
+  GraduationCap,
+  ArrowRight,
+  MessageCircle,
   ShieldCheck,
-} from "lucide-react";
-import SEO from "@/components/SEO";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
-import { Label } from "@/components/ui/label";
-import { Checkbox } from "@/components/ui/checkbox";
+  Scale,
+  CheckCircle2,
+  Camera,
+} from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Input } from '@/components/ui/input';
+import { Textarea } from '@/components/ui/textarea';
+import { Label } from '@/components/ui/label';
+import { Card, CardContent } from '@/components/ui/card';
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
-  joinGuildSchema,
-  GUILD_CITY_OPTIONS,
-  GUILD_CATEGORY_OPTIONS,
-} from "@/lib/contactFormSchemas";
-import { sendInquiryEmail } from "@/services/emailService";
-import { STUDIO_WHATSAPP_NUMBER } from "@/data/talentRoster";
+} from '@/components/ui/select';
+import SEO from '@/components/SEO';
+import SiteFooter from '@/components/SiteFooter';
+import { buildGuildBrief, buildWhatsAppHref, WHATSAPP_DISPLAY } from '@/lib/whatsapp';
 
-// The reused email/message fields use `.or(z.literal('').transform(...))`, so
-// zod input/output types diverge — bind the form to the *input* type.
-type JoinGuildFormValues = z.input<typeof joinGuildSchema>;
-const resolver = zodResolver(joinGuildSchema) as unknown as Resolver<JoinGuildFormValues>;
+/* ------------------------------------------------------------------ */
+/* Options                                                             */
+/* ------------------------------------------------------------------ */
 
-const CITY_LABELS: Record<(typeof GUILD_CITY_OPTIONS)[number], string> = {
-  sialkot: "Sialkot",
-  lahore: "Lahore",
-  islamabad: "Islamabad",
-  rawalpindi: "Rawalpindi",
-  other: "Other city / district",
-};
+const PAKISTAN_CITIES = [
+  'Sialkot',
+  'Lahore',
+  'Islamabad',
+  'Rawalpindi',
+  'Gujranwala',
+  'Faisalabad',
+  'Multan',
+  'Sargodha',
+  'Bahawalpur',
+  'Karachi',
+  'Peshawar',
+  'Hyderabad',
+];
 
-const CATEGORY_LABELS: Record<(typeof GUILD_CATEGORY_OPTIONS)[number], string> = {
-  "ladies-only-wedding": "Ladies-Only Wedding",
-  "cinematic-wedding-film": "Cinematic Wedding Film",
-  "commercial-catalogue": "Commercial & Catalogue",
-  "executive-headshots": "Executive Headshots",
-  "drone-cinematography": "Drone Cinematography",
-};
+const CRAFTS = [
+  'Wedding photography',
+  'Wedding film & cinema',
+  'Portrait & family',
+  'Event coverage',
+  'Commercial & brand',
+  'Real estate & architecture',
+  'Editing & retouching',
+  'Drone & aerial',
+];
 
-const TIER_OPTIONS = [
-  {
-    value: "guild-apprentice",
-    label: "Tier 3 · Guild Apprentice",
-    hint: "Training placement under the Sialkot Apprenticeship Program.",
-  },
-  {
-    value: "certified-professional",
-    label: "Tier 2 · Certified Professional",
-    hint: "Full PCP audit — camera redundancy, colour workflow, delivery benchmarks.",
-  },
-] as const;
+const AVAILABILITY_OPTIONS = [
+  'Full-time',
+  'Freelance, per booking',
+  'Mostly weekends',
+  'Selective — a few bookings a month',
+];
 
-const yesNo = (v: boolean | undefined) => (v ? "YES" : "NO");
-const orNone = (v: string | undefined) => (v && v.trim() ? v.trim() : "(not provided)");
+/* ------------------------------------------------------------------ */
+/* Form                                                                */
+/* ------------------------------------------------------------------ */
 
-/** Unified audit payload — identical document goes to email and WhatsApp. */
-const formatGuildIntakeDocument = (values: JoinGuildFormValues): string => [
-  "=== GUILD INTAKE APPLICATION — PCP STANDARD ===",
-  "",
-  "— IDENTITY & BASE —",
-  `Name: ${values.name?.trim() || "(blank)"}`,
-  `Phone: ${values.phone || "(blank)"}`,
-  `Email: ${orNone(values.email)}`,
-  `Based in: ${values.basedIn ? CITY_LABELS[values.basedIn] : "(unselected)"}`,
-  `Languages: ${orNone(values.languagesSpoken)}`,
-  `Portfolio: ${orNone(values.portfolioLinks)}`,
-  "",
-  "— ACCREDITATION —",
-  `Tier applied: ${
-    values.tierApplied
-      ? TIER_OPTIONS.find((t) => t.value === values.tierApplied)?.label ?? values.tierApplied
-      : "(unselected)"
-  }`,
-  `Disciplines: ${
-    values.categories?.length
-      ? values.categories.map((c) => CATEGORY_LABELS[c]).join(" / ")
-      : "(none selected)"
-  }`,
-  "",
-  "— TECHNICAL AUDIT —",
-  `Primary body: ${orNone(values.primaryCameraBody)}`,
-  `Backup body: ${orNone(values.backupCameraBody)}`,
-  `Dual-card recording: ${yesNo(values.dualCardRecording)}`,
-  `Lenses: ${orNone(values.lensesSummary)}`,
-  `Lighting: ${orNone(values.lightingManifest)}`,
-  `Drone operator: ${yesNo(values.droneOperator)}`,
-  `CAA clearance: ${yesNo(values.caaClearance)}`,
-  "",
-  "— AFFILIATION & ETHICS —",
-  `Association member: ${yesNo(values.associationMember)}`,
-  `Women's Wing: ${yesNo(values.womensWing)}`,
-  `Code of conduct: ${values.codeOfConduct ? "ACCEPTED" : "NOT ACCEPTED"}`,
-  "",
-  "— MESSAGE —",
-  orNone(values.message),
-  "",
-  "[Source: /join-guild]",
-].join("\n");
+const guildFormSchema = z.object({
+  name: z.string().min(2, 'Your name, as clients should see it.'),
+  homeCity: z.string().min(1, 'Select the city you are based in.'),
+  workCities: z.array(z.string()).min(1, 'Select at least one city you can work in.'),
+  phone: z.string().min(7, 'A phone or WhatsApp number the desk can reach you on.'),
+  craft: z.string().min(1, 'Select your main craft.'),
+  otherCraft: z.string().optional(),
+  experience: z
+    .string()
+    .min(20, 'A couple of lines in your own words is plenty — tell us what you have shot.'),
+  links: z.string().optional(),
+  womenOnly: z.boolean(),
+  availability: z.array(z.string()).min(1, 'Select at least one that fits.'),
+});
 
-export default function JoinGuild() {
-  const [submitState, setSubmitState] = useState<"idle" | "sending" | "sent" | "error">("idle");
-  const [submitError, setSubmitError] = useState<string | null>(null);
+type GuildFormValues = z.infer<typeof guildFormSchema>;
 
-  const form = useForm<JoinGuildFormValues>({
-    resolver,
+const JoinGuild = () => {
+  const [submittedHref, setSubmittedHref] = useState<string | null>(null);
+  const [submittedBrief, setSubmittedBrief] = useState<string>('');
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    watch,
+    formState: { errors },
+  } = useForm<GuildFormValues>({
+    resolver: zodResolver(guildFormSchema),
     defaultValues: {
-      name: "",
-      phone: "",
-      email: "",
-      basedIn: undefined,
-      languagesSpoken: "",
-      portfolioLinks: "",
-      tierApplied: undefined,
-      categories: [],
-      primaryCameraBody: "",
-      backupCameraBody: "",
-      dualCardRecording: false,
-      lensesSummary: "",
-      lightingManifest: "",
-      droneOperator: false,
-      caaClearance: false,
-      associationMember: false,
-      womensWing: false,
-      codeOfConduct: false,
-      message: "",
+      name: '',
+      homeCity: '',
+      workCities: [],
+      phone: '',
+      craft: '',
+      otherCraft: '',
+      experience: '',
+      links: '',
+      womenOnly: false,
+      availability: [],
     },
   });
 
-  const values = watchAll(form);
-  const whatsappHref = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    formatGuildIntakeDocument(values).slice(0, 1800),
-  )}`;
+  const watchCraft = watch('craft');
+  const watchWorkCities = watch('workCities');
+  const watchAvailability = watch('availability');
+  const watchWomenOnly = watch('womenOnly');
 
-  const onSubmit = async (data: JoinGuildFormValues) => {
-    setSubmitState("sending");
-    setSubmitError(null);
-    try {
-      const response = await sendInquiryEmail({
-        name: data.name,
-        email: data.email ?? "",
-        phone: data.phone,
-        eventType: "Guild Intake Application",
-        message: formatGuildIntakeDocument(data),
-        source: "join-guild",
-      });
-      if (response.success) {
-        setSubmitState("sent");
-      } else {
-        setSubmitState("error");
-        setSubmitError(
-          response.error ?? "The application could not be sent. Please use the WhatsApp channel below.",
-        );
-      }
-    } catch (error) {
-      setSubmitState("error");
-      setSubmitError(
-        error instanceof Error ? error.message : "Unexpected error — please use the WhatsApp channel below.",
-      );
-    }
+  const toggleArrayValue = (field: 'workCities' | 'availability', value: string) => {
+    const current = watch(field);
+    setValue(
+      field,
+      current.includes(value) ? current.filter((v) => v !== value) : [...current, value],
+      { shouldValidate: true }
+    );
   };
 
-  const err = (field: keyof JoinGuildFormValues) => {
-    const e = form.formState.errors[field];
-    return e?.message ? <p className="mt-1 text-xs text-red-400">{String(e.message)}</p> : null;
-  };
+  const onSubmit = (values: GuildFormValues) => {
+    const craft =
+      values.craft === 'Other' && values.otherCraft?.trim()
+        ? values.otherCraft.trim()
+        : values.craft;
 
-  const inputClass = "border-yellow-400/20 bg-black text-white placeholder:text-gray-600";
-  const selectWrap = "grid gap-2";
+    const brief = buildGuildBrief({
+      name: values.name,
+      homeCity: values.homeCity,
+      workCities: values.workCities,
+      phone: values.phone,
+      craft,
+      experience: values.experience,
+      links: values.links,
+      womenOnly: values.womenOnly,
+      availability: values.availability,
+    });
+
+    setSubmittedBrief(brief);
+    setSubmittedHref(buildWhatsAppHref(brief));
+  };
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-[#faf9f7] text-stone-800">
       <SEO
-        title="Join the Guild — Accredited Talent Network Application | Photo Studio"
-        description="Apply to the Accredited Talent Network: camera audit, dual-card verification, ethics sign-off, and listing in the public directory. Applications reviewed within 5 business days."
-        canonical="/join-guild"
-        keywords="join photography guild Pakistan, photographer accreditation Sialkot, videographer certification apply, PCP standard application, women's wing photographer apply"
-        breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Join the Guild", path: "/join-guild" },
-        ]}
+        title="Join the Guild — Photo Studio Network"
+        description="Apply to the accredited network of photographers and filmmakers behind Photo Studio Network. Applications open to all — every badge is desk-verified."
+        canonical="https://photo-studio.online/join-guild"
       />
 
-      <section className="relative overflow-hidden border-b border-yellow-400/10 bg-black">
+      {/* Hero */}
+      <section className="relative min-h-[70vh] flex items-center">
         <div
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(250,204,21,0.08),transparent_55%)]"
-          aria-hidden="true"
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: "url('/lovable-uploads/three-generations-women.jpg')" }}
         />
-        <div className="relative container mx-auto px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-3xl text-center">
-            <p className="inline-flex items-center gap-2 rounded-full border border-yellow-400/30 bg-yellow-400/[0.06] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-400">
-              <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-              Guild Intake
-            </p>
-            <h1 className="mt-6 font-playfair text-4xl font-bold leading-tight text-white sm:text-5xl">
-              Apply to the guild
-            </h1>
-            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-400">
-              One form produces a unified audit document — identity, accreditation, technical audit,
-              and ethics sign-off. It reaches the desk by email, or by WhatsApp if you prefer.
-              Complete submissions are reviewed within 5 business days.
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75" />
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
+          <p className="text-yellow-500 text-sm font-medium tracking-[0.2em] uppercase mb-4">
+            The trade door
+          </p>
+          <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl text-white font-semibold leading-tight">
+            Join the Guild
+          </h1>
+          <p className="mt-6 text-lg sm:text-xl text-stone-200 max-w-2xl mx-auto leading-relaxed">
+            The accredited network of photographers and filmmakers behind Photo Studio
+            Network. The desk brings the bookings, holds the deposits, and protects your
+            name — you do the work you are already great at.
+          </p>
+          <p className="mt-4 text-sm text-stone-300">
+            Founded with the Women's Wing of the All Sialkot Movie &amp; Photographer
+            Association.
+          </p>
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#apply"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-7 py-3.5 rounded-full font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all"
+            >
+              Apply now <ArrowRight className="h-4 w-4" />
+            </a>
+            <a
+              href="#why"
+              className="text-white/90 hover:text-yellow-400 underline underline-offset-4 transition-colors"
+            >
+              Why members join
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* Why block */}
+      <section id="why" className="py-20 sm:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
+            Why working photographers join
+          </h2>
+          <div className="mt-12 grid sm:grid-cols-2 gap-6">
+            {[
+              {
+                icon: MessageCircle,
+                title: 'The bookings come to you',
+                body: 'Clients brief the desk; the desk matches the work to verified members. You never chase a lead, quote blind, or haggle alone — the desk handles the client side.',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Your deposit is held, so you get paid',
+                body: 'Clients pay through the network and the money is held until delivery. That guarantee is why clients book strangers confidently — and why members get paid reliably.',
+              },
+              {
+                icon: BadgeCheck,
+                title: 'A badge that means something',
+                body: 'Network-verified is earned through assessment, not bought. Because everyone applies and nobody is seeded, clients can actually trust what the badge says.',
+              },
+              {
+                icon: Camera,
+                title: 'Bigger productions, shared crew',
+                body: 'Multi-day weddings, corporate volume, real-estate runs — the network assembles crews from members. The work scales because the bench is real.',
+              },
+            ].map((item) => (
+              <Card
+                key={item.title}
+                className="bg-white border-stone-200 shadow-sm hover:shadow-md transition-shadow"
+              >
+                <CardContent className="p-7">
+                  <item.icon className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
+                  <h3 className="font-playfair text-xl font-semibold text-stone-900">
+                    {item.title}
+                  </h3>
+                  <p className="mt-3 text-stone-600 leading-relaxed">{item.body}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* The ladder, in plain words */}
+      <section className="py-20 sm:py-24 bg-white border-y border-stone-200">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
+            The ladder, in plain words
+          </h2>
+          <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">
+            There is no self-grading and no form asks you to rank yourself. You tell us
+            what you have done; the desk decides where you stand.
+          </p>
+          <ol className="mt-12 space-y-8">
+            {[
+              {
+                step: '1',
+                title: 'You apply',
+                body: 'Two minutes on this page. Your experience, in your own words — no gear manifest, no essays, no portfolio taxonomy.',
+              },
+              {
+                step: '2',
+                title: 'The desk assesses',
+                body: 'A conversation, a look at your work, a word with people who have seen you shoot. Everyone who enters is assessed — nobody is waved through.',
+              },
+              {
+                step: '3',
+                title: 'Guild apprentice',
+                body: 'New members work attached to experienced members on real bookings. You are paid, insured by the network\'s terms, and learning on live work — not in a classroom.',
+              },
+              {
+                step: '4',
+                title: 'Certified professional',
+                body: 'As delivered work accumulates and clients come back, the desk lifts you to certified professional — full briefs in your own name, Network-verified badge on your profile.',
+              },
+              {
+                step: '5',
+                title: 'Lead auteur',
+                body: 'The network\'s top rung. Lead-auteur members front the biggest productions and mentor the bench. Reached by proof, held by standard.',
+              },
+            ].map((rung) => (
+              <li key={rung.step} className="flex gap-5">
+                <span className="flex-shrink-0 h-10 w-10 rounded-full bg-yellow-600/10 border border-yellow-600/30 text-yellow-700 font-semibold flex items-center justify-center">
+                  {rung.step}
+                </span>
+                <div>
+                  <h3 className="font-playfair text-xl font-semibold text-stone-900">
+                    {rung.title}
+                  </h3>
+                  <p className="mt-1.5 text-stone-600 leading-relaxed">{rung.body}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* Standards & badges */}
+      <section className="py-20 sm:py-24">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
+            Standards &amp; what the badges mean
+          </h2>
+          <div className="mt-12 grid md:grid-cols-2 gap-6">
+            <Card className="bg-white border-stone-200">
+              <CardContent className="p-7">
+                <div className="flex items-center gap-3">
+                  <BadgeCheck className="h-8 w-8 text-green-700" strokeWidth={1.75} />
+                  <div>
+                    <p className="font-semibold text-stone-900">Network-verified</p>
+                    <p className="text-xs text-stone-500 uppercase tracking-wider">
+                      The badge clients see
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-4 text-stone-600 leading-relaxed">
+                  The desk has assessed your work, checked your references, and confirmed
+                  your standing. Your profile carries the badge and appears when clients
+                  filter for verified members only.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="bg-white border-stone-200">
+              <CardContent className="p-7">
+                <div className="flex items-center gap-3">
+                  <Clock3 className="h-8 w-8 text-amber-600" strokeWidth={1.75} />
+                  <div>
+                    <p className="font-semibold text-stone-900">
+                      Association-verified — accreditation in progress
+                    </p>
+                    <p className="text-xs text-stone-500 uppercase tracking-wider">
+                      The badge while formalities complete
+                    </p>
+                  </div>
+                </div>
+                <p className="mt-4 text-stone-600 leading-relaxed">
+                  You are working in the network while the association's formal
+                  accreditation completes. Clients see exactly what is happening — no
+                  inflated claims, ever.
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+          <div className="mt-8 bg-white border border-stone-200 rounded-xl p-7">
+            <h3 className="font-playfair text-lg font-semibold text-stone-900">
+              The standard every member holds
+            </h3>
+            <ul className="mt-4 space-y-3">
+              {[
+                'You deliver what was agreed, by when it was agreed.',
+                'You hold client privacy — absolutely, and especially on women-only assignments.',
+                'Deposits are held by the desk and released on delivery — that is the trust clients book on, and it protects you too.',
+                'The badge is the network\'s name before it is yours. Keep both clean.',
+              ].map((line) => (
+                <li key={line} className="flex gap-3 text-stone-600">
+                  <CheckCircle2 className="h-5 w-5 text-yellow-700 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
+                  <span>{line}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Training & apprenticeship */}
+      <section className="py-20 sm:py-24 bg-white border-y border-stone-200">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <div className="flex items-center gap-3 justify-center">
+            <GraduationCap className="h-8 w-8 text-yellow-700" strokeWidth={1.75} />
+            <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900">
+              Training &amp; apprenticeship
+            </h2>
+          </div>
+          <p className="mt-6 text-stone-600 leading-relaxed text-center max-w-2xl mx-auto">
+            Apprenticeships run under the{' '}
+            <span className="font-medium text-stone-800">
+              Punjab Apprenticeship Act 2021
+            </span>{' '}
+            — structured, legal, and paid. Apprentices shadow working members on real
+            bookings; classroom hours are kept short, set hours are kept real.
+          </p>
+          <div className="mt-8 flex items-start gap-3 bg-stone-50 border border-stone-200 rounded-xl p-5 max-w-2xl mx-auto">
+            <Scale className="h-5 w-5 text-stone-500 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
+            <p className="text-sm text-stone-600 leading-relaxed">
+              The full training calendar — intake dates, stipend terms, and the craft
+              syllabus — is published as the programme firms up. Members hear first on
+              the Guild WhatsApp line.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg-black">
-        <div className="container mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
-          {submitState === "sent" ? (
-            <Card className="border-yellow-400/25 bg-white/[0.02]">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 font-playfair text-2xl text-white">
-                  <CheckCircle2 className="h-6 w-6 text-yellow-400" aria-hidden="true" />
-                  Application received
-                </CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <p className="text-sm leading-relaxed text-gray-400">
-                  Your guild intake document has been sent to the desk. The audit team reviews
-                  complete submissions within <strong className="text-gray-200">5 business days</strong>{" "}
-                  and will contact you on the number you provided to schedule the camera audit.
+      {/* Apply */}
+      <section id="apply" className="py-20 sm:py-24 scroll-mt-16">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
+            Apply in two minutes
+          </h2>
+          <p className="mt-4 text-center text-stone-600">
+            Everyone applies — nobody is seeded. Your application opens as a WhatsApp
+            message to the desk, from your own number.
+          </p>
+
+          {submittedHref ? (
+            <Card className="mt-10 bg-white border-stone-200">
+              <CardContent className="p-7 sm:p-9">
+                <CheckCircle2 className="h-10 w-10 text-green-700 mb-4" strokeWidth={1.75} />
+                <h3 className="font-playfair text-2xl font-semibold text-stone-900">
+                  Your application is ready to send
+                </h3>
+                <p className="mt-3 text-stone-600 leading-relaxed">
+                  Press the button below — WhatsApp will open with your application
+                  written out. Press send, and the desk will reply the same day (evening
+                  messages, next morning).
                 </p>
-                <div className="flex flex-col gap-3 sm:flex-row">
-                  <Button asChild className="bg-yellow-400 text-black hover:bg-yellow-300">
-                    <Link to="/institute">Read the PCP Standard</Link>
-                  </Button>
-                  <Button
-                    asChild
-                    variant="outline"
-                    className="border-yellow-400/40 text-yellow-300 hover:bg-yellow-400/10"
+                <pre className="mt-5 bg-stone-50 border border-stone-200 rounded-lg p-4 text-sm text-stone-700 whitespace-pre-wrap font-sans">
+                  {submittedBrief}
+                </pre>
+                <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                  <a
+                    href={submittedHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-7 py-3.5 rounded-full font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all"
                   >
-                    <Link to="/talent">See who's already accredited</Link>
+                    <MessageCircle className="h-4 w-4" /> Send on WhatsApp
+                  </a>
+                  <Button
+                    variant="outline"
+                    onClick={() => {
+                      setSubmittedHref(null);
+                      setSubmittedBrief('');
+                    }}
+                    className="border-stone-300 text-stone-700"
+                  >
+                    Edit application
                   </Button>
                 </div>
               </CardContent>
             </Card>
           ) : (
-            <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8" noValidate>
-              {submitState === "error" && submitError ? (
-                <div
-                  role="alert"
-                  className="flex items-start gap-3 rounded-lg border border-red-400/40 bg-red-400/[0.06] p-4"
-                >
-                  <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" aria-hidden="true" />
-                  <p className="text-sm text-red-200">{submitError}</p>
+            <form onSubmit={handleSubmit(onSubmit)} className="mt-10 space-y-6">
+              <div className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 space-y-6 shadow-sm">
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="name">Your name</Label>
+                    <Input id="name" placeholder="e.g. Ayesha Khan" {...register('name')} />
+                    {errors.name && (
+                      <p className="text-sm text-red-600">{errors.name.message}</p>
+                    )}
+                  </div>
+                  <div className="space-y-2">
+                    <Label>Home city</Label>
+                    <Select
+                      value={watch('homeCity')}
+                      onValueChange={(v) => setValue('homeCity', v, { shouldValidate: true })}
+                    >
+                      <SelectTrigger aria-label="Home city">
+                        <SelectValue placeholder="Where are you based?" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {PAKISTAN_CITIES.map((city) => (
+                          <SelectItem key={city} value={city}>
+                            {city}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    {errors.homeCity && (
+                      <p className="text-sm text-red-600">{errors.homeCity.message}</p>
+                    )}
+                  </div>
                 </div>
-              ) : null}
 
-              {/* Identity & base */}
-              <Card className="border-yellow-400/15 bg-white/[0.02]">
-                <CardHeader>
-                  <CardTitle className="font-playfair text-xl text-white">
-                    1 · Identity &amp; base
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                  <div className={selectWrap}>
-                    <Label htmlFor="guild-name" className="text-sm text-gray-300">Full name *</Label>
-                    <Input id="guild-name" className={inputClass} {...form.register("name")} />
-                    {err("name")}
+                <div className="space-y-2">
+                  <Label>Cities you can work in</Label>
+                  <p className="text-xs text-stone-500">
+                    Tick every city you can realistically take a booking in.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {PAKISTAN_CITIES.map((city) => {
+                      const active = watchWorkCities.includes(city);
+                      return (
+                        <button
+                          key={city}
+                          type="button"
+                          onClick={() => toggleArrayValue('workCities', city)}
+                          className={`px-3.5 py-1.5 rounded-full text-sm border transition-colors ${
+                            active
+                              ? 'bg-yellow-700 border-yellow-700 text-white'
+                              : 'bg-white border-stone-300 text-stone-600 hover:border-yellow-700'
+                          }`}
+                        >
+                          {city}
+                        </button>
+                      );
+                    })}
                   </div>
-                  <div className={selectWrap}>
-                    <Label htmlFor="guild-phone" className="text-sm text-gray-300">WhatsApp / mobile *</Label>
-                    <Input
-                      id="guild-phone"
-                      type="tel"
-                      placeholder="0301 1234567"
-                      className={inputClass}
-                      {...form.register("phone")}
-                    />
-                    {err("phone")}
-                  </div>
-                  <div className={selectWrap}>
-                    <Label htmlFor="guild-email" className="text-sm text-gray-300">Email (optional)</Label>
-                    <Input id="guild-email" type="email" className={inputClass} {...form.register("email")} />
-                    {err("email")}
-                  </div>
-                  <Controller
-                    control={form.control}
-                    name="basedIn"
-                    render={({ field }) => (
-                      <div className={selectWrap}>
-                        <Label className="text-sm text-gray-300">Based in *</Label>
-                        <Select onValueChange={field.onChange} value={field.value}>
-                          <SelectTrigger className={`h-10 w-full ${inputClass}`}>
-                            <SelectValue placeholder="Select your city" />
-                          </SelectTrigger>
-                          <SelectContent className="border-yellow-400/25 bg-gray-900 text-white">
-                            {GUILD_CITY_OPTIONS.map((city) => (
-                              <SelectItem key={city} value={city}>
-                                {CITY_LABELS[city]}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        {err("basedIn")}
-                      </div>
-                    )}
-                  />
-                  <div className={selectWrap}>
-                    <Label htmlFor="guild-languages" className="text-sm text-gray-300">
-                      Languages you work in *
-                    </Label>
-                    <Input
-                      id="guild-languages"
-                      placeholder="e.g. Urdu, Punjabi, English"
-                      className={inputClass}
-                      {...form.register("languagesSpoken")}
-                    />
-                    {err("languagesSpoken")}
-                  </div>
-                  <div className={`${selectWrap} md:col-span-2`}>
-                    <Label htmlFor="guild-portfolio" className="text-sm text-gray-300">
-                      Portfolio / reel links *
-                    </Label>
-                    <Textarea
-                      id="guild-portfolio"
-                      placeholder="One or more links to your strongest work"
-                      className={inputClass}
-                      {...form.register("portfolioLinks")}
-                    />
-                    {err("portfolioLinks")}
-                  </div>
-                </CardContent>
-              </Card>
-
-              {/* Accreditation */}
-              <Card className="border-yellow-400/15 bg-white/[0.02]">
-                <CardHeader>
-                  <CardTitle className="font-playfair text-xl text-white">
-                    2 · Accreditation
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <Controller
-                    control={form.control}
-                    name="tierApplied"
-                    render={({ field }) => (
-                      <div className={selectWrap}>
-                        <Label className="text-sm text-gray-300">Tier applying for *</Label>
-                        <Select onValueChange={field.onChange} value={field.value}>
-                          <SelectTrigger className={`h-10 w-full ${inputClass}`}>
-                            <SelectValue placeholder="Select a tier" />
-                          </SelectTrigger>
-                          <SelectContent className="border-yellow-400/25 bg-gray-900 text-white">
-                            {TIER_OPTIONS.map((t) => (
-                              <SelectItem key={t.value} value={t.value}>
-                                {t.label}
-                              </SelectItem>
-                            ))}
-                          </SelectContent>
-                        </Select>
-                        {field.value ? (
-                          <p className="text-xs text-gray-500">
-                            {TIER_OPTIONS.find((t) => t.value === field.value)?.hint}
-                          </p>
-                        ) : null}
-                        {err("tierApplied")}
-                      </div>
-                    )}
-                  />
-                  <Controller
-                    control={form.control}
-                    name="categories"
-                    render={({ field }) => (
-                      <div className={selectWrap}>
-                        <Label className="text-sm text-gray-300">Disciplines you work *</Label>
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          {GUILD_CATEGORY_OPTIONS.map((category) => {
-                            const checked = field.value?.includes(category) ?? false;
-                            return (
-                              <label
-                                key={category}
-                                className="flex cursor-pointer items-center gap-3 rounded-md border border-yellow-400/15 bg-black px-4 py-3 text-sm text-gray-300 transition-colors hover:border-yellow-400/40"
-                              >
-                                <Checkbox
-                                  checked={checked}
-                                  onCheckedChange={(v) => {
-                                    const next = new Set(field.value ?? []);
-                                    if (v === true) next.add(category);
-                                    else next.delete(category);
-                                    field.onChange(Array.from(next));
-                                  }}
-                                />
-                                {CATEGORY_LABELS[category]}
-                              </label>
-                            );
-                          })}
-                        </div>
-                        {err("categories")}
-                      </div>
-                    )}
-                  />
-                </CardContent>
-              </Card>
-
-              {/* Technical audit */}
-              <Card className="border-yellow-400/15 bg-white/[0.02]">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 font-playfair text-xl text-white">
-                    <Camera className="h-5 w-5 text-yellow-400" aria-hidden="true" />
-                    3 · Technical audit
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="grid grid-cols-1 gap-5 md:grid-cols-2">
-                  <div className={selectWrap}>
-                    <Label htmlFor="guild-primary" className="text-sm text-gray-300">
-                      Primary camera body *
-                    </Label>
-                    <Input
-                      id="guild-primary"
-                      placeholder="e.g. Sony A7 IV"
-                      className={inputClass}
-                      {...form.register("primaryCameraBody")}
-                    />
-                    {err("primaryCameraBody")}
-                  </div>
-                  <div className={selectWrap}>
-                    <Label htmlFor="guild-backup" className="text-sm text-gray-300">
-                      Backup camera body *
-                    </Label>
-                    <Input
-                      id="guild-backup"
-                      placeholder="Redundant second body (hard requirement)"
-                      className={inputClass}
-                      {...form.register("backupCameraBody")}
-                    />
-                    {err("backupCameraBody")}
-                  </div>
-                  <div className={`${selectWrap} md:col-span-2`}>
-                    <Controller
-                      control={form.control}
-                      name="dualCardRecording"
-                      render={({ field }) => (
-                        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-yellow-400/20 bg-black px-4 py-3">
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={(v) => field.onChange(v === true)}
-                            aria-describedby="guild-dual-card-hint"
-                          />
-                          <span>
-                            <span className="block text-sm text-gray-200">
-                              I record to dual cards on every paid shoot *
-                            </span>
-                            <span id="guild-dual-card-hint" className="mt-0.5 block text-xs text-gray-500">
-                              Dual-card redundant recording is a hard requirement of the PCP Standard.
-                            </span>
-                          </span>
-                        </label>
-                      )}
-                    />
-                    {err("dualCardRecording")}
-                  </div>
-                  <div className={`${selectWrap} md:col-span-2`}>
-                    <Label htmlFor="guild-lenses" className="text-sm text-gray-300">Lens set *</Label>
-                    <Input
-                      id="guild-lenses"
-                      placeholder="e.g. 24-70 f/2.8, 85 f/1.8, 70-200 f/4"
-                      className={inputClass}
-                      {...form.register("lensesSummary")}
-                    />
-                    {err("lensesSummary")}
-                  </div>
-                  <div className={`${selectWrap} md:col-span-2`}>
-                    <Label htmlFor="guild-lighting" className="text-sm text-gray-300">
-                      Lighting manifest (optional)
-                    </Label>
-                    <Textarea
-                      id="guild-lighting"
-                      placeholder="Strobes, LEDs, modifiers — what you own and operate"
-                      className={inputClass}
-                      {...form.register("lightingManifest")}
-                    />
-                    {err("lightingManifest")}
-                  </div>
-                  <Controller
-                    control={form.control}
-                    name="droneOperator"
-                    render={({ field }) => (
-                      <label className="flex cursor-pointer items-start gap-3 rounded-md border border-yellow-400/15 bg-black px-4 py-3">
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={(v) => field.onChange(v === true)}
-                        />
-                        <span className="text-sm text-gray-300">
-                          I operate a drone for paid work
-                        </span>
-                      </label>
-                    )}
-                  />
-                  {values.droneOperator ? (
-                    <Controller
-                      control={form.control}
-                      name="caaClearance"
-                      render={({ field }) => (
-                        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-yellow-400/15 bg-black px-4 py-3">
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={(v) => field.onChange(v === true)}
-                          />
-                          <span className="text-sm text-gray-300">
-                            I hold CAA clearance for drone operations
-                          </span>
-                        </label>
-                      )}
-                    />
-                  ) : (
-                    <div aria-hidden="true" />
+                  {errors.workCities && (
+                    <p className="text-sm text-red-600">{errors.workCities.message}</p>
                   )}
-                </CardContent>
-              </Card>
+                </div>
 
-              {/* Affiliation & ethics */}
-              <Card className="border-yellow-400/15 bg-white/[0.02]">
-                <CardHeader>
-                  <CardTitle className="flex items-center gap-2 font-playfair text-xl text-white">
-                    <ShieldCheck className="h-5 w-5 text-yellow-400" aria-hidden="true" />
-                    4 · Affiliation &amp; ethics
-                  </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <Controller
-                      control={form.control}
-                      name="associationMember"
-                      render={({ field }) => (
-                        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-yellow-400/15 bg-black px-4 py-3">
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={(v) => field.onChange(v === true)}
-                          />
-                          <span className="text-sm text-gray-300">
-                            I am a member of the All Sialkot Videography &amp; Photography
-                            Association
-                          </span>
-                        </label>
-                      )}
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="phone">Phone / WhatsApp</Label>
+                    <Input
+                      id="phone"
+                      placeholder="03xx xxxxxxx"
+                      inputMode="tel"
+                      {...register('phone')}
                     />
-                    <Controller
-                      control={form.control}
-                      name="womensWing"
-                      render={({ field }) => (
-                        <label className="flex cursor-pointer items-start gap-3 rounded-md border border-rose-400/20 bg-rose-400/[0.03] px-4 py-3">
-                          <Checkbox
-                            checked={field.value}
-                            onCheckedChange={(v) => field.onChange(v === true)}
-                          />
-                          <span className="text-sm text-gray-300">
-                            Apply through the Women's Wing (all-female crews)
-                          </span>
-                        </label>
-                      )}
-                    />
-                  </div>
-                  <Controller
-                    control={form.control}
-                    name="codeOfConduct"
-                    render={({ field }) => (
-                      <label className="flex cursor-pointer items-start gap-3 rounded-md border border-yellow-400/20 bg-black px-4 py-3">
-                        <Checkbox
-                          checked={field.value}
-                          onCheckedChange={(v) => field.onChange(v === true)}
-                        />
-                        <span className="text-sm text-gray-300">
-                          I accept the guild code of conduct: honest portfolios, punctual delivery,
-                          client media confidentiality, and safe-set conduct on every booking. *
-                        </span>
-                      </label>
+                    {errors.phone && (
+                      <p className="text-sm text-red-600">{errors.phone.message}</p>
                     )}
-                  />
-                  {err("codeOfConduct")}
-                  <div className={selectWrap}>
-                    <Label htmlFor="guild-message" className="text-sm text-gray-300">
-                      Anything else the desk should know? (optional)
-                    </Label>
-                    <Textarea
-                      id="guild-message"
-                      placeholder="Availability, references, questions about the audit…"
-                      className={inputClass}
-                      {...form.register("message")}
-                    />
-                    {err("message")}
                   </div>
-                </CardContent>
-              </Card>
+                  <div className="space-y-2">
+                    <Label>Your craft</Label>
+                    <Select
+                      value={watchCraft}
+                      onValueChange={(v) => setValue('craft', v, { shouldValidate: true })}
+                    >
+                      <SelectTrigger aria-label="Your craft">
+                        <SelectValue placeholder="What do you shoot?" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {CRAFTS.map((craft) => (
+                          <SelectItem key={craft} value={craft}>
+                            {craft}
+                          </SelectItem>
+                        ))}
+                        <SelectItem value="Other">Other</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    {errors.craft && (
+                      <p className="text-sm text-red-600">{errors.craft.message}</p>
+                    )}
+                  </div>
+                </div>
 
-              {/* Submit */}
-              <div className="flex flex-col items-center gap-4">
-                <Button
-                  type="submit"
-                  disabled={submitState === "sending"}
-                  className="bg-yellow-400 px-8 py-4 text-base font-semibold text-black hover:bg-yellow-300"
-                >
-                  {submitState === "sending" ? (
-                    <>
-                      <Loader2 className="mr-2 h-5 w-5 animate-spin" aria-hidden="true" />
-                      Submitting…
-                    </>
-                  ) : (
-                    <>
-                      <Send className="mr-2 h-5 w-5" aria-hidden="true" />
-                      Submit guild application
-                    </>
+                {watchCraft === 'Other' && (
+                  <div className="space-y-2">
+                    <Label htmlFor="otherCraft">Tell us your craft</Label>
+                    <Input
+                      id="otherCraft"
+                      placeholder="e.g. food photography, album design…"
+                      {...register('otherCraft')}
+                    />
+                  </div>
+                )}
+
+                <div className="space-y-2">
+                  <Label htmlFor="experience">Your experience, in your own words</Label>
+                  <Textarea
+                    id="experience"
+                    rows={4}
+                    placeholder="e.g. I've shot about thirty weddings around Sialkot and Gujranwala over five years, mostly with one assistant. I edit my own work in Lightroom."
+                    {...register('experience')}
+                  />
+                  {errors.experience && (
+                    <p className="text-sm text-red-600">{errors.experience.message}</p>
                   )}
-                </Button>
-                <p className="text-xs text-gray-500">
-                  Email trouble? The same audit document is compiled for WhatsApp —
-                  <a
-                    href={whatsappHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="ml-1 text-yellow-400 underline-offset-2 hover:underline"
-                  >
-                    submit via WhatsApp instead
-                  </a>
-                  .
-                </p>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="links">
+                    Links to your work <span className="text-stone-500">(optional)</span>
+                  </Label>
+                  <Input
+                    id="links"
+                    placeholder="Instagram, YouTube, Drive folder, website…"
+                    {...register('links')}
+                  />
+                </div>
+
+                <div className="space-y-2">
+                  <Label>Availability</Label>
+                  <p className="text-xs text-stone-500">Tick all that apply.</p>
+                  <div className="flex flex-wrap gap-2">
+                    {AVAILABILITY_OPTIONS.map((option) => {
+                      const active = watchAvailability.includes(option);
+                      return (
+                        <button
+                          key={option}
+                          type="button"
+                          onClick={() => toggleArrayValue('availability', option)}
+                          className={`px-3.5 py-1.5 rounded-full text-sm border transition-colors ${
+                            active
+                              ? 'bg-yellow-700 border-yellow-700 text-white'
+                              : 'bg-white border-stone-300 text-stone-600 hover:border-yellow-700'
+                          }`}
+                        >
+                          {option}
+                        </button>
+                      );
+                    })}
+                  </div>
+                  {errors.availability && (
+                    <p className="text-sm text-red-600">{errors.availability.message}</p>
+                  )}
+                </div>
+
+                <div className="flex items-start space-x-3 bg-stone-50 border border-stone-200 rounded-lg p-4">
+                  <input
+                    id="womenOnly"
+                    type="checkbox"
+                    checked={watchWomenOnly}
+                    onChange={(e) => setValue('womenOnly', e.target.checked)}
+                    className="mt-1 h-4 w-4 accent-yellow-700"
+                  />
+                  <Label htmlFor="womenOnly" className="font-normal cursor-pointer">
+                    <span className="font-medium">I can take women-only assignments.</span>{' '}
+                    <span className="text-stone-500">
+                      Many clients — brides, families, women's events — ask for
+                      women-only crews. This capability is shown on your profile; who
+                      sees it is always on your terms.
+                    </span>
+                  </Label>
+                </div>
               </div>
+
+              <Button
+                type="submit"
+                className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 hover:from-yellow-600 hover:to-yellow-700 font-semibold text-base py-6 rounded-full"
+              >
+                Continue to WhatsApp
+              </Button>
+              <p className="text-center text-sm text-stone-500">
+                Questions first? WhatsApp the desk at {WHATSAPP_DISPLAY} — same-day
+                replies.
+              </p>
             </form>
           )}
         </div>
       </section>
+
+      <SiteFooter />
     </div>
   );
-}
+};
 
-// Re-render the WhatsApp link on every keystroke without a page-level state pump.
-function watchAll(form: { watch: () => JoinGuildFormValues }) {
-  return form.watch();
-}
+export default JoinGuild;

@@ -3,32 +3,23 @@
  * Build-time sitemap generator.
  *
  * Combines:
- *  1. The hand-curated "evergreen" entries (existing public/sitemap.xml entries
- *     that are not produced by the keyword graph — partnership pages, atelier,
- *     persona landings, etc.).
- *  2. The programmatic long-tail expansion from src/lib/keywordGraph.ts
+ *  1. The hand-curated "evergreen" entries — every live static route in
+ *     App.tsx (home, institutional pages, city pillars).
+ *  2. Supplier profile pages from src/data/suppliers.ts, so the sitemap
+ *     grows automatically as the desk accredits new members.
+ *  3. The programmatic long-tail expansion from src/lib/keywordGraph.ts
  *     (city × event × modifier).
  *
- * Run: `node scripts/generate-sitemap.mjs`
- * The output is written to public/sitemap.xml.
+ * Redirect-only routes (old persona/partnership/dignitas/hub paths) are
+ * deliberately excluded: they 301 via <Navigate> and must not be listed
+ * as indexable URLs.
  *
- * NOTE: We dynamically import the TS source via tsx-less ESM-friendly trick:
- * we transpile on the fly using the project's existing TypeScript by
- * delegating to `tsx` if present, otherwise we ship a JSON fallback.
- * To keep this dependency-free we re-implement the expansion in pure JS using
- * a small shared JSON manifest emitted next to keywordGraph.ts.
- *
- * Implementation choice: import the .ts module via a child `tsx` invocation
- * is brittle in CI; instead we read the manifest by spawning Vite-compiled
- * code through node --experimental-strip-types when available, falling back
- * to a static list parsed from the .ts source via a minimal regex.
- *
- * To avoid all of that, we instead require the caller to have already run
- * the Vite build OR we do a quick eval using esbuild (already a Vite dep).
+ * Run: `node scripts/generate-sitemap.mjs` (or `npm run sitemap:generate`)
+ * The output is written to public/sitemap.xml + public/robots.txt.
  */
 
 import { build } from 'esbuild';
-import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { tmpdir } from 'node:os';
@@ -38,27 +29,19 @@ const ROOT = join(__dirname, '..');
 const SITE = 'https://photo-studio.online';
 const TODAY = new Date().toISOString().slice(0, 10);
 
-// Evergreen URLs preserved across regenerations. These are pages that exist
-// in the React app independent of the keyword graph.
+// Evergreen URLs — live static routes only.
 const EVERGREEN = [
   { loc: '/', priority: '1.0', changefreq: 'weekly' },
-  { loc: '/property-marketing-partnership', priority: '0.85', changefreq: 'monthly' },
-  { loc: '/family-photography', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/property-photography', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/brand-commercial', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/events-institutional', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/partnership-proposal', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/hospitality-proposal', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/dignitas-luxury-adventures', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/dignitas-romantic-getaway', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/dignitas-vision', priority: '0.6', changefreq: 'monthly' },
-  { loc: '/pcp-certification', priority: '0.6', changefreq: 'monthly' },
-  // Institutional layer — the Accredited Talent Network
+  // Institutional layer — the network desk
   { loc: '/talent', priority: '1.0', changefreq: 'daily' },
-  { loc: '/ladies-only-crews', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/institute', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/join-guild', priority: '0.8', changefreq: 'weekly' },
-  { loc: '/atelier', priority: '0.6', changefreq: 'monthly' },
+  { loc: '/join-guild', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/match', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/work', priority: '0.7', changefreq: 'monthly' },
+  // City landing pages (static routes in App.tsx — kept out of the keyword graph)
+  { loc: '/lahore-wedding-photographer', priority: '0.9', changefreq: 'monthly' },
+  { loc: '/islamabad-wedding-photographer', priority: '0.9', changefreq: 'monthly' },
+  { loc: '/rawalpindi-wedding-photographer', priority: '0.9', changefreq: 'monthly' },
+  { loc: '/sialkot-wedding-photographer', priority: '0.9', changefreq: 'monthly' },
 ];
 
 /** Bundle a TS module into a temp ESM file using esbuild, then import it. */
@@ -92,25 +75,24 @@ function urlEntry(loc, priority, changefreq) {
 }
 
 async function main() {
-  const [{ buildAllLandings }, { PERSONA_SEO }] = await Promise.all([
+  const [{ buildAllLandings }, { activeSuppliers }] = await Promise.all([
     loadTsModule('src/lib/keywordGraph.ts'),
-    loadTsModule('src/lib/personaSEO.ts'),
+    loadTsModule('src/data/suppliers.ts'),
   ]);
   const landings = buildAllLandings();
 
-  // Auto-derive persona/WBS entries from the shared SEO registry so a single
-  // edit to personaSEO.ts updates both head meta and the sitemap.
-  const personaEntries = Object.values(PERSONA_SEO).map((p) => ({
-    loc: p.route,
-    priority: '0.75',
-    changefreq: 'monthly',
+  // Supplier profile pages — derived from the registry.
+  const profileEntries = activeSuppliers().map((s) => ({
+    loc: `/talent/${s.slug}`,
+    priority: '0.8',
+    changefreq: 'weekly',
   }));
 
   const seen = new Set();
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
 
-  for (const e of [...EVERGREEN, ...personaEntries]) {
+  for (const e of [...EVERGREEN, ...profileEntries]) {
     if (seen.has(e.loc)) continue;
     seen.add(e.loc);
     lines.push(urlEntry(e.loc, e.priority, e.changefreq));
@@ -126,7 +108,7 @@ async function main() {
 
   const outPath = join(ROOT, 'public/sitemap.xml');
   writeFileSync(outPath, lines.join('\n') + '\n', 'utf8');
-  console.log(`✓ sitemap.xml written with ${seen.size} URLs (${landings.length} programmatic, ${EVERGREEN.length} evergreen, ${personaEntries.length} persona)`);
+  console.log(`✓ sitemap.xml written with ${seen.size} URLs (${landings.length} programmatic, ${EVERGREEN.length} evergreen, ${profileEntries.length} supplier profiles)`);
 
   // Emit robots.txt from the same SITE base so the Sitemap: directive
   // can never drift away from the actual sitemap location.

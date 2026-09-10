@@ -1,300 +1,49 @@
 # SEO Audit Report
 
-Generated: 2026-05-15T12:29:59.108Z
+Generated: 2026-09-09T22:19:07.422Z
 
-Routes audited: **246**
-- ✅ Passing: **193**
-- ❌ Failing: **53**
-- ⚠️  Warnings only: **0**
+Routes audited: **294**
+- ✅ Passing: **294**
+- ❌ Failing: **0**
+- ⚠️  Warnings only: **4**
 
 ## Cross-checks
-- ✅ All 213 long-tail registry slugs present in sitemap.xml — 213 / 213 present
+- ✅ All 284 long-tail registry slugs present in sitemap.xml — 284 / 284 present
 - ✅ /admin blocked in robots.txt and absent from sitemap — Disallow=true inSitemap=false
 - ✅ /package-builder-demo blocked in robots.txt and absent from sitemap — Disallow=true inSitemap=false
-- ❌ index.html should NOT ship a static <link rel="canonical"> when per-route Helmet/SEO emits one — static canonical found in index.html — duplicates per-page canonical
+- ✅ index.html should NOT ship a static <link rel="canonical"> when per-route Helmet/SEO emits one — absent ✓
 - ✅ All sitemap URLs use https://photo-studio.online — ok
 
 ## Failure pattern summary
 | Pattern | Routes affected |
 |---|---:|
-| description length N (need 50–160) | 12 |
-| missing from sitemap.xml | 6 |
-| missing canonical | 3 |
-| indexable page that should be noindex (missing meta robots noindex) | 2 |
-| title length N (need 30–60): "Wedding Photographer in Lahore, Islamabad & Rawalpindi | Photo Studio" | 1 |
-| title length N (need 30–60): "Digital Heritage OS Partnership - Building the Governed System | Dignitas" | 1 |
-| canonical wrong domain: https://alveenastudio.vercel.app/partnership-proposal | 1 |
-| title length N (need 30–60): "" | 1 |
-| title length N (need 30–60): "Dignitas Luxury Adventures - Mountain Tourism & Cinematography | Alveena's Photography" | 1 |
-| canonical wrong domain: https://alveenastudio.vercel.app/dignitas-luxury-adventures | 1 |
-| title length N (need 30–60): "Dignitas Romantic Getaway - Ultra-Premium Lahore Heritage Experience | Alveena's Photography" | 1 |
-| canonical wrong domain: https://alveenastudio.vercel.app/dignitas-romantic-getaway | 1 |
-| title length N (need 30–60): "Dignitas Vision - Strategic Evolution & 5-Year Roadmap | Alveena's Photography" | 1 |
-| canonical wrong domain: https://alveenastudio.vercel.app/dignitas-vision | 1 |
-| title length N (need 30–60): "PCP Certification - Pakistan Creative Professional Standard | Alveena's Photography" | 1 |
-| canonical wrong domain: https://alveenastudio.vercel.app/pcp-certification | 1 |
-| title length N (need 30–60): "Join Dignitas - Heritage Management Apprentice | Alveena's Photography" | 1 |
-| canonical wrong domain: https://alveenastudio.vercel.app/join-dignitas | 1 |
-| title length N (need 30–60): "Real Estate Photography Lahore | PKR 2,500 Professional Property Photos | Agent Partnerships" | 1 |
-| title length N (need 30–60): "Wedding Photographer Islamabad | Serena, Marriott & F-Sectors" | 1 |
-| title length N (need 30–60): "Real Estate Photographer Islamabad | Property Photos PKR 3,500" | 1 |
-| title length N (need 30–60): "Family & Life-Moment Photography | Photo Studio · Lahore, Islamabad & Rawalpindi" | 1 |
-| title length N (need 30–60): "Property & Hospitality Photography | Photo Studio · Lahore, Islamabad & Rawalpindi" | 1 |
-| title length N (need 30–60): "Brand & Commercial Photography | Photo Studio · Lahore, Islamabad & Rawalpindi" | 1 |
-| title length N (need 30–60): "Event & Institutional Photography | Photo Studio · Lahore, Islamabad & Rawalpindi" | 1 |
-| title length N (need 30–60): "Mehndi in Lahore | Weddings" | 1 |
-| title length N (need 30–60): "Best Mehndi in Lahore" | 1 |
-| title length N (need 30–60): "Luxury Mehndi in Lahore" | 1 |
-| title length N (need 30–60): "Affordable Mehndi in Lahore" | 1 |
-| title length N (need 30–60): "Ladies-only Mehndi in Lahore" | 1 |
-| title length N (need 30–60): "Best Mehndi in Islamabad" | 1 |
-| title length N (need 30–60): "Luxury Mehndi in Islamabad" | 1 |
-| title length N (need 30–60): "Best Mehndi in Rawalpindi" | 1 |
-| title length N (need 30–60): "Luxury Mehndi in Rawalpindi" | 1 |
-| title length N (need 30–60): "Best Anniversary in Lahore" | 1 |
-| title length N (need 30–60): "Best Anniversary in Islamabad" | 1 |
-| title length N (need 30–60): "Best Birthday in Lahore" | 1 |
-| title length N (need 30–60): "Affordable Birthday in Lahore" | 1 |
-| title length N (need 30–60): "Best Birthday in Islamabad" | 1 |
-| title length N (need 30–60): "Best Birthday in Rawalpindi" | 1 |
-| title length N (need 30–60): "Best Maternity in Lahore" | 1 |
-| title length N (need 30–60): "Best Maternity in Islamabad" | 1 |
-| title length N (need 30–60): "Best Maternity in Rawalpindi" | 1 |
-| title length N (need 30–60): "Real Estate / Property Shoot in Lahore | Property & Hospitality" | 1 |
-| title length N (need 30–60): "Real Estate / Property Shoot in Islamabad | Property & Hospitality" | 1 |
-| title length N (need 30–60): "Real Estate / Property Shoot in Rawalpindi | Property & Hospitality" | 1 |
-| title length N (need 30–60): "Airbnb / Hospitality Listing in Lahore | Property & Hospitality" | 1 |
-| title length N (need 30–60): "Airbnb / Hospitality Listing in Islamabad | Property & Hospitality" | 1 |
-| title length N (need 30–60): "Airbnb / Hospitality Listing in Rawalpindi | Property & Hospitality" | 1 |
-| title length N (need 30–60): "Restaurant / Café Shoot in Islamabad | Property & Hospitality" | 1 |
-| title length N (need 30–60): "Restaurant / Café Shoot in Rawalpindi | Property & Hospitality" | 1 |
-| title length N (need 30–60): "Product Launch / Brand Activation in Lahore | Events & Institutions" | 1 |
-| title length N (need 30–60): "Product Launch / Brand Activation in Islamabad | Events & Institutions" | 1 |
-| title length N (need 30–60): "Product Launch / Brand Activation in Rawalpindi | Events & Institutions" | 1 |
-| title length N (need 30–60): "Concert / Live Performance in Islamabad | Events & Institutions" | 1 |
-| title length N (need 30–60): "Concert / Live Performance in Rawalpindi | Events & Institutions" | 1 |
 
 ## Page-type breakdown
 | Page type | Routes | Failing |
 |---|---:|---:|
-| home | 1 | 1 |
-| brand-page | 1 | 1 |
-| internal | 2 | 2 |
-| persona-wbs | 10 | 0 |
-| partnership | 3 | 3 |
-| dignitas | 5 | 5 |
-| city-landing | 6 | 6 |
-| pillar-hub | 4 | 4 |
-| long-tail | 213 | 31 |
+| home | 1 | 0 |
+| institution | 2 | 0 |
+| matcher | 1 | 0 |
+| portfolio | 1 | 0 |
+| city-landing | 4 | 0 |
+| long-tail | 284 | 0 |
 | not-found | 1 | 0 |
 
 ## Failing routes (detail)
-### `/` — home _(file: src/pages/Index.tsx)_
-- ❌ title length 69 (need 30–60): "Wedding Photographer in Lahore, Islamabad & Rawalpindi | Photo Studio"
-- ❌ description length 176 (need 50–160)
-- ⚠️  no JSON-LD
-
-### `/atelier` — brand-page _(file: src/pages/Atelier.tsx)_
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/admin` — internal _(file: src/pages/AdminDashboard.tsx)_
-- ❌ indexable page that should be noindex (missing meta robots noindex)
-
-### `/package-builder-demo` — internal _(file: src/pages/PackageBuilderDemo.tsx)_
-- ❌ indexable page that should be noindex (missing meta robots noindex)
-
-### `/partnership-proposal` — partnership _(file: src/pages/PartnershipProposal.tsx)_
-- ❌ title length 73 (need 30–60): "Digital Heritage OS Partnership - Building the Governed System | Dignitas"
-- ❌ description length 241 (need 50–160)
-- ❌ canonical wrong domain: https://alveenastudio.vercel.app/partnership-proposal
-- ⚠️  no JSON-LD
-
-### `/hospitality-proposal` — partnership _(file: src/pages/HospitalityProposal.tsx)_
-- ❌ title length 0 (need 30–60): ""
-- ❌ description length 0 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/dignitas-luxury-adventures` — dignitas _(file: src/pages/DignitasLuxuryAdventures.tsx)_
-- ❌ title length 86 (need 30–60): "Dignitas Luxury Adventures - Mountain Tourism & Cinematography | Alveena's Photography"
-- ❌ description length 162 (need 50–160)
-- ❌ canonical wrong domain: https://alveenastudio.vercel.app/dignitas-luxury-adventures
-- ⚠️  no JSON-LD
-
-### `/dignitas-romantic-getaway` — dignitas _(file: src/pages/DignitasRomanticGetaway.tsx)_
-- ❌ title length 92 (need 30–60): "Dignitas Romantic Getaway - Ultra-Premium Lahore Heritage Experience | Alveena's Photography"
-- ❌ description length 48 (need 50–160)
-- ❌ canonical wrong domain: https://alveenastudio.vercel.app/dignitas-romantic-getaway
-- ⚠️  no JSON-LD
-
-### `/dignitas-vision` — dignitas _(file: src/pages/DignitasVision.tsx)_
-- ❌ title length 78 (need 30–60): "Dignitas Vision - Strategic Evolution & 5-Year Roadmap | Alveena's Photography"
-- ❌ description length 208 (need 50–160)
-- ❌ canonical wrong domain: https://alveenastudio.vercel.app/dignitas-vision
-- ⚠️  no JSON-LD
-
-### `/pcp-certification` — dignitas _(file: src/pages/PCPCertification.tsx)_
-- ❌ title length 83 (need 30–60): "PCP Certification - Pakistan Creative Professional Standard | Alveena's Photography"
-- ❌ description length 8 (need 50–160)
-- ❌ canonical wrong domain: https://alveenastudio.vercel.app/pcp-certification
-- ⚠️  no JSON-LD
-
-### `/join-dignitas` — dignitas _(file: src/pages/JoinDignitas.tsx)_
-- ❌ title length 70 (need 30–60): "Join Dignitas - Heritage Management Apprentice | Alveena's Photography"
-- ❌ description length 179 (need 50–160)
-- ❌ canonical wrong domain: https://alveenastudio.vercel.app/join-dignitas
-- ⚠️  no JSON-LD
-
-### `/property-marketing-partnership` — partnership _(file: src/pages/PropertyMarketingPartnership.tsx)_
-- ❌ title length 92 (need 30–60): "Real Estate Photography Lahore | PKR 2,500 Professional Property Photos | Agent Partnerships"
-- ❌ description length 179 (need 50–160)
-- ❌ missing canonical
-- ⚠️  no JSON-LD
-
-### `/lahore-wedding-photographer` — city-landing _(file: src/pages/cities/LahoreWedding.tsx)_
-- ❌ missing from sitemap.xml
-
-### `/islamabad-wedding-photographer` — city-landing _(file: src/pages/cities/IslamabadWedding.tsx)_
-- ❌ title length 61 (need 30–60): "Wedding Photographer Islamabad | Serena, Marriott & F-Sectors"
-- ❌ missing from sitemap.xml
-
-### `/rawalpindi-wedding-photographer` — city-landing _(file: src/pages/cities/RawalpindiWedding.tsx)_
-- ❌ missing from sitemap.xml
-
-### `/family-photographer-lahore` — city-landing _(file: src/pages/cities/LahoreFamily.tsx)_
-- ❌ missing from sitemap.xml
-
-### `/family-photographer-islamabad` — city-landing _(file: src/pages/cities/IslamabadFamily.tsx)_
-- ❌ missing from sitemap.xml
-
-### `/real-estate-photography-islamabad` — city-landing _(file: src/pages/cities/RealEstateIslamabad.tsx)_
-- ❌ title length 62 (need 30–60): "Real Estate Photographer Islamabad | Property Photos PKR 3,500"
-- ❌ description length 161 (need 50–160)
-- ❌ missing from sitemap.xml
-
-### `/family-photography` — pillar-hub _(file: src/components/PillarHub.tsx)_
-- ❌ title length 80 (need 30–60): "Family & Life-Moment Photography | Photo Studio · Lahore, Islamabad & Rawalpindi"
-
-### `/property-photography` — pillar-hub _(file: src/components/PillarHub.tsx)_
-- ❌ title length 82 (need 30–60): "Property & Hospitality Photography | Photo Studio · Lahore, Islamabad & Rawalpindi"
-
-### `/brand-commercial` — pillar-hub _(file: src/components/PillarHub.tsx)_
-- ❌ title length 78 (need 30–60): "Brand & Commercial Photography | Photo Studio · Lahore, Islamabad & Rawalpindi"
-
-### `/events-institutional` — pillar-hub _(file: src/components/PillarHub.tsx)_
-- ❌ title length 81 (need 30–60): "Event & Institutional Photography | Photo Studio · Lahore, Islamabad & Rawalpindi"
-
-### `/mehndi-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 27 (need 30–60): "Mehndi in Lahore | Weddings"
-
-### `/best-mehndi-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 21 (need 30–60): "Best Mehndi in Lahore"
-
-### `/luxury-mehndi-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 23 (need 30–60): "Luxury Mehndi in Lahore"
-
-### `/affordable-mehndi-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 27 (need 30–60): "Affordable Mehndi in Lahore"
-
-### `/ladies-only-mehndi-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 28 (need 30–60): "Ladies-only Mehndi in Lahore"
-
-### `/best-mehndi-photographer-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 24 (need 30–60): "Best Mehndi in Islamabad"
-
-### `/luxury-mehndi-photographer-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 26 (need 30–60): "Luxury Mehndi in Islamabad"
-
-### `/best-mehndi-photographer-rawalpindi` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 25 (need 30–60): "Best Mehndi in Rawalpindi"
-
-### `/luxury-mehndi-photographer-rawalpindi` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 27 (need 30–60): "Luxury Mehndi in Rawalpindi"
-
-### `/best-anniversary-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 26 (need 30–60): "Best Anniversary in Lahore"
-
-### `/best-anniversary-photographer-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 29 (need 30–60): "Best Anniversary in Islamabad"
-
-### `/best-birthday-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 23 (need 30–60): "Best Birthday in Lahore"
-
-### `/affordable-birthday-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 29 (need 30–60): "Affordable Birthday in Lahore"
-
-### `/best-birthday-photographer-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 26 (need 30–60): "Best Birthday in Islamabad"
-
-### `/best-birthday-photographer-rawalpindi` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 27 (need 30–60): "Best Birthday in Rawalpindi"
-
-### `/best-maternity-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 24 (need 30–60): "Best Maternity in Lahore"
-
-### `/best-maternity-photographer-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 27 (need 30–60): "Best Maternity in Islamabad"
-
-### `/best-maternity-photographer-rawalpindi` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 28 (need 30–60): "Best Maternity in Rawalpindi"
-
-### `/real-estate-property-photography-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 63 (need 30–60): "Real Estate / Property Shoot in Lahore | Property & Hospitality"
-
-### `/real-estate-property-photography-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 66 (need 30–60): "Real Estate / Property Shoot in Islamabad | Property & Hospitality"
-
-### `/real-estate-property-photography-rawalpindi` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 67 (need 30–60): "Real Estate / Property Shoot in Rawalpindi | Property & Hospitality"
-
-### `/airbnb-hospitality-listing-photography-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 63 (need 30–60): "Airbnb / Hospitality Listing in Lahore | Property & Hospitality"
-
-### `/airbnb-hospitality-listing-photography-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 66 (need 30–60): "Airbnb / Hospitality Listing in Islamabad | Property & Hospitality"
-
-### `/airbnb-hospitality-listing-photography-rawalpindi` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 67 (need 30–60): "Airbnb / Hospitality Listing in Rawalpindi | Property & Hospitality"
-
-### `/restaurant-cafe-photography-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 61 (need 30–60): "Restaurant / Café Shoot in Islamabad | Property & Hospitality"
-
-### `/restaurant-cafe-photography-rawalpindi` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 62 (need 30–60): "Restaurant / Café Shoot in Rawalpindi | Property & Hospitality"
-
-### `/product-launch-brand-activation-photographer-lahore` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 67 (need 30–60): "Product Launch / Brand Activation in Lahore | Events & Institutions"
-
-### `/product-launch-brand-activation-photographer-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 70 (need 30–60): "Product Launch / Brand Activation in Islamabad | Events & Institutions"
-
-### `/product-launch-brand-activation-photographer-rawalpindi` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 71 (need 30–60): "Product Launch / Brand Activation in Rawalpindi | Events & Institutions"
-- ❌ description length 168 (need 50–160)
-
-### `/concert-live-performance-photographer-islamabad` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 63 (need 30–60): "Concert / Live Performance in Islamabad | Events & Institutions"
-
-### `/concert-live-performance-photographer-rawalpindi` — long-tail _(file: src/pages/LongTailLanding.tsx)_
-- ❌ title length 64 (need 30–60): "Concert / Live Performance in Rawalpindi | Events & Institutions"
-- ❌ description length 161 (need 50–160)
-
 ## Passing routes (one-liners)
 <details><summary>Click to expand</summary>
 
 | Route | Type | Title len | Desc len |
 |---|---|---:|---:|
-| `/premium-families` | persona-wbs | 50 | 127 |
-| `/budget-conscious` | persona-wbs | 54 | 124 |
-| `/professional-families` | persona-wbs | 56 | 144 |
-| `/family-loyalty` | persona-wbs | 55 | 133 |
-| `/platinum-wedding-fit` | persona-wbs | 47 | 132 |
-| `/bronze-dignity` | persona-wbs | 46 | 142 |
-| `/doctor-families` | persona-wbs | 45 | 125 |
-| `/family-return` | persona-wbs | 47 | 127 |
-| `/ladies-only-events` | persona-wbs | 49 | 146 |
-| `/time-pressures` | persona-wbs | 41 | 127 |
+| `/` | home | 57 | 151 |
+| `/talent` | institution | 54 | 144 |
+| `/join-guild` | institution | 37 | 149 |
+| `/match` | matcher | 51 | 151 |
+| `/work` | portfolio | 37 | 158 |
+| `/lahore-wedding-photographer` | city-landing | 52 | 157 |
+| `/islamabad-wedding-photographer` | city-landing | 50 | 143 |
+| `/rawalpindi-wedding-photographer` | city-landing | 50 | 157 |
+| `/sialkot-wedding-photographer` | city-landing | 53 | 159 |
 | `/full-wedding-multi-day-photographer-lahore` | long-tail | 45 | 130 |
 | `/best-full-wedding-multi-day-photographer-lahore` | long-tail | 39 | 94 |
 | `/luxury-full-wedding-multi-day-photographer-lahore` | long-tail | 41 | 96 |
@@ -313,15 +62,36 @@ Routes audited: **246**
 | `/affordable-full-wedding-multi-day-photographer-rawalpindi` | long-tail | 49 | 104 |
 | `/ladies-only-full-wedding-multi-day-photographer-rawalpindi` | long-tail | 50 | 105 |
 | `/halal-friendly-full-wedding-multi-day-photographer-rawalpindi` | long-tail | 53 | 108 |
+| `/full-wedding-multi-day-photographer-gujranwala` | long-tail | 49 | 147 |
+| `/best-full-wedding-multi-day-photographer-gujranwala` | long-tail | 43 | 98 |
+| `/luxury-full-wedding-multi-day-photographer-gujranwala` | long-tail | 45 | 100 |
+| `/affordable-full-wedding-multi-day-photographer-gujranwala` | long-tail | 49 | 104 |
+| `/ladies-only-full-wedding-multi-day-photographer-gujranwala` | long-tail | 50 | 105 |
+| `/halal-friendly-full-wedding-multi-day-photographer-gujranwala` | long-tail | 53 | 108 |
+| `/mehndi-photographer-lahore` | long-tail | 40 | 112 |
+| `/best-mehndi-photographer-lahore` | long-tail | 34 | 76 |
+| `/luxury-mehndi-photographer-lahore` | long-tail | 36 | 78 |
+| `/affordable-mehndi-photographer-lahore` | long-tail | 40 | 82 |
+| `/ladies-only-mehndi-photographer-lahore` | long-tail | 41 | 83 |
 | `/halal-friendly-mehndi-photographer-lahore` | long-tail | 31 | 86 |
 | `/mehndi-photographer-islamabad` | long-tail | 30 | 104 |
+| `/best-mehndi-photographer-islamabad` | long-tail | 37 | 79 |
+| `/luxury-mehndi-photographer-islamabad` | long-tail | 39 | 81 |
 | `/affordable-mehndi-photographer-islamabad` | long-tail | 30 | 85 |
 | `/ladies-only-mehndi-photographer-islamabad` | long-tail | 31 | 86 |
 | `/halal-friendly-mehndi-photographer-islamabad` | long-tail | 34 | 89 |
 | `/mehndi-photographer-rawalpindi` | long-tail | 31 | 136 |
+| `/best-mehndi-photographer-rawalpindi` | long-tail | 38 | 80 |
+| `/luxury-mehndi-photographer-rawalpindi` | long-tail | 40 | 82 |
 | `/affordable-mehndi-photographer-rawalpindi` | long-tail | 31 | 86 |
 | `/ladies-only-mehndi-photographer-rawalpindi` | long-tail | 32 | 87 |
 | `/halal-friendly-mehndi-photographer-rawalpindi` | long-tail | 35 | 90 |
+| `/mehndi-photographer-gujranwala` | long-tail | 31 | 129 |
+| `/best-mehndi-photographer-gujranwala` | long-tail | 38 | 80 |
+| `/luxury-mehndi-photographer-gujranwala` | long-tail | 40 | 82 |
+| `/affordable-mehndi-photographer-gujranwala` | long-tail | 31 | 86 |
+| `/ladies-only-mehndi-photographer-gujranwala` | long-tail | 32 | 87 |
+| `/halal-friendly-mehndi-photographer-gujranwala` | long-tail | 35 | 90 |
 | `/barat-rukhsati-photographer-lahore` | long-tail | 37 | 122 |
 | `/best-barat-rukhsati-photographer-lahore` | long-tail | 31 | 86 |
 | `/luxury-barat-rukhsati-photographer-lahore` | long-tail | 33 | 88 |
@@ -340,6 +110,12 @@ Routes audited: **246**
 | `/affordable-barat-rukhsati-photographer-rawalpindi` | long-tail | 41 | 96 |
 | `/ladies-only-barat-rukhsati-photographer-rawalpindi` | long-tail | 42 | 97 |
 | `/halal-friendly-barat-rukhsati-photographer-rawalpindi` | long-tail | 45 | 100 |
+| `/barat-rukhsati-photographer-gujranwala` | long-tail | 41 | 139 |
+| `/best-barat-rukhsati-photographer-gujranwala` | long-tail | 35 | 90 |
+| `/luxury-barat-rukhsati-photographer-gujranwala` | long-tail | 37 | 92 |
+| `/affordable-barat-rukhsati-photographer-gujranwala` | long-tail | 41 | 96 |
+| `/ladies-only-barat-rukhsati-photographer-gujranwala` | long-tail | 42 | 97 |
+| `/halal-friendly-barat-rukhsati-photographer-gujranwala` | long-tail | 45 | 100 |
 | `/walima-reception-photographer-lahore` | long-tail | 39 | 124 |
 | `/best-walima-reception-photographer-lahore` | long-tail | 33 | 88 |
 | `/luxury-walima-reception-photographer-lahore` | long-tail | 35 | 90 |
@@ -358,6 +134,12 @@ Routes audited: **246**
 | `/affordable-walima-reception-photographer-rawalpindi` | long-tail | 43 | 98 |
 | `/ladies-only-walima-reception-photographer-rawalpindi` | long-tail | 44 | 99 |
 | `/halal-friendly-walima-reception-photographer-rawalpindi` | long-tail | 47 | 102 |
+| `/walima-reception-photographer-gujranwala` | long-tail | 43 | 141 |
+| `/best-walima-reception-photographer-gujranwala` | long-tail | 37 | 92 |
+| `/luxury-walima-reception-photographer-gujranwala` | long-tail | 39 | 94 |
+| `/affordable-walima-reception-photographer-gujranwala` | long-tail | 43 | 98 |
+| `/ladies-only-walima-reception-photographer-gujranwala` | long-tail | 44 | 99 |
+| `/halal-friendly-walima-reception-photographer-gujranwala` | long-tail | 47 | 102 |
 | `/nikkah-standalone-photographer-lahore` | long-tail | 40 | 125 |
 | `/best-nikkah-standalone-photographer-lahore` | long-tail | 34 | 89 |
 | `/luxury-nikkah-standalone-photographer-lahore` | long-tail | 36 | 91 |
@@ -376,6 +158,12 @@ Routes audited: **246**
 | `/affordable-nikkah-standalone-photographer-rawalpindi` | long-tail | 44 | 99 |
 | `/ladies-only-nikkah-standalone-photographer-rawalpindi` | long-tail | 45 | 100 |
 | `/halal-friendly-nikkah-standalone-photographer-rawalpindi` | long-tail | 48 | 103 |
+| `/nikkah-standalone-photographer-gujranwala` | long-tail | 44 | 142 |
+| `/best-nikkah-standalone-photographer-gujranwala` | long-tail | 38 | 93 |
+| `/luxury-nikkah-standalone-photographer-gujranwala` | long-tail | 40 | 95 |
+| `/affordable-nikkah-standalone-photographer-gujranwala` | long-tail | 44 | 99 |
+| `/ladies-only-nikkah-standalone-photographer-gujranwala` | long-tail | 45 | 100 |
+| `/halal-friendly-nikkah-standalone-photographer-gujranwala` | long-tail | 48 | 103 |
 | `/engagement-mangni-photographer-lahore` | long-tail | 40 | 125 |
 | `/best-engagement-mangni-photographer-lahore` | long-tail | 34 | 89 |
 | `/luxury-engagement-mangni-photographer-lahore` | long-tail | 36 | 91 |
@@ -394,43 +182,84 @@ Routes audited: **246**
 | `/affordable-engagement-mangni-photographer-rawalpindi` | long-tail | 44 | 99 |
 | `/ladies-only-engagement-mangni-photographer-rawalpindi` | long-tail | 45 | 100 |
 | `/halal-friendly-engagement-mangni-photographer-rawalpindi` | long-tail | 48 | 103 |
+| `/engagement-mangni-photographer-gujranwala` | long-tail | 44 | 142 |
+| `/best-engagement-mangni-photographer-gujranwala` | long-tail | 38 | 93 |
+| `/luxury-engagement-mangni-photographer-gujranwala` | long-tail | 40 | 95 |
+| `/affordable-engagement-mangni-photographer-gujranwala` | long-tail | 44 | 99 |
+| `/ladies-only-engagement-mangni-photographer-gujranwala` | long-tail | 45 | 100 |
+| `/halal-friendly-engagement-mangni-photographer-gujranwala` | long-tail | 48 | 103 |
 | `/anniversary-photographer-lahore` | long-tail | 37 | 128 |
+| `/best-anniversary-photographer-lahore` | long-tail | 39 | 92 |
 | `/affordable-anniversary-photographer-lahore` | long-tail | 32 | 98 |
 | `/anniversary-photographer-islamabad` | long-tail | 40 | 120 |
+| `/best-anniversary-photographer-islamabad` | long-tail | 42 | 95 |
 | `/affordable-anniversary-photographer-islamabad` | long-tail | 35 | 101 |
 | `/anniversary-photographer-rawalpindi` | long-tail | 41 | 152 |
 | `/best-anniversary-photographer-rawalpindi` | long-tail | 30 | 96 |
 | `/affordable-anniversary-photographer-rawalpindi` | long-tail | 36 | 102 |
+| `/anniversary-photographer-gujranwala` | long-tail | 41 | 145 |
+| `/best-anniversary-photographer-gujranwala` | long-tail | 30 | 96 |
+| `/affordable-anniversary-photographer-gujranwala` | long-tail | 36 | 102 |
 | `/birthday-photographer-lahore` | long-tail | 34 | 125 |
+| `/best-birthday-photographer-lahore` | long-tail | 36 | 89 |
+| `/affordable-birthday-photographer-lahore` | long-tail | 42 | 95 |
 | `/birthday-photographer-islamabad` | long-tail | 37 | 117 |
+| `/best-birthday-photographer-islamabad` | long-tail | 39 | 92 |
 | `/affordable-birthday-photographer-islamabad` | long-tail | 32 | 98 |
 | `/birthday-photographer-rawalpindi` | long-tail | 38 | 149 |
+| `/best-birthday-photographer-rawalpindi` | long-tail | 40 | 93 |
 | `/affordable-birthday-photographer-rawalpindi` | long-tail | 33 | 99 |
+| `/birthday-photographer-gujranwala` | long-tail | 38 | 142 |
+| `/best-birthday-photographer-gujranwala` | long-tail | 40 | 93 |
+| `/affordable-birthday-photographer-gujranwala` | long-tail | 33 | 99 |
 | `/maternity-photographer-lahore` | long-tail | 35 | 126 |
+| `/best-maternity-photographer-lahore` | long-tail | 37 | 90 |
 | `/affordable-maternity-photographer-lahore` | long-tail | 30 | 96 |
 | `/maternity-photographer-islamabad` | long-tail | 38 | 118 |
+| `/best-maternity-photographer-islamabad` | long-tail | 40 | 93 |
 | `/affordable-maternity-photographer-islamabad` | long-tail | 33 | 99 |
 | `/maternity-photographer-rawalpindi` | long-tail | 39 | 150 |
+| `/best-maternity-photographer-rawalpindi` | long-tail | 41 | 94 |
 | `/affordable-maternity-photographer-rawalpindi` | long-tail | 34 | 100 |
+| `/maternity-photographer-gujranwala` | long-tail | 39 | 143 |
+| `/best-maternity-photographer-gujranwala` | long-tail | 41 | 94 |
+| `/affordable-maternity-photographer-gujranwala` | long-tail | 34 | 100 |
+| `/real-estate-property-photography-lahore` | long-tail | 38 | 130 |
 | `/drone-real-estate-property-photography-lahore` | long-tail | 53 | 104 |
 | `/luxury-real-estate-property-photography-lahore` | long-tail | 45 | 96 |
+| `/real-estate-property-photography-islamabad` | long-tail | 41 | 122 |
 | `/drone-real-estate-property-photography-islamabad` | long-tail | 56 | 107 |
 | `/luxury-real-estate-property-photography-islamabad` | long-tail | 48 | 99 |
+| `/real-estate-property-photography-rawalpindi` | long-tail | 42 | 154 |
 | `/drone-real-estate-property-photography-rawalpindi` | long-tail | 57 | 108 |
 | `/luxury-real-estate-property-photography-rawalpindi` | long-tail | 49 | 100 |
+| `/real-estate-property-photography-gujranwala` | long-tail | 42 | 147 |
+| `/drone-real-estate-property-photography-gujranwala` | long-tail | 57 | 108 |
+| `/luxury-real-estate-property-photography-gujranwala` | long-tail | 49 | 100 |
+| `/airbnb-hospitality-listing-photography-lahore` | long-tail | 38 | 130 |
 | `/drone-airbnb-hospitality-listing-photography-lahore` | long-tail | 53 | 104 |
 | `/luxury-airbnb-hospitality-listing-photography-lahore` | long-tail | 45 | 96 |
+| `/airbnb-hospitality-listing-photography-islamabad` | long-tail | 41 | 122 |
 | `/drone-airbnb-hospitality-listing-photography-islamabad` | long-tail | 56 | 107 |
 | `/luxury-airbnb-hospitality-listing-photography-islamabad` | long-tail | 48 | 99 |
+| `/airbnb-hospitality-listing-photography-rawalpindi` | long-tail | 42 | 154 |
 | `/drone-airbnb-hospitality-listing-photography-rawalpindi` | long-tail | 57 | 108 |
 | `/luxury-airbnb-hospitality-listing-photography-rawalpindi` | long-tail | 49 | 100 |
+| `/airbnb-hospitality-listing-photography-gujranwala` | long-tail | 42 | 147 |
+| `/drone-airbnb-hospitality-listing-photography-gujranwala` | long-tail | 57 | 108 |
+| `/luxury-airbnb-hospitality-listing-photography-gujranwala` | long-tail | 49 | 100 |
 | `/restaurant-cafe-photography-lahore` | long-tail | 58 | 125 |
 | `/drone-restaurant-cafe-photography-lahore` | long-tail | 48 | 99 |
 | `/luxury-restaurant-cafe-photography-lahore` | long-tail | 40 | 91 |
+| `/restaurant-cafe-photography-islamabad` | long-tail | 36 | 117 |
 | `/drone-restaurant-cafe-photography-islamabad` | long-tail | 51 | 102 |
 | `/luxury-restaurant-cafe-photography-islamabad` | long-tail | 43 | 94 |
+| `/restaurant-cafe-photography-rawalpindi` | long-tail | 37 | 149 |
 | `/drone-restaurant-cafe-photography-rawalpindi` | long-tail | 52 | 103 |
 | `/luxury-restaurant-cafe-photography-rawalpindi` | long-tail | 44 | 95 |
+| `/restaurant-cafe-photography-gujranwala` | long-tail | 37 | 142 |
+| `/drone-restaurant-cafe-photography-gujranwala` | long-tail | 52 | 103 |
+| `/luxury-restaurant-cafe-photography-gujranwala` | long-tail | 44 | 95 |
 | `/product-e-commerce-photographer-lahore` | long-tail | 51 | 131 |
 | `/best-product-e-commerce-photographer-lahore` | long-tail | 35 | 95 |
 | `/affordable-product-e-commerce-photographer-lahore` | long-tail | 41 | 101 |
@@ -440,6 +269,9 @@ Routes audited: **246**
 | `/product-e-commerce-photographer-rawalpindi` | long-tail | 55 | 155 |
 | `/best-product-e-commerce-photographer-rawalpindi` | long-tail | 39 | 99 |
 | `/affordable-product-e-commerce-photographer-rawalpindi` | long-tail | 45 | 105 |
+| `/product-e-commerce-photographer-gujranwala` | long-tail | 55 | 148 |
+| `/best-product-e-commerce-photographer-gujranwala` | long-tail | 39 | 99 |
+| `/affordable-product-e-commerce-photographer-gujranwala` | long-tail | 45 | 105 |
 | `/fashion-lookbook-photographer-lahore` | long-tail | 49 | 129 |
 | `/best-fashion-lookbook-photographer-lahore` | long-tail | 33 | 93 |
 | `/affordable-fashion-lookbook-photographer-lahore` | long-tail | 39 | 99 |
@@ -449,6 +281,9 @@ Routes audited: **246**
 | `/fashion-lookbook-photographer-rawalpindi` | long-tail | 53 | 153 |
 | `/best-fashion-lookbook-photographer-rawalpindi` | long-tail | 37 | 97 |
 | `/affordable-fashion-lookbook-photographer-rawalpindi` | long-tail | 43 | 103 |
+| `/fashion-lookbook-photographer-gujranwala` | long-tail | 53 | 146 |
+| `/best-fashion-lookbook-photographer-gujranwala` | long-tail | 37 | 97 |
+| `/affordable-fashion-lookbook-photographer-gujranwala` | long-tail | 43 | 103 |
 | `/corporate-headshots-photographer-lahore` | long-tail | 50 | 130 |
 | `/best-corporate-headshots-photographer-lahore` | long-tail | 34 | 94 |
 | `/affordable-corporate-headshots-photographer-lahore` | long-tail | 40 | 100 |
@@ -458,25 +293,41 @@ Routes audited: **246**
 | `/corporate-headshots-photographer-rawalpindi` | long-tail | 54 | 154 |
 | `/best-corporate-headshots-photographer-rawalpindi` | long-tail | 38 | 98 |
 | `/affordable-corporate-headshots-photographer-rawalpindi` | long-tail | 44 | 104 |
+| `/corporate-headshots-photographer-gujranwala` | long-tail | 54 | 147 |
+| `/best-corporate-headshots-photographer-gujranwala` | long-tail | 38 | 98 |
+| `/affordable-corporate-headshots-photographer-gujranwala` | long-tail | 44 | 104 |
 | `/corporate-event-photographer-lahore` | long-tail | 49 | 126 |
 | `/best-corporate-event-photographer-lahore` | long-tail | 30 | 90 |
 | `/corporate-event-photographer-islamabad` | long-tail | 52 | 118 |
 | `/best-corporate-event-photographer-islamabad` | long-tail | 33 | 93 |
 | `/corporate-event-photographer-rawalpindi` | long-tail | 53 | 150 |
 | `/best-corporate-event-photographer-rawalpindi` | long-tail | 34 | 94 |
+| `/corporate-event-photographer-gujranwala` | long-tail | 53 | 143 |
+| `/best-corporate-event-photographer-gujranwala` | long-tail | 34 | 94 |
 | `/conference-summit-photographer-lahore` | long-tail | 53 | 130 |
 | `/best-conference-summit-photographer-lahore` | long-tail | 34 | 94 |
 | `/conference-summit-photographer-islamabad` | long-tail | 56 | 122 |
 | `/best-conference-summit-photographer-islamabad` | long-tail | 37 | 97 |
 | `/conference-summit-photographer-rawalpindi` | long-tail | 57 | 154 |
 | `/best-conference-summit-photographer-rawalpindi` | long-tail | 38 | 98 |
+| `/conference-summit-photographer-gujranwala` | long-tail | 57 | 147 |
+| `/best-conference-summit-photographer-gujranwala` | long-tail | 38 | 98 |
+| `/product-launch-brand-activation-photographer-lahore` | long-tail | 43 | 144 |
 | `/best-product-launch-brand-activation-photographer-lahore` | long-tail | 48 | 108 |
+| `/product-launch-brand-activation-photographer-islamabad` | long-tail | 46 | 136 |
 | `/best-product-launch-brand-activation-photographer-islamabad` | long-tail | 51 | 111 |
+| `/product-launch-brand-activation-photographer-rawalpindi` | long-tail | 47 | 120 |
 | `/best-product-launch-brand-activation-photographer-rawalpindi` | long-tail | 52 | 112 |
+| `/product-launch-brand-activation-photographer-gujranwala` | long-tail | 47 | 120 |
+| `/best-product-launch-brand-activation-photographer-gujranwala` | long-tail | 52 | 112 |
 | `/concert-live-performance-photographer-lahore` | long-tail | 60 | 137 |
 | `/best-concert-live-performance-photographer-lahore` | long-tail | 41 | 101 |
+| `/concert-live-performance-photographer-islamabad` | long-tail | 39 | 129 |
 | `/best-concert-live-performance-photographer-islamabad` | long-tail | 44 | 104 |
+| `/concert-live-performance-photographer-rawalpindi` | long-tail | 40 | 113 |
 | `/best-concert-live-performance-photographer-rawalpindi` | long-tail | 45 | 105 |
-| `*` | not-found | 29 | 48 |
+| `/concert-live-performance-photographer-gujranwala` | long-tail | 40 | 154 |
+| `/best-concert-live-performance-photographer-gujranwala` | long-tail | 45 | 105 |
+| `*` | not-found | 37 | 48 |
 
 </details>

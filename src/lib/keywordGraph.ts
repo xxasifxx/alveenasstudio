@@ -158,7 +158,7 @@ export const getEventsForClientType = (id: ClientTypeId): EventDefinition[] => {
 // Cities & neighbourhoods (Pakistan's Golden Triangle + nearby)
 // ============================================================
 
-export type CityId = 'lahore' | 'islamabad' | 'rawalpindi';
+export type CityId = 'lahore' | 'islamabad' | 'rawalpindi' | 'gujranwala';
 
 export interface City {
   id: CityId;
@@ -205,6 +205,14 @@ export const CITIES: City[] = [
     paths: {
       wedding: '/rawalpindi-wedding-photographer',
     },
+  },
+  {
+    id: 'gujranwala',
+    label: 'Gujranwala',
+    slug: 'gujranwala',
+    synonyms: ['gujranwala', 'gjw'],
+    neighbourhoods: ['Model Town', 'Satellite Town', 'Wapda Town', 'Civil Lines', 'Cantt'],
+    paths: {},
   },
 ];
 
@@ -394,6 +402,26 @@ const slugify = (s: string): string =>
     .replace(/-+/g, '-')
     .replace(/^-|-$/g, '');
 
+/** Pick the first title variant that fits the 30–60 char SEO window. */
+const fitTitle = (variants: string[]): string => {
+  for (const v of variants) {
+    const t = v.replace(/\s+/g, ' ').trim();
+    if (t.length >= 30 && t.length <= 60) return t;
+  }
+  return (variants[variants.length - 1] ?? '').replace(/\s+/g, ' ').trim();
+};
+
+/** Pick the first description variant that fits the 50–160 char SEO window. */
+const fitDescription = (variants: string[]): string => {
+  for (const v of variants) {
+    const d = v.replace(/\s+/g, ' ').trim();
+    if (d.length >= 50 && d.length <= 160) return d;
+  }
+  const last = (variants[variants.length - 1] ?? '').replace(/\s+/g, ' ').trim();
+  if (last.length <= 160) return last;
+  return last.slice(0, 157).replace(/\s+\S*$/, '').trim();
+};
+
 /**
  * Per-pillar config controlling which combinatorial axes get expanded into
  * long-tail landing slugs. Tuned to keep the sitemap focused (≈ 60–120 URLs)
@@ -479,8 +507,15 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
             clientTypeId: ct.id,
             cityId: city.id,
             eventId: ev.id,
-            title: `${evDisplay} in ${city.label} | ${ct.shortLabel}`,
-            description: `${evDisplay} services across ${city.label}${city.neighbourhoods.length ? ` (${city.neighbourhoods.slice(0, 3).join(', ')})` : ''}. ${ct.tagline}`,
+            title: fitTitle([
+              `${evDisplay} in ${city.label} | ${ct.shortLabel}`,
+              `${evDisplay} Photographer in ${city.label} | ${ct.shortLabel}`,
+              `${evDisplay} in ${city.label}`,
+            ]),
+            description: fitDescription([
+              `${evDisplay} services across ${city.label}${city.neighbourhoods.length ? ` (${city.neighbourhoods.slice(0, 3).join(', ')})` : ''}. ${ct.tagline}`,
+              `${evDisplay} services across ${city.label}. ${ct.tagline}`,
+            ]),
             h1: `${evDisplay} in ${city.label}`,
             keywords: [
               `${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`,
@@ -506,7 +541,10 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
             cityId: city.id,
             eventId: ev.id,
             modifierId: mod.id,
-            title: `${mod.phrasing} ${evDisplay} in ${city.label}`,
+            title: fitTitle([
+              `${mod.phrasing} ${evDisplay} in ${city.label}`,
+              `${mod.phrasing} ${evDisplay} Photographer in ${city.label}`,
+            ]),
             description: `${mod.phrasing} ${evDisplay.toLowerCase()} in ${city.label}. ${ct.tagline}`,
             h1: `${mod.phrasing} ${evDisplay} — ${city.label}`,
             keywords: [

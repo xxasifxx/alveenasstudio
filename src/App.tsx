@@ -12,63 +12,23 @@ import { PageLoader } from "./components/LoadingFallbacks";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { buildLongTailLandings } from "./lib/keywordGraph";
 
-// Lazy load heavy components
-const AdminDashboard = lazy(() => import("./pages/AdminDashboard"));
-const Atelier = lazy(() => import("./pages/Atelier"));
-
-// Package Builder Demo
-const PackageBuilderDemo = lazy(() => import("./pages/PackageBuilderDemo"));
-
-// New focused landing pages with correct suppressive architecture
-const PremiumFamilies = lazy(() => import("./pages/PremiumFamilies"));
-const BudgetConscious = lazy(() => import("./pages/BudgetConscious"));
-const ProfessionalFamilies = lazy(() => import("./pages/ProfessionalFamilies"));
-const FamilyLoyalty = lazy(() => import("./pages/FamilyLoyalty"));
-
-// Partnership proposal pages
-const PartnershipProposal = lazy(() => import("./pages/PartnershipProposal"));
-const HospitalityProposal = lazy(() => import("./pages/HospitalityProposal"));
-
-// Dignitas service pages
-const DignitasLuxuryAdventures = lazy(() => import("./pages/DignitasLuxuryAdventures"));
-const DignitasRomanticGetaway = lazy(() => import("./pages/DignitasRomanticGetaway"));
-const DignitasVision = lazy(() => import("./pages/DignitasVision"));
-const PCPCertification = lazy(() => import("./pages/PCPCertification"));
-
-// Institutional layer — the Accredited Talent Network
+// Client path
 const Talent = lazy(() => import("./pages/Talent"));
 const TalentProfile = lazy(() => import("./pages/TalentProfile"));
-const LadiesOnlyCrews = lazy(() => import("./pages/LadiesOnlyCrews"));
-const Institute = lazy(() => import("./pages/Institute"));
+const Match = lazy(() => import("./pages/Match"));
+const Work = lazy(() => import("./pages/Work"));
+
+// Guild path
 const JoinGuild = lazy(() => import("./pages/JoinGuild"));
 
-// Property marketing page
-const PropertyMarketingPartnership = lazy(() => import("./pages/PropertyMarketingPartnership"));
-
-// City landing pages (Golden Triangle SEO)
+// City landing pages (SEO)
 const LahoreWedding = lazy(() => import("./pages/cities/LahoreWedding"));
 const IslamabadWedding = lazy(() => import("./pages/cities/IslamabadWedding"));
 const RawalpindiWedding = lazy(() => import("./pages/cities/RawalpindiWedding"));
-const LahoreFamily = lazy(() => import("./pages/cities/LahoreFamily"));
-const IslamabadFamily = lazy(() => import("./pages/cities/IslamabadFamily"));
-const RealEstateIslamabad = lazy(() => import("./pages/cities/RealEstateIslamabad"));
-
-// Pillar hubs (client-type taxonomy)
-const FamilyPhotographyHub = lazy(() => import("./pages/hubs/FamilyPhotography"));
-const PropertyPhotographyHub = lazy(() => import("./pages/hubs/PropertyPhotography"));
-const BrandCommercialHub = lazy(() => import("./pages/hubs/BrandCommercial"));
-const EventsInstitutionalHub = lazy(() => import("./pages/hubs/EventsInstitutional"));
+const SialkotWedding = lazy(() => import("./pages/cities/SialkotWedding"));
 
 // Programmatic long-tail landing (city × event × modifier)
 const LongTailLanding = lazy(() => import("./pages/LongTailLanding"));
-
-// Legacy focused landing pages (keeping for backward compatibility)
-const PlatinumWeddingFit = lazy(() => import("./pages/PlatinumWeddingFit"));
-const BronzeDignity = lazy(() => import("./pages/BronzeDignity"));
-const DoctorFamilies = lazy(() => import("./pages/DoctorFamilies"));
-const FamilyReturn = lazy(() => import("./pages/FamilyReturn"));
-const LadiesOnlyEvents = lazy(() => import("./pages/LadiesOnlyEvents"));
-const TimePressures = lazy(() => import("./pages/TimePressures"));
 
 const queryClient = new QueryClient();
 
@@ -85,66 +45,60 @@ const App = () => (
               <Routes>
               <Route path="/" element={<Index />} />
 
-              {/* Institutional layer — the Accredited Talent Network */}
+              {/* Client path */}
               <Route path="/talent" element={<Talent />} />
               <Route path="/talent/:slug" element={<TalentProfile />} />
-              <Route path="/ladies-only-crews" element={<LadiesOnlyCrews />} />
-              <Route path="/institute" element={<Institute />} />
+              <Route path="/match" element={<Match />} />
+              <Route path="/work" element={<Work />} />
+
+              {/* Guild path */}
               <Route path="/join-guild" element={<JoinGuild />} />
 
-              {/* Golden Triangle SEO City Pages */}
+              {/* City SEO pages */}
               <Route path="/lahore-wedding-photographer" element={<LahoreWedding />} />
               <Route path="/islamabad-wedding-photographer" element={<IslamabadWedding />} />
               <Route path="/rawalpindi-wedding-photographer" element={<RawalpindiWedding />} />
-              <Route path="/family-photographer-lahore" element={<LahoreFamily />} />
-              <Route path="/family-photographer-islamabad" element={<IslamabadFamily />} />
-              <Route path="/real-estate-photography-islamabad" element={<RealEstateIslamabad />} />
-
-              {/* Pillar Hubs (client-type taxonomy) */}
-              <Route path="/family-photography" element={<FamilyPhotographyHub />} />
-              <Route path="/property-photography" element={<PropertyPhotographyHub />} />
-              <Route path="/brand-commercial" element={<BrandCommercialHub />} />
-              <Route path="/events-institutional" element={<EventsInstitutionalHub />} />
+              <Route path="/sialkot-wedding-photographer" element={<SialkotWedding />} />
 
               {/* Programmatic long-tail landings — one Route per registry slug */}
               {buildLongTailLandings().map((d) => (
                 <Route key={d.slug} path={d.slug} element={<LongTailLanding />} />
               ))}
 
-            <Route path="/atelier" element={<Atelier />} />
-            <Route path="/admin" element={<AdminDashboard />} />
-            <Route path="/package-builder-demo" element={<PackageBuilderDemo />} />
-            
-            {/* New Focused Landing Pages - Correct WBS URLs with Suppressive Architecture */}
-            <Route path="/premium-families" element={<PremiumFamilies />} />
-            <Route path="/budget-conscious" element={<BudgetConscious />} />
-            <Route path="/professional-families" element={<ProfessionalFamilies />} />
-            <Route path="/family-loyalty" element={<FamilyLoyalty />} />
-            
-            {/* Partnership Proposal Pages */}
-            <Route path="/partnership-proposal" element={<PartnershipProposal />} />
-            <Route path="/hospitality-proposal" element={<HospitalityProposal />} />
-            
-            {/* Dignitas Service Pages */}
-            <Route path="/dignitas-luxury-adventures" element={<DignitasLuxuryAdventures />} />
-            <Route path="/dignitas-romantic-getaway" element={<DignitasRomanticGetaway />} />
-            <Route path="/dignitas-vision" element={<DignitasVision />} />
-            <Route path="/pcp-certification" element={<PCPCertification />} />
-            {/* Legacy join route now redirects to the guild intake */}
-            <Route path="/join-dignitas" element={<Navigate to="/join-guild" replace />} />
-            
-            {/* Property Marketing Partnership */}
-            <Route path="/property-marketing-partnership" element={<PropertyMarketingPartnership />} />
-            
-            {/* Legacy Focused Landing Pages - Backward Compatibility */}
-            <Route path="/platinum-wedding-fit" element={<PlatinumWeddingFit />} />
-            <Route path="/bronze-dignity" element={<BronzeDignity />} />
-            <Route path="/doctor-families" element={<DoctorFamilies />} />
-            <Route path="/family-return" element={<FamilyReturn />} />
-            <Route path="/ladies-only-events" element={<LadiesOnlyEvents />} />
-            <Route path="/time-pressures" element={<TimePressures />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
+              {/* Retired routes — 301s also live in vercel.json */}
+              <Route path="/join-dignitas" element={<Navigate to="/join-guild" replace />} />
+              <Route path="/institute" element={<Navigate to="/join-guild" replace />} />
+              <Route path="/pcp-certification" element={<Navigate to="/join-guild" replace />} />
+              <Route path="/dignitas-vision" element={<Navigate to="/join-guild" replace />} />
+              <Route path="/ladies-only-crews" element={<Navigate to="/talent?women-only=1" replace />} />
+              <Route path="/ladies-only-events" element={<Navigate to="/talent?women-only=1" replace />} />
+              <Route path="/premium-families" element={<Navigate to="/talent" replace />} />
+              <Route path="/professional-families" element={<Navigate to="/talent" replace />} />
+              <Route path="/doctor-families" element={<Navigate to="/talent" replace />} />
+              <Route path="/time-pressures" element={<Navigate to="/talent" replace />} />
+              <Route path="/family-photography" element={<Navigate to="/talent" replace />} />
+              <Route path="/family-photographer-lahore" element={<Navigate to="/match?city=Lahore" replace />} />
+              <Route path="/family-photographer-islamabad" element={<Navigate to="/match?city=Islamabad" replace />} />
+              <Route path="/real-estate-photography-islamabad" element={<Navigate to="/match?city=Islamabad" replace />} />
+              <Route path="/budget-conscious" element={<Navigate to="/match" replace />} />
+              <Route path="/family-loyalty" element={<Navigate to="/match" replace />} />
+              <Route path="/family-return" element={<Navigate to="/match" replace />} />
+              <Route path="/platinum-wedding-fit" element={<Navigate to="/match" replace />} />
+              <Route path="/bronze-dignity" element={<Navigate to="/match" replace />} />
+              <Route path="/property-photography" element={<Navigate to="/match" replace />} />
+              <Route path="/brand-commercial" element={<Navigate to="/match" replace />} />
+              <Route path="/events-institutional" element={<Navigate to="/match" replace />} />
+              <Route path="/hospitality-proposal" element={<Navigate to="/match" replace />} />
+              <Route path="/partnership-proposal" element={<Navigate to="/match" replace />} />
+              <Route path="/property-marketing-partnership" element={<Navigate to="/match" replace />} />
+              <Route path="/package-builder-demo" element={<Navigate to="/match" replace />} />
+              <Route path="/dignitas-luxury-adventures" element={<Navigate to="/" replace />} />
+              <Route path="/dignitas-romantic-getaway" element={<Navigate to="/" replace />} />
+              <Route path="/atelier" element={<Navigate to="/" replace />} />
+              <Route path="/admin" element={<Navigate to="/" replace />} />
+
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
           </ErrorBoundary>

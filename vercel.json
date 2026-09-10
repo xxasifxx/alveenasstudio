@@ -1,0 +1,37 @@
+{
+  "redirects": [
+    { "source": "/ladies-only-crews", "destination": "/talent?women-only=1", "permanent": true },
+    { "source": "/ladies-only-events", "destination": "/talent?women-only=1", "permanent": true },
+    { "source": "/institute", "destination": "/join-guild", "permanent": true },
+    { "source": "/pcp-certification", "destination": "/join-guild", "permanent": true },
+    { "source": "/dignitas-vision", "destination": "/join-guild", "permanent": true },
+    { "source": "/join-dignitas", "destination": "/join-guild", "permanent": true },
+    { "source": "/premium-families", "destination": "/talent", "permanent": true },
+    { "source": "/professional-families", "destination": "/talent", "permanent": true },
+    { "source": "/doctor-families", "destination": "/talent", "permanent": true },
+    { "source": "/time-pressures", "destination": "/talent", "permanent": true },
+    { "source": "/family-photography", "destination": "/talent", "permanent": true },
+    { "source": "/family-photographer-lahore", "destination": "/match?city=Lahore", "permanent": true },
+    { "source": "/family-photographer-islamabad", "destination": "/match?city=Islamabad", "permanent": true },
+    { "source": "/budget-conscious", "destination": "/match", "permanent": true },
+    { "source": "/family-loyalty", "destination": "/match", "permanent": true },
+    { "source": "/family-return", "destination": "/match", "permanent": true },
+    { "source": "/platinum-wedding-fit", "destination": "/match", "permanent": true },
+    { "source": "/bronze-dignity", "destination": "/match", "permanent": true },
+    { "source": "/property-photography", "destination": "/match", "permanent": true },
+    { "source": "/brand-commercial", "destination": "/match", "permanent": true },
+    { "source": "/events-institutional", "destination": "/match", "permanent": true },
+    { "source": "/hospitality-proposal", "destination": "/match", "permanent": true },
+    { "source": "/partnership-proposal", "destination": "/match", "permanent": true },
+    { "source": "/property-marketing-partnership", "destination": "/match", "permanent": true },
+    { "source": "/package-builder-demo", "destination": "/match", "permanent": true },
+    { "source": "/real-estate-photography-islamabad", "destination": "/match?city=Islamabad", "permanent": true },
+    { "source": "/dignitas-luxury-adventures", "destination": "/", "permanent": true },
+    { "source": "/dignitas-romantic-getaway", "destination": "/", "permanent": true },
+    { "source": "/atelier", "destination": "/", "permanent": true },
+    { "source": "/admin", "destination": "/", "permanent": true }
+  ],
+  "rewrites": [
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}

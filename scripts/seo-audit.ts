@@ -18,12 +18,8 @@ import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
-  CLIENT_TYPES,
-  CITIES,
   buildLongTailLandings,
-  type LandingPageDescriptor,
 } from '../src/lib/keywordGraph';
-import { PERSONA_SEO } from '../src/lib/personaSEO';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
@@ -62,10 +58,11 @@ interface PageAudit {
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
 
 const extractSEOProp = (src: string, prop: string): string | undefined => {
-  // <SEO ... title="…"  OR  title={`…`}
-  const re = new RegExp(`${prop}\\s*=\\s*["\`]([^"\`]+)["\`]`);
+  // <SEO ... title="…"  OR  title={`…`} — quote-pair aware so apostrophes
+  // inside double-quoted values (e.g. "Pakistan's …") don't truncate the match.
+  const re = new RegExp(`${prop}\\s*=\\s*(?:"([^"]+)"|'([^']+)'|\`([^\`]+)\`)`);
   const m = src.match(re);
-  return m ? m[1] : undefined;
+  return m ? (m[1] ?? m[2] ?? m[3]) : undefined;
 };
 
 const extractHelmetTag = (src: string, kind: 'title' | 'description' | 'canonical' | 'og:title' | 'og:description' | 'og:url' | 'og:image' | 'twitter:card'): string | undefined => {
@@ -73,17 +70,19 @@ const extractHelmetTag = (src: string, kind: 'title' | 'description' | 'canonica
     const m = src.match(/<title>([^<]+)<\/title>/);
     return m ? m[1] : undefined;
   }
+  // Quote-pair aware: content="…" containing an apostrophe must not truncate.
+  const val = `(?:"([^"]*)"|'([^']*)')`;
   if (kind === 'canonical') {
-    const m = src.match(/<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/);
-    return m ? m[1] : undefined;
+    const m = src.match(new RegExp(`<link\\s+rel=["']canonical["']\\s+href=${val}`));
+    return m ? (m[1] ?? m[2]) : undefined;
   }
   if (kind === 'description') {
-    const m = src.match(/<meta\s+name=["']description["']\s+content=["']([^"']+)["']/);
-    return m ? m[1] : undefined;
+    const m = src.match(new RegExp(`<meta\\s+name=["']description["']\\s+content=${val}`));
+    return m ? (m[1] ?? m[2]) : undefined;
   }
-  const re = new RegExp(`<meta\\s+(?:name|property)=["']${kind}["']\\s+content=["']([^"']+)["']`);
+  const re = new RegExp(`<meta\\s+(?:name|property)=["']${kind}["']\\s+content=${val}`);
   const m = src.match(re);
-  return m ? m[1] : undefined;
+  return m ? (m[1] ?? m[2]) : undefined;
 };
 
 const audits: PageAudit[] = [];
@@ -108,46 +107,23 @@ for (const m of appSrc.matchAll(importRe)) {
 }
 
 // ---------- 2. Static + Helmet head extraction ----------
+// Live static routes only — retired persona/hub/partnership paths are
+// <Navigate> redirects in App.tsx and have nothing to audit.
 const STATIC_PAGES: Record<string, { type: string; index: boolean }> = {
   '/': { type: 'home', index: true },
-  '/atelier': { type: 'brand-page', index: true },
-  '/admin': { type: 'internal', index: false },
-  '/package-builder-demo': { type: 'internal', index: false },
-  '/premium-families': { type: 'persona-wbs', index: true },
-  '/budget-conscious': { type: 'persona-wbs', index: true },
-  '/professional-families': { type: 'persona-wbs', index: true },
-  '/family-loyalty': { type: 'persona-wbs', index: true },
-  '/partnership-proposal': { type: 'partnership', index: true },
-  '/hospitality-proposal': { type: 'partnership', index: true },
-  '/dignitas-luxury-adventures': { type: 'dignitas', index: true },
-  '/dignitas-romantic-getaway': { type: 'dignitas', index: true },
-  '/dignitas-vision': { type: 'dignitas', index: true },
-  '/pcp-certification': { type: 'dignitas', index: true },
-  '/join-dignitas': { type: 'dignitas', index: true },
-  '/property-marketing-partnership': { type: 'partnership', index: true },
-  '/platinum-wedding-fit': { type: 'persona-wbs', index: true },
-  '/bronze-dignity': { type: 'persona-wbs', index: true },
-  '/doctor-families': { type: 'persona-wbs', index: true },
-  '/family-return': { type: 'persona-wbs', index: true },
-  '/ladies-only-events': { type: 'persona-wbs', index: true },
-  '/time-pressures': { type: 'persona-wbs', index: true },
+  // Institutional layer — the network desk
+  '/talent': { type: 'institution', index: true },
+  '/join-guild': { type: 'institution', index: true },
+  '/match': { type: 'matcher', index: true },
+  '/work': { type: 'portfolio', index: true },
 };
 
 const CITY_PAGES: Record<string, string> = {
   '/lahore-wedding-photographer': 'src/pages/cities/LahoreWedding.tsx',
   '/islamabad-wedding-photographer': 'src/pages/cities/IslamabadWedding.tsx',
   '/rawalpindi-wedding-photographer': 'src/pages/cities/RawalpindiWedding.tsx',
-  '/family-photographer-lahore': 'src/pages/cities/LahoreFamily.tsx',
-  '/family-photographer-islamabad': 'src/pages/cities/IslamabadFamily.tsx',
-  '/real-estate-photography-islamabad': 'src/pages/cities/RealEstateIslamabad.tsx',
+  '/sialkot-wedding-photographer': 'src/pages/cities/SialkotWedding.tsx',
 };
-
-const HUB_PAGES: { route: string; clientTypeId: string }[] = [
-  { route: '/family-photography', clientTypeId: 'family' },
-  { route: '/property-photography', clientTypeId: 'property' },
-  { route: '/brand-commercial', clientTypeId: 'brand' },
-  { route: '/events-institutional', clientTypeId: 'event' },
-];
 
 // ---------- robots / sitemap ----------
 const robots = read('public/robots.txt');
@@ -212,22 +188,7 @@ const seedAudit = (route: string, pageType: string, head: PageHead, shouldIndex:
 const headFromSEOJsx = (file: string): PageHead => {
   const src = read(file);
   const usesSEO = /import\s+SEO\s+from/.test(src);
-  const personaMatch = src.match(/<PersonaSEO\s+route="([^"]+)"/);
   const usesHelmet = /from\s+["']react-helmet-async["']/.test(src);
-  if (personaMatch) {
-    const entry = PERSONA_SEO[personaMatch[1]];
-    if (entry) {
-      return {
-        title: entry.title,
-        description: entry.description,
-        canonical: entry.route,
-        hasJsonLd: true,
-        jsonLdTypes: ['Service', 'BreadcrumbList'],
-        hasBreadcrumbs: true,
-        source: `${file} → PersonaSEO[${personaMatch[1]}]`,
-      };
-    }
-  }
   if (usesSEO) {
     const seoBlock = src.match(/<SEO[\s\S]*?\/>/)?.[0] ?? '';
     const noindex = /\bnoindex\b/.test(seoBlock);
@@ -253,6 +214,7 @@ const headFromSEOJsx = (file: string): PageHead => {
       ogUrl: extractHelmetTag(src, 'og:url'),
       ogImage: extractHelmetTag(src, 'og:image'),
       twitterCard: extractHelmetTag(src, 'twitter:card'),
+      noindex: /<meta\s+name=["']robots["'][^>]*\bnoindex\b/.test(src),
       hasJsonLd: /<script[^>]*application\/ld\+json/.test(src),
       source: file,
     };
@@ -262,7 +224,7 @@ const headFromSEOJsx = (file: string): PageHead => {
 
 // ---------- Audit each page ----------
 
-// Index, Atelier, NotFound, persona/dignitas/partnership pages — read from file.
+// Index, matcher, work, institutional pages — read from file.
 for (const [route, meta] of Object.entries(STATIC_PAGES)) {
   const compName = declaredRoutes.find((r) => r.route === route)?.component;
   const file = compName ? componentFile.get(compName) : undefined;
@@ -283,21 +245,6 @@ for (const [route, file] of Object.entries(CITY_PAGES)) {
     source: file,
   };
   audits.push(seedAudit(route, 'city-landing', head, true, file));
-}
-
-// Hub pages — derived in PillarHub.tsx.
-for (const { route, clientTypeId } of HUB_PAGES) {
-  const ct = CLIENT_TYPES.find((c) => c.id === clientTypeId)!;
-  const head: PageHead = {
-    title: `${ct.label} | Photo Studio · Lahore, Islamabad & Rawalpindi`,
-    description: `${ct.tagline} Photography studio serving Pakistan's Golden Triangle.`,
-    canonical: ct.path,
-    hasJsonLd: true,
-    jsonLdTypes: ['Service', 'BreadcrumbList'],
-    hasBreadcrumbs: true,
-    source: 'computed via PillarHub',
-  };
-  audits.push(seedAudit(route, 'pillar-hub', head, true, 'src/components/PillarHub.tsx'));
 }
 
 // Long-tail landings — derived from registry.

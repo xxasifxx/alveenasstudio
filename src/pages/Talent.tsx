@@ -1,191 +1,378 @@
-import { useMemo } from "react";
-import { Link, useSearchParams } from "react-router-dom";
-import { MessageCircle, Users, Landmark, BadgeCheck, ArrowRight } from "lucide-react";
-import SEO from "@/components/SEO";
-import { Button } from "@/components/ui/button";
-import TalentFilterChips from "@/components/talent/TalentFilterChips";
-import TalentGrid from "@/components/talent/TalentGrid";
+import React, { useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
+import { MessageCircle, ShieldCheck, MapPin, ArrowRight, Camera, Users } from 'lucide-react';
+import SEO from '@/components/SEO';
+import SiteFooter from '@/components/SiteFooter';
+import { Button } from '@/components/ui/button';
 import {
-  TALENT_ROSTER,
-  STUDIO_WHATSAPP_NUMBER,
-  CITY_LABELS,
-  type ServiceCity,
-} from "@/data/talentRoster";
-import {
-  parseTalentFilters,
-  talentFiltersToSearchParams,
-  applyTalentFilters,
-  describeTalentFilters,
-} from "@/lib/talentFilters";
+  activeSuppliers,
+  BADGE_LABELS,
+  citiesWithSuppliers,
+  CRAFT_LABELS,
+  CRAFT_OPTIONS,
+  type Supplier,
+} from '@/data/suppliers';
+import { buildWhatsAppHref } from '@/lib/whatsapp';
 
-const BOOKING_STEPS = [
-  {
-    icon: MessageCircle,
-    title: "1 · Send your brief",
-    body: "Message the guild desk on WhatsApp or request a crew directly from a listing. State your city, date, and discipline.",
-  },
-  {
-    icon: Users,
-    title: "2 · Guild match",
-    body: "The desk proposes accredited crews whose tier, city coverage, and calendar match your production brief.",
-  },
-  {
-    icon: Landmark,
-    title: "3 · Governance-secured deposit",
-    body: "Your booking deposit is held under central governance and released only on verified delivery.",
-  },
-  {
-    icon: BadgeCheck,
-    title: "4 · Audited delivery",
-    body: "Work is delivered against the PCP Standard checklist — dual-media originals, colour-managed exports, agreed turnaround.",
-  },
-];
+const SELECT_CLASS =
+  'w-full h-11 rounded-md border border-stone-300 bg-white px-3 text-stone-900 focus:border-yellow-700 focus:outline-none focus:ring-1 focus:ring-yellow-700';
+
+function BadgeChip({ supplier }: { supplier: Supplier }) {
+  const isVerified = supplier.badge === 'network-verified';
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+        isVerified
+          ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+          : 'border-amber-200 bg-amber-50 text-amber-800'
+      }`}
+    >
+      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+      {BADGE_LABELS[supplier.badge]}
+    </span>
+  );
+}
+
+function SupplierCard({ supplier }: { supplier: Supplier }) {
+  const cover = supplier.gallery[0];
+  const extraCrafts = Math.max(0, supplier.crafts.length - 3);
+
+  return (
+    <div className="group flex flex-col overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm transition hover:shadow-md">
+      <Link
+        to={`/talent/${supplier.slug}`}
+        className="block overflow-hidden"
+        aria-label={`View ${supplier.name}'s profile`}
+      >
+        {cover ? (
+          <img
+            src={cover}
+            alt={`${supplier.name} — ${supplier.headline}`}
+            loading="lazy"
+            className="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+          />
+        ) : (
+          <div className="flex aspect-[4/5] w-full items-center justify-center bg-stone-100">
+            <Camera className="h-10 w-10 text-stone-300" aria-hidden="true" />
+          </div>
+        )}
+      </Link>
+
+      <div className="flex flex-1 flex-col p-5">
+        <BadgeChip supplier={supplier} />
+
+        <h3 className="mt-3 font-playfair text-xl font-semibold text-stone-900">
+          <Link to={`/talent/${supplier.slug}`} className="hover:text-yellow-800">
+            {supplier.name}
+          </Link>
+        </h3>
+        <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{supplier.headline}</p>
+
+        <p className="mt-3 flex items-start gap-1.5 text-xs text-stone-500">
+          <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-yellow-700" aria-hidden="true" />
+          Based in {supplier.homeCity} · works in {supplier.citiesServed.join(', ')}
+        </p>
+
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {supplier.crafts.slice(0, 3).map((craft) => (
+            <span
+              key={craft}
+              className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs text-stone-600"
+            >
+              {CRAFT_LABELS[craft]}
+            </span>
+          ))}
+          {extraCrafts > 0 && (
+            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs text-stone-500">
+              +{extraCrafts} more
+            </span>
+          )}
+          {supplier.womenOnlyCrew && (
+            <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs text-rose-700">
+              Women-only crew available
+            </span>
+          )}
+        </div>
+
+        <div className="mt-auto flex items-center gap-4 pt-5 text-sm">
+          <Link
+            to={`/talent/${supplier.slug}`}
+            className="font-medium text-stone-900 underline decoration-yellow-600 decoration-2 underline-offset-4 hover:text-yellow-800"
+          >
+            View profile
+          </Link>
+          <Link
+            to={`/match?supplier=${supplier.slug}`}
+            className="font-medium text-stone-500 hover:text-yellow-800"
+          >
+            Request {supplier.name.split(' ')[0]}
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default function Talent() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const filters = useMemo(() => parseTalentFilters(searchParams), [searchParams]);
-  const filtered = useMemo(() => applyTalentFilters(TALENT_ROSTER, filters), [filters]);
 
-  const handleApply = (next: Parameters<typeof TalentFilterChips>[0]["onApply"]) => {
-    const params = talentFiltersToSearchParams(next);
-    setSearchParams(params, { replace: true });
+  const city = searchParams.get('city') ?? '';
+  const craft = searchParams.get('craft') ?? '';
+  const womenOnly = searchParams.get('women-only') === '1';
+  const verifiedOnly = searchParams.get('verified') === '1';
+
+  const all = useMemo(() => activeSuppliers(), []);
+  const cityOptions = useMemo(() => citiesWithSuppliers(), []);
+
+  const filtered = useMemo(
+    () =>
+      all.filter((s) => {
+        if (city && !s.citiesServed.includes(city)) return false;
+        if (craft && !s.crafts.includes(craft as Supplier['crafts'][number])) return false;
+        if (womenOnly && !s.womenOnlyCrew) return false;
+        if (verifiedOnly && s.badge !== 'network-verified') return false;
+        return true;
+      }),
+    [all, city, craft, womenOnly, verifiedOnly],
+  );
+
+  const hasFilters = Boolean(city || craft || womenOnly || verifiedOnly);
+
+  const setParam = (key: string, value: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (value) next.set(key, value);
+    else next.delete(key);
+    setSearchParams(next, { replace: true });
   };
 
-  const whatsappHref = `https://wa.me/${STUDIO_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    `Hello — I'd like help matching an accredited crew.\n\n• Discipline focus: ${describeTalentFilters(
-      filters,
-    )}\n• City / date: (please state)\n\n[Source: /talent]`,
-  )}`;
+  const toggleParam = (key: string) => {
+    const next = new URLSearchParams(searchParams);
+    if (next.get(key) === '1') next.delete(key);
+    else next.set(key, '1');
+    setSearchParams(next, { replace: true });
+  };
+
+  const clearFilters = () => setSearchParams({}, { replace: true });
 
   const jsonLd = [
     {
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      name: "The Accredited Talent Network — Photo Studio",
-      url: "https://photo-studio.online/talent",
-      description:
-        "Public directory of PCP Standard accredited photographers and videographers in Sialkot, Lahore, Islamabad, and Rawalpindi.",
-      areaServed: (["sialkot", "lahore", "islamabad", "rawalpindi"] as ServiceCity[]).map(
-        (city) => ({ "@type": "City", name: CITY_LABELS[city] }),
-      ),
-    },
-    {
-      "@context": "https://schema.org",
-      "@type": "ItemList",
-      name: "Accredited Talent Roster",
-      numberOfItems: filtered.length,
-      itemListElement: filtered.map((profile, index) => ({
-        "@type": "ListItem",
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: 'Photo Studio Network — verified supplier directory',
+      numberOfItems: all.length,
+      itemListElement: all.map((supplier, index) => ({
+        '@type': 'ListItem',
         position: index + 1,
-        url: `https://photo-studio.online/talent/${profile.slug}`,
-        name: profile.name,
+        url: `https://photo-studio.online/talent/${supplier.slug}`,
+        name: supplier.name,
       })),
     },
   ];
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="flex min-h-screen flex-col bg-[#faf9f7]">
       <SEO
-        title="Accredited Talent Directory — PCP Standard Crews | Photo Studio"
-        description="Browse PCP Standard accredited photographers and videographers in Sialkot, Lahore, Islamabad, and Rawalpindi. Filter by city, tier, and discipline. Deposits held under central governance."
+        title="Verified Photographer Directory | Photo Studio Network"
+        description="Browse verified photographers and filmmakers across Pakistan. Every member is checked by the desk before listing — deposits held until delivery."
         canonical="/talent"
-        keywords="accredited photographers Sialkot, PCP Standard, videographer directory Pakistan, ladies-only wedding crew, certified drone operator"
+        keywords="verified photographers Pakistan, wedding photographer directory, ladies-only crew, Sialkot, Lahore, Islamabad, filmmaker network"
         jsonLd={jsonLd}
         breadcrumbs={[
-          { name: "Home", path: "/" },
-          { name: "Talent Directory", path: "/talent" },
+          { name: 'Home', path: '/' },
+          { name: 'Directory', path: '/talent' },
         ]}
       />
 
-      {/* Hero */}
-      <section className="border-b border-yellow-400/10 bg-black">
-        <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
+      {/* Header */}
+      <section className="border-b border-stone-200 bg-[#faf9f7]">
+        <div className="container mx-auto px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-yellow-400">
-              The Accredited Talent Network
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-yellow-700">
+              The network directory
             </p>
-            <h1 className="mt-4 font-playfair text-4xl font-bold text-white sm:text-5xl">
-              Accredited crews, verified before they ever reach a client
+            <h1 className="mt-4 font-playfair text-4xl font-bold text-stone-900 sm:text-5xl">
+              Verified photographers and filmmakers, listed by name
             </h1>
-            <p className="mt-6 text-base leading-relaxed text-gray-400">
-              Every listing below has passed the PCP Standard audit — camera redundancy, colour
-              workflow, and delivery benchmarks. Filter by city, tier, or discipline; every view is
-              linkable and shareable.
+            <p className="mt-5 text-base leading-relaxed text-stone-600">
+              Every member below was checked by the desk before listing — their work, their
+              references, and how they treat a family's day. Browse freely, or let the desk match
+              the right one to your brief.
             </p>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <Button asChild className="bg-yellow-700 text-white hover:bg-yellow-800">
+                <Link to="/match">
+                  Get matched instead
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+              <Button asChild variant="outline" className="border-stone-300 text-stone-700 hover:bg-stone-100">
+                <a
+                  href={buildWhatsAppHref('Hello — I am browsing the directory and have a question.')}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
+                  Ask the desk
+                </a>
+              </Button>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Filters + roster */}
-      <section className="bg-black">
-        <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
-          <div className="rounded-lg border border-yellow-400/15 bg-white/[0.02] p-5">
-            <TalentFilterChips filters={filters} onApply={handleApply} />
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-gray-400">
-              Showing{" "}
-              <span className="font-semibold text-white">
-                {filtered.length} of {TALENT_ROSTER.length}
-              </span>{" "}
-              accredited {TALENT_ROSTER.length === 1 ? "crew" : "crews"} ·{" "}
-              {describeTalentFilters(filters)}
-            </p>
-            <Button asChild variant="outline" className="border-yellow-400/40 text-yellow-300 hover:bg-yellow-400/10">
-              <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
-                <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
-                Ask the guild desk to match a crew
-              </a>
-            </Button>
-          </div>
-
-          <TalentGrid
-            profiles={filtered}
-            emptyStateContext={describeTalentFilters(filters)}
-            className="mt-8"
-          />
-        </div>
-      </section>
-
-      {/* Booking process */}
-      <section className="border-t border-yellow-400/10 bg-white/[0.02]">
-        <div className="container mx-auto px-4 py-16 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-400">
-              How Booking Works
-            </p>
-            <h2 className="mt-3 font-playfair text-3xl font-bold text-white sm:text-4xl">
-              Four steps, every time
-            </h2>
-          </div>
-          <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {BOOKING_STEPS.map((step) => (
-              <div
-                key={step.title}
-                className="rounded-lg border border-yellow-400/15 bg-black p-6"
-              >
-                <step.icon className="h-6 w-6 text-yellow-400" aria-hidden="true" />
-                <h3 className="mt-4 text-sm font-semibold text-white">{step.title}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-gray-400">{step.body}</p>
+      {/* Filters + directory */}
+      <section className="flex-1 bg-[#faf9f7]">
+        <div className="container mx-auto px-4 py-10 sm:px-6 lg:px-8">
+          <div className="rounded-lg border border-stone-200 bg-white p-5">
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div>
+                <label htmlFor="filter-city" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone-500">
+                  City
+                </label>
+                <select
+                  id="filter-city"
+                  value={city}
+                  onChange={(e) => setParam('city', e.target.value)}
+                  className={SELECT_CLASS}
+                >
+                  <option value="">All cities</option>
+                  {cityOptions.map((c) => (
+                    <option key={c} value={c}>{c}</option>
+                  ))}
+                </select>
               </div>
-            ))}
+
+              <div>
+                <label htmlFor="filter-craft" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone-500">
+                  Craft
+                </label>
+                <select
+                  id="filter-craft"
+                  value={craft}
+                  onChange={(e) => setParam('craft', e.target.value)}
+                  className={SELECT_CLASS}
+                >
+                  <option value="">All crafts</option>
+                  {CRAFT_OPTIONS.map((c) => (
+                    <option key={c} value={c}>{CRAFT_LABELS[c]}</option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone-500">
+                  Crew preference
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={womenOnly}
+                  onClick={() => toggleParam('women-only')}
+                  className={`w-full rounded-md border px-4 py-2.5 text-sm font-medium transition ${
+                    womenOnly
+                      ? 'border-yellow-700 bg-yellow-700 text-white'
+                      : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-50'
+                  }`}
+                >
+                  Women-only crew
+                </button>
+              </div>
+
+              <div>
+                <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone-500">
+                  Verification
+                </span>
+                <button
+                  type="button"
+                  aria-pressed={verifiedOnly}
+                  onClick={() => toggleParam('verified')}
+                  className={`w-full rounded-md border px-4 py-2.5 text-sm font-medium transition ${
+                    verifiedOnly
+                      ? 'border-yellow-700 bg-yellow-700 text-white'
+                      : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-50'
+                  }`}
+                >
+                  Network-verified only
+                </button>
+              </div>
+            </div>
+
+            <p className="mt-4 border-t border-stone-100 pt-3 text-xs leading-relaxed text-stone-500">
+              Women-only shows crews that offer ladies-only coverage. Nothing is shared publicly
+              — it simply tells the desk what kind of crew you're comfortable with.
+            </p>
           </div>
 
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 rounded-lg border border-yellow-400/25 bg-yellow-400/[0.04] p-6 sm:flex-row">
-            <p className="text-sm text-gray-300">
-              Are you a working photographer or videographer? The guild reviews applications against
-              the same standard it enforces.
+          {/* Count line */}
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <p className="text-sm text-stone-600">
+              Showing{' '}
+              <span className="font-semibold text-stone-900">
+                {filtered.length} of {all.length}
+              </span>{' '}
+              {all.length === 1 ? 'member' : 'members'}
+              {hasFilters && ' matching your filters'}
             </p>
-            <Button asChild className="bg-yellow-400 text-black hover:bg-yellow-300">
-              <Link to="/join-guild">
-                Apply to the guild
-                <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
-              </Link>
-            </Button>
+            {hasFilters && (
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="text-sm font-medium text-stone-500 underline underline-offset-4 hover:text-yellow-800"
+              >
+                Clear filters
+              </button>
+            )}
           </div>
+
+          {/* Grid or empty state */}
+          {filtered.length > 0 ? (
+            <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {filtered.map((supplier) => (
+                <SupplierCard key={supplier.slug} supplier={supplier} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-6 rounded-lg border border-stone-200 bg-white px-6 py-14 text-center">
+              <Users className="mx-auto h-8 w-8 text-stone-300" aria-hidden="true" />
+              <h2 className="mt-4 font-playfair text-2xl font-semibold text-stone-900">
+                No members match those filters yet
+              </h2>
+              <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-stone-600">
+                The network is growing week by week and new members are verified continuously.
+                Clear the filters to see everyone, or send your brief — the desk matches by hand
+                and replies the same day.
+              </p>
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+                <Button onClick={clearFilters} variant="outline" className="border-stone-300 text-stone-700 hover:bg-stone-100">
+                  Clear filters
+                </Button>
+                <Button asChild className="bg-yellow-700 text-white hover:bg-yellow-800">
+                  <Link to="/match">
+                    Send your brief
+                    <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                  </Link>
+                </Button>
+              </div>
+            </div>
+          )}
         </div>
       </section>
+
+      {/* Supplier recruitment strip */}
+      <section className="border-t border-stone-200 bg-white">
+        <div className="container mx-auto flex flex-col items-center justify-between gap-4 px-4 py-8 sm:flex-row sm:px-6 lg:px-8">
+          <p className="text-sm text-stone-600">
+            Are you a working photographer or filmmaker? The guild is accepting applications.
+          </p>
+          <Button asChild variant="outline" className="border-yellow-700 text-yellow-800 hover:bg-yellow-50">
+            <Link to="/join-guild">
+              Join the guild
+              <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+            </Link>
+          </Button>
+        </div>
+      </section>
+
+      <SiteFooter />
     </div>
   );
 }

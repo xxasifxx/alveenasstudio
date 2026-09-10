@@ -44,11 +44,9 @@ export default defineConfig(({ mode }) => ({
           // Animation and utility libraries
           'utils-vendor': ['framer-motion', 'date-fns', 'clsx', 'class-variance-authority'],
           // Data fetching and state management
-          'data-vendor': ['@tanstack/react-query', '@supabase/supabase-js'],
+          'data-vendor': ['@tanstack/react-query'],
           // Form and validation libraries
-          'forms-vendor': ['react-hook-form', '@hookform/resolvers', 'zod'],
-          // Chart and visualization libraries
-          'charts-vendor': ['recharts', 'embla-carousel-react']
+          'forms-vendor': ['react-hook-form', '@hookform/resolvers', 'zod']
         }
       }
     },

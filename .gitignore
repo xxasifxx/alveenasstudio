@@ -12,6 +12,9 @@ dist
 dist-ssr
 *.local
 
+# Vercel CLI state (deploy target is Lovable; vercel.json intentionally uncommitted)
+.vercel/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
