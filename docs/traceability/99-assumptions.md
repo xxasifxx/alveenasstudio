@@ -1,0 +1,73 @@
+# Assumptions, Rulings & Defect Log — Traceability Matrix
+
+Provenance: operator Q&A rounds 1–5, 2026-09-11. Read alongside [00-index.md](00-index.md). No code written.
+
+## 1. Operator rulings (R-01…R-14)
+
+| ID | Ruling |
+|---|---|
+| R-01 | Timeline Milestone = wave label only. No dates in the matrix. |
+| R-02 | Scope = full end-to-end (desk → matcher → trust → suppliers → talent → Dignitas → loyalty → cleanup → gates → operations). |
+| R-03 | Responsible Stakeholder = role labels; individual implementation assignment is pending and not invented. |
+| R-04 | Status baseline = read-only repo verification (Grep/Glob). Nothing pre-exists; every row starts `Not Started`. |
+| R-05 | A wave = ONE execution session with arbitrarily many sub-agents. NOT a workstream through completion. |
+| R-06 | Priority and in-session sequencing = executing agent decides. §7 order is the drift reference only. |
+| R-07 | Blocked rows are explicit (`Blocked – desk input`), never skipped, guessed, or invented. |
+| R-08 | Garbled spec §1.2 = reconstruct from context + open a repair row; do not silently guess. Reconstruction below. |
+| R-09 | Doc organization = one succinct doc per action group so each sub-agent loads only its own responsibility context. |
+| R-10 | Location = `docs/traceability/` subtree with wave folders; naming `wave-N/WN-tag.md`. |
+| R-11 | Consent = declared by the person + evidence check (G7). R-11a: HardcodedStories Bronze/Silver/Gold/Platinum story tiers are OUT OF SCOPE — spec has no story-tier system. |
+| R-12 | Completion evidence = operator (Alveena) sign-off on EVERY row. `Complete` ≠ closed; `Verified` requires sign-off. |
+| R-13 | Doc self-containment = cite Spec v3 sections by reference; sub-agents never load other traceability docs. |
+| R-14 | Wave map = §7 build-order split 3-4-3 (W1: §7.1–7.3+GOV; W2: §7.4–7.7; W3: §7.8+gates+ops). All four proposed defaults approved: 5-state status vocabulary; dependency notation = row IDs + external prerequisites; compliance shorthand G#/B#/MI#; blocked-row handling per R-07. |
+| R-15 | Blocked desk inputs have ZERO impact on the build. Affected rows build only the consumption point (config slot, registry slot, template field, deputy slot, account reference) with a placeholder-safe default; dependent rows proceed immediately; the desk fills the real value post hoc without any code or plan change. Never guessed — deferred. Amends R-07 semantics (explicit labels kept for traceability). |
+
+## 2. §1.2 reconstruction (R-08)
+
+Spec §1.2 is garbled ("Dssk Discretioneon Shifn…"). Adopted reconstruction from surrounding context:
+
+> The desk does not calculate daily micro-payouts. For multi-day projects, the desk (Alveena) exercises full discretion in how the initial 35% (shift-end portion) is released across individual projects and crews. The system records the ledger entries; the desk dictates the distribution.
+
+Repair row: DESK-003 (payout anchors) implements the recorded side; desk discretion is an operational reality, not a system computation. If the operator disputes this reconstruction, DESK-003 interpretation must be re-ratified before Wave 2 payout work.
+
+## 3. Out-of-scope register (explicitly NOT in the matrix)
+
+| Item | Reason |
+|---|---|
+| Story tiers (Bronze/Silver/Gold/Platinum) | R-11a: not in spec; HardcodedStories is a rendering artifact |
+| Admin console | B9: forbidden in the 90-day window |
+| Dignitas matcher / client-visible premium selection | B4: client-blind seam only |
+| Desk-computed city floors | Superseded: floors come from association sets (G5) |
+| Daily micro-payout automation | §1.2 reconstruction: desk discretion, ledger records only |
+
+## 4. Open items (blocked-input registry mirror; see 00-index §7)
+
+DESK-007 deputy identity · DESK-008 booking-fee % · ONB-008 association partners · LOYAL-004 referral amount · OPS-001 segregated escrow account.
+
+## 5. Defect log
+
+| # | Defect | Disposition |
+|---|---|---|
+| D-1 | Spec §1.2 garbled text | R-08 reconstruction (above) |
+| D-2 | Budget field live in matcher (14 hits) | MATCH-001, GATE-002 |
+| D-3 | secondShooter field live | MATCH-004, CLEAN-007 |
+| D-4 | Event-level womenOnly boolean (spec requires portion-level) | MATCH-003, GATE-003 |
+| D-5 | supabase dependency in package.json:45 | CLEAN-005 |
+| D-6 | 3 lockfiles | CLEAN-006 |
+| D-7 | Dead consultation machinery present | CLEAN-001…003, GATE-008 |
+| D-8 | Unbacked copy: "2 hours", "full refund" | MATCH-012, TRUST-007, GATE-009 |
+| D-9 | Prior-session pending diffs never applied | CLEAN-008 (apply or supersede) |
+| D-10 | fromRatePKR optional and unseeded | ONB-002 |
+
+## 6. Post-development validation (workflow step 4, 2026-09-11)
+
+| Check | Operator answer | Matrix effect |
+|---|---|---|
+| Coverage of the 96-row registry | Confirmed — no omitted actions | None |
+| Wave balance (§7 split 3-4-3) | Pull OPS-001 earlier | OPS-001 (segregated escrow account) relocated to wave-1/W1-desk-readiness.md, Milestone Wave 1; ID sequence unchanged; wave map, registry, blocked-input registry, doc index updated |
+| Dependency chains / GATE↔§6 mapping / MI citations | Confirmed accurate | None |
+| Disposition | Freeze | Matrix stamped v1.0 (2026-09-11); executing agent starts at [00-index.md](00-index.md) |
+
+Result: **matrix v1.0** — binding for the executing agent. Reopen only via operator instruction; any reopening records a new ruling here.
+
+Amendment A-1 (2026-09-11, operator-directed, R-15): blocked desk inputs are non-blocking post-hoc fills. Protocol rule 5 rewritten; affected rows (DESK-007, DESK-008, ONB-008, LOYAL-004, OPS-001) rescoped to consumption-point + placeholder; dependent rows (MATCH-008, MATCH-014, ONB-007, GATE-004, OPS-008) annotated to proceed without waiting. Version remains v1.0 (amended).
