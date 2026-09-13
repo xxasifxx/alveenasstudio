@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Aperture, MessageCircle, Phone } from "lucide-react";
+import { Aperture, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import { buildWhatsAppHref, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/whatsapp";
 
 /** Minimal two-line footer: wordmark + phone/WhatsApp only. */
@@ -14,6 +14,13 @@ const SiteFooter: React.FC = () => (
         </span>
       </Link>
       <div className="flex items-center gap-5 text-sm">
+        <Link
+          to="/trust"
+          className="inline-flex items-center gap-1.5 hover:text-yellow-800"
+        >
+          <ShieldCheck className="h-4 w-4 text-yellow-700" />
+          Trust
+        </Link>
         <a
           href={buildWhatsAppHref("Hello — I'd like to ask about booking through the Photo Studio Network.")}
           target="_blank"

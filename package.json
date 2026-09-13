@@ -11,7 +11,10 @@
     "preview": "vite preview",
     "bundle:monitor": "node scripts/bundle-monitor.cjs",
     "bundle:check": "npm run build && npm run bundle:monitor",
-    "sitemap:generate": "node scripts/generate-sitemap.mjs"
+    "sitemap:generate": "node scripts/generate-sitemap.mjs",
+    "verify:desk": "node node_modules/esbuild/bin/esbuild scripts/verify/wave1-desk.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-desk.cjs && node node_modules/.cache/wave1-desk.cjs",
+    "verify:matcher": "node node_modules/esbuild/bin/esbuild scripts/verify/wave1-matcher.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-matcher.cjs && node node_modules/.cache/wave1-matcher.cjs",
+    "exercise:desk": "node node_modules/esbuild/bin/esbuild scripts/exercises/wave1-desk-exercises.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-desk-exercises.cjs && node node_modules/.cache/wave1-desk-exercises.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",

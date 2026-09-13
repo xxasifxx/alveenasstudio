@@ -2,7 +2,7 @@
 
 **Provenance:** Compiled 2026-09-11 from `Spec v3 - Photo Studio Network.md` (single source of execution truth, repo root), the repo-context review log, and fourteen operator rulings (R-01…R-14, see [99-assumptions.md](99-assumptions.md)). No code was written during matrix development.
 
-**Version:** v1.0 (amended R-15, 2026-09-11) — frozen after post-development validation (coverage confirmed; dependency/gate/MI mappings confirmed; OPS-001 pulled forward to Wave 1; blocked desk inputs reclassified as non-blocking post-hoc fills). Handoff entry point for the executing agent.
+**Version:** v1.0 (amended R-15, 2026-09-11) — frozen after post-development validation (coverage confirmed; dependency/gate/MI mappings confirmed; OPS-001 pulled forward to Wave 1; blocked desk inputs reclassified as non-blocking post-hoc fills). Handoff entry point for the executing agent. **A1 (2026-09-12):** operator-directed scope addition — `wave-2/W2-talent-network.md` (TN-001…012) implementing Spec §A1 (Talent Network & Franchise Architecture); no pre-existing row amended. **A2 (2026-09-12):** operator-declared clarification — `wave-2/W2-payment-window.md` (PW-001…004) implementing Spec §A2 (Payment Window & Supplier-Securing Deposits); no pre-existing row amended.
 
 **Structure:** Wave folders = execution sessions. One tagged doc per sub-agent responsibility. Every row is greppable by Action ID across all docs.
 
@@ -47,10 +47,10 @@
 | Wave | Folder | Tagged docs (sub-agent responsibilities) | §7 scope |
 |---|---|---|---|
 | Wave 1 | [wave-1/](wave-1/) | W1-desk-readiness (DESK-001…010 + OPS-001 pulled forward) · W1-matcher (MATCH-001…015) · W1-trust-policy (TRUST-001…008) · W1-governance (GOV-001…002) | §7.1 desk · §7.2 matcher · §7.3 trust/policy + governance carry-through |
-| Wave 2 | [wave-2/](wave-2/) | W2-supplier-onboarding (ONB-001…009) · W2-talent-surfaces (TALENT-001…005) · W2-dignitas-channel (DIGN-001…006) · W2-loyalty-rails (LOYAL-001…006) | §7.4 supplier rails · §7.5 talent surfaces · §7.6 Dignitas · §7.7 loyalty |
+| Wave 2 | [wave-2/](wave-2/) | W2-supplier-onboarding (ONB-001…009) · W2-talent-surfaces (TALENT-001…005) · W2-dignitas-channel (DIGN-001…006) · W2-loyalty-rails (LOYAL-001…006) · W2-talent-network (TN-001…012, Amendment A1) · W2-payment-window (PW-001…004, Amendment A2) | §7.4 supplier rails · §7.5 talent surfaces · §7.6 Dignitas · §7.7 loyalty · §A1 talent network & franchise · §A2 payment window |
 | Wave 3 | [wave-3/](wave-3/) | W3-cleanup-deprecation (CLEAN-001…010) · W3-verification-gates (GATE-001…010) · W3-desk-operations (OPS-002…015; OPS-001 relocated to Wave 1) | §7.8 cleanup + §6 gate run + ops handover |
 
-Total: 96 action rows in 11 tagged docs. Sequencing across waves follows §7 order; sequencing inside a session is the executing agent's call (R-06).
+Total: 112 action rows in 13 tagged docs (11 original + W2-talent-network [A1] + W2-payment-window [A2] added by operator directive, 2026-09-12; no pre-existing row amended). Sequencing across waves follows §7 order (§A1–§A2 execute inside Wave 2); sequencing inside a session is the executing agent's call (R-06).
 
 ## 4. Global ID Registry
 
@@ -147,6 +147,30 @@ Total: 96 action rows in 11 tagged docs. Sequencing across waves follows §7 ord
 | LOYAL-005 | Ledger reconciliation report (MI1 consistency) |
 | LOYAL-006 | Loyalty rails acceptance checklist |
 
+### TN (wave-2/W2-talent-network.md — Amendment A1)
+| ID | Row |
+|---|---|
+| TN-001 | Centralized Talent Pool candidate schema + status state machine |
+| TN-002 | Unified intake gateway surface (single application path, all entrants) |
+| TN-003 | Technical Verification Checkpoint (TVC) rubric engine (4 operator-declared domains) |
+| TN-004 | TVC evidence capture + results registry (R-11) |
+| TN-005 | MSA template system (active-MSA gate on pool access) |
+| TN-006 | Deployment rate schedule (per-city/tier day-rate card; floors B10/G5; numbers desk-filled R-15) |
+| TN-007 | Asset-handling compliance standard (feeds 20% gate + G2) |
+| TN-008 | Access revocation flow (due-process chain; R-08 record-only) |
+| TN-009 | Deployment-ready roster view (POOL_ACTIVE ∩ MSA-valid) |
+| TN-010 | Workforce Deployment Playbook bundle export |
+| TN-011 | Franchise parameterization + licensee onboarding kit |
+| TN-012 | Talent-network acceptance checklist vs §A1 |
+
+### PW (wave-2/W2-payment-window.md — Amendment A2)
+| ID | Row |
+|---|---|
+| PW-001 | Payment window state machine [confirm+48h, T-14) on booking record |
+| PW-002 | Desk notice + sliding-scale deposit calculator (25%–70% cumulative; R-15 factors) |
+| PW-003 | Interim deposit application (early partial FUNDED_70 fill; §1.4-exclusive refunds) |
+| PW-004 | Payment-window acceptance checklist vs §A2 |
+
 ### CLEAN (wave-3/W3-cleanup-deprecation.md)
 | ID | Row |
 |---|---|
@@ -223,6 +247,8 @@ Total: 96 action rows in 11 tagged docs. Sequencing across waves follows §7 ord
 | §7.6 | Dignitas | DIGN-001…006 |
 | §7.7 | Loyalty | LOYAL-001…006 |
 | §7.8 | Cleanup | CLEAN-001…010 |
+| §A1 talent network (Amendment A1) | Centralized pool, unified gateway + TVC, MSA layer, revocation, franchise playbook | TN-001…012 |
+| §A2 payment window (Amendment A2) | Window state machine, sliding-scale desk notice, interim deposit → early ladder fill | PW-001…004 |
 
 ## 6. Repo Baseline (verified read-only 2026-09-11 — all rows start `Not Started`)
 
@@ -266,6 +292,8 @@ Total: 96 action rows in 11 tagged docs. Sequencing across waves follows §7 ord
 | wave-2/W2-talent-surfaces.md | TALENT-001…005 full matrix |
 | wave-2/W2-dignitas-channel.md | DIGN-001…006 full matrix |
 | wave-2/W2-loyalty-rails.md | LOYAL-001…006 full matrix |
+| wave-2/W2-talent-network.md | TN-001…012 full matrix (Amendment A1) |
+| wave-2/W2-payment-window.md | PW-001…004 full matrix (Amendment A2) |
 | wave-3/W3-cleanup-deprecation.md | CLEAN-001…010 full matrix |
 | wave-3/W3-verification-gates.md | GATE-001…010 full matrix |
 | wave-3/W3-desk-operations.md | OPS-002…015 full matrix (OPS-001 in wave-1) |

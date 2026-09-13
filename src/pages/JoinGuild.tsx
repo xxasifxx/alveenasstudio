@@ -277,8 +277,8 @@ const JoinGuild = () => {
               },
               {
                 step: '5',
-                title: 'Lead auteur',
-                body: 'The network\'s top rung. Lead-auteur members front the biggest productions and mentor the bench. Reached by proof, held by standard.',
+                title: 'Studio Head',
+                body: 'The network\'s top rung. Studio heads front the biggest productions and mentor the bench. The desk grants it on delivered proof.',
               },
             ].map((rung) => (
               <li key={rung.step} className="flex gap-5">

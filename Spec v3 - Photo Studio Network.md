@@ -3,6 +3,10 @@
 
 **Provenance:** Every law in this document was declared by the operator (Alveena) during structured interrogation across six spines. No convention was assumed; where code/docs contradicted operator declarations, the code was marked broken and this spec overrides it. Supersedes `Spec v2 - Photo Studio Network.md` (preserved for institutional memory; archive, do not delete).
 
+**Amendment A1 (2026-09-12):** operator-directed addition — §A1 Talent Network & Franchise Architecture (centralized talent pool, unified gateway, technical verification checkpoint, studio MSAs, franchise playbook). Client-facing money mechanics, matcher contract, Dignitas seam, and cancellation/takeover law are unchanged.
+
+**Amendment A2 (2026-09-12):** operator-declared clarification — §A2 Payment Window & Supplier-Securing Deposits (a conditional interim deposit mechanism inside the escrow timeline; §1.4 cancellation matrix and MI gates unchanged).
+
 ---
 
 ## 1. CORE COMMERCIAL REALITY
@@ -287,4 +291,59 @@ The implementation honors this spec **only if** all pass — no compiler check s
 
 ---
 
-*End of Spec v3. This document is the single source of execution truth. Where any older document, comment, or component contradicts it, this spec wins.*
+---
+
+## A1. AMENDMENT A1 — TALENT NETWORK & FRANCHISE ARCHITECTURE (operator directive, 2026-09-12)
+
+**Provenance:** Declared by the operator (Alveena) on 2026-09-12. Amends the supply-side organization of the network only. Every money mechanic (§1.1–§1.5, §3.4 MI1–MI5), the client-facing matcher contract (§4.1), the Dignitas seam (§1.8, B4), and the cancellation/takeover law (§1.3–§1.4) remain in force unchanged. The statutory Punjab Apprenticeship Act 2021 engagement model is explicitly **out of scope**: talent enters through the association gateway below, never through statutory apprentice contracts. The §1.6 T3 descriptor "guild-fed apprentices" remains a reality label only — no statutory machinery is built.
+
+### A1.1 Centralized Talent Pool & Unified Gateway (the new gatekeeper)
+
+- The association network (anchored by the All Sialkot Videography & Photography Association, extensible per §1.6) operates a **Centralized Talent Pool**. The network — not individual studios — is the primary provider and gatekeeper of elite, deployment-ready labor.
+- **Single unified gateway:** all new entrants (male and female) apply through one application surface. Post-gateway, the §1.6 clause "vetted independents are permitted" applies to association-level registry partners only — new individual talent cannot bypass the gateway.
+- **Technical Verification Checkpoint (TVC):** entry requires passing a mandatory structured technical verification. Operator-declared rubric domains: (1) file metadata management; (2) dual-slot redundancy discipline; (3) RAW turnaround compliance; (4) proxy-generation speed. Purpose: filter out uncommitted hobbyists at the gate. TVC results are **evidence-anchored (R-11)** — recorded against artifacts, never self-attested. Thresholds and weights are association-config (franchise-parameterizable, §A1.3; R-15 placeholder-safe until the operator sets numbers).
+
+### A1.2 Institutional B2B Layer (MSAs & Network Standards)
+
+- Senior studios do not onboard talent as individual employers. They sign **Master Service Agreements (MSAs)** with the centralized network to access the vetted pool.
+- MSA terms enforce: **standardized deployment day-rates** (extending the §1.5 association-minimum structure; minimums remain floors and actual rates remain quotes — B10, G5), workflow standards, and **strict digital asset-handling compliance** (dual-slot capture, backup obligations — feeding the §1.2 20% gate and G2 takeover readiness).
+- **Access enforcement:** studios that violate network standards lose pool access. Revocation follows a due-process chain: violation evidence → notice → review → suspension/revocation, recorded on the studio record. The desk (Alveena) is the enforcing authority; the ledger records, never auto-executes (R-08).
+- Deployments ride the existing escrow ladder (§1.1), payout anchors (§1.2/MI4), and platform-cut timing (MI3) — no new money mechanics.
+
+### A1.3 Workforce Deployment Playbook (Franchise Engine)
+
+- The architecture is a **modular, licensable playbook**, not a single-studio tool. The playbook bundle: (1) candidate-tracking schema (§A1.1); (2) TVC rubrics + automated test-harness definitions; (3) MSA + addendum contract templates; (4) per-city rate-card structure; (5) deployment + revocation ops runbook.
+- **Franchise parameterization:** per-association config seams — city floors (§1.5), rate card, TVC thresholds, registry anchor — so another photography association can license and operate the same network under its own registry anchor with zero code change.
+- Client-facing surfaces (matcher §4.1, trust §7.3, loyalty §3.5, Dignitas §1.8) are brand-neutral and shared by every licensee.
+
+### A1.4 Competition-law annotation (recorded, not adjudicated)
+
+Enforced cross-market day-rate standardization plus collective access denial can attract scrutiny under Pakistan's Competition Act 2010 (price coordination; group boycott). Mitigations adopted by this amendment: rates bind only network-internal deployment pricing, public floors stay floors/quotes (B10); access rules attach to objective, published quality/compliance criteria with due process — never to outsiders' prices or refusal to deal beyond the network. Final legal position is the operator's; no code depends on it.
+
+### A1.5 Wave mapping
+
+- Wave 2 gains a tagged doc, `wave-2/W2-talent-network.md` (TN-001…012), implementing §A1. Existing ONB/TALENT/DIGN/LOYAL docs remain in force; TN rows **consume** their contracts (the candidate record descends from the §3.3 supplier record via ONB-001). Execution follows the one-wave-per-session protocol (R-01/R-05).
+
+---
+
+## A2. AMENDMENT A2 — PAYMENT WINDOW & SUPPLIER-SECURING DEPOSITS (operator directive, 2026-09-12)
+
+**Provenance:** Declared by the operator (Alveena) on 2026-09-12 during Wave-1 verification. Adds a conditional interim mechanism inside the §1.1/§3.2 escrow timeline. The §1.4 cancellation matrix, all MI gates (MI1–MI5), MI3 platform-cut timing, and R-08 record-only law are unchanged.
+
+### A2.1 Payment window
+
+For every booking, a **payment window** opens 48 hours after booking confirmation and closes immediately before the T-14 mark (14 calendar days prior to the client's scheduled service start date). Alignment note: the window opens as the 48-hour full-refund privilege under §1.4 expires.
+
+### A2.2 Conditional supplier-securitizing deposit
+
+A supplier's final binding participation may be contingent on the client submitting a deposit — critical in peak high-demand months, when suppliers refuse to confirm participation until their financial stake is guaranteed. When a supplier withholds confirmation on this basis, the desk **shall formally notify the client** of the required deposit: a **cumulative target on a sliding scale between 25% and 70% of the total booking cost** (desk-set per booking; peak-demand basis recorded). Upon receipt, the supplier's commitment to fulfill becomes binding; supplier withdrawal thereafter is supplier-side breach, handled by the §1.3 takeover/continuity machinery (B3: continuity never compensation).
+
+### A2.3 Ladder interaction (the only §1.1-consistent reading)
+
+- Interim deposits are an **early partial application of the FUNDED_70 tranche**: cumulative collected escrow may progress from 25% toward — never beyond — 70% before PRODUCTION_PAID.
+- The **70% remains due in full by T-14 for all bookings** (existing law); interim payments count toward it. No payout gate is triggered, reordered, or skipped; the platform cut still executes only at T-14 (MI3); the ledger records, never auto-pays (R-08).
+- **"Non-refundable"** in this amendment means *not withdrawable at will*. On cancellation, disposition of all collected amounts — including any interim deposit — is governed **exclusively by the §1.4 matrix** (48h / 48h→T-14 / inside T-14 / credit), preserving the invariant `refund + retained === collected`. A2 adds no refund right and removes none; it supersedes any reading of §1.1 that forbids pre-T-14 top-ups.
+
+---
+
+*End of Spec v3 (as amended by A1–A2, 2026-09-12). This document is the single source of execution truth. Where any older document, comment, or component contradicts it, this spec wins.*

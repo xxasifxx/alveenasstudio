@@ -14,7 +14,8 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { activeSuppliers, BADGE_LABELS, CRAFT_LABELS } from "@/data/suppliers";
 import { featuredWork } from "@/data/work";
-import { QUOTE_REGISTRY } from "@/data/quoteRegistry";
+import { publishableQuotes } from "@/data/quoteRegistry";
+import { SLA_RESPONSE_WINDOW_HOURS } from "@/config/deskConfig";
 
 const CITY_LINKS = [
   { path: "/lahore-wedding-photographer", city: "Lahore", label: "Wedding photographers in Lahore" },
@@ -26,12 +27,12 @@ const HOW_IT_WORKS = [
   {
     icon: MessageCircle,
     title: "Tell the desk",
-    body: "Two minutes on WhatsApp — your city, occasion, date and budget. A human reads it, not a form robot.",
+    body: "Two minutes on WhatsApp — your city, occasion and dates. A person reads every request.",
   },
   {
     icon: Users,
     title: "Get matched",
-    body: "The desk replies the same day with verified photographers who fit your occasion, city and budget.",
+    body: `The desk replies within ${SLA_RESPONSE_WINDOW_HOURS} hours during business hours with verified photographers who fit your occasion and city.`,
   },
   {
     icon: ShieldCheck,
@@ -43,13 +44,13 @@ const HOW_IT_WORKS = [
 const Index: React.FC = () => {
   const suppliers = activeSuppliers();
   const workPreview = featuredWork().slice(0, 6);
-  const quotes = QUOTE_REGISTRY.slice(0, 3);
+  const quotes = publishableQuotes().slice(0, 3);
 
   return (
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
         title="Photo Studio Network | Verified Photographers in Pakistan"
-        description="Verified wedding photographers, filmmakers and portrait artists across Pakistan. One desk, real people, same-day replies — deposit held until delivery."
+        description={`Verified wedding photographers, filmmakers and portrait artists across Pakistan. One desk, real people, replies within ${SLA_RESPONSE_WINDOW_HOURS} hours during business hours — deposit held until delivery.`}
         canonical="/"
         keywords="verified photographer Pakistan, wedding photographer Sialkot, ladies only photographer, photographer network Lahore Islamabad, book filmmaker Pakistan"
         breadcrumbs={[{ name: "Home", path: "/" }]}
@@ -72,8 +73,9 @@ const Index: React.FC = () => {
               Verified photographers and filmmakers across Pakistan.
             </h1>
             <p className="text-white/85 text-lg md:text-xl mb-8 max-w-xl">
-              One desk, real people, same-day replies. Book through the network and
-              your deposit is held by us — released to your photographer only on delivery.
+              One desk, real people — first reply within {SLA_RESPONSE_WINDOW_HOURS} hours
+              during business hours. Book through the network and your deposit is held by
+              us — released to your photographer only on delivery.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link to="/match">
@@ -98,7 +100,7 @@ const Index: React.FC = () => {
                 <ShieldCheck className="h-4 w-4 text-yellow-400" /> Deposit held until delivery
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MessageCircle className="h-4 w-4 text-yellow-400" /> Same-day reply
+                <MessageCircle className="h-4 w-4 text-yellow-400" /> {`Reply within ${SLA_RESPONSE_WINDOW_HOURS}h in business hours`}
               </span>
             </div>
           </div>
@@ -249,25 +251,27 @@ const Index: React.FC = () => {
         </div>
       </section>
 
-      {/* Quote strip */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3 text-center">In their words</p>
-        <h2 className="font-playfair text-3xl md:text-4xl text-center mb-12">
-          Families who trusted the network.
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {quotes.map((q) => (
-            <Card key={q.id} className="bg-white border-stone-200 shadow-sm">
-              <CardContent className="p-8 flex flex-col h-full">
-                <p className="font-playfair text-lg leading-relaxed text-stone-800 mb-6">
-                  &ldquo;{q.quote}&rdquo;
-                </p>
-                <p className="mt-auto text-xs text-stone-500 uppercase tracking-wide">{q.attribution}</p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
+      {/* Quote strip — G7/R-11: renders only when consent + evidence are on file */}
+      {quotes.length > 0 && (
+        <section className="max-w-6xl mx-auto px-6 py-20">
+          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3 text-center">In their words</p>
+          <h2 className="font-playfair text-3xl md:text-4xl text-center mb-12">
+            Families who trusted the network.
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {quotes.map((q) => (
+              <Card key={q.id} className="bg-white border-stone-200 shadow-sm">
+                <CardContent className="p-8 flex flex-col h-full">
+                  <p className="font-playfair text-lg leading-relaxed text-stone-800 mb-6">
+                    &ldquo;{q.quote}&rdquo;
+                  </p>
+                  <p className="mt-auto text-xs text-stone-500 uppercase tracking-wide">{q.attribution}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Founding note */}
       <section className="bg-stone-900 text-white">
@@ -286,9 +290,9 @@ const Index: React.FC = () => {
               Founded with the Women&rsquo;s Wing of the All Sialkot Movie &amp; Photographer Association.
             </h2>
             <p className="text-white/70 leading-relaxed mb-4">
-              The network began with a simple conviction: that the photographers families
-              already trust — many of them women working ladies-only occasions — deserve a
-              desk that answers the phone, holds deposits honestly, and pays on delivery.
+              Many of the photographers families already trust are women working
+              ladies-only occasions. The network gives them a desk that answers the
+              phone, holds deposits honestly, and pays on delivery.
             </p>
             <p className="text-white/70 leading-relaxed mb-8">
               Our founding member is Alveena Asif, President-designate of the Women&rsquo;s Wing.

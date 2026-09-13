@@ -1,0 +1,78 @@
+{
+  "runAt": "2026-09-13T23:28:03.398Z",
+  "store": "local in-process JSON store (operator ruling 2026-09-13: \"Local exercise instead\" — Supabase integration disconnected)",
+  "config": {
+    "bookings": 1000,
+    "capacityPerDate": 4,
+    "seed": 20260913
+  },
+  "results": {
+    "bookingRows": 1000,
+    "ledgerEntries": 4000,
+    "dayTableRoundTrip": "1000/1000 identical",
+    "womenOnlyDesiredSurvival": "1058/1058",
+    "feeInsidePoolClosure": "1000/1000",
+    "duplicateRejection": "throws as required",
+    "peakConcurrent": {
+      "date": "2026-07-12",
+      "bookings": 10
+    },
+    "overCapacityDates": 155,
+    "overCapacityTop": [
+      {
+        "date": "2025-01-04",
+        "bookings": 7
+      },
+      {
+        "date": "2025-01-08",
+        "bookings": 5
+      },
+      {
+        "date": "2025-01-29",
+        "bookings": 5
+      },
+      {
+        "date": "2025-01-30",
+        "bookings": 7
+      },
+      {
+        "date": "2025-01-31",
+        "bookings": 8
+      },
+      {
+        "date": "2025-02-01",
+        "bookings": 6
+      },
+      {
+        "date": "2025-02-17",
+        "bookings": 5
+      },
+      {
+        "date": "2025-02-18",
+        "bookings": 7
+      },
+      {
+        "date": "2025-02-19",
+        "bookings": 6
+      },
+      {
+        "date": "2025-03-02",
+        "bookings": 6
+      }
+    ],
+    "busiestMonth": {
+      "month": "2027-05",
+      "dayLoad": 127
+    },
+    "occasionCounts": {
+      "CORPORATE": 141,
+      "CULTURAL_EVENT": 128,
+      "PORTRAITS_HERITAGE": 135,
+      "DESTINATION_ADVENTURE": 122,
+      "WEDDING_ARC": 113,
+      "MICRO_EVENT_ENCOUNTERS": 129,
+      "OTHER": 126,
+      "ATELIER_STUDIO": 106
+    }
+  }
+}

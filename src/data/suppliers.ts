@@ -121,7 +121,7 @@ export const SUPPLIERS: Supplier[] = [
     crafts: ['wedding-photography', 'wedding-film-cinema', 'portrait-family'],
     womenOnlyCrew: true,
     languages: ['Urdu', 'Punjabi', 'English'],
-    headline: 'Ladies-only wedding photography and film, documented with dignity.',
+    headline: 'Ladies-only wedding photography and film, shot by an all-women crew.',
     bio: 'Alveena Asif is the founding member of the Photo Studio Network Guild and President-designate of the Women\'s Wing of the All Sialkot Movie & Photographer Association. She photographs weddings the way families ask for them to be remembered: full of respect for the occasion, attentive to the women at its centre, and calm on the busiest day of the year. She works across Sialkot, Lahore, Islamabad and Rawalpindi, and leads ladies-only crews when the occasion calls for one.',
     gallery: [
       '/lovable-uploads/bride-red-bridal-closeup.jpg',
@@ -168,8 +168,8 @@ export const SUPPLIERS: Supplier[] = [
     crafts: ['wedding-photography', 'portrait-family'],
     womenOnlyCrew: true,
     languages: ['Urdu', 'Punjabi'],
-    headline: 'Gujranwala photographer and guild apprentice — crews assembled at short notice.',
-    bio: 'Sobia Mughal is a Gujranwala photographer and a guild apprentice training under Alveena Asif, the network\u2019s founding member. She covers weddings and portraits in her own right and can assemble a full crew at short notice when an occasion calls for one. Her accreditation is in progress — every booking she takes through the network carries the same deposit protection.',
+    headline: 'Gujranwala photographer — crews assembled at short notice.',
+    bio: 'Sobia Mughal is a Gujranwala photographer in training under Alveena Asif, the network\u2019s founding member. She covers weddings and portraits in her own right and can assemble a full crew at short notice when an occasion calls for one. Her accreditation is in progress — every booking she takes through the network carries the same deposit protection.',
     gallery: [],
     instagramHandle: 'sobi.photographer',
     reels: [

@@ -1,5 +1,10 @@
 /**
- * Quote registry — anonymized client words, site-wide.
+ * Quote registry — client words, site-wide.
+ *
+ * G7/R-11 gate (C-14, operator ruling): an entry renders NOWHERE until
+ * `consentOnFile` is true AND `evidenceRef` points at the consent record
+ * collected at the acceptance milestone. Entries without both fields are
+ * intake structure only — they never reach a client surface.
  *
  * TO ADD A QUOTE: add one block. `supplierSlug` is optional — leave it off
  * for network-level quotes. Attribution is deliberately vague where families
@@ -14,6 +19,10 @@ export interface QuoteRegistryEntry {
   occasion: string;
   supplierSlug?: string;
   image?: string;
+  /** G7/R-11: consent collected at the acceptance milestone. */
+  consentOnFile?: boolean;
+  /** Pointer to the consent/evidence record (required for publication). */
+  evidenceRef?: string;
 }
 
 export const QUOTE_REGISTRY: QuoteRegistryEntry[] = [
@@ -64,8 +73,26 @@ export const QUOTE_REGISTRY: QuoteRegistryEntry[] = [
   },
 ];
 
-export const getQuoteById = (id: string): QuoteRegistryEntry | undefined =>
-  QUOTE_REGISTRY.find((q) => q.id === id);
+/**
+ * Rendering accessors enforce the same G7/R-11 gate as `publishableQuotes`:
+ * an entry without consent + evidence on file never reaches a client surface,
+ * no matter which accessor fetched it. The raw registry stays available for
+ * desk-side intake work.
+ */
+export const getQuoteById = (id: string): QuoteRegistryEntry | undefined => {
+  const q = QUOTE_REGISTRY.find((entry) => entry.id === id);
+  return q && q.consentOnFile === true && !!q.evidenceRef?.trim() ? q : undefined;
+};
 
 export const getQuotesForSupplier = (slug: string): QuoteRegistryEntry[] =>
-  QUOTE_REGISTRY.filter((q) => q.supplierSlug === slug);
+  QUOTE_REGISTRY.filter(
+    (q) => q.supplierSlug === slug && q.consentOnFile === true && !!q.evidenceRef?.trim(),
+  );
+
+/**
+ * G7/R-11 publication gate: only entries with consent on file AND an
+ * evidence pointer may reach a client surface. Everything else stays
+ * intake structure.
+ */
+export const publishableQuotes = (): QuoteRegistryEntry[] =>
+  QUOTE_REGISTRY.filter((q) => q.consentOnFile === true && !!q.evidenceRef?.trim());

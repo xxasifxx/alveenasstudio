@@ -30,6 +30,9 @@ const SialkotWedding = lazy(() => import("./pages/cities/SialkotWedding"));
 // Programmatic long-tail landing (city × event × modifier)
 const LongTailLanding = lazy(() => import("./pages/LongTailLanding"));
 
+// Policy & trust
+const Trust = lazy(() => import("./pages/Trust"));
+
 const queryClient = new QueryClient();
 
 const App = () => (
@@ -53,6 +56,9 @@ const App = () => (
 
               {/* Guild path */}
               <Route path="/join-guild" element={<JoinGuild />} />
+
+              {/* Policy & trust */}
+              <Route path="/trust" element={<Trust />} />
 
               {/* City SEO pages */}
               <Route path="/lahore-wedding-photographer" element={<LahoreWedding />} />

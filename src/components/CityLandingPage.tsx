@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import SEO from "./SEO";
 import SiteFooter from "./SiteFooter";
 import { activeSuppliers, BADGE_LABELS, type Supplier } from "@/data/suppliers";
-import { getQuoteById, QUOTE_REGISTRY, type QuoteRegistryEntry } from "@/data/quoteRegistry";
+import { getQuoteById, publishableQuotes, type QuoteRegistryEntry } from "@/data/quoteRegistry";
 import { buildWhatsAppHref } from "@/lib/whatsapp";
 
 export interface CityFAQ {
@@ -68,7 +68,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
 
   const quotes: QuoteRegistryEntry[] = quoteIds?.length
     ? quoteIds.map((id) => getQuoteById(id)).filter((q): q is QuoteRegistryEntry => Boolean(q))
-    : QUOTE_REGISTRY.slice(0, 3);
+    : publishableQuotes().slice(0, 3);
 
   const whatsappHref = buildWhatsAppHref(
     `Hello — I'd like to ask about ${service.toLowerCase()} photography in ${city}.`,
@@ -272,27 +272,29 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
           </div>
         </section>
 
-        {/* Quotes */}
-        <section className="border-y border-stone-200 bg-white">
-          <div className="mx-auto max-w-6xl px-6 py-16">
-            <h2 className="text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
-              What families said
-            </h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-3">
-              {quotes.map((q) => (
-                <figure key={q.id} className="flex flex-col rounded-lg border border-stone-200 bg-[#faf9f7] p-6">
-                  <QuoteIcon className="h-5 w-5 text-yellow-700" aria-hidden="true" />
-                  <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-stone-700">
-                    “{q.quote}”
-                  </blockquote>
-                  <figcaption className="mt-4 border-t border-stone-100 pt-3 text-xs text-stone-500">
-                    <span className="font-medium text-stone-700">{q.attribution}</span> · {q.occasion}
-                  </figcaption>
-                </figure>
-              ))}
+        {/* Quotes — G7/R-11: renders only when consent + evidence are on file */}
+        {quotes.length > 0 && (
+          <section className="border-y border-stone-200 bg-white">
+            <div className="mx-auto max-w-6xl px-6 py-16">
+              <h2 className="text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
+                What families said
+              </h2>
+              <div className="mt-10 grid gap-6 md:grid-cols-3">
+                {quotes.map((q) => (
+                  <figure key={q.id} className="flex flex-col rounded-lg border border-stone-200 bg-[#faf9f7] p-6">
+                    <QuoteIcon className="h-5 w-5 text-yellow-700" aria-hidden="true" />
+                    <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-stone-700">
+                      “{q.quote}”
+                    </blockquote>
+                    <figcaption className="mt-4 border-t border-stone-100 pt-3 text-xs text-stone-500">
+                      <span className="font-medium text-stone-700">{q.attribution}</span> · {q.occasion}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* FAQ */}
         <section className="mx-auto w-full max-w-6xl px-6 py-16">

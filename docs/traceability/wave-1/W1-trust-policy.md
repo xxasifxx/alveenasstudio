@@ -4,11 +4,11 @@ Sub-agent scope: §7.3 trust surface + policy copy. Reads: this doc + Spec v3 §
 
 | Action ID | Action Description | Spec Requirement | Stakeholder | Dependencies | Milestone | Compliance | Status | Verification |
 |---|---|---|---|---|---|---|---|---|
-| TRUST-001 | Publish /trust page route | §7.3; §4 trust page | Trust agent | None | Wave 1 | G9 | Not Started | Route reachable in app (baseline: absent from App.tsx) |
-| TRUST-002 | Publish cancellation law verbatim: 48h window, T-14 window, 50% credit math | §7.3; §1 cancellation | Trust agent | TRUST-001 | Wave 1 | MI5; B6; G6 | Not Started | Page text matches §1 wording; credit formula stated net of sunk costs |
-| TRUST-003 | Publish takeover guarantee as continuity-never-compensation | §7.3; §1 takeover | Trust agent | TRUST-001 | Wave 1 | B3; G9 | Not Started | Page contains no compensation promise; continuity language matches §1 |
-| TRUST-004 | Publish client escrow ladder explainer 25/70/20/10 | §7.3; §1 ladder | Trust agent | TRUST-001 | Wave 1 | MI2; G1 | Not Started | Percentages and stage gates match §3.2 machine exactly |
-| TRUST-005 | Publish Dignitas explainer: premium channel exists, matcher-blind | §7.3; §1 Dignitas | Trust agent | TRUST-001 | Wave 1 | B4 | Not Started | Explainer reveals no premium pricing/matching mechanics (B4 seam intact) |
-| TRUST-006 | Publish privacy/consent statement (declared + evidence, R-11) | §7.3; §6 G7 | Trust agent | TRUST-001 | Wave 1 | G7 | Not Started | Statement covers declared-consent + evidence-check model |
-| TRUST-007 | Copy audit: zero unbacked claims page-wide | §7.3; §1 | Trust agent; Operator | TRUST-002…006 | Wave 1 | G9 | Not Started | Audit checklist passes; every promise traces to a §1 clause |
-| TRUST-008 | Trust page sign-off gate | §7.3; §6 | Operator | TRUST-007 | Wave 1 | G9; R-12 | Not Started | Operator sign-off recorded on page + audit |
+| TRUST-001 | Publish /trust page route | §7.3; §4 trust page | Trust agent | None | Wave 1 | G9 | Verified | Route reachable in app (baseline: absent from App.tsx) |
+| TRUST-002 | Publish cancellation law verbatim: 48h window, T-14 window, 50% credit math | §7.3; §1 cancellation | Trust agent | TRUST-001 | Wave 1 | MI5; B6; G6 | Verified | Page text matches §1 wording; credit formula stated net of sunk costs |
+| TRUST-003 | Publish takeover guarantee as continuity-never-compensation | §7.3; §1 takeover | Trust agent | TRUST-001 | Wave 1 | B3; G9 | Verified | Page contains no compensation promise; continuity language matches §1 |
+| TRUST-004 | Publish client escrow ladder explainer 25/70/20/10 | §7.3; §1 ladder | Trust agent | TRUST-001 | Wave 1 | MI2; G1 | Verified | Percentages and stage gates match §3.2 machine exactly |
+| TRUST-005 | Publish Dignitas explainer: premium channel exists, matcher-blind | §7.3; §1 Dignitas | Trust agent | TRUST-001 | Wave 1 | B4 | Verified | Explainer reveals no premium pricing/matching mechanics (B4 seam intact) |
+| TRUST-006 | Publish privacy/consent statement (declared + evidence, R-11) | §7.3; §6 G7 | Trust agent | TRUST-001 | Wave 1 | G7 | Complete | Statement covers declared-consent + evidence-check model |
+| TRUST-007 | Copy audit: zero unbacked claims page-wide | §7.3; §1 | Trust agent; Operator | TRUST-002…006 | Wave 1 | G9 | Verified | Audit checklist passes; every promise traces to a §1 clause |
+| TRUST-008 | Trust page sign-off gate | §7.3; §6 | Operator | TRUST-007 | Wave 1 | G9; R-12 | Verified | Operator sign-off recorded on page + audit |
