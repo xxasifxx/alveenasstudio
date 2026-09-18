@@ -89,3 +89,126 @@ export const DESK_BUSINESS_HOURS: BusinessHours = {
   openMinute: 10 * 60, // 10:00 desk clock — desk-adjustable placeholder
   closeMinute: 19 * 60, // 19:00 desk clock — desk-adjustable placeholder
 };
+
+// ---------------------------------------------------------------------------
+// Wave-2 blocked-input consumption points (R-15)
+// ---------------------------------------------------------------------------
+
+/**
+ * LOYAL-004 (Blocked – desk input): referral credit amount.
+ * Spec §1.7.5: "referral rewards = transferable credit, desk-discretionary
+ * issuance (amount set after full project resolution)". Structure locked;
+ * the amount is desk-filled post hoc — `null` until then (never guessed,
+ * R-15). Desk tooling reads the amount through `referralCreditAmountPkr`;
+ * surfaces use `referralCreditDisplay`. Credits enter the system ONLY as
+ * desk-dictated CREDIT_ISSUED ledger entries (LOYAL-001) — no hardcode
+ * anywhere else.
+ */
+export const REFERRAL_CREDIT_PKR: number | null = null;
+
+/** Consumption point for the desk-discretionary referral-credit default. */
+export function referralCreditAmountPkr(): number | null {
+  return REFERRAL_CREDIT_PKR;
+}
+
+/** Placeholder-safe display while LOYAL-004 is unfilled. */
+export function referralCreditDisplay(pkr: number | null): string {
+  if (pkr === null || pkr === undefined) {
+    return 'Referral credit: set by the desk after the referred project resolves (§1.7.5)';
+  }
+  return `Referral credit: PKR ${pkr.toLocaleString('en-PK')}`;
+}
+
+/**
+ * PW-002 (Blocked – desk input): default sliding-scale factors for the §A2.2
+ * conditional supplier-securitizing deposit. The floor and ceiling are
+ * SPEC-PINNED (cumulative target between 25% and 70% of total booking cost —
+ * not configurable); only the per-basis DEFAULT suggestions are desk input,
+ * filled post hoc (R-15). The desk always sets the target per booking;
+ * defaults are suggestions, never auto-applied (R-08).
+ */
+export const DEPOSIT_TARGET_FLOOR_PERCENT = 25; // §A2.2 spec-pinned
+export const DEPOSIT_TARGET_CEILING_PERCENT = 70; // §A2.2 spec-pinned
+
+export interface DepositSlidingFactor {
+  /** Desk-named demand basis recorded on the notice (§A2.2), e.g. 'PEAK_MONTH'. */
+  readonly basis: string;
+  /** Default suggested target for this basis — `null` until desk-filled (R-15). */
+  readonly defaultPercent: number | null;
+}
+
+export const DEPOSIT_SLIDING_FACTORS: readonly DepositSlidingFactor[] = Object.freeze([
+  { basis: 'PEAK_MONTH', defaultPercent: null },
+]);
+
+/** Default suggested target for a basis — `null` while desk input is pending. */
+export function suggestedDepositTargetPercent(basis: string): number | null {
+  return DEPOSIT_SLIDING_FACTORS.find((f) => f.basis === basis)?.defaultPercent ?? null;
+}
+
+/**
+ * TN-006 (Blocked – desk input): talent deployment rate-card structure.
+ * Per-city/tier day-rate floors extending the §1.5 association-minimum
+ * structure (associationSets.minimumFromPKR is the city-level case). Floors
+ * are MINIMUM UNDERWRITING RATES (§A3.2; R-18) — floors, not quotes: rates
+ * are quoted by the desk per booking. Numbers pending operator fill (R-15):
+ * the registry ships EMPTY; whole rows fill post hoc with zero code change.
+ * Row completion waits on the TN chain (dep TN-005).
+ */
+export interface TalentRateCardEntry {
+  /** City the floor underwrites (§1.5 association-city semantics). */
+  readonly city: string;
+  /** Desk tier the floor applies to (§1.6 taxonomy — desk-side code). */
+  readonly tier: string;
+  /** Minimum underwriting day-rate floor in PKR. */
+  readonly floorDayRatePkr: number;
+}
+
+export const TALENT_RATE_CARD: readonly TalentRateCardEntry[] = Object.freeze([]);
+
+/** Floor lookup — `undefined` while the desk has not filled the card. */
+export function rateCardFloorFor(city: string, tier: string): TalentRateCardEntry | undefined {
+  const needle = city.trim().toLowerCase();
+  return TALENT_RATE_CARD.find((r) => r.city.toLowerCase() === needle && r.tier === tier);
+}
+
+/**
+ * TN-003 (R-15 slot): Technical Verification Checkpoint (TVC) thresholds and
+ * rubric weights, per association (§A1.1). The 4 domains are FIXED —
+ * operator-declared (Spec §A1.1) and enumerated in TVC_DOMAIN_IDS below.
+ * The pass SCORE is the operator's underwriting judgment: `null` until the
+ * desk fills it (R-15) — the rubric engine refuses to compute pass/fail
+ * against an unfilled threshold, never guesses. Weights ship equal by
+ * default (declared rubric structure, not a desk number) and the whole
+ * config is injectable so a franchise association overrides it with zero
+ * code change (TN-011).
+ */
+export const TVC_DOMAIN_IDS = [
+  'FILE_METADATA',
+  'DUAL_SLOT_REDUNDANCY',
+  'RAW_TURNAROUND',
+  'PROXY_SPEED',
+] as const;
+export type TvcDomainId = (typeof TVC_DOMAIN_IDS)[number];
+
+export interface TvcAssociationConfig {
+  readonly domain: TvcDomainId;
+  /** Minimum score (0–100) to pass — `null` until operator fill (R-15). */
+  readonly passScore: number | null;
+  /** Rubric weight for the composite score (positive integer). */
+  readonly weight: number;
+}
+
+export const TVC_ASSOCIATION_CONFIG: readonly TvcAssociationConfig[] = Object.freeze([
+  { domain: 'FILE_METADATA', passScore: null, weight: 1 },
+  { domain: 'DUAL_SLOT_REDUNDANCY', passScore: null, weight: 1 },
+  { domain: 'RAW_TURNAROUND', passScore: null, weight: 1 },
+  { domain: 'PROXY_SPEED', passScore: null, weight: 1 },
+]);
+
+/** Config entry for a domain — always present (the 4 domains are fixed). */
+export function tvcConfigFor(domain: TvcDomainId): TvcAssociationConfig {
+  const hit = TVC_ASSOCIATION_CONFIG.find((c) => c.domain === domain);
+  if (!hit) throw new Error(`[desk-config] no TVC config for domain: ${domain}`);
+  return hit;
+}

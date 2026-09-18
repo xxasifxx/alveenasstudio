@@ -36,6 +36,9 @@ export const LEDGER_ENTRY_KINDS = [
   'RETENTION', // amount retained per cancellation law (§1.4)
   'CREDIT_ISSUED', // transferable platform credit — cancellation law / referral / Vault (§1.4, §1.7.5)
   'FAMILY_CHAIN_EVENT', // §3.5 chain edges: booking tags, referrals, seeds, milestones
+  'PAYMENT_WINDOW_EVENT', // §A2.1 payment window lifecycle (PW-001) — record-only (R-08)
+  'DEPOSIT_NOTICE', // §A2.2 conditional deposit notice issued to a client (PW-002) — record-only (R-08)
+  'SUPPLIER_ANCHOR_RECORDED', // §3.4 MI4 evidence moment for a supplier payout-gate anchor (ONB-003) — record-only (R-08)
 ] as const;
 
 export type LedgerEntryKind = (typeof LEDGER_ENTRY_KINDS)[number];
@@ -68,6 +71,12 @@ const LedgerEntrySchema = z
     amountPkr: z.number().int().nonnegative().optional(),
     /** Evidence anchors — release/gate evidence recorded WITH the entry (R-11, §5.5). */
     evidence: z.array(z.string().min(1)).optional(),
+    /**
+     * §A2.2 cumulative deposit target percent on a DEPOSIT_NOTICE (PW-002).
+     * The ledger itself refuses out-of-band targets: §A2.2 pins the sliding
+     * scale to [25, 70] — a notice outside it cannot be recorded.
+     */
+    depositTargetPercent: z.number().int().min(25).max(70).optional(),
     note: z.string().optional(),
     /** Who DICTATED the entry; the system is always the recorder (R-08). */
     recordedBy: z.enum(['DESK', 'DEPUTY']),

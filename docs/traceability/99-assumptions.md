@@ -2,7 +2,7 @@
 
 Provenance: operator Q&A rounds 1–5, 2026-09-11. Read alongside [00-index.md](00-index.md). No code written.
 
-## 1. Operator rulings (R-01…R-14)
+## 1. Operator rulings (R-01…R-24)
 
 | ID | Ruling |
 |---|---|
@@ -21,6 +21,15 @@ Provenance: operator Q&A rounds 1–5, 2026-09-11. Read alongside [00-index.md](
 | R-13 | Doc self-containment = cite Spec v3 sections by reference; sub-agents never load other traceability docs. |
 | R-14 | Wave map = §7 build-order split 3-4-3 (W1: §7.1–7.3+GOV; W2: §7.4–7.7; W3: §7.8+gates+ops). All four proposed defaults approved: 5-state status vocabulary; dependency notation = row IDs + external prerequisites; compliance shorthand G#/B#/MI#; blocked-row handling per R-07. |
 | R-15 | Blocked desk inputs have ZERO impact on the build. Affected rows build only the consumption point (config slot, registry slot, template field, deputy slot, account reference) with a placeholder-safe default; dependent rows proceed immediately; the desk fills the real value post hoc without any code or plan change. Never guessed — deferred. Amends R-07 semantics (explicit labels kept for traceability). |
+| R-16 | Received-side client payment ladder (operator law restated in GOVERNANCE C-16, registered here 2026-09-16): 25% reservation (holds a specific crew on a specific date) → 25% + supplier-stipulated nonrefundable fee (dynamic per commitment — the supplier's nonrefundable resource-securitization costs; stipulation recorded as a ledger entry) → 70% cumulative by T-14 (stipulated fees count inside the 70% pool; an UPDATED QUOTE is issued after staff/equipment/transportation selection and the ladder re-targets to the quote in force) → 90% → 100% (100% invoice). "Sliding exposure" framing rejected. Supersedes §1.1/§3.2 percentage text — see Spec §A3.1. |
+| R-17 | Network is Guarantor and Merchant of Record via tripartite MSAs (Network ↔ Studio ↔ Client), instantiated per engagement. MoR is legal identity only — escrow rails stay record-only (R-08), MI1–MI5 untouched. The supplier's talent is paid directly by the network (restates §1.2 "the desk pays every crew member directly"). The §A1.4 competition-law annotation stands (recorded, not adjudicated). |
+| R-18 | Managed Warranty Posture (operator, 2026-09-16): the desk decides the bill. The floor rate is the minimum underwriting rate. A supplier providing their service below the floor rate saves the client nothing — it increases network margin, and margin headroom is the network's capacity to absorb supplier-failure costs before they exceed the reserve and affect the client-facing price. There is NO sub-floor exclusion state and NO per-booking warranty-eligibility flag. Supersedes any earlier compressed "sub-floor = not warranty-eligible" phrasing (never canonically encoded). See Spec §A3.2. |
+| R-19 | T14_MISSED disposition (Wave-1 operator law, restated 2026-09-16 — had survived only in chat memory): the operator chases the client for 3 days to complete payment; payment within the chase restores the ladder (SECURED → FUNDED_70); continued non-payment → the client is refunded whatever is refundable above the 25% booking fee and consented supplier non-refundable fees. Refines §1.1 "Missed T-14" / §3.2 GRACE_72H; §1.4 matrix unchanged. |
+| R-20 | Reserve-fund math is desk-side, outside the app. If a reserve slot is ever surfaced, it is placeholder-safe (R-15). |
+| R-21 | Local-first persistence: cloud transport (supabase) is dead (GOVERNANCE C-17); desk exercises and persistence run on local stores unless the operator explicitly reinstates a cloud integration. |
+| R-22 | Compaction-resistance / derivable-question prohibition (meta-ruling; registered 2026-09-16 at harvest from wave-2/00-mandate.md, whose internal numbering was R-23): before every AskUserQuestion, re-read the substrate (00-index, 99-assumptions, the active wave docs) end-to-end; if the question is derivable from it, do not ask — fix preparation. Interrogation remains mandatory for genuine, non-derivable ambiguity, with doc/line traceability per question. Never infer operator mood, consent, or fatigue — R-11 evidence-anchoring is absolute. Root cause on record: a mid-interrogation context compaction dropped prior-answer detail and produced a derivable question; the "question fatigue" attribution was struck as fabrication. |
+| R-23 | Harvest layer is temporary (operator, 2026-09-16): `docs/harvest/` is a transfer buffer across the Wave-1→Wave-2 impasse — chat decision points were harvested there only because they had no canonical home at the time ("all that should be needed is traceability… that stuff is all temporary"). The end state is traceability alone: nothing load-bearing may live only in chat or in a harvest doc; every load-bearing item must migrate into the canonical substrate (99-assumptions, wave rows, 00-index, GOVERNANCE change log) or be dropped. |
+| R-24 | Organizer role ends at package-complete (operator, 2026-09-16, "hand off at package-complete"): the organizer/interrogator does not build. At handoff the package must be builder-ready — rulings registered, harvest-only load-bearing content migrated into the substrate, the Wave-1→Wave-2 impasse closed via the operator sign-off round (R-12; C-15(4) row-by-row), and the handoff recorded in GOVERNANCE — after which the builder agent owns execution. |
 
 ## 2. §1.2 reconstruction (R-08)
 
@@ -58,6 +67,7 @@ DESK-007 deputy identity · DESK-008 booking-fee % · ONB-008 association partne
 | D-8 | Unbacked copy: "2 hours", "full refund" | MATCH-012, TRUST-007, GATE-009 |
 | D-9 | Prior-session pending diffs never applied | CLEAN-008 (apply or supersede) |
 | D-10 | fromRatePKR optional and unseeded | ONB-002 |
+| D-11 | Parallel same-file edits clobber (Wave-1 incidents at Wave-1 log lines 394, 527, 1117; recurred 2026-09-16 during the 00-index rebuild) | Sequential edits only on any single file — 00-index protocol rule 8 |
 
 ## 6. Post-development validation (workflow step 4, 2026-09-11)
 

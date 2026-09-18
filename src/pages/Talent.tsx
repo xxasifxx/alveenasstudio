@@ -297,7 +297,7 @@ export default function Talent() {
             </div>
 
             <p className="mt-4 border-t border-stone-100 pt-3 text-xs leading-relaxed text-stone-500">
-              Women-only shows crews that offer ladies-only coverage. Nothing is shared publicly
+              Women-only shows crews that offer ladies-only shoots. Nothing is shared publicly
               — it simply tells the desk what kind of crew you're comfortable with.
             </p>
           </div>

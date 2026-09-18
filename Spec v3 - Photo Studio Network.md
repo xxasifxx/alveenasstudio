@@ -346,4 +346,40 @@ A supplier's final binding participation may be contingent on the client submitt
 
 ---
 
-*End of Spec v3 (as amended by A1–A2, 2026-09-12). This document is the single source of execution truth. Where any older document, comment, or component contradicts it, this spec wins.*
+## A3. AMENDMENT A3 — RECEIVED-SIDE LADDER, MANAGED WARRANTY POSTURE & TRIPARTITE MSA (operator-declared, 2026-09-16)
+
+**Provenance:** Declared by the operator (Alveena) — law first spoken during Wave-1 interrogation (GOVERNANCE C-16), completed in session Q&A on 2026-09-16, registered as rulings R-16…R-21 in `docs/traceability/99-assumptions.md`. This amendment exists so the ladder, the warranty posture, and the MSA party model live in spec text instead of chat-log memory.
+
+### A3.1 Received-side escrow ladder (restates §1.1; supersedes conflicting percentage text)
+
+| Stage | Client pays | Basis |
+|---|---|---|
+| Reservation | **25%** | Estimated quote — holds a specific crew on a specific date |
+| Commitment | **+ supplier-stipulated nonrefundable fee** | Dynamic per commitment; reflects the supplier's nonrefundable resource-securitization costs; stipulation recorded as a ledger entry |
+| By T-14 | Top-up to **70% cumulative** (stipulated fees count inside the pool) | An UPDATED QUOTE is issued after staff/equipment/transportation selection; the ladder re-targets to the quote in force |
+| After production | **+ to 90%** | Production phase |
+| At acceptance | **+ to 100%** | 100% invoice |
+
+State machine (rebuilt and verified under GOVERNANCE C-17): `RESERVED → [SECURED | T14_MISSED]`; `SECURED → [FUNDED_70 | T14_MISSED]`; `FUNDED_70 → PRODUCTION_PAID` only (no failure path post-70%).
+
+**T14_MISSED (R-19):** the operator chases the client for **3 days** to complete payment; payment within the chase restores the ladder (SECURED → FUNDED_70); continued non-payment → the client is refunded **whatever is refundable above the 25% booking fee and consented supplier non-refundable fees**. §1.4 matrix unchanged.
+
+Where §1.1/§3.2 percentage text (including the §6 G1 shorthand) conflicts with this section, this section governs.
+
+### A3.2 Managed Warranty Posture (Guarantor / Merchant of Record)
+
+- The network is **Guarantor and Merchant of Record** — legal identity only. Money mechanics are unchanged: §3.4 MI1–MI5 and R-08 record-only rails stand.
+- **The desk decides the bill.** The floor rate is the **minimum underwriting rate**, not a client-facing option.
+- A supplier providing their service below the floor rate saves the client nothing — the difference is **network margin**, and margin headroom is the network's capacity to **absorb supplier-failure costs before they exceed the reserve and affect the client-facing price**.
+- There is **no sub-floor exclusion state and no per-booking warranty-eligibility flag**. The warranty is a network-level guarantee backed by margin + reserve. (Supersedes any earlier compressed "sub-floor = not warranty-eligible" phrasing.)
+- Reserve-fund math is desk-side, outside the app (R-20). The §A1.4 competition-law annotation stands unchanged.
+
+### A3.3 Tripartite MSA (amends §A1.2)
+
+- MSAs are **tripartite: Network (Guarantor/MoR) ↔ Studio (supplier) ↔ Client (purchaser)**; TN-005 templates are instantiated **per engagement**.
+- **The supplier's talent is paid directly by the network** (restates §1.2 "the desk pays every crew member directly"); the ledger records, never auto-executes (R-08).
+- Escrow ladder, payout anchors, and platform-cut timing are unchanged.
+
+---
+
+*End of Spec v3 (as amended by A1–A3, 2026-09-16). This document is the single source of execution truth. Where any older document, comment, or component contradicts it, this spec wins.*

@@ -14,6 +14,7 @@ import {
   type OccasionCode,
   type Portion,
 } from './desk/dayTable';
+import { assertStandardChannel } from './desk/dignitasSeam';
 
 export const WHATSAPP_NUMBER = '923275324081';
 export const WHATSAPP_DISPLAY = '+92 327 532 4081';
@@ -98,6 +99,9 @@ export interface MatcherIntake {
  *   the context brief so the desk still reads the occasion in their words.
  */
 export function toDayTable(intake: MatcherIntake): EventDayTable {
+  // DIGN-001 seam gate (§5 B4): premium machinery may never compile into a
+  // standard-flow day-table — the matcher channel is client-blind by law.
+  assertStandardChannel({ occasion: intake.occasion });
   const days: DayRow[] = intake.days.map((d) => {
     const portions: Portion[] = (d.portions ?? []).map((p) => {
       const portion: Portion = { label: p.label.trim() };

@@ -27,7 +27,8 @@ import {
 } from '@/components/ui/select';
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
-import { buildGuildBrief, buildWhatsAppHref, WHATSAPP_DISPLAY } from '@/lib/whatsapp';
+import { WHATSAPP_DISPLAY } from '@/lib/whatsapp';
+import { submitTalentApplication } from '@/lib/talent/gateway';
 
 /* ------------------------------------------------------------------ */
 /* Options                                                             */
@@ -52,7 +53,7 @@ const CRAFTS = [
   'Wedding photography',
   'Wedding film & cinema',
   'Portrait & family',
-  'Event coverage',
+  'Events & occasions',
   'Commercial & brand',
   'Real estate & architecture',
   'Editing & retouching',
@@ -81,7 +82,7 @@ const guildFormSchema = z.object({
     .string()
     .min(20, 'A couple of lines in your own words is plenty — tell us what you have shot.'),
   links: z.string().optional(),
-  womenOnly: z.boolean(),
+  womenOnlyCapable: z.boolean(),
   availability: z.array(z.string()).min(1, 'Select at least one that fits.'),
 });
 
@@ -108,7 +109,7 @@ const JoinGuild = () => {
       otherCraft: '',
       experience: '',
       links: '',
-      womenOnly: false,
+      womenOnlyCapable: false,
       availability: [],
     },
   });
@@ -116,7 +117,7 @@ const JoinGuild = () => {
   const watchCraft = watch('craft');
   const watchWorkCities = watch('workCities');
   const watchAvailability = watch('availability');
-  const watchWomenOnly = watch('womenOnly');
+  const watchWomenOnly = watch('womenOnlyCapable');
 
   const toggleArrayValue = (field: 'workCities' | 'availability', value: string) => {
     const current = watch(field);
@@ -128,25 +129,26 @@ const JoinGuild = () => {
   };
 
   const onSubmit = (values: GuildFormValues) => {
-    const craft =
-      values.craft === 'Other' && values.otherCraft?.trim()
-        ? values.otherCraft.trim()
-        : values.craft;
-
-    const brief = buildGuildBrief({
+    // TN-002 HARVEST NOTE — the legacy JoinGuild intake path is SUPERSEDED by
+    // the unified talent gateway (src/lib/talent/gateway.ts, §A1.1). This form
+    // is now a thin UI over `submitTalentApplication`: exactly ONE intake path
+    // exists, the gateway owns craft resolution + the desk brief, and B8
+    // intake rules are enforced at the schema (`.strict()`).
+    const { brief, whatsappHref } = submitTalentApplication({
       name: values.name,
       homeCity: values.homeCity,
       workCities: values.workCities,
       phone: values.phone,
-      craft,
+      craft: values.craft,
+      otherCraft: values.otherCraft,
       experience: values.experience,
       links: values.links,
-      womenOnly: values.womenOnly,
+      womenOnlyCapable: values.womenOnlyCapable,
       availability: values.availability,
     });
 
     setSubmittedBrief(brief);
-    setSubmittedHref(buildWhatsAppHref(brief));
+    setSubmittedHref(whatsappHref);
   };
 
   return (
@@ -213,7 +215,7 @@ const JoinGuild = () => {
               {
                 icon: ShieldCheck,
                 title: 'Your deposit is held, so you get paid',
-                body: 'Clients pay through the network and the money is held until delivery. That guarantee is why clients book strangers confidently — and why members get paid reliably.',
+                body: 'Clients pay through the network and the money is held until delivery — released on delivery. Clients book strangers confidently because of that escrow, and members are paid from funds the desk already holds.',
               },
               {
                 icon: BadgeCheck,
@@ -268,7 +270,7 @@ const JoinGuild = () => {
               {
                 step: '3',
                 title: 'Guild apprentice',
-                body: 'New members work attached to experienced members on real bookings. You are paid, insured by the network\'s terms, and learning on live work — not in a classroom.',
+                body: 'New members work attached to experienced members on real bookings. You are paid for the work you deliver, covered by the network\'s continuity terms, and learning on live work — not in a classroom.',
               },
               {
                 step: '4',
@@ -399,8 +401,10 @@ const JoinGuild = () => {
             Apply in two minutes
           </h2>
           <p className="mt-4 text-center text-stone-600">
-            Everyone applies — nobody is seeded. Your application opens as a WhatsApp
-            message to the desk, from your own number.
+            Everyone applies — nobody is seeded. This page is the network's
+            unified talent gateway: one application path, one desk brief. Your
+            application opens as a WhatsApp message to the desk, from your own
+            number.
           </p>
 
           {submittedHref ? (
@@ -604,13 +608,13 @@ const JoinGuild = () => {
 
                 <div className="flex items-start space-x-3 bg-stone-50 border border-stone-200 rounded-lg p-4">
                   <input
-                    id="womenOnly"
+                    id="womenOnlyCapable"
                     type="checkbox"
                     checked={watchWomenOnly}
-                    onChange={(e) => setValue('womenOnly', e.target.checked)}
+                    onChange={(e) => setValue('womenOnlyCapable', e.target.checked)}
                     className="mt-1 h-4 w-4 accent-yellow-700"
                   />
-                  <Label htmlFor="womenOnly" className="font-normal cursor-pointer">
+                  <Label htmlFor="womenOnlyCapable" className="font-normal cursor-pointer">
                     <span className="font-medium">I can take women-only assignments.</span>{' '}
                     <span className="text-stone-500">
                       Many clients — brides, families, women's events — ask for

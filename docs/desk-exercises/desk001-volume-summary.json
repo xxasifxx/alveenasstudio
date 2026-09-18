@@ -1,5 +1,5 @@
 {
-  "runAt": "2026-09-13T23:28:03.398Z",
+  "runAt": "2026-09-18T14:56:02.122Z",
   "store": "local in-process JSON store (operator ruling 2026-09-13: \"Local exercise instead\" — Supabase integration disconnected)",
   "config": {
     "bookings": 1000,

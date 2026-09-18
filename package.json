@@ -14,6 +14,7 @@
     "sitemap:generate": "node scripts/generate-sitemap.mjs",
     "verify:desk": "node node_modules/esbuild/bin/esbuild scripts/verify/wave1-desk.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-desk.cjs && node node_modules/.cache/wave1-desk.cjs",
     "verify:matcher": "node node_modules/esbuild/bin/esbuild scripts/verify/wave1-matcher.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-matcher.cjs && node node_modules/.cache/wave1-matcher.cjs",
+    "verify:wave2": "node node_modules/esbuild/bin/esbuild scripts/verify/wave2-roots.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave2-roots.cjs && node node_modules/.cache/wave2-roots.cjs",
     "exercise:desk": "node node_modules/esbuild/bin/esbuild scripts/exercises/wave1-desk-exercises.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-desk-exercises.cjs && node node_modules/.cache/wave1-desk-exercises.cjs"
   },
   "dependencies": {
