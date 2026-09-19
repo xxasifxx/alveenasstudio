@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck (app)
+        run: npx tsc -p tsconfig.app.json --noEmit
+      - name: Verification suites (desk, matcher, wave2 roots, wave4 operator/supplier/post-event)
+        run: npm run verify:all
+      - name: Install Chrome for Puppeteer
+        run: npx puppeteer browsers install chrome
+      - name: Puppeteer E2E (UI journeys + in-browser wave-4 module journeys)
+        run: npm run e2e
+      - name: Production build
+        run: npm run build
+      - name: Upload E2E evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-evidence
+          path: docs/traceability/wave-4/evidence/
+          if-no-files-found: warn

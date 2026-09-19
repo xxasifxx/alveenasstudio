@@ -1,6 +1,6 @@
 {
-  "runAt": "2026-09-18T14:56:02.122Z",
-  "store": "local in-process JSON store (operator ruling 2026-09-13: \"Local exercise instead\" — Supabase integration disconnected)",
+  "runAt": "2026-09-19T00:15:44.375Z",
+  "store": "local in-process JSON store (operator ruling 2026-09-13: \"Local exercise instead\"; R-21 local-first persistence, C-17 cloud transport removed)",
   "config": {
     "bookings": 1000,
     "capacityPerDate": 4,

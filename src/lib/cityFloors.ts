@@ -13,8 +13,9 @@
  * no-estimates copy — never a guessed number.
  *
  * R-15: the registry data is owned by ONB-007 (Wave 2, supplier whitelist vs
- * association-set floors). It is an EMPTY placeholder today; structure now,
- * values deferred — never guessed. Filling it needs no code change here.
+ * association-set floors); structure came first, values deferred — never
+ * guessed. R-27 (Wave-4) SAMPLE-FILLED the registry (see the CITY_FLOORS
+ * note); the desk overwrites with real registrations, zero code change here.
  */
 
 /** Provenance a public floor must carry (G5). A floor is NEVER a raw supplier rate. */
@@ -32,10 +33,18 @@ export interface CityFloor {
 }
 
 /**
- * The floor registry. EMPTY placeholder (R-15) — owner ONB-007, Wave 2.
- * Values are deferred, never guessed.
+ * The floor registry. SAMPLE per R-27 (Wave-4) — previously EMPTY (R-15,
+ * owner ONB-007). Every floor traces to a sample association-set minimum
+ * (G5 provenance) and equals it exactly (§1.5: from-rates ARE the
+ * association minimums). Desk overwrites with real registrations, zero
+ * code change here.
  */
-export const CITY_FLOORS: readonly CityFloor[] = Object.freeze([]);
+export const CITY_FLOORS: readonly CityFloor[] = Object.freeze([
+  { city: 'Sialkot', fromRatePKR: 35000, source: { kind: 'association-minimum', association: 'asva-sialkot' } },
+  { city: 'Islamabad', fromRatePKR: 45000, source: { kind: 'association-minimum', association: 'rcta-twin' } },
+  { city: 'Rawalpindi', fromRatePKR: 45000, source: { kind: 'association-minimum', association: 'rcta-twin' } },
+  { city: 'Lahore', fromRatePKR: 50000, source: { kind: 'association-minimum', association: 'lwpg-lahore' } },
+]);
 
 /**
  * Contract-path reader for the matcher (MATCH-007). Case-insensitive city

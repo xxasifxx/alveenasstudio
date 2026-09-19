@@ -2,7 +2,7 @@
 
 **Provenance:** Compiled 2026-09-11 from `Spec v3 - Photo Studio Network.md` (single source of execution truth, repo root), the repo-context review log, and fourteen operator rulings (R-01…R-14, see [99-assumptions.md](99-assumptions.md)). No code was written during matrix development.
 
-**Version:** v1.0 (amended R-15, 2026-09-11) — frozen after post-development validation (coverage confirmed; dependency/gate/MI mappings confirmed; OPS-001 pulled forward to Wave 1; blocked desk inputs reclassified as non-blocking post-hoc fills). Handoff entry point for the executing agent. **A1 (2026-09-12):** operator-directed scope addition — `wave-2/W2-talent-network.md` (TN-001…012) implementing Spec §A1 (Talent Network & Franchise Architecture); no pre-existing row amended. **A2 (2026-09-12):** operator-declared clarification — `wave-2/W2-payment-window.md` (PW-001…004) implementing Spec §A2 (Payment Window & Supplier-Securing Deposits); no pre-existing row amended. **A3 (2026-09-16):** operator-declared restatement — received-side escrow ladder + T14_MISSED chase, Managed Warranty Posture, tripartite MSA — Spec §A3; rulings R-16…R-22 registered in [99-assumptions.md](99-assumptions.md); stale 25/70/20/10 received-side shorthand reconciled (§2 MI2, §4 DESK-002/TRUST-004, §5 coverage) and TRUST-004/TN-005/TN-006 description text aligned — no Action IDs changed, no statuses altered (GOVERNANCE C-19).
+**Version:** v1.0 (amended R-15, 2026-09-11) — frozen after post-development validation (coverage confirmed; dependency/gate/MI mappings confirmed; OPS-001 pulled forward to Wave 1; blocked desk inputs reclassified as non-blocking post-hoc fills). Handoff entry point for the executing agent. **A1 (2026-09-12):** operator-directed scope addition — `wave-2/W2-talent-network.md` (TN-001…012) implementing Spec §A1 (Talent Network & Franchise Architecture); no pre-existing row amended. **A2 (2026-09-12):** operator-declared clarification — `wave-2/W2-payment-window.md` (PW-001…004) implementing Spec §A2 (Payment Window & Supplier-Securing Deposits); no pre-existing row amended. **A3 (2026-09-16):** operator-declared restatement — received-side escrow ladder + T14_MISSED chase, Managed Warranty Posture, tripartite MSA — Spec §A3; rulings R-16…R-22 registered in [99-assumptions.md](99-assumptions.md); stale 25/70/20/10 received-side shorthand reconciled (§2 MI2, §4 DESK-002/TRUST-004, §5 coverage) and TRUST-004/TN-005/TN-006 description text aligned — no Action IDs changed, no statuses altered (GOVERNANCE C-19). **A4 (2026-09-18/19):** operator work order executed as Wave 4 — operator action journal (`src/lib/desk/operatorActions.ts`), supplier operations modules (`src/lib/supplier/{engagements,availability,comms,report}.ts`), post-event resolution modules (`src/lib/postEvent/{support,refunds,feedback,escalation}.ts`), R-27-authorized sample fills (register: [wave-4/sample-fills.md](wave-4/sample-fills.md)), wave-4 verify suites + CI workflow, live Puppeteer E2E (VERDICT PASS 31/0/0, 2026-09-19). W4-001…018 registered in [wave-4/W4-wave-matrix.md](wave-4/W4-wave-matrix.md); ruling R-27 registered in [99-assumptions.md](99-assumptions.md); no pre-existing row amended.
 
 **Structure:** Wave folders = execution sessions. One tagged doc per sub-agent responsibility. Every row is greppable by Action ID across all docs.
 
@@ -50,8 +50,9 @@
 | Wave 1 | [wave-1/](wave-1/) | W1-desk-readiness (DESK-001…010 + OPS-001 pulled forward) · W1-matcher (MATCH-001…015) · W1-trust-policy (TRUST-001…008) · W1-governance (GOV-001…002) | §7.1 desk · §7.2 matcher · §7.3 trust/policy + governance carry-through |
 | Wave 2 | [wave-2/](wave-2/) | W2-supplier-onboarding (ONB-001…009) · W2-talent-surfaces (TALENT-001…005) · W2-dignitas-channel (DIGN-001…006) · W2-loyalty-rails (LOYAL-001…006) · W2-talent-network (TN-001…012, Amendment A1) · W2-payment-window (PW-001…004, Amendment A2) | §7.4 supplier rails · §7.5 talent surfaces · §7.6 Dignitas · §7.7 loyalty · §A1 talent network & franchise · §A2 payment window (as reconciled by §A3) |
 | Wave 3 | [wave-3/](wave-3/) | W3-cleanup-deprecation (CLEAN-001…010) · W3-verification-gates (GATE-001…010) · W3-desk-operations (OPS-002…015; OPS-001 relocated to Wave 1) | §7.8 cleanup + §6 gate run + ops handover |
+| Wave 4 | [wave-4/](wave-4/) | W4-wave-matrix (W4-001…018, Amendment A4) · W4-user-journey-map · W4-operator-decision-logic · W4-e2e-scenarios · W4-validation-report · sample-fills (R-27 register) · evidence/ | Operator work order: operator journal · supplier operations · post-event resolution · sample fills · wave-4 verify suites + CI · live Puppeteer E2E |
 
-Total: 112 action rows in 13 tagged docs (11 original + W2-talent-network [A1] + W2-payment-window [A2] added by operator directive, 2026-09-12; no pre-existing row amended; A3 (2026-09-16) aligned TRUST-004/TN-005/TN-006 description text — no Action IDs or statuses changed). Sequencing across waves follows §7 order (§A1–§A2 execute inside Wave 2); sequencing inside a session is the executing agent's call (R-06).
+Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A2 + A3; W4-001…018 added by operator work order [A4], 2026-09-18; no pre-existing row amended; A3 (2026-09-16) aligned TRUST-004/TN-005/TN-006 description text — no Action IDs or statuses changed). Sequencing across waves follows §7 order (§A1–§A2 execute inside Wave 2; Wave 4 = operator work order); sequencing inside a session is the executing agent's call (R-06).
 
 ## 4. Global ID Registry
 
@@ -219,6 +220,28 @@ Total: 112 action rows in 13 tagged docs (11 original + W2-talent-network [A1] +
 | OPS-014 | Incident/exception log + escalation path |
 | OPS-015 | Operations handover pack + final operator sign-off |
 
+### W4 (wave-4/W4-wave-matrix.md — Amendment A4)
+| ID | Row |
+|---|---|
+| W4-001 | Completed-work review baseline (full verify/exercise/build re-run) |
+| W4-002 | Puppeteer/E2E capability assessment (browser env, automation, debugging, CI/CD) |
+| W4-003 | Operator action journal (timestamps, actors, details; append-only monotonic; booking-trail assertion) |
+| W4-004 | Supplier order management (engagements: append, dup-refusal, checklist, order book) |
+| W4-005 | Supplier inventory updates (availability: OPEN/LIMITED/BLOCKED, capacity law, latest-wins calendar) |
+| W4-006 | Supplier communication tools (comms: mandatory opening message, per-supplier isolation, summary) |
+| W4-007 | Supplier reporting dashboard (report: folds ledger + checklist + availability + comms per supplier) |
+| W4-008 | Post-event support requests (support: trail-derived states, SLA outbound moments) |
+| W4-009 | Return/refund processing (refunds: §1.4 windows, R-08 record-only, zero-emits-nothing) |
+| W4-010 | Consent-gated feedback (feedback: G7 declaration, consent amendment, client-ref-stripped public view) |
+| W4-011 | Issue escalation workflow (escalation: DESK_REVIEW→DEPUTY_REVIEW→PRINCIPAL, ceiling-first) |
+| W4-012 | R-27 sample fills (9 slots) + register; spec pins untouched; refusal paths re-proven via injection |
+| W4-013 | Wave-4 verify suites + npm scripts + CI workflow (verify:wave4 = 48/0) |
+| W4-014 | Live Puppeteer E2E: 6 UI + 3 module journeys, screenshot + JSON evidence, CI artifact lane (31/0/0) |
+| W4-015 | User journey map (W4-user-journey-map.md, J1–J6 criteria) |
+| W4-016 | Operator decision logic (W4-operator-decision-logic.md, assumed-vs-enforced split) |
+| W4-017 | Configuration validation report on populated data (W4-validation-report.md) |
+| W4-018 | Operator sign-off on wave-4 rows (R-12) — Not Started, operator |
+
 ## 5. Spec Coverage Map (every §7 item and §6 gate → rows)
 
 | Spec section | Requirement | Rows |
@@ -279,6 +302,42 @@ Total: 112 action rows in 13 tagged docs (11 original + W2-talent-network [A1] +
 | Real-world desk anchor | 44 real events · PKR 7,281,000 · 34 families · drift 0 (`docs/BUSINESS_ACTIVITY_STORY.md`, `business_analysis.csv`) — R-11 evidence source; consumed by LOYAL rails |
 | GOVERNANCE append discipline | Appends are surgical and verified immediately after write (mid-write truncations recorded at C-11, C-15) |
 
+### 6b. Wave-2 exit-state (recorded 2026-09-18 at wave-3 preparation — Wave 3 extends, never regresses)
+
+| Item | Content |
+|---|---|
+| Verification baseline at Wave-2 close | `verify:wave2` 66/66 · `verify:desk` 33/33 · `verify:matcher` 32/32 · `exercise:desk` 13/13 · `tsc -p tsconfig.app.json --noEmit` exit 0 |
+| Known tsc trap | Root `tsconfig.json` has `"files": []` and checks nothing; the app-config `tsc -p tsconfig.app.json --noEmit` is the real type gate; the esbuild bundle step inside every `verify:*`/`exercise:desk` script is the first real module resolver |
+| Wave-2 code assets consumed by Wave 3 (verified on disk 2026-09-18) | `src/lib/desk/`: talentCandidate, supplierRecord, supplierConsent, payoutAnchors, onboardingFloors, depositNotice, paymentWindow, interimDeposits, loyaltyAccrual, loyaltyRedemption, loyaltyReport, familyChainLedger, womenOnlyAssignment, dignitasSeam · `src/lib/talent/`: gateway, tvcRubric, tvcRegistry, msaTemplates, deploymentRates, assetCompliance, accessRevocation, roster, playbook, franchise, payoutVisibility · `src/lib/dignitas/`: pricingIsolation, premiumCopyAudit, brandingSweep · `src/lib/talentAssignmentView.ts` · `scripts/verify/wave2-roots.ts` |
+| Wave-2 traps carried forward | Phantom scan paths — a wrong relative path scans nothing and still "passes" (DIGN-003 class); copy gates must scan compiled/rendered output, not source comments (bundles strip comments); D-11 — sequential edits only on any single file; read status cells fresh from disk, never from chat memory |
+| CLEAN-008 staleness finding | 4 of CLEAN-008's 5 target files (whatsapp.ts, Trust.tsx, Match.tsx, cityFloors.ts) were rewritten in Wave 1 and exist in final form; `src/lib/deskSignals.ts` was never created — CLEAN-008 dispositions must be re-derived against current disk state, not the 2026-09-11 baseline |
+| Dead-code inventory for the CLEAN pass | `components/`: ImprovedHero, HeroBubbles, HeroConsultation, StandardTiers · `utils/`: narrativeBuilder, whatsappMessageBuilder, toneAdapter · `types/`: ConsultationTypes · `content/`: ReferralTestimonials — unreferenced orphans per Spec §2.1; harvest-then-archive per GOV-001 before any removal |
+| R-12 closure path (R-25) | Wave-2 rows (41 Complete + ONB-002 Blocked) flip `Complete` → `Verified` at GATE-010 / OPS-015 on passing-gate evidence — no pre-Wave-3 interrogation round; ONB-002 stays Blocked – desk input (R-15) |
+| Status provisionality (R-26) | Every `Complete`/`Verified` across waves 1–3 is machine-tier evidence only — provisional bookkeeping, not truth (every gate and test was authored by the building agent; none completes a real end-to-end objective). After Wave 3 is satisfied, all three waves are re-examined against complete real-world objectives: desk operation on real bookings, ledger reconciled to reality by the account holder — there is no payment integration; money never touches this software. Evidence tiers: machine gate (may claim `Verified`), desk attestation, world reconciliation (never self-certified — the system stays reconcilable to them) |
+
+### 6c. Wave-3 exit-state (recorded 2026-09-18 at wave-3 close — machine-tier completion of all three waves; re-examination per R-26)
+
+| Item | Content |
+|---|---|
+| Verification baseline at Wave-3 close | `tsc -p tsconfig.app.json --noEmit` exit 0 · `verify:desk` 33/33 · `verify:matcher` 32/32 · `verify:wave2` 66/66 · `exercise:desk` 13/13 · `exercise:ops` 12/12 · `npm run build` exit 0 (2147 modules) |
+| Evidence set | `wave-3/evidence/postmove-verify.log`, `postcleanup-verify.log`, `lock-regen.log` (cleanup chain) · `wave-3/evidence/gate-run.log` + `wave-3/gate-evidence.md` (GATE-001…009) · `wave-3/evidence/ops-drill.log` (`exercise:ops` 12/12, OPS-002…013) · `docs/deprecation-report.md` (pre-move archive log, 35 entries) · `wave-3/ops-incident-log.md` · `wave-3/ops-handover-pack.md` |
+| Operator attestation HELD | GATE-010 walkthrough (§E 1–9) + matrix-closure sign-off HELD by the operator 2026-09-18 — no objections recorded; the pack stays open and is updated once attested (`ops-handover-pack.md` §E/§F). Consequences: CLEAN-010 / GATE-010 / OPS-015 remain In Progress on their operator-sign-off clause (machine work complete); **R-25 wave-2 flips (Complete → Verified) stay pending until the attestation lands** |
+| Operations instruments live | Incident/exception log — 9 mandatory triggers mapped to engine refusal surfaces, 12-field template, two-hop escalation, owner **Alveena (studio principal)**; handover pack — drill matrix ×12, gate-evidence links, R-15 placeholder inventory, G1–G9 walkthrough. Deputy stays `PENDING-DESK-FILL` (operator choice; fill on first real takeover, R-15) |
+| Wave-3 findings carried forward | 4 zero-importer files outside every CLEAN mandate — §7 flag row below, operator arbitration (R-26) · CLEAN-008 disposition: all 5 pending-diff targets SUPERSEDED by Wave-1 implementations; `deskSignals.ts` marked do-not-create (deprecation-report §7) · negative B8 gates in `scripts/verify/**` are load-bearing — archived module names must never be re-referenced in live code except as absence assertions (wave1-matcher:272, premiumCopyAudit quarantines) |
+| Status provisionality (R-26, standing) | All wave-1/2/3 `Complete`/`Verified` cells remain machine-tier provisional bookkeeping. The mandatory post-Wave-3 re-examination against real-world objectives — desk operation on real bookings, ledger reconciled to reality by the account holder; no payment integration; money never touches this software — is now DUE at the machine tier, subject only to the operator's held attestation |
+
+### 6d. Wave-4 exit-state (recorded 2026-09-19 at wave-4 close — machine tier; R-26 provisionality applies in full)
+
+| Item | Content |
+|---|---|
+| Verification baseline at Wave-4 close | `tsc -p tsconfig.app.json --noEmit` exit 0 · `verify:desk` 33/33 · `verify:matcher` 32/32 · `verify:wave2` 66/66 · `verify:wave4-operator` 16/16 · `verify:wave4-supplier` 14/14 · `verify:wave4-postevent` 18/18 · `exercise:desk` 13/13 · `exercise:ops` 12/12 · `npm run build` exit 0 · **live Puppeteer E2E: VERDICT PASS — 31 passed / 0 failed / 0 page errors (2026-09-19)** |
+| Evidence set | `wave-4/evidence/wave4-final-green.log` (full verify chain) · `wave-4/evidence/wave4-*.log` (per-suite) · `wave-4/evidence/e2e-results.json` (31 checks) · 13 journey PNGs (`e2e-home`, `e2e-longtail-*`, `e2e-talent-*`, `e2e-match-*`, `e2e-join-guild-*`, `e2e-desk-journey`, `e2e-supplier-journey`, `e2e-postevent-journey`) |
+| New code modules (headless by design — journey-map J6) | `src/lib/desk/operatorActions.ts` · `src/lib/supplier/{engagements,availability,comms,report}.ts` · `src/lib/postEvent/{support,refunds,feedback,escalation}.ts` — imported only by `scripts/verify/wave4-*.ts` and `scripts/e2e/harness.ts`; no client UI wired this wave (deliberate non-goal, disclosed per R-26) |
+| R-27 sample fills | 9 slots filled (escrow ref `HBL-0142-PKR-ALVS-ESCROW-01`, deputy `Hira Riaz`, fee matrix 5/8/12, referral 5000, deposit PEAK_MONTH@40, 12-row rate card, TVC bars 80/85/75/70, 3 association sets, 4 city floors); register [wave-4/sample-fills.md](wave-4/sample-fills.md); spec pins untouched ([25,70] band, 2h SLA, §1.4 ladder, ONB-002 nulls); refusal paths re-proven via injected empties |
+| Defects caught and fixed by the wave | E2E harness contract drift (journal report field `total` not `totalEntries`; LIMITED at-capacity boundary now pinned as its own assertion) · runner double-slash long-tail 404 masking (registry slugs carry a leading slash; slug normalized + `/^404\b/` h1 rejection) — [W4-e2e-scenarios.md](wave-4/W4-e2e-scenarios.md) §3 |
+| Operator sign-off | **W4-018 Not Started** (R-12, sole channel); GATE-010 attestation remains HELD (§6c); R-25 wave-2 flips stay pending until that attestation lands |
+| Status provisionality (R-26, standing) | All wave-4 `Complete` cells are machine-tier provisional bookkeeping; world reconciliation remains permanently outside the machine's claim |
+
 ## 7. Blocked-input registry (post-hoc desk fills — non-blocking per R-15; never guessed, only deferred)
 
 | Row | Missing input | Owner |
@@ -291,6 +350,7 @@ Total: 112 action rows in 13 tagged docs (11 original + W2-talent-network [A1] +
 | OPS-001 | Segregated escrow account | Alveena (desk) — row now in Wave 1 |
 | TN-006 | Deployment day-rates | Alveena (desk) |
 | PW-002 | Sliding-scale deposit factors | Alveena (desk) |
+| (flag) 4 orphan files outside every CLEAN mandate — CLEAN-007 discovery, deprecation-report §8; archive-or-keep arbitration (R-26: registry flag, not an interrogation) | `src/content/PropertyMarketingContent.ts` · `src/components/PlaceholderWrapper.tsx` · `src/core/ContentReplacer.tsx` · `src/placeholders/StaticContent.ts` — zero importers, no B8 residue; NOT archived (no row authorizes it) | Alveena (desk) |
 
 ## 8. Doc index
 
@@ -311,3 +371,12 @@ Total: 112 action rows in 13 tagged docs (11 original + W2-talent-network [A1] +
 | wave-3/W3-cleanup-deprecation.md | CLEAN-001…010 full matrix |
 | wave-3/W3-verification-gates.md | GATE-001…010 full matrix |
 | wave-3/W3-desk-operations.md | OPS-002…015 full matrix (OPS-001 in wave-1) |
+| wave-3/ops-incident-log.md | OPS-014 artifact: incident/exception log template + escalation path (named owner) |
+| wave-3/ops-handover-pack.md | OPS-015 artifact: drill matrix ×12, gate-evidence links, R-15 placeholder inventory, GATE-010 walkthrough; operator attestation HELD, pack open (§E/§F) |
+| wave-4/W4-wave-matrix.md | W4-001…018 full matrix (Amendment A4): operator journal, supplier operations, post-event resolution, sample fills, verify suites + E2E, work-order docs, sign-off state |
+| wave-4/W4-user-journey-map.md | Complete user journey map: requirements J1–J6; customer C0–C5, supplier S0–S6, operator O1–O10; post-event resolution paths |
+| wave-4/W4-operator-decision-logic.md | All plausible operator decisions mapped to the 10 journal categories; assumption→enforcement table; post-event scenario law; test flows |
+| wave-4/W4-e2e-scenarios.md | Puppeteer capability assessment + full scenario catalog (9 journeys / 31 checks) + defects the run caught + detached execution protocol |
+| wave-4/W4-validation-report.md | Full-chain validation results on populated data: settings/integrations/permissions/triggers × user types; spec pins verified; honest limits |
+| wave-4/sample-fills.md | R-27 sample-fill register: 9 slots with values, justification, injected-refusal proofs, untouched spec pins |
+| wave-4/evidence/ | Machine evidence: wave4-final-green.log + per-suite logs, e2e-results.json, 13 journey PNGs |

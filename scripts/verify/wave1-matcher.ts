@@ -20,9 +20,10 @@
  *     human-readable (no machine block reaches the client); the day-table
  *     machinery still round-trips serialize → strict zod parse desk-side;
  *     zero legacy fields; desk rails (number/href/guild brief) preserved.
- *  6. MATCH-007/008 — floor registry + association-set routing: empty
- *     registries stay placeholder-safe (R-15); unregistered cities hand off
- *     to the desk explicitly (never silent under-fill).
+ *  6. MATCH-007/008 — floor registry + association-set routing: registries
+ *     sample-filled under R-27 (the desk can overwrite any value with zero
+ *     code change); unregistered cities hand off to the desk explicitly
+ *     (never silent under-fill).
  *  7. MATCH-014 — booking-fee + SLA copy consume the deskConfig slots
  *     (DESK-008/§4.3); no hardcoded percentage or bare promise anywhere.
  *  8. MATCH-015 — §4 matcher UX checklist (machine-checkable items) +
@@ -508,26 +509,40 @@ check('MATCH-011: desk rails preserved — number, href and guild brief unchange
   assert(guild.includes('join the Photo Studio Network Guild'), 'guild brief lost');
 });
 
-console.log('\n[6] MATCH-007/008 — floor registry + association-set routing (R-15 placeholder-safe)');
+console.log('\n[6] MATCH-007/008 — floor registry + association-set routing (R-27 sample fill; refusals kept via injection)');
 
-check('MATCH-007: no floor is invented — empty registry yields null (neutral copy path)', () => {
+check('MATCH-007: every floor traces to an association minimum — null only where none is registered', () => {
   assert(
-    CITY_FLOORS.length === 0 && Object.isFrozen(CITY_FLOORS),
-    'floor registry should be an empty frozen placeholder (R-15)',
+    CITY_FLOORS.length === 4 && Object.isFrozen(CITY_FLOORS),
+    'floor registry should be sample-filled with the 4 launch cities, frozen (R-27; was R-15 empty)',
   );
-  assert(getCityFloor('Sialkot') === null, 'invented a floor where none is registered');
+  const sialkot = getCityFloor('Sialkot');
+  assert(
+    !!sialkot &&
+      sialkot.fromRatePKR === 35000 &&
+      sialkot.source.kind === 'association-minimum' &&
+      sialkot.source.association === 'asva-sialkot',
+    'Sialkot floor = the association minimum with G5 provenance (§1.5)',
+  );
+  assert(CITY_FLOORS.every((f) => f.source.kind === 'association-minimum'), 'a floor without G5 provenance slipped in');
+  assert(getCityFloor('Karachi') === null, 'invented a floor where none is registered');
   assert(getCityFloor('') === null, 'empty city produced a floor');
 });
 
 check('MATCH-008: unregistered city → explicit DESK_HANDOFF, never silent under-fill', () => {
   assert(
-    ASSOCIATION_SETS.length === 0 && Object.isFrozen(ASSOCIATION_SETS),
-    'association registry should be an empty frozen placeholder (R-15)',
+    ASSOCIATION_SETS.length === 3 && Object.isFrozen(ASSOCIATION_SETS),
+    'association registry should be sample-filled with 3 partner sets, frozen (R-27; was R-15 empty)',
   );
   const route = routeUnderfloorCity('Karachi');
   assert(
     route.kind === 'DESK_HANDOFF' && route.city === 'Karachi',
     'unregistered city did not hand off to the desk',
+  );
+  const registered = routeUnderfloorCity('sialkot');
+  assert(
+    registered.kind === 'ASSOCIATION_SET' && registered.set.id === 'asva-sialkot',
+    'a registered set routes with zero code change (R-27 fill consumed)',
   );
 });
 
@@ -552,9 +567,17 @@ check('DESK-008/MATCH-014: bookingFeeDisplay is placeholder-safe and slot-fed', 
     bookingFeeDisplay(null) === 'Confirmed by the desk with your quote',
     'placeholder wording wrong',
   );
+  assert(BOOKING_FEE_MATRIX.length === 3, 'three coverage levels in the sample fee ladder (R-27 fill)');
+  BOOKING_FEE_MATRIX.forEach((t, i) => {
+    assert(
+      typeof t.percent === 'number' && Number.isInteger(t.percent) && t.percent > 0 && t.percent < 100,
+      `fee tier #${i + 1} must carry a real sample percent (R-27; was R-15 null) — the desk can overwrite it with zero code change`,
+    );
+  });
+  const percents = BOOKING_FEE_MATRIX.map((t) => t.percent as number);
   assert(
-    BOOKING_FEE_MATRIX.length >= 1 && BOOKING_FEE_MATRIX.every((t) => t.percent === null),
-    'fee numbers guessed (R-15 breach)',
+    percents[0] < percents[1] && percents[1] < percents[2],
+    'the fee ladder strictly increases with coverage level',
   );
   assert(
     bookingFeeDisplay(5) === 'Booking fee: 5% (coverage level)',

@@ -2,7 +2,7 @@
 
 Provenance: operator Q&A rounds 1–5, 2026-09-11. Read alongside [00-index.md](00-index.md). No code written.
 
-## 1. Operator rulings (R-01…R-24)
+## 1. Operator rulings (R-01…R-26)
 
 | ID | Ruling |
 |---|---|
@@ -30,6 +30,9 @@ Provenance: operator Q&A rounds 1–5, 2026-09-11. Read alongside [00-index.md](
 | R-22 | Compaction-resistance / derivable-question prohibition (meta-ruling; registered 2026-09-16 at harvest from wave-2/00-mandate.md, whose internal numbering was R-23): before every AskUserQuestion, re-read the substrate (00-index, 99-assumptions, the active wave docs) end-to-end; if the question is derivable from it, do not ask — fix preparation. Interrogation remains mandatory for genuine, non-derivable ambiguity, with doc/line traceability per question. Never infer operator mood, consent, or fatigue — R-11 evidence-anchoring is absolute. Root cause on record: a mid-interrogation context compaction dropped prior-answer detail and produced a derivable question; the "question fatigue" attribution was struck as fabrication. |
 | R-23 | Harvest layer is temporary (operator, 2026-09-16): `docs/harvest/` is a transfer buffer across the Wave-1→Wave-2 impasse — chat decision points were harvested there only because they had no canonical home at the time ("all that should be needed is traceability… that stuff is all temporary"). The end state is traceability alone: nothing load-bearing may live only in chat or in a harvest doc; every load-bearing item must migrate into the canonical substrate (99-assumptions, wave rows, 00-index, GOVERNANCE change log) or be dropped. |
 | R-24 | Organizer role ends at package-complete (operator, 2026-09-16, "hand off at package-complete"): the organizer/interrogator does not build. At handoff the package must be builder-ready — rulings registered, harvest-only load-bearing content migrated into the substrate, the Wave-1→Wave-2 impasse closed via the operator sign-off round (R-12; C-15(4) row-by-row), and the handoff recorded in GOVERNANCE — after which the builder agent owns execution. |
+| R-25 | Wave-2 R-12 closure rides gate evidence (operator, 2026-09-18): a 41-row interrogation before Wave 3 carries nothing forward — the gates re-prove the built state by machine evidence. Wave-2 rows flip `Complete` → `Verified` on the passing gate that covers them, recorded in the GATE-010 walkthrough / OPS-015 matrix-closure round. Per-row sign-off law (R-12) unchanged; ONB-002 stays Blocked – desk input (R-15). |
+| R-26 | Provisional statuses + mandatory post-Wave-3 re-examination + evidence tiers (operator, 2026-09-18): nothing marked `Verified` has been truly verified — every gate, suite, and browser pass was authored by the same agent that built the thing under test, and no test to date completes a real end-to-end objective. All Wave-1/2/3 statuses are provisional bookkeeping; per the operator: "everything from waves 1, 2 and 3 will need to be reexamined once wave 3 is satisfied… the best truths will come to light only after all waves are rendered complete." That re-examination is not better automated tests — it is desk operation on real bookings with the ledger reconciled against reality by the person holding the bank account; there is no payment integration and money never touches this software (R-08 record-keeper; the escrow account itself is blocked input OPS-001; the agent's "watched the money land" phrasing was struck as an overclaim). Evidence tiers: (i) machine gate — the only tier that may claim `Verified` (R-25 flips are tier-(i) claims); (ii) desk attestation — recorded, awaiting the operator's reality check; (iii) world reconciliation — real bookings, real statements, real families; the system can never self-certify (ii)/(iii), only stay reconcilable to them. Posture law: matters beyond the system's reach (money truth, legal position, trust voice, operator discretion) become registry flags — never settled by script, never by interrogation. |
+| R-27 | Sample-fill authorization (operator work order, 2026-09-18): the operator directs the executing agent to "make justified, arbitrary but logically consistent decisions" to populate every unpopulated placeholder with realistic sample data, then validate the full configuration on it. This authorizes filling the R-15 slots (DESK-007 deputy name, DESK-008 booking-fee matrix, ONB-008 association sets, LOYAL-004 referral credit, OPS-001 escrow ref, deposit sliding factors, talent rate card, TVC pass scores, from-rates) with SAMPLE values under four constraints: (1) spec-pinned values are NOT fillable — deposit 25/70 bounds (R-16), 2h business-hours SLA (§4.3), cancellation law §1.4, ladder stage percentages; (2) every fill is registered in `docs/traceability/wave-4/sample-fills.md` (slot, old placeholder, new sample, justification, consumption points); (3) fills touch config/data slots only — zero logic change, preserving the R-15 property that the desk overwrites any sample post hoc with no code change; (4) no sample is presented as desk-confirmed reality: helper wording updates stay consistent with a filled value, and the fill register is the provenance record. Also resolves the 00-index §7 four-orphan arbitration flag (assigned "Alveena (desk)") under this authorization. |
 
 ## 2. §1.2 reconstruction (R-08)
 
@@ -53,6 +56,8 @@ Repair row: DESK-003 (payout anchors) implements the recorded side; desk discret
 
 DESK-007 deputy identity · DESK-008 booking-fee % · ONB-008 association partners · LOYAL-004 referral amount · OPS-001 segregated escrow account.
 
+(2026-09-18, R-27: these five slots are sample-filled for Wave-4 validation; desk ownership unchanged — the desk may overwrite any sample with zero code change.)
+
 ## 5. Defect log
 
 | # | Defect | Disposition |
@@ -67,7 +72,7 @@ DESK-007 deputy identity · DESK-008 booking-fee % · ONB-008 association partne
 | D-8 | Unbacked copy: "2 hours", "full refund" | MATCH-012, TRUST-007, GATE-009 |
 | D-9 | Prior-session pending diffs never applied | CLEAN-008 (apply or supersede) |
 | D-10 | fromRatePKR optional and unseeded | ONB-002 |
-| D-11 | Parallel same-file edits clobber (Wave-1 incidents at Wave-1 log lines 394, 527, 1117; recurred 2026-09-16 during the 00-index rebuild) | Sequential edits only on any single file — 00-index protocol rule 8 |
+| D-11 | Parallel same-file edits clobber (Wave-1 incidents at Wave-1 log lines 394, 527, 1117; recurred 2026-09-16 during the 00-index rebuild; recurred again 2026-09-18 in the wave-2 status-flip pass — 4 edits lost to parallel writes, re-applied sequentially) | Sequential edits only on any single file — 00-index protocol rule 8 |
 
 ## 6. Post-development validation (workflow step 4, 2026-09-11)
 

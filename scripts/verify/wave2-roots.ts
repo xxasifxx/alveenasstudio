@@ -724,9 +724,9 @@ function stripComments(src: string): string {
     .join('\n');
 }
 
-check('LOYAL-004: referral-credit slot is null and consumed via config, never hardcoded', () => {
-  assert(REFERRAL_CREDIT_PKR === null, 'REFERRAL_CREDIT_PKR must stay null until the desk fills it (R-15)');
-  assert(referralCreditAmountPkr() === null, 'consumption point returns null pre-fill');
+check('LOYAL-004: referral-credit slot sample-filled (R-27) and consumed via config, never hardcoded', () => {
+  assert(REFERRAL_CREDIT_PKR === 5000, 'REFERRAL_CREDIT_PKR sample-filled per R-27 (was R-15 null)');
+  assert(referralCreditAmountPkr() === 5000, 'consumption point reads the filled slot');
   assert(
     referralCreditDisplay(null).includes('set by the desk after the referred project resolves'),
     'placeholder display defers to desk discretion (§1.7.5)',
@@ -824,32 +824,64 @@ check('PW-002: ledger schema refuses out-of-band targets; boundary 25 and 70 rec
   assert(depositNoticesForBooking(ledger, 'BK-UNKNOWN').length === 0, 'no notices projected for an unknown booking');
 });
 
-check('PW-002: sliding-factor defaults are placeholder-safe (null until desk-filled)', () => {
+check('PW-002: sliding-factor defaults sample-filled (R-27); unknown basis still null', () => {
   assert(DEPOSIT_SLIDING_FACTORS.length >= 1, 'factor structure present (per-basis slots)');
+  const peak = DEPOSIT_SLIDING_FACTORS.find((f) => f.basis === 'PEAK_MONTH');
+  assert(
+    !!peak && peak.defaultPercent === 40,
+    'PEAK_MONTH sample-filled at 40 (R-27; was R-15 null) — a desk overwrite needs zero code change',
+  );
   for (const f of DEPOSIT_SLIDING_FACTORS) {
-    assert(f.defaultPercent === null, `basis ${f.basis} default must be null pre-fill (R-15)`);
+    assert(
+      f.defaultPercent === null ||
+        (f.defaultPercent >= DEPOSIT_TARGET_FLOOR_PERCENT && f.defaultPercent <= DEPOSIT_TARGET_CEILING_PERCENT),
+      `basis ${f.basis}: a filled default stays inside the §A2.2 [25,70] band (or is explicitly null)`,
+    );
   }
-  assert(suggestedDepositTargetPercent('PEAK_MONTH') === null, 'suggestion never guesses');
+  assert(suggestedDepositTargetPercent('PEAK_MONTH') === 40, 'the suggestion consumes the filled slot');
   assert(suggestedDepositTargetPercent('UNKNOWN_BASIS') === null, 'unknown basis → null, never invented');
 });
 
-check('TN-006: rate-card slot ships empty; floor lookup never guesses', () => {
-  assert(TALENT_RATE_CARD.length === 0, 'registry ships EMPTY (R-15; row completes with the TN chain)');
+check('TN-006: rate-card slot sample-filled (R-27); floors trace to the association schedule, never guess', () => {
+  assert(TALENT_RATE_CARD.length === 12, 'registry sample-filled with the 12 launch city/tier rows (R-27; was R-15 empty)');
   assert(Object.isFrozen(TALENT_RATE_CARD), 'registry frozen');
-  assert(rateCardFloorFor('Lahore', 'certified-professional') === undefined, 'unfilled card → undefined floor, never a guess');
-  // Whole-row fill shape (R-15): desk adds rows, zero code change.
-  const filled: readonly TalentRateCardEntry[] = [
-    { city: 'Lahore', tier: 'certified-professional', floorDayRatePkr: 25000 },
-  ];
-  const hit = filled.find((r) => r.city.toLowerCase() === 'lahore' && r.tier === 'certified-professional');
-  assert(hit?.floorDayRatePkr === 25000, 'filled rows resolve by city+tier');
+  const sialkotSet = ASSOCIATION_SETS.find((s) => s.id === 'asva-sialkot');
+  assert(!!sialkotSet, 'the Sialkot association set is registered (R-27)');
+  const hit = rateCardFloorFor('Sialkot', 'CORE');
+  assert(
+    !!hit && hit.floorDayRatePkr >= sialkotSet.minimumFromPKR,
+    'a filled row resolves by city+tier and never undercuts its association minimum (G5)',
+  );
+  assert(
+    rateCardFloorFor('Lahore', 'certified-professional') === undefined,
+    'desk tier codes only — a legacy slug is never a silent fallback',
+  );
+  const emptyCard: readonly TalentRateCardEntry[] = [];
+  assert(
+    deploymentFloorFor('Lahore', 'CORE', emptyCard).kind === 'PENDING',
+    'an unfilled card still yields the explicit PENDING refusal (R-15 refusal kept via injection)',
+  );
+  for (const row of TALENT_RATE_CARD) {
+    const trace = traceCardFloorToSchedule(row.city, row.tier, ASSOCIATION_SETS, TALENT_RATE_CARD);
+    assert(
+      trace.kind === 'TRACED' && trace.underwritesMinimum,
+      `${row.city}/${row.tier}: every sample floor traces to and underwrites its association minimum (G5/R-18)`,
+    );
+  }
 });
 
-check('ONB-008: registry frozen-empty; unregistered city routes to explicit DESK_HANDOFF', () => {
-  assert(ASSOCIATION_SETS.length === 0, 'registry ships EMPTY (R-15, ONB-008 owner)');
-  assert(Object.isFrozen(ASSOCIATION_SETS), 'registry frozen');
-  const route = routeUnderfloorCity('Sialkot');
-  assert(route.kind === 'DESK_HANDOFF', 'no set covers Sialkot → explicit desk handoff, never fake coverage');
+check('ONB-008: registry sample-filled (R-27); member city routes to its set, non-member still DESK_HANDOFF', () => {
+  assert(
+    ASSOCIATION_SETS.length === 3 && Object.isFrozen(ASSOCIATION_SETS),
+    'registry sample-filled with 3 partner sets, frozen (R-27; was R-15 empty)',
+  );
+  const covered = routeUnderfloorCity('Sialkot');
+  assert(
+    covered.kind === 'ASSOCIATION_SET' && covered.set.id === 'asva-sialkot',
+    'a member city routes to its association set — the fill is consumed with zero code change',
+  );
+  const route = routeUnderfloorCity('Karachi');
+  assert(route.kind === 'DESK_HANDOFF', 'a non-member city still hands off to the desk explicitly, never fake coverage');
   assert(route.kind !== 'ASSOCIATION_SET' || !!route.set, 'type narrowing sanity');
 });
 
@@ -868,9 +900,14 @@ check('ONB-008: injectable fill — a registered set routes with zero code chang
 });
 
 check('ONB-008 → MATCH-008: routeBooking carries the underfloor route end-to-end', () => {
-  const outcome = routeBooking({ city: 'Sialkot' });
-  assert(outcome.underfloor.kind === 'DESK_HANDOFF', 'routing outcome exposes the underfloor route');
-  assert(outcome.underfloor.city === 'Sialkot', 'handoff names the city the desk must confirm');
+  const handoff = routeBooking({ city: 'Karachi' });
+  assert(handoff.underfloor.kind === 'DESK_HANDOFF', 'a non-member city exposes the desk-handoff route through the full booking path');
+  assert(handoff.underfloor.city === 'Karachi', 'the handoff names the city the desk must confirm');
+  const covered = routeBooking({ city: 'Sialkot' });
+  assert(
+    covered.underfloor.kind === 'ASSOCIATION_SET' && covered.underfloor.set.id === 'asva-sialkot',
+    'a member city carries its association route end-to-end (R-27 fill consumed)',
+  );
 });
 
 // ---------------------------------------------------------------------------
@@ -1134,11 +1171,24 @@ check('ONB-006: the legacy event-level flag is never consumed for routing (sourc
   );
 });
 
-check('ONB-007: empty association registry → every city is an explicit NO_ASSOCIATION_SET', () => {
+check('ONB-007: sample registry (R-27) → covered-but-unseeded cities flag UNSEEDED; non-members NO_ASSOCIATION_SET', () => {
   const report = whitelistFloorReport(SUPPLIERS.map(fromLegacySupplier));
   assert(report.length >= 1, 'report covers the active roster');
-  assert(report.every((c) => c.status === 'NO_ASSOCIATION_SET'), 'no set → no floor verdicts invented (G5/R-15)');
-  assert(flaggedFloorCities(report).length === 0, 'nothing flagged without an association floor to violate');
+  for (const c of report) {
+    assert(
+      c.status === 'UNSEEDED' || c.status === 'NO_ASSOCIATION_SET',
+      `${c.city}: with every from-rate still null (ONB-002) only UNSEEDED or NO_ASSOCIATION_SET verdicts are possible — floors are never invented`,
+    );
+  }
+  const firstUnseeded = report.find((c) => c.status === 'UNSEEDED');
+  assert(
+    !!firstUnseeded && firstUnseeded.status === 'UNSEEDED' && !!firstUnseeded.associationSetId,
+    'the sample sets cover real roster cities — a covered supplier with no from-rate is flagged, never silently OK',
+  );
+  assert(
+    eq(flaggedFloorCities(report), report.filter((c) => c.status === 'UNSEEDED')),
+    'flag list = exactly the unseeded set (nothing can be under-floor while from-rates stay null)',
+  );
 });
 
 check('ONB-007: floors sourced from association minimums — under-floor and unseeded flagged', () => {
@@ -1188,8 +1238,9 @@ const tnWalkToPool = (rec: ReturnType<typeof fromLegacySupplier>, gatewayRef: st
   return transitionCandidate(c, 'POOL_ACTIVE', { at: TN_T3, evidence: [`desk:pool-activation:${rec.slug}`] });
 };
 
-// Filled licensee-grade TVC config (production TVC_ASSOCIATION_CONFIG ships
-// null thresholds — R-15); domains indexed off the fixed tuple.
+// Licensee-grade TVC config for the exact-math assertions (the production
+// TVC_ASSOCIATION_CONFIG is R-27 sample-filled at 80/85/75/70, equal
+// weights); domains indexed off the fixed tuple.
 const TN_TVC_CONFIG = [
   { domain: TVC_DOMAIN_IDS[0], passScore: 70, weight: 2 },
   { domain: TVC_DOMAIN_IDS[1], passScore: 70, weight: 1 },
@@ -1261,7 +1312,16 @@ check('TN-002: unified gateway — strict schema refuses B8 probes; one submissi
 
 check('TN-003: TVC rubric — null thresholds refused (R-15), filled config computes, checkpoint semantics', () => {
   assert(TVC_DOMAIN_IDS.length === 4, '4 fixed operator-declared domains');
-  assertThrows(() => computeTvcOutcome(TN_PASS_RESULTS), 'production pre-fill (null thresholds) is never computed against (R-15)');
+  const productionOutcome = computeTvcOutcome(TN_PASS_RESULTS, TVC_ASSOCIATION_CONFIG);
+  assert(
+    productionOutcome.passed && productionOutcome.compositeScore === 80,
+    'R-27 sample thresholds compute: 80/90/80/70 vs the 80/85/75/70 bar, equal weights → composite 80, every domain passes',
+  );
+  const nullBar = TN_TVC_CONFIG.map((c) => ({ ...c, passScore: null }));
+  assertThrows(
+    () => computeTvcOutcome(TN_PASS_RESULTS, nullBar),
+    'null thresholds refused via injection — pass/fail is never computed against a guessed bar (R-15 refusal kept)',
+  );
   assertThrows(() => recordTvcDomainResult({ domain: TVC_DOMAIN_IDS[0], score: 101, artifactRef: 'desk:x' }), 'score > 100 refused');
   assertThrows(() => recordTvcDomainResult({ domain: TVC_DOMAIN_IDS[0], score: 50, artifactRef: '   ' }), 'blank artifact ref refused (R-11)');
   assertThrows(() => computeTvcOutcome(TN_PASS_RESULTS.slice(1), TN_TVC_CONFIG), 'missing domain refused — all 4 fixed domains, exactly once');
@@ -1417,7 +1477,10 @@ check('TN-011: franchise seams — a licensee boots the SAME engines under its o
   const outcome = net.tvcOutcome(TN_PASS_RESULTS);
   assert(outcome.passed && outcome.compositeScore === 80, 'seam 3: TVC under the licensee thresholds');
   assert(net.config.registryAnchor === 'registry:assoc-lahore-photography', 'seam 4: the licensee registry anchor');
-  assertThrows(() => bootFranchiseNetwork({ ...cfg, tvcConfig: TVC_ASSOCIATION_CONFIG }), 'null thresholds refused at boot — a licensee fills its own bar (R-15)');
+  assertThrows(
+    () => bootFranchiseNetwork({ ...cfg, tvcConfig: TN_TVC_CONFIG.map((c) => ({ ...c, passScore: null })) }),
+    'null thresholds refused at boot — a licensee fills its own bar (R-15 refusal kept via injection)',
+  );
   assertThrows(
     () =>
       bootFranchiseNetwork({

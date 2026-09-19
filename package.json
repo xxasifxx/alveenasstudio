@@ -15,7 +15,14 @@
     "verify:desk": "node node_modules/esbuild/bin/esbuild scripts/verify/wave1-desk.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-desk.cjs && node node_modules/.cache/wave1-desk.cjs",
     "verify:matcher": "node node_modules/esbuild/bin/esbuild scripts/verify/wave1-matcher.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-matcher.cjs && node node_modules/.cache/wave1-matcher.cjs",
     "verify:wave2": "node node_modules/esbuild/bin/esbuild scripts/verify/wave2-roots.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave2-roots.cjs && node node_modules/.cache/wave2-roots.cjs",
-    "exercise:desk": "node node_modules/esbuild/bin/esbuild scripts/exercises/wave1-desk-exercises.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-desk-exercises.cjs && node node_modules/.cache/wave1-desk-exercises.cjs"
+    "verify:wave4-operator": "node node_modules/esbuild/bin/esbuild scripts/verify/wave4-operator.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave4-operator.cjs && node node_modules/.cache/wave4-operator.cjs",
+    "verify:wave4-supplier": "node node_modules/esbuild/bin/esbuild scripts/verify/wave4-supplier.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave4-supplier.cjs && node node_modules/.cache/wave4-supplier.cjs",
+    "verify:wave4-postevent": "node node_modules/esbuild/bin/esbuild scripts/verify/wave4-postevent.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave4-postevent.cjs && node node_modules/.cache/wave4-postevent.cjs",
+    "verify:wave4": "npm run verify:wave4-operator && npm run verify:wave4-supplier && npm run verify:wave4-postevent",
+    "verify:all": "npm run verify:desk && npm run verify:matcher && npm run verify:wave2 && npm run verify:wave4",
+    "e2e": "node scripts/e2e/run.mjs",
+    "exercise:desk": "node node_modules/esbuild/bin/esbuild scripts/exercises/wave1-desk-exercises.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-desk-exercises.cjs && node node_modules/.cache/wave1-desk-exercises.cjs",
+    "exercise:ops": "node node_modules/esbuild/bin/esbuild scripts/exercises/wave3-ops-drills.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave3-ops-drills.cjs && node node_modules/.cache/wave3-ops-drills.cjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
@@ -46,7 +53,6 @@
     "@radix-ui/react-toggle": "^1.1.0",
     "@radix-ui/react-toggle-group": "^1.1.0",
     "@radix-ui/react-tooltip": "^1.1.4",
-    "@supabase/supabase-js": "^2.50.0",
     "@tanstack/react-query": "^5.56.2",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -85,6 +91,7 @@
     "globals": "^15.9.0",
     "lovable-tagger": "^1.1.7",
     "postcss": "^8.4.47",
+    "puppeteer": "^25.11.0",
     "qrcode": "^1.5.4",
     "source-map-explorer": "^2.5.3",
     "tailwindcss": "^3.4.11",

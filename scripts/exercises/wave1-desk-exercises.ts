@@ -6,8 +6,8 @@
  *
  * Rulings applied (GOVERNANCE C-16/C-17 + operator answers 2026-09-13):
  *  - DESK-001 DB exercise runs LOCALLY (operator ruling: "Local exercise
- *    instead") — the Supabase integration is disconnected ("Resource has
- *    been removed", code 500000), so the store is in-repo/in-process.
+ *    instead"; R-21 local-first persistence — cloud transport removed,
+ *    GOVERNANCE C-17), so the store is in-repo/in-process.
  *  - DESK-009 reconciles against REAL history (operator ruling: "read
  *    business_activity_story.md") — 44 historic events (Nov 2021 – Sep 2023)
  *    parsed from business_analysis.csv, NOT synthetic data.
@@ -234,7 +234,7 @@ function runSectionA(): { summary: Record<string, unknown> } {
 
   const summary = {
     runAt: new Date().toISOString(),
-    store: 'local in-process JSON store (operator ruling 2026-09-13: "Local exercise instead" — Supabase integration disconnected)',
+    store: 'local in-process JSON store (operator ruling 2026-09-13: "Local exercise instead"; R-21 local-first persistence, C-17 cloud transport removed)',
     config: { bookings: VOLUME, capacityPerDate: CAPACITY_PER_DATE, seed: SEED },
     results: {
       bookingRows: rows.length,

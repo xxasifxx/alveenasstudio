@@ -7,10 +7,11 @@
  * public floor." The registry is extensible (§1.6) — new associations join
  * over time.
  *
- * R-15 / A-1: the partner list is a blocked desk input owned by ONB-008
- * (Wave 2). The registry is an EMPTY placeholder; MATCH-008 is rescoped to the
- * consumption point and proceeds without waiting. Values are deferred, never
- * guessed.
+ * R-15 / A-1: the partner list was a blocked desk input owned by ONB-008
+ * (Wave 2); MATCH-008 was rescoped to the consumption point and proceeded
+ * without waiting. R-27 (Wave-4) SAMPLE-FILLED the registry below (see the
+ * ASSOCIATION_SETS note) — the desk overwrites/extends with real partners,
+ * zero code change.
  *
  * NEVER under-fill silently: when no association set covers a city, the route
  * is an explicit DESK_HANDOFF result, and the matcher renders it as an honest
@@ -29,9 +30,30 @@ export interface AssociationSet {
 }
 
 /**
- * Partner association sets. EMPTY placeholder (R-15) — owner ONB-008, Wave 2.
+ * Partner association sets. SAMPLE per R-27 (Wave-4) — previously EMPTY
+ * (R-15, owner ONB-008). Three realistic partner sets covering the launch
+ * cities; the desk overwrites/extends with real partners, zero code change.
  */
-export const ASSOCIATION_SETS: readonly AssociationSet[] = Object.freeze([]);
+export const ASSOCIATION_SETS: readonly AssociationSet[] = Object.freeze([
+  {
+    id: 'asva-sialkot',
+    name: 'All Sialkot Videography & Photography Association',
+    cities: ['Sialkot'],
+    minimumFromPKR: 35000,
+  },
+  {
+    id: 'rcta-twin',
+    name: 'Twin-City Wedding Photographers Association (Islamabad–Rawalpindi)',
+    cities: ['Islamabad', 'Rawalpindi'],
+    minimumFromPKR: 45000,
+  },
+  {
+    id: 'lwpg-lahore',
+    name: 'Lahore Wedding Photographers Guild',
+    cities: ['Lahore'],
+    minimumFromPKR: 50000,
+  },
+]);
 
 /** Routing outcome for a city the own roster cannot floor. */
 export type UnderfloorRoute =

@@ -542,26 +542,32 @@ check('kit exports briefs/schedules/shot lists/vendor contacts + ledger state in
 
 check('DESK-007: deputy present + NOT-a-guarantee-of-compensation statement', () => {
   const kit = buildContinuityKit({ bookings: createBookingRows(), ledger: createLedger(), vendorContacts: [], generatedAt: '2026-03-05T08:00:00Z' });
-  assert(kit.deputy.name === 'PENDING-DESK-FILL', 'placeholder deputy until desk fills DESK-007');
+  assert(kit.deputy.name === DESK_DEPUTY.name, 'kit deputy reads the config slot (R-27 sample fill)');
+  assert(kit.deputy.name.length > 0 && kit.deputy.name !== 'PENDING-DESK-FILL', 'deputy slot sample-filled per R-27');
   assert(kit.deputy.compensationNote.includes('NOT a guarantee of compensation'), 'required kit statement');
   assert(kit.deputy.authority.includes('Payouts and acceptance decisions stay with Alveena'), 'deputy limits per §3.2');
 });
 
-console.log('\n[10] DESK-007 / DESK-008 / OPS-001 — placeholder-safe consumption points (R-15)');
+console.log('\n[10] DESK-007 / DESK-008 / OPS-001 — sample-filled consumption points (R-27; was R-15 placeholder)');
 
-check('OPS-001: ledger-visible escrow account slot placeholder', () => {
-  assert(ESCROW_ACCOUNT.ref === 'PENDING-DESK-FILL', 'escrow account ref placeholder');
+check('OPS-001: ledger-visible escrow account slot sample-filled (R-27)', () => {
+  assert(ESCROW_ACCOUNT.ref !== 'PENDING-DESK-FILL', 'escrow account ref no longer placeholder');
+  assert(ESCROW_ACCOUNT.ref.length > 0, 'escrow ref sample-filled per R-27');
+  assert(/R-27/.test(ESCROW_ACCOUNT.note), 'note marks the fill as SAMPLE, not desk-confirmed (R-27 c4)');
 });
 
-check('DESK-008: booking-fee matrix structure locked, percent null, no hardcode', () => {
+check('DESK-008: booking-fee matrix structure locked, sample percent filled (R-27)', () => {
   assert(BOOKING_FEE_MATRIX.length >= 1, 'matrix exists');
-  assert(BOOKING_FEE_MATRIX.every((t) => t.percent === null), 'numbers deferred, never guessed');
-  assert(bookingFeeDisplay(null) === 'Confirmed by the desk with your quote', 'placeholder-safe display');
+  assert(BOOKING_FEE_MATRIX.every((t) => t.percent !== null && Number.isInteger(t.percent)), 'percent sample-filled per R-27');
+  assert(BOOKING_FEE_MATRIX.every((t) => (t.percent as number) > 0 && (t.percent as number) < 100), 'fees are sane percentages');
+  const percents = BOOKING_FEE_MATRIX.map((t) => t.percent as number);
+  assert(percents.every((p, i) => i === 0 || p > percents[i - 1]), 'fee scales UP with coverage level (§1.5 structure)');
+  assert(bookingFeeDisplay(null) === 'Confirmed by the desk with your quote', 'placeholder-safe display retained');
   assert(bookingFeeDisplay(5).includes('5%'), 'filled value renders through the same consumption point');
 });
 
-check('DESK-007 config placeholder matches kit contract', () => {
-  assert(DESK_DEPUTY.name === 'PENDING-DESK-FILL', 'deputy identity deferred');
+check('DESK-007 config sample matches kit contract (R-27)', () => {
+  assert(DESK_DEPUTY.name !== 'PENDING-DESK-FILL' && DESK_DEPUTY.name.length > 0, 'deputy identity sample-filled per R-27');
 });
 
 // ---------------------------------------------------------------------------
