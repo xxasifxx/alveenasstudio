@@ -37,6 +37,15 @@ const EVERGREEN = [
   { loc: '/join-guild', priority: '0.9', changefreq: 'weekly' },
   { loc: '/match', priority: '0.9', changefreq: 'weekly' },
   { loc: '/work', priority: '0.7', changefreq: 'monthly' },
+  // Strategic revenue & audience expansions
+  { loc: '/pricing', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/overseas', priority: '0.9', changefreq: 'weekly' },
+  { loc: '/partners', priority: '0.8', changefreq: 'monthly' },
+  // Institutional charters & governance
+  { loc: '/about', priority: '0.8', changefreq: 'monthly' },
+  { loc: '/trust', priority: '0.8', changefreq: 'monthly' },
+  { loc: '/cancellation', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/privacy', priority: '0.7', changefreq: 'monthly' },
   // City landing pages (static routes in App.tsx — kept out of the keyword graph)
   { loc: '/lahore-wedding-photographer', priority: '0.9', changefreq: 'monthly' },
   { loc: '/islamabad-wedding-photographer', priority: '0.9', changefreq: 'monthly' },

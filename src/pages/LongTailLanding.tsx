@@ -1,8 +1,16 @@
 import React from 'react';
 import { useLocation, Navigate, Link } from 'react-router-dom';
-import { ArrowRight, Camera, MapPin, MessageCircle, Send, ShieldCheck } from 'lucide-react';
+import {
+  Archive,
+  ArrowRight,
+  CalendarCheck,
+  Check,
+  MessageCircle,
+  ShieldCheck,
+} from 'lucide-react';
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
+import TalentCard from '@/components/TalentCard';
 import { Button } from '@/components/ui/button';
 import {
   findLongTailLanding,
@@ -11,26 +19,52 @@ import {
   CITIES,
   INTENT_MODIFIERS,
 } from '@/lib/keywordGraph';
-import { activeSuppliers, BADGE_LABELS } from '@/data/suppliers';
+import { EVENTS } from '@/lib/packageOptions';
+import { activeSuppliers } from '@/data/suppliers';
+import { WORK_ITEMS, featuredWork, type WorkCategory } from '@/data/work';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 
-const HOW_IT_WORKS = [
+// ============================================================
+// §3.3 The Three Structural Guarantees — modular trust anchor.
+// Fixed copy; renders identically on every programmatic page.
+// ============================================================
+const STRUCTURAL_GUARANTEES = [
   {
-    icon: Send,
-    title: 'Send one brief',
-    body: 'Tell the desk your date, venue and what matters most. Two minutes — no chasing studios for callbacks.',
+    icon: CalendarCheck,
+    title: 'Lead Artist Calendar Lock',
+    body: 'Solo studios frequently swap themselves out when larger bookings arise. Our collective guarantees the lead artist you reserve is on your stage.',
   },
   {
-    icon: MessageCircle,
-    title: 'Get matched the same day',
-    body: 'The desk replies with verified members who fit your event, city and budget band. Rates advised on enquiry.',
+    icon: Archive,
+    title: 'Anti-Hostage Media Vault',
+    body: "The biggest shaadi worry isn't the shoot—it's waiting months while an editor ghosts you. Raw cards hit our network vault within 24–48h of wrap.",
   },
   {
     icon: ShieldCheck,
-    title: 'Booked with confidence',
-    body: 'Your deposit is held by the network and released only on delivery. No handshake risk with a stranger.',
+    title: 'Protected Milestone Escrow',
+    body: 'Simple, predictable 3-step billing: 25% date lock on estimate, 70% preparation lock at T-14, settled at wrap. Funds release to the studio only as milestones pass.',
   },
 ];
+
+// ============================================================
+// §3.2 Rule-based visual hydration — event id → work.ts category.
+// Events without a mapped category fall back to the network's
+// featured master reel.
+// ============================================================
+const EVENT_WORK_CATEGORY: Record<string, WorkCategory> = {
+  mehndi: 'mehndi',
+  dholki: 'mehndi',
+  'wedding-full': 'wedding',
+  barat: 'wedding',
+  walima: 'wedding',
+  nikkah: 'wedding',
+  engagement: 'wedding',
+  'family-portraits': 'portraits',
+  maternity: 'family',
+  'newborn-aqiqah': 'family',
+  birthday: 'family',
+  anniversary: 'family',
+};
 
 const LongTailLanding: React.FC = () => {
   const { pathname } = useLocation();
@@ -46,15 +80,58 @@ const LongTailLanding: React.FC = () => {
   const modifier = descriptor.modifierId
     ? INTENT_MODIFIERS.find((m) => m.id === descriptor.modifierId)
     : undefined;
+  const ladiesOnly = modifier?.id === 'ladies-only';
 
-  const members = activeSuppliers().filter(
-    (s) => !city || s.citiesServed.includes(city.label),
-  );
+  // Event display label (strip SKU disambiguators, same law as keywordGraph).
+  const event = descriptor.eventId
+    ? EVENTS.find((e) => e.id === descriptor.eventId)
+    : undefined;
+  const evDisplay = event
+    ? event.label
+        .replace(/\s*\((?:only|full|standalone|multi-day)\)\s*/gi, ' ')
+        .replace(/\s{2,}/g, ' ')
+        .trim()
+    : ct.shortLabel;
 
-  const matchHref = `/match${city ? `?city=${encodeURIComponent(city.label)}` : ''}`;
+  // §1.2 Deep-linked conversion on-ramp — every CTA carries the full
+  // page context into the Matcher so Stage 1 arrives half-compiled.
+  // (`city` is consumed by /match; occasion/womenOnly/modifier are
+  // forward-compatible context params.)
+  const matchParams = new URLSearchParams();
+  if (city) matchParams.set('city', city.label);
+  if (event) matchParams.set('occasion', event.id);
+  matchParams.set('womenOnly', modifier?.womenOnly ? 'true' : 'false');
+  if (modifier) matchParams.set('modifier', modifier.id);
+  const matchHref = `/match?${matchParams.toString()}`;
+
+  // §3.1 CTA 2 — context-carrying WhatsApp prefill.
   const whatsappHref = buildWhatsAppHref(
-    `Hello — I'd like to ask about ${ct.shortLabel.toLowerCase()} photography${city ? ` in ${city.label}` : ''}.`,
+    `Hello — I'm looking for ${modifier ? `${modifier.phrasing} ` : ''}${evDisplay} coverage in ${city ? city.label : 'Pakistan'}.`,
   );
+
+  const suppliers = activeSuppliers();
+
+  // §3.2 Algorithmic visual resolution: category → city-priority → pad.
+  const workCat = descriptor.eventId ? EVENT_WORK_CATEGORY[descriptor.eventId] : undefined;
+  const pool = workCat ? WORK_ITEMS.filter((w) => w.category === workCat) : featuredWork();
+  const cityFrames = city ? pool.filter((w) => w.city === city.label) : [];
+  const hydratedFrames = (
+    city ? [...cityFrames, ...pool.filter((w) => w.city !== city.label)] : pool
+  ).slice(0, 3);
+  const usedNetworkFallback = city ? cityFrames.length < 3 : false;
+
+  // §3.4 Local talent bench — dynamic supplier filter.
+  let bench = city ? suppliers.filter((s) => s.citiesServed.includes(city.label)) : suppliers;
+  if (ladiesOnly) bench = bench.filter((s) => s.womenOnlyCrew);
+  const benchCards = bench.slice(0, 3);
+  const mobilize = benchCards.length === 0;
+
+  // §3.5 Cross-hub navigation — switch city, retain event intent.
+  const otherCities = city ? Object.values(CITIES).filter((c) => c.id !== city.id) : [];
+  const hubHref = (targetId: string) =>
+    descriptor.cityId
+      ? descriptor.slug.replace(`-${descriptor.cityId}`, `-${targetId}`)
+      : descriptor.slug;
 
   const breadcrumbs = [
     { name: 'Home', path: '/' },
@@ -62,19 +139,31 @@ const LongTailLanding: React.FC = () => {
     { name: descriptor.h1, path: descriptor.slug },
   ];
 
+  // §4.2 Automated JSON-LD — Service + Production Underwriting catalog.
   const serviceLd = {
     '@context': 'https://schema.org',
     '@type': 'Service',
-    serviceType: ct.schemaService,
     name: descriptor.h1,
-    description: descriptor.description,
-    areaServed: city ? city.label : ['Lahore', 'Islamabad', 'Rawalpindi', 'Sialkot'],
+    serviceType: 'Wedding & Event Media Production',
     provider: {
-      '@type': 'LocalBusiness',
+      '@type': 'Organization',
       name: 'Photo Studio Network',
       url: 'https://photo-studio.online',
-      telephone: '+923275324081',
-      areaServed: 'PK',
+    },
+    areaServed: city
+      ? { '@type': 'City', name: city.label }
+      : ['Lahore', 'Islamabad', 'Rawalpindi', 'Sialkot', 'Gujranwala'],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Production Underwriting Standards',
+      itemListElement: [
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Lead Artist Calendar Lock' } },
+        {
+          '@type': 'Offer',
+          itemOffered: { '@type': 'Service', name: 'Anti-Hostage Raw Media Vault Custody' },
+        },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Protected Milestone Escrow' } },
+      ],
     },
   };
 
@@ -89,31 +178,51 @@ const LongTailLanding: React.FC = () => {
         jsonLd={serviceLd}
       />
 
-      {/* Hero — light, intent-specific */}
+      {/* §3.1 Hero — intent-specific with archetype fluency strip */}
       <section className="border-b border-stone-200 bg-white px-6 pb-16 pt-32">
         <div className="mx-auto max-w-4xl text-center">
           <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-yellow-700">
             <Link to={ct.path} className="hover:text-yellow-800">
               {ct.shortLabel}
             </Link>
-            {city && <> · {city.label}</>}
+            {city && <> · {city.label} Hub</>}
           </p>
           <h1 className="font-playfair text-4xl leading-tight text-stone-900 md:text-5xl">
             {descriptor.h1}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-stone-600">
-            {descriptor.description}
+            Book accredited lead filmmakers and photography studios across{' '}
+            {city ? city.label : 'Pakistan'}. Guaranteed lead calendar locks, centralized
+            anti-hostage data custody, and milestone escrow protection on every date.
           </p>
-          {city && city.neighbourhoods.length > 0 && (
-            <p className="mt-4 flex items-center justify-center gap-2 text-sm text-stone-500">
-              <MapPin className="h-4 w-4 shrink-0 text-yellow-700" aria-hidden="true" />
-              Serving {city.label} including {city.neighbourhoods.slice(0, 4).join(', ')} and beyond.
+          {modifier && (
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-stone-500">
+              <ShieldCheck className="mr-1.5 inline h-4 w-4 text-yellow-700" aria-hidden="true" />
+              {modifier.reassurance}
             </p>
           )}
+
+          {/* Operational callout — production archetypes, never venue guesswork */}
+          {city && (
+            <div className="mx-auto mt-8 max-w-3xl rounded-xl border border-stone-200 bg-[#faf9f7] p-6 text-left">
+              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
+                Production Realities · {city.districtLabel}
+              </p>
+              <ul className="mt-4 space-y-2.5">
+                {city.productionArchetypes.map((a) => (
+                  <li key={a} className="flex items-start gap-2.5 text-sm leading-relaxed text-stone-700">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-yellow-700" aria-hidden="true" />
+                    {a}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
             <Button asChild size="lg" className="bg-yellow-700 text-white hover:bg-yellow-800">
               <Link to={matchHref}>
-                Get matched{city ? ` in ${city.label}` : ''}
+                Brief the Desk for {city ? city.label : 'Your Date'}
                 <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
               </Link>
             </Button>
@@ -125,133 +234,189 @@ const LongTailLanding: React.FC = () => {
             >
               <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
-                Chat with the desk
+                Consult Desk on WhatsApp
               </a>
             </Button>
           </div>
-          {modifier?.id === 'ladies-only' && (
-            <p className="mx-auto mt-6 max-w-xl text-xs leading-relaxed text-stone-500">
-              Women-only coverage is handled by the network's ladies-only crews. Nothing is shared
-              publicly — it simply tells the desk what kind of crew you're comfortable with.
-            </p>
-          )}
         </div>
       </section>
 
-      {/* How it works */}
+      {/* §3.2 Dynamic visual proof — zero-maintenance asset query */}
       <section className="mx-auto w-full max-w-6xl px-6 py-16">
-        <h2 className="text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
-          How the network works
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
+          Visual Caliber
+        </p>
+        <h2 className="mt-3 text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
+          {city ? `Frames Crafted Across the ${city.label} Circuit` : 'Frames from the Network Circuit'}
         </h2>
-        <div className="mt-10 grid gap-6 md:grid-cols-3">
-          {HOW_IT_WORKS.map((s, i) => (
-            <div
-              key={s.title}
-              className="rounded-xl border border-stone-200 bg-white p-6 shadow-sm"
-            >
-              <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-yellow-50 text-yellow-700">
-                <s.icon className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <h3 className="font-playfair text-xl text-stone-900">
-                {i + 1}. {s.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-stone-600">{s.body}</p>
+
+        {ladiesOnly ? (
+          <div className="mx-auto mt-10 max-w-2xl rounded-xl border border-rose-200 bg-rose-50 p-6 text-center">
+            <p className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-rose-800">
+              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+              G7/R-11 Discretion Notice
+            </p>
+            <p className="mt-3 text-sm leading-relaxed text-rose-900">
+              Frames from ladies-only productions are never exhibited publicly — by protocol, not
+              preference. This page deliberately shows no event imagery. Crew composition, adab
+              coordination and exhibition policy are disclosed privately through the desk.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {hydratedFrames.map((w) => {
+                const studio = suppliers.find((s) => s.slug === w.supplierSlug);
+                return (
+                  <figure
+                    key={w.id}
+                    className="group overflow-hidden rounded-lg border border-stone-200 bg-white shadow-sm transition hover:shadow-md"
+                  >
+                    <img
+                      src={w.src}
+                      alt={w.title}
+                      loading="lazy"
+                      className="aspect-[4/5] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                    />
+                    <figcaption className="p-4">
+                      <p className="text-sm leading-relaxed text-stone-700">{w.title}</p>
+                      {studio && (
+                        <Link
+                          to={`/talent/${studio.slug}`}
+                          className="mt-2 inline-block text-xs font-medium text-yellow-800 underline decoration-yellow-600 decoration-2 underline-offset-4 hover:text-yellow-900"
+                        >
+                          {studio.name}
+                        </Link>
+                      )}
+                    </figcaption>
+                  </figure>
+                );
+              })}
             </div>
-          ))}
-        </div>
+            {usedNetworkFallback && city && (
+              <p className="mt-6 text-center text-xs leading-relaxed text-stone-500">
+                Frames produced by accredited Photo Studio Network studios active across the{' '}
+                {city.label} circuit.
+              </p>
+            )}
+          </>
+        )}
       </section>
 
-      {/* From-rates — verified members */}
+      {/* §3.3 The Three Structural Guarantees */}
       <section className="border-y border-stone-200 bg-white">
         <div className="mx-auto max-w-6xl px-6 py-16">
           <h2 className="text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
-            {city ? `Members covering ${city.label}` : 'Network members'}
+            The Three Structural Guarantees
           </h2>
-          <p className="mx-auto mb-10 mt-3 max-w-2xl text-center text-sm leading-relaxed text-stone-600">
-            Every member is checked by the desk before listing. Rates are set per member and advised
-            on enquiry — matched to your coverage and budget band.
-          </p>
-          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {members.map((m) => (
-              <Link
-                key={m.slug}
-                to={`/talent/${m.slug}`}
-                className="group rounded-lg border border-stone-200 bg-[#faf9f7] p-5 transition hover:shadow-md"
+          <div className="mt-10 grid gap-6 md:grid-cols-3">
+            {STRUCTURAL_GUARANTEES.map((g, i) => (
+              <div
+                key={g.title}
+                className="rounded-xl border border-stone-200 bg-[#faf9f7] p-6 shadow-sm"
               >
-                <span
-                  className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
-                    m.badge === 'network-verified'
-                      ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                      : 'border-amber-200 bg-amber-50 text-amber-800'
-                  }`}
-                >
-                  <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                  {BADGE_LABELS[m.badge]}
-                </span>
-                <h3 className="mt-3 font-playfair text-xl font-semibold text-stone-900">
-                  {m.name}
+                <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-yellow-50 text-yellow-700">
+                  <g.icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <h3 className="font-playfair text-xl text-stone-900">
+                  {i + 1}. {g.title}
                 </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{m.headline}</p>
-                <p className="mt-3 text-sm font-medium text-stone-900">
-                  {m.fromRatePKR
-                    ? `From PKR ${m.fromRatePKR.toLocaleString('en-PK')}`
-                    : 'Rate advised on enquiry'}
-                </p>
-                <p className="mt-2 text-sm text-yellow-800 underline decoration-yellow-600 decoration-2 underline-offset-4 group-hover:text-yellow-900">
-                  View profile
-                </p>
-              </Link>
+                <p className="mt-2 text-sm leading-relaxed text-stone-600">{g.body}</p>
+              </div>
             ))}
-          </div>
-          <div className="mt-8 text-center">
-            <Button
-              asChild
-              variant="outline"
-              className="border-stone-300 text-stone-700 hover:bg-stone-100"
-            >
-              <Link to={city ? `/talent?city=${encodeURIComponent(city.label)}` : '/talent'}>
-                <Camera className="mr-2 h-4 w-4" aria-hidden="true" />
-                Browse the full directory
-              </Link>
-            </Button>
           </div>
         </div>
       </section>
 
-      {/* Same service, other cities */}
-      {descriptor.cityId && (
-        <section className="mx-auto w-full max-w-4xl px-6 py-12 text-center">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
-            Same service, other cities
-          </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            {CITIES.filter((c) => c.id !== descriptor.cityId).map((c) => (
-              <Link
-                key={c.id}
-                to={descriptor.slug.replace(`-${descriptor.cityId}`, `-${c.id}`)}
-                className="rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs capitalize text-stone-700 transition hover:border-yellow-700 hover:text-yellow-800"
+      {/* §3.4 Local talent bench — dynamic supplier filter */}
+      <section className="mx-auto w-full max-w-6xl px-6 py-16">
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
+          {city ? city.regionalHub : 'Photo Studio Network'}
+        </p>
+        <h2 className="mt-3 text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
+          {city
+            ? ladiesOnly
+              ? `Purdah-Observing Crews Covering ${city.label}`
+              : `Accredited Members Covering ${city.label}`
+            : 'Accredited Network Members'}
+        </h2>
+        {mobilize ? (
+          <div className="mx-auto mt-10 max-w-2xl rounded-xl border border-stone-200 bg-white p-8 text-center shadow-sm">
+            <p className="text-base leading-relaxed text-stone-700">
+              Our senior collective mobilizes complete lead crews and equipment packages to{' '}
+              {city ? city.label : 'your city'} with zero out-of-town friction. Brief the desk
+              directly for availability.
+            </p>
+            <div className="mt-6">
+              <Button asChild className="bg-yellow-700 text-white hover:bg-yellow-800">
+                <Link to={matchHref}>
+                  Brief the Desk
+                  <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {benchCards.map((m) => (
+                <TalentCard key={m.slug} supplier={m} />
+              ))}
+            </div>
+            <div className="mt-8 text-center">
+              <Button
+                asChild
+                variant="outline"
+                className="border-stone-300 text-stone-700 hover:bg-stone-100"
               >
-                {c.label}
-                <ArrowRight className="ml-1 inline h-3 w-3" aria-hidden="true" />
-              </Link>
-            ))}
+                <Link to={city ? `/talent?city=${encodeURIComponent(city.label)}` : '/talent'}>
+                  Browse the full directory
+                </Link>
+              </Button>
+            </div>
+          </>
+        )}
+      </section>
+
+      {/* §3.5 Cross-hub navigation strip */}
+      {city && otherCities.length > 0 && (
+        <section className="border-t border-stone-200 bg-white">
+          <div className="mx-auto w-full max-w-4xl px-6 py-12 text-center">
+            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
+              Explore Other Circuits
+            </p>
+            <div className="flex flex-wrap justify-center gap-2">
+              {otherCities.map((c) => (
+                <Link
+                  key={c.id}
+                  to={hubHref(c.id)}
+                  className="rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs text-stone-700 transition hover:border-yellow-700 hover:text-yellow-800"
+                >
+                  {c.label} {evDisplay}
+                  <ArrowRight className="ml-1 inline h-3 w-3" aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       )}
 
-      {/* Final CTA */}
+      {/* §3.6 Bottom conversion strip */}
       <section className="mt-auto bg-stone-900 px-6 py-16 text-center">
-        <h2 className="font-playfair text-3xl font-bold text-white md:text-4xl">
-          {city ? `Tell the desk about your day in ${city.label}` : 'Tell the desk what you need'}
+        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-500">
+          Begin Your Brief
+        </p>
+        <h2 className="mt-3 font-playfair text-3xl font-bold text-white md:text-4xl">
+          Plan your {evDisplay} in {city ? city.label : 'Pakistan'}.
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-stone-300">
-          One brief, one reply — the same day. Deposits held by the network, released only on
-          delivery.
+          Submit your dates and requirements. Our senior desk checks collective calendar
+          availability and equipment packages within 2 hours—with zero fee to brief.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
           <Button asChild size="lg" className="bg-yellow-700 text-white hover:bg-yellow-800">
             <Link to={matchHref}>
-              Get matched{city ? ` in ${city.label}` : ''}
+              Check {city ? city.label : 'Your Date'} Availability
               <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
             </Link>
           </Button>
@@ -263,7 +428,7 @@ const LongTailLanding: React.FC = () => {
           >
             <a href={whatsappHref} target="_blank" rel="noopener noreferrer">
               <MessageCircle className="mr-2 h-4 w-4" aria-hidden="true" />
-              WhatsApp the desk
+              Message the Desk on WhatsApp
             </a>
           </Button>
         </div>

@@ -57,10 +57,15 @@ import {
   toDayTable,
   WHATSAPP_DISPLAY,
 } from '@/lib/whatsapp';
-import { bookingFeeDisplay, BOOKING_FEE_MATRIX, SLA_RESPONSE_WINDOW_HOURS } from '@/config/deskConfig';
+import {
+  bookingFeeDisplay,
+  BOOKING_FEE_MATRIX,
+  DESK_BUSINESS_HOURS,
+  DESK_DEPUTY,
+  SLA_RESPONSE_WINDOW_HOURS,
+} from '@/config/deskConfig';
 import { NETWORK_CITIES, getSupplierBySlug } from '@/data/suppliers';
 import { getCityFloor } from '@/lib/cityFloors';
-import { routeBooking } from '@/lib/matcherRouting';
 
 const TRIGGER_ICONS: Record<EiTriggerId, LucideIcon> = {
   vendor_trauma_callback: ShieldCheck,
@@ -68,6 +73,10 @@ const TRIGGER_ICONS: Record<EiTriggerId, LucideIcon> = {
   decision_maker_tone: Users,
   imminent_date_urgency: CalendarClock,
 };
+
+/** Renders a minutes-of-day value from DESK_BUSINESS_HOURS as "HH:00". */
+const deskClock = (minute: number): string =>
+  `${String(Math.floor(minute / 60)).padStart(2, '0')}:${String(minute % 60).padStart(2, '0')}`;
 
 /* ------------------------------------------------------------------ */
 /* Day-row editor — date + label + portions (the §3.1 day table,       */
@@ -104,7 +113,7 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
     <div className="rounded-lg border border-stone-200 bg-[#faf9f7] p-4 space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-end gap-3">
         <div className="space-y-1 sm:w-44">
-          <Label htmlFor={`day-date-${dayIndex}`}>Date</Label>
+          <Label htmlFor={`day-date-${dayIndex}`}>Date (approximate is fine)</Label>
           <Input
             id={`day-date-${dayIndex}`}
             type="date"
@@ -117,7 +126,7 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
           <Label htmlFor={`day-label-${dayIndex}`}>Day name (optional)</Label>
           <Input
             id={`day-label-${dayIndex}`}
-            placeholder="e.g. Mehndi"
+            placeholder="e.g., Mehndi Night, Baraat, or Walima Reception"
             {...register(`days.${dayIndex}.label`)}
             className="h-11 border-stone-300 focus:border-yellow-700 focus:ring-yellow-700"
           />
@@ -128,15 +137,15 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
             onClick={onRemove}
             className="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-red-700 h-11"
           >
-            <Trash2 className="h-4 w-4" /> Remove day
+            <Trash2 className="h-4 w-4" /> Remove Day
           </button>
         )}
       </div>
 
       <div className="space-y-2">
-        <Label>Portions of the day</Label>
+        <Label>Key Portions &amp; Timeline Segments</Label>
         <p className="text-xs text-stone-500">
-          e.g. the ladies&rsquo; mehndi, the couple&rsquo;s portraits, the reception entrance.
+          e.g., Bridal prep, stage arrivals, rukhsati, dinner &amp; family portraits.
         </p>
         {fields.length === 0 && (
           <p className="text-sm text-stone-400">No portions yet — add one below.</p>
@@ -148,16 +157,16 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
           >
             <Input
               {...register(`days.${dayIndex}.portions.${pIndex}.label` as const)}
-              placeholder={`Portion ${pIndex + 1} — name it`}
+              placeholder={`Segment name (e.g., Ladies' Dholki & Dances)`}
               className="h-10 flex-1 border-stone-300 focus:border-yellow-700 focus:ring-yellow-700"
             />
-            <label className="flex items-center gap-2 text-sm text-stone-700 whitespace-nowrap cursor-pointer">
+            <label className="flex items-start gap-2 text-sm text-stone-700 cursor-pointer sm:max-w-[16rem]">
               <input
                 type="checkbox"
                 {...register(`days.${dayIndex}.portions.${pIndex}.womenOnlyDesired` as const)}
-                className="h-4 w-4 accent-yellow-700"
+                className="h-4 w-4 accent-yellow-700 mt-0.5"
               />
-              Women-only
+              <span>Ladies-Only / Purdah (Female Camera Operators Required)</span>
             </label>
             <button
               type="button"
@@ -174,7 +183,7 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
           onClick={() => append({ label: '' })}
           className="inline-flex items-center gap-1 text-sm font-medium text-yellow-800 hover:text-yellow-900"
         >
-          <Plus className="h-4 w-4" /> Add portion
+          <Plus className="h-4 w-4" /> Add Another Segment to This Day
         </button>
         {dayErr?.portions?.message && (
           <p className="text-sm text-red-700">{dayErr.portions.message}</p>
@@ -367,9 +376,6 @@ const Match: React.FC = () => {
   const slaCopy = `within ${SLA_RESPONSE_WINDOW_HOURS} hours during business hours`;
   const feePercent = BOOKING_FEE_MATRIX[0]?.percent ?? null;
   const floor = result ? getCityFloor(result.city) : null;
-  const routing = result
-    ? routeBooking({ city: result.city, womenOnlyDesired: result.womenOnlyDesired })
-    : null;
 
   const SELECT_CLASS =
     'h-11 w-full rounded-md border border-stone-300 bg-white px-3 text-sm text-stone-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-yellow-700/30 focus:border-yellow-700';
@@ -377,22 +383,25 @@ const Match: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
-        title="Find your photographer | Photo Studio Network"
-        description={`Tell the desk your occasion, city and days. A human reads every request — first reply ${slaCopy}. Deposit held until you accept the work.`}
+        title="The Production Desk Brief | Photo Studio Network"
+        description="Plan your wedding or family celebration with the Photo Studio Network. Tell the desk your dates, city, and privacy preferences. Verified matches in 2 hours."
         canonical="/match"
-        keywords="book photographer Pakistan, wedding photographer matcher, ladies only photographer, photography network Pakistan"
-        breadcrumbs={[{ name: 'Find your photographer', path: '/match' }]}
+        keywords="wedding photography matcher Pakistan, book wedding photographer Lahore, ladies only photographer booking, Sialkot wedding filmmakers, wedding escrow photography Islamabad"
+        breadcrumbs={[{ name: 'The Production Desk Brief', path: '/match' }]}
       />
 
       <div className="max-w-3xl mx-auto px-6 py-16">
         {/* header */}
-        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">Booking request</p>
+        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+          The Production Desk Brief
+        </p>
         <h1 className="font-playfair text-3xl md:text-4xl mb-4">
-          Tell the desk about your occasion.
+          Tell the desk about your celebration.
         </h1>
         <p className="text-stone-600 mb-6">
-          Three things to start — what the occasion is, which city, and which days.
-          A human reads every request.
+          Share your dates, city, and the shape of your events. A senior desk
+          coordinator reviews every request and matches accredited studios within{' '}
+          {SLA_RESPONSE_WINDOW_HOURS} hours — with zero booking fee to brief.
         </p>
 
         {/* requested-supplier passthrough (§4.1: a request, never a probe) */}
@@ -400,8 +409,8 @@ const Match: React.FC = () => {
           <div className="mb-6 flex items-start gap-2 rounded-lg border border-yellow-200 bg-yellow-50/60 px-4 py-3 text-sm text-stone-700">
             <Camera className="h-4 w-4 text-yellow-800 mt-0.5 shrink-0" />
             <span>
-              Requested photographer: <strong>{requestedSupplier.name}</strong> — the
-              desk confirms availability first.
+              Direct Studio Request: <strong>{requestedSupplier.name}</strong>. The desk
+              will verify calendar availability and gear requirements first.
             </span>
           </div>
         )}
@@ -416,7 +425,7 @@ const Match: React.FC = () => {
                   : 'border-yellow-700 bg-yellow-50 text-yellow-900 font-medium'
               }`}
             >
-              1 · The essentials — occasion, city, days
+              1 · The Essentials — Occasion, City &amp; Dates
             </li>
             <li
               className={`flex-1 rounded-lg border px-4 py-3 ${
@@ -425,7 +434,7 @@ const Match: React.FC = () => {
                   : 'border-stone-200 bg-white text-stone-500'
               }`}
             >
-              2 · Context &amp; preferences — opens when it helps
+              2 · Family Context &amp; Preferences — Opens as Needed
             </li>
           </ol>
         )}
@@ -440,17 +449,28 @@ const Match: React.FC = () => {
               <div className="flex items-start gap-3">
                 <BadgeCheck className="h-6 w-6 text-green-700 mt-0.5 shrink-0" />
                 <div>
-                  <h2 className="font-playfair text-2xl mb-1">Your brief is ready.</h2>
+                  <p className="text-xs uppercase tracking-[0.25em] text-green-700 mb-1">
+                    Production Brief Ready
+                  </p>
+                  <h2 className="font-playfair text-2xl mb-1">
+                    Your brief is ready for the senior desk.
+                  </h2>
                   <p className="text-sm text-stone-600">
-                    Send it on WhatsApp ({WHATSAPP_DISPLAY}) — a human reads it and
-                    replies {slaCopy}.
+                    Submit your brief directly to our human desk on WhatsApp (
+                    {WHATSAPP_DISPLAY}). A senior coordinator will review crew
+                    availability, calibrate gear requirements, and reply {slaCopy}.
                   </p>
                 </div>
               </div>
 
-              <pre className="whitespace-pre-wrap rounded-lg bg-[#faf9f7] border border-stone-200 p-4 text-sm text-stone-800 font-sans">
-                {result.brief}
-              </pre>
+              <div className="space-y-2">
+                <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
+                  Structured Brief Summary (Compiled for WhatsApp)
+                </p>
+                <pre className="whitespace-pre-wrap rounded-lg bg-[#faf9f7] border border-stone-200 p-4 text-sm text-stone-800 font-sans">
+                  {result.brief}
+                </pre>
+              </div>
 
               <div className="rounded-lg border border-yellow-200 bg-yellow-50/60 p-4 flex gap-3">
                 <ShieldCheck className="h-5 w-5 text-yellow-800 shrink-0 mt-0.5" />
@@ -462,28 +482,44 @@ const Match: React.FC = () => {
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div className="rounded-md border border-stone-200 p-3">
-                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">First reply</dt>
-                  <dd className="text-stone-700">{slaCopy}.</dd>
-                </div>
-                <div className="rounded-md border border-stone-200 p-3">
-                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">Booking fee</dt>
-                  <dd className="text-stone-700">{bookingFeeDisplay(feePercent)}</dd>
-                </div>
-                <div className="rounded-md border border-stone-200 p-3">
-                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">Rates</dt>
+                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">
+                    Response SLA
+                  </dt>
                   <dd className="text-stone-700">
-                    {floor
-                      ? `From PKR ${floor.fromRatePKR.toLocaleString()} — the bare minimum; any actual quote will be higher.`
-                      : 'Rates are quoted by the desk directly — never estimated here.'}
+                    Guaranteed reply {slaCopy} (
+                    {deskClock(DESK_BUSINESS_HOURS.openMinute)}–
+                    {deskClock(DESK_BUSINESS_HOURS.closeMinute)}). Active deputy
+                    continuity 7 days a week — deputy coordinator {DESK_DEPUTY.name}.
                   </dd>
                 </div>
                 <div className="rounded-md border border-stone-200 p-3">
-                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">Your city</dt>
+                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">
+                    Billing Structure
+                  </dt>
                   <dd className="text-stone-700">
-                    {routing &&
-                      (routing.underfloor.kind === 'DESK_HANDOFF'
-                        ? `${result.city} isn't on our own roster yet — the desk confirms arrangements there personally.`
-                        : `Backed by ${routing.underfloor.set.name}.`)}
+                    Simple 3-step billing — {bookingFeeDisplay(feePercent)} to lock the
+                    date, exact quote locked at T-14, balance settled at wrap. Zero
+                    surprise invoices.
+                  </dd>
+                </div>
+                <div className="rounded-md border border-stone-200 p-3">
+                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">
+                    Pricing Transparency
+                  </dt>
+                  <dd className="text-stone-700">
+                    {floor
+                      ? `From PKR ${floor.fromRatePKR.toLocaleString()} against published city day-rate floors. `
+                      : ''}
+                    No artificial markups; full equipment underwrite included.
+                  </dd>
+                </div>
+                <div className="rounded-md border border-stone-200 p-3">
+                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">
+                    Production Security
+                  </dt>
+                  <dd className="text-stone-700">
+                    Raw media ingested into the network vault within 24–48 hours of
+                    wrap. Balance held in escrow until finished films are delivered.
                   </dd>
                 </div>
               </dl>
@@ -495,7 +531,8 @@ const Match: React.FC = () => {
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-[#25D366] hover:bg-[#1eb855] text-white font-medium"
                 >
-                  <MessageCircle className="h-5 w-5" /> Send on WhatsApp
+                  <MessageCircle className="h-5 w-5" /> Send Brief to the Desk on WhatsApp
+                  <ArrowRight className="h-4 w-4" />
                 </a>
                 <Button
                   type="button"
@@ -503,9 +540,16 @@ const Match: React.FC = () => {
                   className="h-12 border-stone-300"
                   onClick={() => setResult(null)}
                 >
-                  Edit details
+                  Edit Brief Details
                 </Button>
               </div>
+
+              <p className="text-xs text-stone-500 border-t border-stone-100 pt-4">
+                <span className="font-medium text-stone-600">Security Guarantee</span> —
+                Photo Studio Network Client Pledge: Submitting a brief incurs zero
+                financial obligation. No payment is collected until you review a matched
+                studio portfolio and confirm your date reservation.
+              </p>
             </CardContent>
           </Card>
         ) : (
@@ -519,9 +563,10 @@ const Match: React.FC = () => {
                     1
                   </span>
                   <div>
-                    <h2 className="font-playfair text-xl">The essentials</h2>
+                    <h2 className="font-playfair text-xl">Event Essentials</h2>
                     <p className="text-xs text-stone-500">
-                      Occasion · city · days. That&rsquo;s all we ask to start.
+                      Occasion, city, and dates. This is all we need to check collective
+                      availability.
                     </p>
                   </div>
                 </div>
@@ -536,7 +581,7 @@ const Match: React.FC = () => {
                       onChange: (e) => handleOccasionChange(e.target.value),
                     })}
                   >
-                    <option value="">Choose one…</option>
+                    <option value="">Select your occasion…</option>
                     {NETWORK_SAFE_OCCASIONS.map((o) => (
                       <option key={o.code} value={o.code}>
                         {o.label}
@@ -550,10 +595,10 @@ const Match: React.FC = () => {
 
                 {otherOccasionOpen && (
                   <div className="space-y-1">
-                    <Label htmlFor="otherOccasion">In a few words — what is it?</Label>
+                    <Label htmlFor="otherOccasion">Tell us the nature of your gathering</Label>
                     <Input
                       id="otherOccasion"
-                      placeholder="e.g. Aqeeqah for our son"
+                      placeholder="e.g., Son's Aqeeqah, Golden Anniversary dinner, or private reception"
                       {...register('otherOccasion')}
                       className="h-11 border-stone-300 focus:border-yellow-700 focus:ring-yellow-700"
                     />
@@ -565,9 +610,9 @@ const Match: React.FC = () => {
 
                 {/* 2 — city */}
                 <div className="space-y-1">
-                  <Label htmlFor="city">Which city?</Label>
+                  <Label htmlFor="city">Which city hosts the main celebration?</Label>
                   <select id="city" className={SELECT_CLASS} {...register('city')}>
-                    <option value="">Choose your city…</option>
+                    <option value="">Select your city…</option>
                     {NETWORK_CITIES.map((c) => (
                       <option key={c} value={c}>
                         {c}
@@ -578,18 +623,20 @@ const Match: React.FC = () => {
                     <p className="text-sm text-red-700">{errors.city.message}</p>
                   )}
                   <p className="text-xs text-stone-500">
-                    Not listed? Choose the nearest city — the desk confirms what&rsquo;s
-                    possible personally.
+                    Planning across multiple cities or an unlisted region? Select your
+                    primary hub — our regional production desks coordinate cross-city
+                    transport and gear logistics.
                   </p>
                 </div>
 
                 {/* 3 — the days (editable day-table, §3.1) */}
                 <div className="space-y-3">
-                  <Label>The days</Label>
+                  <Label>Schedule &amp; Portions of the Event</Label>
                   <p className="text-xs text-stone-500">
-                    Add each day of the occasion — approximate dates are fine. On each
-                    day you can name the portions (e.g. the ladies&rsquo; mehndi) and mark
-                    any portion women-only.
+                    Add each day of your celebration. Approximate dates are completely
+                    fine. For each day, you can specify key portions (e.g., ladies&rsquo;
+                    mehndi, couple portraits, stage entrance) and mark segments that
+                    require female camera operators for purdah.
                   </p>
                   {dayFields.map((field, dayIndex) => (
                     <DayRowEditor
@@ -612,7 +659,7 @@ const Match: React.FC = () => {
                     onClick={() => appendDay({ date: '', label: '', portions: [] })}
                     className="inline-flex items-center gap-1 text-sm font-medium text-yellow-800 hover:text-yellow-900"
                   >
-                    <Plus className="h-4 w-4" /> Add day
+                    <Plus className="h-4 w-4" /> Add Another Event Day
                   </button>
                 </div>
 
@@ -623,11 +670,12 @@ const Match: React.FC = () => {
                       onClick={onContinue}
                       className="h-12 w-full sm:w-auto bg-yellow-700 hover:bg-yellow-800 text-white"
                     >
-                      Continue <ArrowRight className="ml-2 h-4 w-4" />
+                      Continue to Production Brief <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                     <p className="text-xs text-stone-500">
-                      If nothing needs a closer look, your brief is ready right away — a
-                      short brief is a valid brief.
+                      If your brief needs no specialized privacy or tone adjustments,
+                      your WhatsApp dispatch compiles immediately — a short brief is a
+                      valid brief.
                     </p>
                   </div>
                 )}
@@ -646,10 +694,13 @@ const Match: React.FC = () => {
                       2
                     </span>
                     <div>
-                      <h2 className="font-playfair text-xl">Context &amp; preferences</h2>
+                      <h2 className="font-playfair text-xl">
+                        Family Context &amp; Production Standards
+                      </h2>
                       <p className="text-xs text-stone-500">
-                        This opened because of what you&rsquo;ve told us so far. Answer
-                        what feels right — skip the rest.
+                        This section opened to help us configure your crew, privacy
+                        protections, and communication preferences. Answer what feels
+                        relevant; skip the rest.
                       </p>
                     </div>
                   </div>
@@ -662,6 +713,9 @@ const Match: React.FC = () => {
                         key={id}
                         className="rounded-lg border border-yellow-200 bg-yellow-50/50 p-4 space-y-1"
                       >
+                        <p className="text-xs uppercase tracking-wide text-yellow-700">
+                          {panel.eyebrow}
+                        </p>
                         <h3 className="font-medium text-yellow-900 flex items-center gap-2">
                           <Icon className="h-4 w-4" /> {panel.title}
                         </h3>
@@ -688,30 +742,28 @@ const Match: React.FC = () => {
                       ))}
                     </select>
                     {decisionMaker && (
-                      <div className="rounded-lg border border-stone-200 bg-[#faf9f7] p-4 text-sm space-y-2">
+                      <div className="rounded-lg border border-stone-200 bg-[#faf9f7] p-4 text-sm">
                         <p className="text-stone-700">
                           {TONE_PROFILE_BY_ID[decisionMaker].stage2Line}
-                        </p>
-                        <p className="text-xs text-stone-500">
-                          {TONE_PROFILE_BY_ID[decisionMaker].respectLine}
                         </p>
                       </div>
                     )}
                   </div>
 
                   <p className="text-sm text-stone-600">
-                    You can name the portions of each day directly on the day rows above —
-                    and mark any portion women-only.
+                    Name the key portions of each day directly on the day rows above —
+                    and flag any segment that requires female camera operators for
+                    purdah.
                   </p>
 
                   <div className="space-y-1">
                     <Label htmlFor="contextBrief">
-                      Anything else the desk should know? (optional)
+                      Specific stylistic or logistical notes (Optional)
                     </Label>
                     <Textarea
                       id="contextBrief"
                       rows={5}
-                      placeholder="In your own words — anything at all."
+                      placeholder="e.g., Grand entrance with special lighting, intimate home ceremony, preference for candid documentary moments over posed portraits…"
                       {...register('contextBrief')}
                       className="border-stone-300 focus:border-yellow-700 focus:ring-yellow-700"
                     />
@@ -719,11 +771,11 @@ const Match: React.FC = () => {
 
                   <div className="space-y-1">
                     <Label htmlFor="adjacentFamilyEvents">
-                      Any other family occasions around the same time? (optional)
+                      Any neighboring family celebrations around this date? (Optional)
                     </Label>
                     <Input
                       id="adjacentFamilyEvents"
-                      placeholder="e.g. A cousin's walima two days before"
+                      placeholder="e.g., Cousin's Walima the night before in the same hall, or sister's Mayun two days prior."
                       {...register('adjacentFamilyEvents')}
                       className="h-11 border-stone-300 focus:border-yellow-700 focus:ring-yellow-700"
                     />
@@ -736,13 +788,13 @@ const Match: React.FC = () => {
                       className="h-12 border-stone-300"
                       onClick={() => setStage2Open(false)}
                     >
-                      <ArrowLeft className="mr-2 h-4 w-4" /> Back
+                      <ArrowLeft className="mr-2 h-4 w-4" /> Return to Essentials
                     </Button>
                     <Button
                       type="submit"
                       className="h-12 bg-yellow-700 hover:bg-yellow-800 text-white"
                     >
-                      Compile my brief <ArrowRight className="ml-2 h-4 w-4" />
+                      Compile My Production Brief <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
                   </div>
                 </CardContent>

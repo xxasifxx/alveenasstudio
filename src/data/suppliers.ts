@@ -121,8 +121,8 @@ export const SUPPLIERS: Supplier[] = [
     crafts: ['wedding-photography', 'wedding-film-cinema', 'portrait-family'],
     womenOnlyCrew: true,
     languages: ['Urdu', 'Punjabi', 'English'],
-    headline: 'Ladies-only wedding photography and film, shot by an all-women crew.',
-    bio: 'Alveena Asif is the founding member of the Photo Studio Network Guild and President-designate of the Women\'s Wing of the All Sialkot Movie & Photographer Association. She photographs weddings the way families ask for them to be remembered: full of respect for the occasion, attentive to the women at its centre, and calm on the busiest day of the year. She works across Sialkot, Lahore, Islamabad and Rawalpindi, and leads ladies-only crews when the occasion calls for one.',
+    headline: 'Specialist in ladies-only wedding coverage, heirloom bridal portraits, and complete purdah discretion.',
+    bio: 'Alveena Asif is the founding creative anchor of the Photo Studio Network and President-designate of the Women\u2019s Wing of the All Sialkot Movie & Photographer Association. Specializing in ladies-only celebrations, segregated wedding halls, and intimate bridal preparations, she manages the floor with absolute cultural adab\u2014ensuring brides, mothers, and female guests can celebrate freely without male presence. From Advance Stage Coordination before male relatives enter to the network\u2019s default zero social media exhibition standard, Alveena provides families across Sialkot, Lahore, and Islamabad with world-class visual craft rooted in honor and complete privacy.',
     gallery: [
       '/lovable-uploads/bride-red-bridal-closeup.jpg',
       '/lovable-uploads/wedding-couple-portrait.jpg',
@@ -147,8 +147,8 @@ export const SUPPLIERS: Supplier[] = [
     crafts: ['wedding-photography', 'wedding-film-cinema', 'event-coverage'],
     womenOnlyCrew: false,
     languages: ['Urdu', 'Punjabi', 'English'],
-    headline: 'Wedding photography and film from a Gujranwala studio head.',
-    bio: 'Rana Azaz heads HS Film Productions, a wedding photography and film studio in Gujranwala. His reels follow baraats, mehndis and receptions across the Gujranwala circuit with a steady hand for colour and movement. He is association-verified, with his full network accreditation in progress at the desk.',
+    headline: 'Lead cinema director and founder of HS Film Productions, covering the Gujranwala and Central Punjab circuit.',
+    bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and milestone escrow standards while full guild accreditation is finalized.',
     gallery: [],
     instagramHandle: 'hs.film.productions',
     reels: [
@@ -168,8 +168,8 @@ export const SUPPLIERS: Supplier[] = [
     crafts: ['wedding-photography', 'portrait-family'],
     womenOnlyCrew: true,
     languages: ['Urdu', 'Punjabi'],
-    headline: 'Gujranwala photographer — crews assembled at short notice.',
-    bio: 'Sobia Mughal is a Gujranwala photographer in training under Alveena Asif, the network\u2019s founding member. She covers weddings and portraits in her own right and can assemble a full crew at short notice when an occasion calls for one. Her accreditation is in progress — every booking she takes through the network carries the same deposit protection.',
+    headline: 'Agile wedding photographer and female floor shooter specializing in intimate nikahs and candid family moments.',
+    bio: 'Sobia Mughal is a rising visual storyteller based in Gujranwala, accredited through the network\u2019s professional mentorship program under Alveena Asif. Specializing in natural light portraits, candid ceremony moments, and dedicated female floor coverage for family functions, Sobia brings a calm, observant presence to fast-moving wedding days. Backed by the network\u2019s equipment syndicate and central raw data vault, her bookings carry complete deposit protection and delivery guarantees.',
     gallery: [],
     instagramHandle: 'sobi.photographer',
     reels: [

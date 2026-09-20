@@ -5,13 +5,18 @@ import { z } from 'zod';
 import {
   BadgeCheck,
   Clock3,
-  GraduationCap,
   ArrowRight,
   MessageCircle,
-  ShieldCheck,
   Scale,
   CheckCircle2,
   Camera,
+  Aperture,
+  Wallet,
+  Users,
+  TrendingUp,
+  Clapperboard,
+  Video,
+  HardDrive,
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -49,22 +54,34 @@ const PAKISTAN_CITIES = [
   'Hyderabad',
 ];
 
+const WORK_TERRITORIES = [
+  'Sialkot',
+  'Lahore',
+  'Islamabad',
+  'Rawalpindi',
+  'Gujranwala',
+  'Faisalabad',
+  'Multan',
+  'Karachi',
+  'Beyond',
+];
+
 const CRAFTS = [
-  'Wedding photography',
-  'Wedding film & cinema',
-  'Portrait & family',
-  'Events & occasions',
-  'Commercial & brand',
-  'Real estate & architecture',
-  'Editing & retouching',
-  'Drone & aerial',
+  'Wedding Photography',
+  'Wedding Film & Cinema',
+  'Portrait & Heritage',
+  'Events & Corporate',
+  'Commercial & Brand',
+  'Drone & Aerial',
+  'Lighting & Camera Assisting',
+  'Other',
 ];
 
 const AVAILABILITY_OPTIONS = [
   'Full-time',
-  'Freelance, per booking',
-  'Mostly weekends',
-  'Selective — a few bookings a month',
+  'Freelance / Per Booking',
+  'Peak Weekends Only',
+  'Selective Dates',
 ];
 
 /* ------------------------------------------------------------------ */
@@ -72,18 +89,18 @@ const AVAILABILITY_OPTIONS = [
 /* ------------------------------------------------------------------ */
 
 const guildFormSchema = z.object({
-  name: z.string().min(2, 'Your name, as clients should see it.'),
-  homeCity: z.string().min(1, 'Select the city you are based in.'),
-  workCities: z.array(z.string()).min(1, 'Select at least one city you can work in.'),
-  phone: z.string().min(7, 'A phone or WhatsApp number the desk can reach you on.'),
-  craft: z.string().min(1, 'Select your main craft.'),
+  name: z.string().min(2, 'Enter your name or studio name as it should appear.'),
+  homeCity: z.string().min(1, 'Select your home base.'),
+  workCities: z.array(z.string()).min(1, 'Select at least one territory.'),
+  phone: z.string().min(7, 'A direct number the desk can reach you on.'),
+  craft: z.string().min(1, 'Select your primary craft.'),
   otherCraft: z.string().optional(),
   experience: z
     .string()
-    .min(20, 'A couple of lines in your own words is plenty — tell us what you have shot.'),
+    .min(20, 'A couple of lines in your own words is plenty.'),
   links: z.string().optional(),
   womenOnlyCapable: z.boolean(),
-  availability: z.array(z.string()).min(1, 'Select at least one that fits.'),
+  availability: z.array(z.string()).min(1, 'Select at least one option.'),
 });
 
 type GuildFormValues = z.infer<typeof guildFormSchema>;
@@ -129,11 +146,6 @@ const JoinGuild = () => {
   };
 
   const onSubmit = (values: GuildFormValues) => {
-    // TN-002 HARVEST NOTE — the legacy JoinGuild intake path is SUPERSEDED by
-    // the unified talent gateway (src/lib/talent/gateway.ts, §A1.1). This form
-    // is now a thin UI over `submitTalentApplication`: exactly ONE intake path
-    // exists, the gateway owns craft resolution + the desk brief, and B8
-    // intake rules are enforced at the schema (`.strict()`).
     const { brief, whatsappHref } = submitTalentApplication({
       name: values.name,
       homeCity: values.homeCity,
@@ -154,9 +166,10 @@ const JoinGuild = () => {
   return (
     <div className="min-h-screen bg-[#faf9f7] text-stone-800">
       <SEO
-        title="Join the Guild — Photo Studio Network"
-        description="Apply to the accredited network of photographers and filmmakers behind Photo Studio Network. Applications open to all — every badge is desk-verified."
+        title="Join the Guild | Photo Studio Network — Production Backing for Studios & Shooters"
+        description="Apply to join Pakistan's accredited network of wedding photographers, filmmakers, and studios. Access cinema equipment, protected milestone payouts, and modular crew backing."
         canonical="https://photo-studio.online/join-guild"
+        keywords="join photographer guild Pakistan, wedding photography equipment rental Lahore, camera gear leasing Sialkot, freelance videographer jobs Islamabad, on-set assistant network"
       />
 
       {/* Hero */}
@@ -168,15 +181,16 @@ const JoinGuild = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
           <p className="text-yellow-500 text-sm font-medium tracking-[0.2em] uppercase mb-4">
-            The trade door
+            The Photo Studio Network Guild
           </p>
           <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl text-white font-semibold leading-tight">
-            Join the Guild
+            You run your studio. We back you with production power.
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-stone-200 max-w-2xl mx-auto leading-relaxed">
-            The accredited network of photographers and filmmakers behind Photo Studio
-            Network. The desk brings the bookings, holds the deposits, and protects your
-            name — you do the work you are already great at.
+            Stop losing bookings to equipment limits, turning down large multi-day
+            weddings, or chasing families for uncollected balances. Join
+            Pakistan&rsquo;s accredited network of independent studios, lead
+            filmmakers, and agile field crew.
           </p>
           <p className="mt-4 text-sm text-stone-300">
             Founded with the Women's Wing of the All Sialkot Movie &amp; Photographer
@@ -187,45 +201,49 @@ const JoinGuild = () => {
               href="#apply"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-7 py-3.5 rounded-full font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all"
             >
-              Apply now <ArrowRight className="h-4 w-4" />
+              Apply to the Bench <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="#why"
               className="text-white/90 hover:text-yellow-400 underline underline-offset-4 transition-colors"
             >
-              Why members join
+              How the Collective Works
             </a>
           </div>
         </div>
       </section>
 
-      {/* Why block */}
+      {/* The four unlocks */}
       <section id="why" className="py-20 sm:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            Why working photographers join
+            The Four Unlocks for Independent Studios
           </h2>
+          <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">
+            The desk handles contracts, cash-flow, and equipment scale so you can
+            focus entirely on craft on set.
+          </p>
           <div className="mt-12 grid sm:grid-cols-2 gap-6">
             {[
               {
-                icon: MessageCircle,
-                title: 'The bookings come to you',
-                body: 'Clients brief the desk; the desk matches the work to verified members. You never chase a lead, quote blind, or haggle alone — the desk handles the client side.',
+                icon: Aperture,
+                title: 'Craft Over Capital: Shoot Top-Tier Glass Without Debt',
+                body: "You don't need 20 lakh in cinema bodies, prime lenses, and Profoto lighting to shoot premier weddings. Through our local equipment leasing network, verified members access production kits for active assignments. Your work is judged on your eye and set etiquette, not the gear you own.",
               },
               {
-                icon: ShieldCheck,
-                title: 'Your deposit is held, so you get paid',
-                body: 'Clients pay through the network and the money is held until delivery — released on delivery. Clients book strangers confidently because of that escrow, and members are paid from funds the desk already holds.',
+                icon: Wallet,
+                title: 'Immediate Shoot Payouts on Vault Data Ingest',
+                body: 'Traditional clients hold final balances for months while albums are designed. In our network, all client funds are locked in escrow before call time. Hand off your raw camera cards to the studio vault after wrap, and your shoot payout is released immediately. Your post-production fee is safely locked and waiting for delivery.',
               },
               {
-                icon: BadgeCheck,
-                title: 'A badge that means something',
-                body: 'Network-verified is earned through assessment, not bought. Because everyone applies and nobody is seeded, clients can actually trust what the badge says.',
+                icon: Users,
+                title: 'Production Scale on Demand: Never Turn Down a Large Date',
+                body: 'Studio heads can tap into our vetted bench for secondary camera operators, lighting technicians, drone pilots, and female crew during peak winter weekends. Solo operators can take dedicated gigs under their own profile or work high-rate day shifts on luxury multi-camera productions.',
               },
               {
-                icon: Camera,
-                title: 'Bigger productions, shared crew',
-                body: 'Multi-day weddings, corporate volume, real-estate runs — the network assembles crews from members. The work scales because the bench is real.',
+                icon: Scale,
+                title: 'Zero Stage Haggling & Protected Rate Floors',
+                body: 'Never argue with an uncle over extra hours at midnight or discount your work under pressure. The desk enforces verified rate floors, secures calendar locks, and logs event-day schedule extensions objectively — keeping you respected as an artist on the floor.',
               },
             ].map((item) => (
               <Card
@@ -245,57 +263,45 @@ const JoinGuild = () => {
         </div>
       </section>
 
-      {/* The ladder, in plain words */}
+      {/* Production profiles */}
       <section className="py-20 sm:py-24 bg-white border-y border-stone-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            The ladder, in plain words
+            How Creators Work Within the Collective
           </h2>
           <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">
-            There is no self-grading and no form asks you to rank yourself. You tell us
-            what you have done; the desk decides where you stand.
+            There is no artificial ranking or self-grading. We match assignments to
+            the exact production capacity of your team.
           </p>
-          <ol className="mt-12 space-y-8">
+          <div className="mt-12 grid md:grid-cols-3 gap-6">
             {[
               {
-                step: '1',
-                title: 'You apply',
-                body: 'Two minutes on this page. Your experience, in your own words — no gear manifest, no essays, no portfolio taxonomy.',
+                icon: Clapperboard,
+                title: 'Lead Studios & Production Anchors',
+                body: 'Front major multi-day weddings, commercial campaigns, and institutional productions. Bring your visual signature and brand identity; the desk coordinates client milestone payments, logistics, and additional vetted crew when dates overlap.',
               },
               {
-                step: '2',
-                title: 'The desk assesses',
-                body: 'A conversation, a look at your work, a word with people who have seen you shoot. Everyone who enters is assessed — nobody is waved through.',
+                icon: Camera,
+                title: 'Specialist & Solo Leads',
+                body: 'Take dedicated bookings under your own profile — intimate nikahs, portrait sessions, commercial runs, or purdah functions — with complete contract and deposit protection. You shoot the day; the desk handles client administration.',
               },
               {
-                step: '3',
-                title: 'Guild apprentice',
-                body: 'New members work attached to experienced members on real bookings. You are paid for the work you deliver, covered by the network\'s continuity terms, and learning on live work — not in a classroom.',
+                icon: TrendingUp,
+                title: 'Field Crew & Rising Talent',
+                body: 'Work paid day-rate shifts on live sets as supporting shooters, lighting assistants, gimbal operators, and sound technicians. Learn set dynamics on high-stakes luxury weddings, access pro-grade gear, and build delivered proof with compensation locked on wrap.',
               },
-              {
-                step: '4',
-                title: 'Certified professional',
-                body: 'As delivered work accumulates and clients come back, the desk lifts you to certified professional — full briefs in your own name, Network-verified badge on your profile.',
-              },
-              {
-                step: '5',
-                title: 'Studio Head',
-                body: 'The network\'s top rung. Studio heads front the biggest productions and mentor the bench. The desk grants it on delivered proof.',
-              },
-            ].map((rung) => (
-              <li key={rung.step} className="flex gap-5">
-                <span className="flex-shrink-0 h-10 w-10 rounded-full bg-yellow-600/10 border border-yellow-600/30 text-yellow-700 font-semibold flex items-center justify-center">
-                  {rung.step}
-                </span>
-                <div>
+            ].map((profile) => (
+              <Card key={profile.title} className="bg-stone-50 border-stone-200">
+                <CardContent className="p-7">
+                  <profile.icon className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
                   <h3 className="font-playfair text-xl font-semibold text-stone-900">
-                    {rung.title}
+                    {profile.title}
                   </h3>
-                  <p className="mt-1.5 text-stone-600 leading-relaxed">{rung.body}</p>
-                </div>
-              </li>
+                  <p className="mt-3 text-stone-600 leading-relaxed">{profile.body}</p>
+                </CardContent>
+              </Card>
             ))}
-          </ol>
+          </div>
         </div>
       </section>
 
@@ -303,7 +309,7 @@ const JoinGuild = () => {
       <section className="py-20 sm:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            Standards &amp; what the badges mean
+            Standards &amp; What the Badges Mean
           </h2>
           <div className="mt-12 grid md:grid-cols-2 gap-6">
             <Card className="bg-white border-stone-200">
@@ -313,14 +319,15 @@ const JoinGuild = () => {
                   <div>
                     <p className="font-semibold text-stone-900">Network-verified</p>
                     <p className="text-xs text-stone-500 uppercase tracking-wider">
-                      The badge clients see
+                      The badge clients trust
                     </p>
                   </div>
                 </div>
                 <p className="mt-4 text-stone-600 leading-relaxed">
-                  The desk has assessed your work, checked your references, and confirmed
-                  your standing. Your profile carries the badge and appears when clients
-                  filter for verified members only.
+                  The desk has reviewed your portfolio, confirmed references, and
+                  verified your equipment redundancy and set etiquette. Your profile
+                  carries the verified badge and receives direct client matches and
+                  lead bookings.
                 </p>
               </CardContent>
             </Card>
@@ -333,32 +340,47 @@ const JoinGuild = () => {
                       Association-verified — accreditation in progress
                     </p>
                     <p className="text-xs text-stone-500 uppercase tracking-wider">
-                      The badge while formalities complete
+                      Active bench member
                     </p>
                   </div>
                 </div>
                 <p className="mt-4 text-stone-600 leading-relaxed">
-                  You are working in the network while the association's formal
-                  accreditation completes. Clients see exactly what is happening — no
-                  inflated claims, ever.
+                  You are actively shooting network assignments while your technical
+                  onboarding and redundancy checks complete. Full deposit protection,
+                  day-rate floors, and equipment access apply from day one.
                 </p>
               </CardContent>
             </Card>
           </div>
           <div className="mt-8 bg-white border border-stone-200 rounded-xl p-7">
             <h3 className="font-playfair text-lg font-semibold text-stone-900">
-              The standard every member holds
+              The Set Standard Every Member Holds
             </h3>
             <ul className="mt-4 space-y-3">
               {[
-                'You deliver what was agreed, by when it was agreed.',
-                'You hold client privacy — absolutely, and especially on women-only assignments.',
-                'Deposits are held by the desk and released on delivery — that is the trust clients book on, and it protects you too.',
-                'The badge is the network\'s name before it is yours. Keep both clean.',
+                {
+                  lead: 'Prompt Raw Ingest:',
+                  rest: ' All camera media handed off to the network vault within 24 hours of wrap.',
+                },
+                {
+                  lead: 'Absolute Modesty & Privacy:',
+                  rest: ' Uncompromising discretion on all ladies-only and private family assignments.',
+                },
+                {
+                  lead: 'Set Etiquette (Adab):',
+                  rest: ' Unshakable respect for elders, prayer times, set protocols, and family boundaries.',
+                },
+                {
+                  lead: 'Absolute Calendar Integrity:',
+                  rest: ' When a date is locked and funded in escrow, your commitment to that family is non-negotiable.',
+                },
               ].map((line) => (
-                <li key={line} className="flex gap-3 text-stone-600">
+                <li key={line.lead} className="flex gap-3 text-stone-600">
                   <CheckCircle2 className="h-5 w-5 text-yellow-700 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
-                  <span>{line}</span>
+                  <span>
+                    <span className="font-medium text-stone-800">{line.lead}</span>
+                    {line.rest}
+                  </span>
                 </li>
               ))}
             </ul>
@@ -366,30 +388,54 @@ const JoinGuild = () => {
         </div>
       </section>
 
-      {/* Training & apprenticeship */}
+      {/* Equipment Syndicate & Ingest Vault */}
       <section className="py-20 sm:py-24 bg-white border-y border-stone-200">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center gap-3 justify-center">
-            <GraduationCap className="h-8 w-8 text-yellow-700" strokeWidth={1.75} />
-            <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900">
-              Training &amp; apprenticeship
-            </h2>
-          </div>
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
+            The Equipment Syndicate &amp; Ingest Vault
+          </h2>
           <p className="mt-6 text-stone-600 leading-relaxed text-center max-w-2xl mx-auto">
-            Apprenticeships run under the{' '}
-            <span className="font-medium text-stone-800">
-              Punjab Apprenticeship Act 2021
-            </span>{' '}
-            — structured, legal, and paid. Apprentices shadow working members on real
-            bookings; classroom hours are kept short, set hours are kept real.
+            High-end production requires serious hardware and ironclad data
+            pipelines. The network solves both so individual creators don&rsquo;t
+            carry the burden alone.
           </p>
-          <div className="mt-8 flex items-start gap-3 bg-stone-50 border border-stone-200 rounded-xl p-5 max-w-2xl mx-auto">
-            <Scale className="h-5 w-5 text-stone-500 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
-            <p className="text-sm text-stone-600 leading-relaxed">
-              The full training calendar — intake dates, stipend terms, and the craft
-              syllabus — is published as the programme firms up. Members hear first on
-              the Guild WhatsApp line.
-            </p>
+          <div className="mt-12 grid md:grid-cols-2 gap-6">
+            <Card className="bg-stone-50 border-stone-200">
+              <CardContent className="p-7">
+                <Video className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
+                <p className="text-xs text-stone-500 uppercase tracking-wider">
+                  The Equipment Syndicate — Hardware Access
+                </p>
+                <h3 className="mt-1 font-playfair text-xl font-semibold text-stone-900">
+                  Cinema Kits on Demand
+                </h3>
+                <p className="mt-3 text-stone-600 leading-relaxed">
+                  Through our local equipment relationships in Sialkot, Lahore, and
+                  the Twin Cities, verified members can reserve high-end camera
+                  bodies, cinema primes, gimbal packages, and wireless lighting rigs
+                  for network assignments. If hardware malfunctions on set, our local
+                  network hot-swaps replacement units within the hour.
+                </p>
+              </CardContent>
+            </Card>
+            <Card className="bg-stone-50 border-stone-200">
+              <CardContent className="p-7">
+                <HardDrive className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
+                <p className="text-xs text-stone-500 uppercase tracking-wider">
+                  The Network Ingest Vault — Cash-Flow Engine
+                </p>
+                <h3 className="mt-1 font-playfair text-xl font-semibold text-stone-900">
+                  24-Hour Raw Custody &amp; Payout Release
+                </h3>
+                <p className="mt-3 text-stone-600 leading-relaxed">
+                  Within 24 hours of wrap, original camera cards are backed up across
+                  physical studio drives and our redundant cloud vault. Data ingest
+                  immediately clears your production day-rate. Because client funds
+                  are already secured in escrow, you never wait on album approvals to
+                  get paid for shooting.
+                </p>
+              </CardContent>
+            </Card>
           </div>
         </div>
       </section>
@@ -398,13 +444,12 @@ const JoinGuild = () => {
       <section id="apply" className="py-20 sm:py-24 scroll-mt-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            Apply in two minutes
+            Apply to the Bench in Two Minutes
           </h2>
           <p className="mt-4 text-center text-stone-600">
-            Everyone applies — nobody is seeded. This page is the network's
-            unified talent gateway: one application path, one desk brief. Your
-            application opens as a WhatsApp message to the desk, from your own
-            number.
+            Everyone applies — nobody is grandfathered in. Tell us what you shoot,
+            where you work, and share links to your work. Your submission compiles
+            directly into a clean brief for the senior desk.
           </p>
 
           {submittedHref ? (
@@ -412,12 +457,12 @@ const JoinGuild = () => {
               <CardContent className="p-7 sm:p-9">
                 <CheckCircle2 className="h-10 w-10 text-green-700 mb-4" strokeWidth={1.75} />
                 <h3 className="font-playfair text-2xl font-semibold text-stone-900">
-                  Your application is ready to send
+                  Your application brief is ready
                 </h3>
                 <p className="mt-3 text-stone-600 leading-relaxed">
-                  Press the button below — WhatsApp will open with your application
-                  written out. Press send, and the desk will reply the same day (evening
-                  messages, next morning).
+                  Click below to open WhatsApp with your formatted brief. Send the
+                  message, and the senior desk will review your portfolio and reply
+                  within 24 hours.
                 </p>
                 <pre className="mt-5 bg-stone-50 border border-stone-200 rounded-lg p-4 text-sm text-stone-700 whitespace-pre-wrap font-sans">
                   {submittedBrief}
@@ -429,7 +474,7 @@ const JoinGuild = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-7 py-3.5 rounded-full font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all"
                   >
-                    <MessageCircle className="h-4 w-4" /> Send on WhatsApp
+                    <MessageCircle className="h-4 w-4" /> Send Application via WhatsApp
                   </a>
                   <Button
                     variant="outline"
@@ -439,7 +484,7 @@ const JoinGuild = () => {
                     }}
                     className="border-stone-300 text-stone-700"
                   >
-                    Edit application
+                    Edit Details
                   </Button>
                 </div>
               </CardContent>
@@ -449,20 +494,24 @@ const JoinGuild = () => {
               <div className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 space-y-6 shadow-sm">
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <Label htmlFor="name">Your name</Label>
-                    <Input id="name" placeholder="e.g. Ayesha Khan" {...register('name')} />
+                    <Label htmlFor="name">Your Name or Studio Name</Label>
+                    <Input
+                      id="name"
+                      placeholder="e.g. Ayesha Khan / Horizon Films"
+                      {...register('name')}
+                    />
                     {errors.name && (
                       <p className="text-sm text-red-600">{errors.name.message}</p>
                     )}
                   </div>
                   <div className="space-y-2">
-                    <Label>Home city</Label>
+                    <Label>Home City</Label>
                     <Select
                       value={watch('homeCity')}
                       onValueChange={(v) => setValue('homeCity', v, { shouldValidate: true })}
                     >
-                      <SelectTrigger aria-label="Home city">
-                        <SelectValue placeholder="Where are you based?" />
+                      <SelectTrigger aria-label="Home City">
+                        <SelectValue placeholder="Select where you are based…" />
                       </SelectTrigger>
                       <SelectContent>
                         {PAKISTAN_CITIES.map((city) => (
@@ -479,25 +528,25 @@ const JoinGuild = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label>Cities you can work in</Label>
+                  <Label>Working Territory</Label>
                   <p className="text-xs text-stone-500">
-                    Tick every city you can realistically take a booking in.
+                    Select every territory you can realistically take bookings in.
                   </p>
                   <div className="flex flex-wrap gap-2">
-                    {PAKISTAN_CITIES.map((city) => {
-                      const active = watchWorkCities.includes(city);
+                    {WORK_TERRITORIES.map((territory) => {
+                      const active = watchWorkCities.includes(territory);
                       return (
                         <button
-                          key={city}
+                          key={territory}
                           type="button"
-                          onClick={() => toggleArrayValue('workCities', city)}
+                          onClick={() => toggleArrayValue('workCities', territory)}
                           className={`px-3.5 py-1.5 rounded-full text-sm border transition-colors ${
                             active
                               ? 'bg-yellow-700 border-yellow-700 text-white'
                               : 'bg-white border-stone-300 text-stone-600 hover:border-yellow-700'
                           }`}
                         >
-                          {city}
+                          {territory}
                         </button>
                       );
                     })}
@@ -509,7 +558,7 @@ const JoinGuild = () => {
 
                 <div className="grid sm:grid-cols-2 gap-5">
                   <div className="space-y-2">
-                    <Label htmlFor="phone">Phone / WhatsApp</Label>
+                    <Label htmlFor="phone">Phone / WhatsApp Number</Label>
                     <Input
                       id="phone"
                       placeholder="03xx xxxxxxx"
@@ -521,13 +570,13 @@ const JoinGuild = () => {
                     )}
                   </div>
                   <div className="space-y-2">
-                    <Label>Your craft</Label>
+                    <Label>Primary Craft</Label>
                     <Select
                       value={watchCraft}
                       onValueChange={(v) => setValue('craft', v, { shouldValidate: true })}
                     >
-                      <SelectTrigger aria-label="Your craft">
-                        <SelectValue placeholder="What do you shoot?" />
+                      <SelectTrigger aria-label="Primary Craft">
+                        <SelectValue placeholder="Select your primary craft" />
                       </SelectTrigger>
                       <SelectContent>
                         {CRAFTS.map((craft) => (
@@ -535,7 +584,6 @@ const JoinGuild = () => {
                             {craft}
                           </SelectItem>
                         ))}
-                        <SelectItem value="Other">Other</SelectItem>
                       </SelectContent>
                     </Select>
                     {errors.craft && (
@@ -546,21 +594,21 @@ const JoinGuild = () => {
 
                 {watchCraft === 'Other' && (
                   <div className="space-y-2">
-                    <Label htmlFor="otherCraft">Tell us your craft</Label>
+                    <Label htmlFor="otherCraft">Tell us your specialization (if Other)</Label>
                     <Input
                       id="otherCraft"
-                      placeholder="e.g. food photography, album design…"
+                      placeholder="e.g. Food photography, album design, color grading"
                       {...register('otherCraft')}
                     />
                   </div>
                 )}
 
                 <div className="space-y-2">
-                  <Label htmlFor="experience">Your experience, in your own words</Label>
+                  <Label htmlFor="experience">Your Work &amp; Set Experience</Label>
                   <Textarea
                     id="experience"
                     rows={4}
-                    placeholder="e.g. I've shot about thirty weddings around Sialkot and Gujranwala over five years, mostly with one assistant. I edit my own work in Lightroom."
+                    placeholder="In a few lines: how long have you been shooting, what scale of events do you handle, and what is your setup?"
                     {...register('experience')}
                   />
                   {errors.experience && (
@@ -569,19 +617,19 @@ const JoinGuild = () => {
                 </div>
 
                 <div className="space-y-2">
-                  <Label htmlFor="links">
-                    Links to your work <span className="text-stone-500">(optional)</span>
-                  </Label>
+                  <Label htmlFor="links">Portfolio &amp; Recent Work Links</Label>
                   <Input
                     id="links"
-                    placeholder="Instagram, YouTube, Drive folder, website…"
+                    placeholder="Instagram handle, YouTube reel, Drive folder, or portfolio website"
                     {...register('links')}
                   />
+                  <p className="text-xs text-stone-500">
+                    Direct links to recent live work are preferred.
+                  </p>
                 </div>
 
                 <div className="space-y-2">
                   <Label>Availability</Label>
-                  <p className="text-xs text-stone-500">Tick all that apply.</p>
                   <div className="flex flex-wrap gap-2">
                     {AVAILABILITY_OPTIONS.map((option) => {
                       const active = watchAvailability.includes(option);
@@ -615,11 +663,12 @@ const JoinGuild = () => {
                     className="mt-1 h-4 w-4 accent-yellow-700"
                   />
                   <Label htmlFor="womenOnlyCapable" className="font-normal cursor-pointer">
-                    <span className="font-medium">I can take women-only assignments.</span>{' '}
+                    <span className="font-medium">
+                      I can serve as a dedicated female camera operator for ladies-only (purdah) functions.
+                    </span>{' '}
                     <span className="text-stone-500">
-                      Many clients — brides, families, women's events — ask for
-                      women-only crews. This capability is shown on your profile; who
-                      sees it is always on your terms.
+                      Checked members are eligible for dedicated women-only
+                      assignments. Strict family modesty and privacy protocols apply.
                     </span>
                   </Label>
                 </div>
@@ -629,11 +678,11 @@ const JoinGuild = () => {
                 type="submit"
                 className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 hover:from-yellow-600 hover:to-yellow-700 font-semibold text-base py-6 rounded-full"
               >
-                Continue to WhatsApp
+                Continue to WhatsApp Application
               </Button>
               <p className="text-center text-sm text-stone-500">
-                Questions first? WhatsApp the desk at {WHATSAPP_DISPLAY} — same-day
-                replies.
+                Have questions before applying? Message the desk directly on WhatsApp
+                at {WHATSAPP_DISPLAY} — same-day response.
               </p>
             </form>
           )}
@@ -645,4 +694,8 @@ const JoinGuild = () => {
   );
 };
 
+// TN-002 HARVEST NOTE: JoinGuild is a thin UI over the unified talent gateway
+// (src/lib/talent/gateway.ts, §A1.1) — exactly ONE intake path exists; craft
+// resolution and the desk brief live in the gateway, and B8 probes are
+// refused at the strict schema.
 export default JoinGuild;

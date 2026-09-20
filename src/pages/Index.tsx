@@ -3,8 +3,9 @@ import { Link } from "react-router-dom";
 import {
   ArrowRight,
   BadgeCheck,
+  CalendarCheck,
   Camera,
-  MessageCircle,
+  HardDrive,
   ShieldCheck,
   Users,
 } from "lucide-react";
@@ -15,29 +16,28 @@ import { Card, CardContent } from "@/components/ui/card";
 import { activeSuppliers, BADGE_LABELS, CRAFT_LABELS } from "@/data/suppliers";
 import { featuredWork } from "@/data/work";
 import { publishableQuotes } from "@/data/quoteRegistry";
-import { SLA_RESPONSE_WINDOW_HOURS } from "@/config/deskConfig";
 
 const CITY_LINKS = [
-  { path: "/lahore-wedding-photographer", city: "Lahore", label: "Wedding photographers in Lahore" },
-  { path: "/islamabad-wedding-photographer", city: "Islamabad", label: "Wedding photographers in Islamabad" },
-  { path: "/rawalpindi-wedding-photographer", city: "Rawalpindi", label: "Wedding photographers in Rawalpindi" },
+  { path: "/lahore-wedding-photographer", city: "Lahore", label: "Heritage Havelis, DHA Estates & Grand Ballrooms" },
+  { path: "/islamabad-wedding-photographer", city: "Islamabad", label: "Margalla Terraces, Diplomatic Protocol & Serenas" },
+  { path: "/rawalpindi-wedding-photographer", city: "Rawalpindi", label: "Cantt Traditions, Officers' Messes & Family Lawns" },
 ];
 
 const HOW_IT_WORKS = [
   {
-    icon: MessageCircle,
-    title: "Tell the desk",
-    body: "Two minutes on WhatsApp — your city, occasion and dates. A person reads every request.",
+    icon: CalendarCheck,
+    title: "1. Locked Dates & Firm Price Floors",
+    body: "Solo studios frequently take small deposits and swap themselves out when a higher-paying shaadi comes along. Our collective enforces verified rate floors and confirmed crew locks. The lead artist you book is the artist on your stage.",
   },
   {
-    icon: Users,
-    title: "Get matched",
-    body: `The desk replies within ${SLA_RESPONSE_WINDOW_HOURS} hours during business hours with verified photographers who fit your occasion and city.`,
+    icon: HardDrive,
+    title: "2. The Anti-Hostage Data Vault",
+    body: "The greatest wedding photography nightmare isn't the shoot — it's waiting six months while a studio ghosts your calls. Original raw camera files are ingested into our central network vault immediately after wrap. Your footage is never trapped on an unbacked hard drive.",
   },
   {
     icon: ShieldCheck,
-    title: "Book with confidence",
-    body: "Your deposit is held by the network and released to your photographer only when the work is delivered.",
+    title: "3. Protected Milestone Escrow",
+    body: "Never hand over 100% upfront on a handshake. Funds are secured in clear milestones. Production fees clear when raw media hits the vault, and final balances release only when you review and approve your heirloom films and albums.",
   },
 ];
 
@@ -49,10 +49,10 @@ const Index: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
-        title="Photo Studio Network | Verified Photographers in Pakistan"
-        description={`Verified wedding photographers, filmmakers and portrait artists across Pakistan. One desk, real people, replies within ${SLA_RESPONSE_WINDOW_HOURS} hours during business hours — deposit held until delivery.`}
+        title="Photo Studio Network | Pakistan's Premier Visual Studios"
+        description="Book Pakistan's finest wedding studios and filmmakers. Guaranteed calendar locks, anti-hostage data vault, female photographers, and protected milestone escrow."
         canonical="/"
-        keywords="verified photographer Pakistan, wedding photographer Sialkot, ladies only photographer, photographer network Lahore Islamabad, book filmmaker Pakistan"
+        keywords="wedding photographer Pakistan, luxury shaadi filmmakers, ladies only photographer Lahore, purdah wedding photography, photo studio network Sialkot, book wedding studio Islamabad"
         breadcrumbs={[{ name: "Home", path: "/" }]}
       />
 
@@ -60,7 +60,7 @@ const Index: React.FC = () => {
       <section className="relative min-h-[88vh] flex items-center">
         <img
           src="/lovable-uploads/bride-red-bridal-closeup.jpg"
-          alt="Bride in red photographed by a Photo Studio Network member"
+          alt="Traditional Pakistani bride in handcrafted red lehenga, captured by an accredited Photo Studio Network member"
           className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/15" />
@@ -70,17 +70,19 @@ const Index: React.FC = () => {
               Photo Studio Network
             </p>
             <h1 className="font-playfair text-4xl md:text-6xl text-white leading-tight mb-6">
-              Verified photographers and filmmakers across Pakistan.
+              Pakistan&rsquo;s finest visual storytellers. Backed by complete
+              production security.
             </h1>
             <p className="text-white/85 text-lg md:text-xl mb-8 max-w-xl">
-              One desk, real people — first reply within {SLA_RESPONSE_WINDOW_HOURS} hours
-              during business hours. Book through the network and your deposit is held by
-              us — released to your photographer only on delivery.
+              Book verified studios and cinematic filmmakers across Pakistan. Your
+              dates are locked, your team is fully equipped, and your investment is
+              held in protected milestone escrow — released only as your finished
+              films and albums are delivered into your hands.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link to="/match">
                 <Button className="bg-yellow-700 hover:bg-yellow-800 text-white h-12 px-8 text-base">
-                  Get matched <ArrowRight className="ml-2 h-4 w-4" />
+                  Match My Occasion <ArrowRight className="ml-2 h-4 w-4" />
                 </Button>
               </Link>
               <Link to="/talent">
@@ -88,19 +90,19 @@ const Index: React.FC = () => {
                   variant="outline"
                   className="border-white/60 bg-black/60 text-white hover:bg-black/80 hover:text-white h-12 px-8 text-base"
                 >
-                  Browse the network
+                  Explore the Collective
                 </Button>
               </Link>
             </div>
             <div className="flex flex-wrap gap-x-6 gap-y-2 mt-8 text-sm text-white/80">
               <span className="inline-flex items-center gap-1.5">
-                <BadgeCheck className="h-4 w-4 text-yellow-400" /> Verified suppliers
+                <ShieldCheck className="h-4 w-4 text-yellow-400" /> Protected Milestone Escrow
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <ShieldCheck className="h-4 w-4 text-yellow-400" /> Deposit held until delivery
+                <HardDrive className="h-4 w-4 text-yellow-400" /> Anti-Hostage Ingest Vault
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MessageCircle className="h-4 w-4 text-yellow-400" /> {`Reply within ${SLA_RESPONSE_WINDOW_HOURS}h in business hours`}
+                <Users className="h-4 w-4 text-yellow-400" /> Dedicated Female Camera Operators
               </span>
             </div>
           </div>
@@ -111,11 +113,11 @@ const Index: React.FC = () => {
       <section className="max-w-6xl mx-auto px-6 py-20">
         <div className="flex items-end justify-between mb-8">
           <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">The network</p>
-            <h2 className="font-playfair text-3xl md:text-4xl">Accredited photographers &amp; filmmakers</h2>
+            <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">The Collective</p>
+            <h2 className="font-playfair text-3xl md:text-4xl">The Accredited Studios</h2>
           </div>
           <Link to="/talent" className="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-yellow-800 hover:text-yellow-900">
-            See the full network <ArrowRight className="h-4 w-4" />
+            Explore All Studios <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -154,7 +156,7 @@ const Index: React.FC = () => {
           ))}
         </div>
         <Link to="/talent" className="sm:hidden inline-flex items-center gap-1 text-sm font-medium text-yellow-800 mt-6">
-          See the full network <ArrowRight className="h-4 w-4" />
+          Explore All Studios <ArrowRight className="h-4 w-4" />
         </Link>
       </section>
 
@@ -163,11 +165,11 @@ const Index: React.FC = () => {
         <div className="max-w-6xl mx-auto px-6">
           <div className="flex items-end justify-between mb-8">
             <div>
-              <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">Recent work</p>
-              <h2 className="font-playfair text-3xl md:text-4xl">Credited, always</h2>
+              <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">The Visual Archive</p>
+              <h2 className="font-playfair text-3xl md:text-4xl">Crafted for Generations</h2>
             </div>
             <Link to="/work" className="hidden sm:inline-flex items-center gap-1 text-sm font-medium text-yellow-800 hover:text-yellow-900">
-              All work <ArrowRight className="h-4 w-4" />
+              View Complete Archive <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
@@ -186,16 +188,16 @@ const Index: React.FC = () => {
             ))}
           </div>
           <Link to="/work" className="sm:hidden inline-flex items-center gap-1 text-sm font-medium text-yellow-800 mt-6">
-            All work <ArrowRight className="h-4 w-4" />
+            View Complete Archive <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
       </section>
 
-      {/* How it works */}
+      {/* The three structural guarantees */}
       <section className="max-w-6xl mx-auto px-6 py-20">
-        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3 text-center">How booking works</p>
+        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3 text-center">The Collective Standard</p>
         <h2 className="font-playfair text-3xl md:text-4xl text-center mb-12">
-          A desk that answers, and holds your deposit.
+          Three structural guarantees. Zero compromise on your day.
         </h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {HOW_IT_WORKS.map((s, i) => (
@@ -216,17 +218,17 @@ const Index: React.FC = () => {
         <div className="text-center mt-12">
           <Link to="/match">
             <Button className="bg-yellow-700 hover:bg-yellow-800 text-white h-12 px-8 text-base">
-              Start — two minutes <ArrowRight className="ml-2 h-4 w-4" />
+              Match My Occasion <ArrowRight className="ml-2 h-4 w-4" />
             </Button>
           </Link>
         </div>
       </section>
 
-      {/* Cities */}
+      {/* Regional city desks */}
       <section className="bg-white border-y border-stone-200 py-16">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">Where we work</p>
-          <h2 className="font-playfair text-3xl mb-8">City desks</h2>
+          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">Regional Production Desks</p>
+          <h2 className="font-playfair text-3xl mb-8">Active Desks Across Pakistan</h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {CITY_LINKS.map((c) => (
               <Link
@@ -243,9 +245,11 @@ const Index: React.FC = () => {
             ))}
           </div>
           <p className="text-sm text-stone-500 mt-6">
-            The network works across Pakistan — Sialkot, Gujranwala, Faisalabad, Multan, Karachi and beyond.{" "}
+            The collective mobilizes complete production crews across Pakistan —
+            including our founding hub in Sialkot, Gujranwala, Faisalabad, Multan,
+            and Karachi.{" "}
             <Link to="/match" className="text-yellow-800 font-medium hover:underline">
-              Start with your city →
+              Connect with Your Regional Desk →
             </Link>
           </p>
         </div>
@@ -254,9 +258,9 @@ const Index: React.FC = () => {
       {/* Quote strip — G7/R-11: renders only when consent + evidence are on file */}
       {quotes.length > 0 && (
         <section className="max-w-6xl mx-auto px-6 py-20">
-          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3 text-center">In their words</p>
+          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3 text-center">Client Proof</p>
           <h2 className="font-playfair text-3xl md:text-4xl text-center mb-12">
-            Families who trusted the network.
+            Captured with Reverence &amp; Complete Discretion.
           </h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {quotes.map((q) => (
@@ -273,35 +277,38 @@ const Index: React.FC = () => {
         </section>
       )}
 
-      {/* Founding note */}
+      {/* Founding charter */}
       <section className="bg-stone-900 text-white">
         <div className="max-w-6xl mx-auto px-6 py-20 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <div className="overflow-hidden rounded-lg">
             <img
               src="/lovable-uploads/bride-traditional-jewelry.jpg"
-              alt="Bridal portrait in traditional jewellery"
+              alt="Traditional bridal portrait photographed with complete modesty by a female photographer"
               loading="lazy"
               className="w-full aspect-[4/5] object-cover"
             />
           </div>
           <div>
-            <p className="text-xs uppercase tracking-[0.25em] text-yellow-400 mb-4">The founding</p>
+            <p className="text-xs uppercase tracking-[0.25em] text-yellow-400 mb-4">The Founding Charter</p>
             <h2 className="font-playfair text-3xl md:text-4xl mb-6 leading-snug">
-              Founded with the Women&rsquo;s Wing of the All Sialkot Movie &amp; Photographer Association.
+              Purdah &amp; Discretion, Without Compromise.
             </h2>
             <p className="text-white/70 leading-relaxed mb-4">
-              Many of the photographers families already trust are women working
-              ladies-only occasions. The network gives them a desk that answers the
-              phone, holds deposits honestly, and pays on delivery.
+              Founded in collaboration with the Women&rsquo;s Wing of the All
+              Sialkot Movie &amp; Photographer Association, our network fields
+              dedicated female photographers for ladies-only functions.
             </p>
             <p className="text-white/70 leading-relaxed mb-8">
-              Our founding member is Alveena Asif, President-designate of the Women&rsquo;s Wing.
+              Female shooters manage the ladies&rsquo; hall with advance
+              coordination before the rasmaat, your celebration is never
+              published online, and your films and albums are delivered straight
+              into your family&rsquo;s hands.
             </p>
             <Link
               to="/talent/alveena"
               className="inline-flex items-center gap-2 text-yellow-400 font-medium hover:text-yellow-300"
             >
-              <Camera className="h-4 w-4" /> Meet Alveena <ArrowRight className="h-4 w-4" />
+              <Camera className="h-4 w-4" /> Meet Founding Member Alveena Asif <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>

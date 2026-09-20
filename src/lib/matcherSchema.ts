@@ -28,12 +28,12 @@ import { ISO_DATE_PATTERN, type OccasionCode } from './desk/dayTable';
  * two Dignitas-channel products (B4/G6: never presented in the matcher).
  */
 export const NETWORK_SAFE_OCCASIONS = [
-  { code: 'WEDDING_ARC', label: 'Wedding — the full arc' },
-  { code: 'PORTRAITS_HERITAGE', label: 'Portraits & heritage' },
-  { code: 'CULTURAL_EVENT', label: 'Cultural event' },
-  { code: 'DESTINATION_ADVENTURE', label: 'Destination / adventure' },
-  { code: 'CORPORATE', label: 'Corporate' },
-  { code: 'OTHER', label: 'Something else' },
+  { code: 'WEDDING_ARC', label: 'Wedding — The Complete Arc (Multi-day Shaadi)' },
+  { code: 'PORTRAITS_HERITAGE', label: 'Heritage Portraits & Couple Sessions' },
+  { code: 'CULTURAL_EVENT', label: 'Cultural & Family Occasion (Dholki, Qawwali, Milad)' },
+  { code: 'DESTINATION_ADVENTURE', label: 'Destination Wedding & Multi-City Tour' },
+  { code: 'CORPORATE', label: 'Commercial, Institutional & Brand Work' },
+  { code: 'OTHER', label: 'Something Else (Bespoke Gathering)' },
 ] as const;
 
 export type NetworkSafeOccasion = (typeof NETWORK_SAFE_OCCASIONS)[number]['code'];
@@ -53,7 +53,7 @@ export const occasionSchema = z.enum(NETWORK_SAFE_CODES, {
 
 /** Portion input — label required; women-only flag optional (absent = none, G4). */
 export const portionInputSchema = z.object({
-  label: z.string().min(1, 'Name this portion (e.g. "ladies mehndi")'),
+  label: z.string().min(1, 'Please name this timeline segment (e.g., Stage Arrivals or Mehndi Dances).'),
   womenOnlyDesired: z.boolean().optional(),
 });
 
@@ -61,8 +61,8 @@ export const portionInputSchema = z.object({
 export const dayInputSchema = z.object({
   date: z
     .string()
-    .min(1, 'Please add a date — approximate is fine')
-    .regex(ISO_DATE_PATTERN, 'Use a valid date'),
+    .min(1, 'Please enter a valid event date (approximate dates are accepted).')
+    .regex(ISO_DATE_PATTERN, 'Please enter a valid event date (approximate dates are accepted).'),
   label: z.string().optional(),
   portions: z.array(portionInputSchema),
 });
@@ -74,8 +74,8 @@ export const dayInputSchema = z.object({
 export const stage1Object = z.object({
   occasion: occasionSchema,
   otherOccasion: z.string().optional(),
-  city: z.string().min(1, 'Please choose a city'),
-  days: z.array(dayInputSchema).min(1, 'Add at least one day'),
+  city: z.string().min(1, 'Please select the primary city for your event.'),
+  days: z.array(dayInputSchema).min(1, 'Please add at least one celebration date to continue.'),
 });
 
 const requireOtherWording = (v: { occasion: NetworkSafeOccasion; otherOccasion?: string }) =>
@@ -83,7 +83,7 @@ const requireOtherWording = (v: { occasion: NetworkSafeOccasion; otherOccasion?:
 
 /** Stage-1 validation gate (MATCH-005): three concern groups, nothing more. */
 export const stage1Schema = stage1Object.refine(requireOtherWording, {
-  message: 'Please tell us the occasion in a few words',
+  message: 'Please provide a brief description of your bespoke gathering.',
   path: ['otherOccasion'],
 });
 
@@ -98,7 +98,7 @@ export const matchSchema = stage1Object
     adjacentFamilyEvents: z.string().optional(),
   })
   .refine(requireOtherWording, {
-    message: 'Please tell us the occasion in a few words',
+    message: 'Please provide a brief description of your bespoke gathering.',
     path: ['otherOccasion'],
   });
 

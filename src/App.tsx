@@ -18,6 +18,18 @@ const TalentProfile = lazy(() => import("./pages/TalentProfile"));
 const Match = lazy(() => import("./pages/Match"));
 const Work = lazy(() => import("./pages/Work"));
 
+// Commercial — published rate card
+const Pricing = lazy(() => import("./pages/Pricing"));
+
+// Overseas diaspora desk
+const Overseas = lazy(() => import("./pages/Overseas"));
+
+// Venue & planner syndicate (B2B trade desk)
+const Partners = lazy(() => import("./pages/Partners"));
+
+// Institutional pedigree & governance
+const About = lazy(() => import("./pages/About"));
+
 // Guild path
 const JoinGuild = lazy(() => import("./pages/JoinGuild"));
 
@@ -32,6 +44,8 @@ const LongTailLanding = lazy(() => import("./pages/LongTailLanding"));
 
 // Policy & trust
 const Trust = lazy(() => import("./pages/Trust"));
+const Cancellation = lazy(() => import("./pages/Cancellation"));
+const Privacy = lazy(() => import("./pages/Privacy"));
 
 const queryClient = new QueryClient();
 
@@ -53,12 +67,28 @@ const App = () => (
               <Route path="/talent/:slug" element={<TalentProfile />} />
               <Route path="/match" element={<Match />} />
               <Route path="/work" element={<Work />} />
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/rates" element={<Pricing />} />
+              <Route path="/overseas" element={<Overseas />} />
+              <Route path="/diaspora" element={<Overseas />} />
+              <Route path="/partners" element={<Partners />} />
+              <Route path="/venues" element={<Partners />} />
+              <Route path="/planners" element={<Partners />} />
+
+              {/* Institutional pedigree & governance */}
+              <Route path="/about" element={<About />} />
+              <Route path="/collective" element={<About />} />
+              <Route path="/story" element={<About />} />
 
               {/* Guild path */}
               <Route path="/join-guild" element={<JoinGuild />} />
 
               {/* Policy & trust */}
               <Route path="/trust" element={<Trust />} />
+              <Route path="/cancellation" element={<Cancellation />} />
+              <Route path="/trust/cancellation" element={<Navigate to="/cancellation" replace />} />
+              <Route path="/privacy" element={<Privacy />} />
+              <Route path="/trust/privacy" element={<Navigate to="/privacy" replace />} />
 
               {/* City SEO pages */}
               <Route path="/lahore-wedding-photographer" element={<LahoreWedding />} />

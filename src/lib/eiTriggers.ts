@@ -33,6 +33,13 @@
  * appears only as the mechanism actor, never as a persona making
  * pledges; unused `greeting` copy was deleted outright. Detection logic
  * remains unchanged.
+ *
+ * Production revision (2026-09-19, The Production Desk Brief): panel and
+ * tone-profile copy re-anchored to the /match directive (§4.1/§4.2) —
+ * reassurance panels gain an eyebrow plus grounded operational copy
+ * (female-floor operations, vault + milestone escrow, bench mobilization);
+ * tone profiles collapse to one in-app line plus the desk note. Detection
+ * logic remains unchanged.
  */
 import { SLA_RESPONSE_WINDOW_HOURS } from '../config/deskConfig';
 
@@ -192,88 +199,78 @@ export type DecisionMakerId = 'mother' | 'grandmother' | 'father' | 'couple' | '
 
 export interface ToneProfile {
   id: DecisionMakerId;
-  /** A5 (PRESERVE) desk-label vocabulary, verbatim. */
+  /** §4.2 desk-label shown in the Stage-2 picker. */
   label: string;
   /** A1 (PRESERVE) emphasis. */
   emphasis: string;
   /** A1 (PRESERVE) vocabulary — desk-side register, not rendered as-is. */
   vocabulary: string[];
-  /** A4 (ADAPT) respect line — full set of 6, father's line reframed to the published process. Plain-voice rule (C-13). */
-  respectLine: string;
-  /** A6 (ADAPT) desk involvement note — full set of 6. */
+  /** §4.2 desk note — compiled into the WhatsApp brief. */
   deskNote: string;
-  /** A2 (ADAPT) Stage-2 messaging — all 6 covered (harvest hole closed). */
+  /** §4.2 in-app reassurance line — the single line rendered on Stage 2. */
   stage2Line: string;
 }
 
 export const TONE_PROFILES: readonly ToneProfile[] = Object.freeze([
   {
     id: 'mother',
-    label: 'My mother (Ammi)',
+    label: 'My Mother (Ammi)',
     emphasis: 'family-honor',
     vocabulary: ['respectful', 'dignified', 'family pride', 'community standing'],
-    respectLine:
-      'If family honor and respectful treatment are the priority, say so — the desk matches suppliers who work to that standard.',
     deskNote:
-      'Ammi wants to be part of the conversation to ensure cultural protocols are honored and family honor is preserved.',
-    stage2Line: 'Tell us about the celebration — dates, city, and the days that matter most.',
-  },
-  {
-    id: 'grandmother',
-    label: 'My grandmother (Dadi)',
-    emphasis: 'traditional-respect',
-    vocabulary: ['cultural authenticity', 'elder wisdom', 'heritage', 'tradition'],
-    respectLine:
-      'Name the traditions that matter and they go into the brief the desk works from.',
-    deskNote:
-      'Dadi wants to be involved to ensure traditional values and family reputation are respected.',
-    stage2Line: 'Tell us about the celebration and any traditions the desk should know.',
+      'Lead Decision-Maker: Ammi. Emphasize set adab, purdah protocols, modesty, stage warnings, and respectful presence.',
+    stage2Line:
+      'Family adab and modesty are our first priority. The desk ensures all camera teams maintain gracious stage conduct, observe purdah boundaries, and coordinate stage entries with family organizers.',
   },
   {
     id: 'father',
-    label: 'My father (Abbu)',
+    label: 'My Father (Abbu)',
     emphasis: 'professional-competency',
     vocabulary: ['professional standards', 'technical excellence', 'clarity of process'],
-    respectLine:
-      'Every payment step is published on the trust page and defined before anyone is booked.',
     deskNote:
-      'Abbu wants to discuss the logistics and professional details; the desk shares the published process in plain terms.',
-    stage2Line: 'Tell us the shape of the day and the desk will plan it step by step.',
+      'Lead Decision-Maker: Abbu. Emphasize milestone escrow, locked T-14 pricing, calendar locks, and formal contract terms.',
+    stage2Line:
+      'Crystal-clear commercial clarity. The desk provides exact milestone terms, verified rate floors, and a plain-English contract before any deposit is paid.',
+  },
+  {
+    id: 'grandmother',
+    label: 'My Grandmother (Dadi)',
+    emphasis: 'traditional-respect',
+    vocabulary: ['cultural authenticity', 'elder wisdom', 'heritage', 'tradition'],
+    deskNote:
+      'Lead Decision-Maker: Dadi. Emphasize traditional family portraits, ceremonial reverence, and elder hospitality.',
+    stage2Line:
+      'Preserving heirloom traditions with reverence. The desk briefs your crew on essential family rites, multi-generational portraits, and traditional pacing.',
   },
   {
     id: 'couple',
-    label: 'We are deciding together as a couple',
+    label: 'We Are Deciding Together as a Couple',
     emphasis: 'modern-balance',
     vocabulary: ['contemporary', 'artistic', 'your vision', 'personal story'],
-    respectLine:
-      'Tell us the style you both want; the process is the same for every booking.',
     deskNote:
-      'The couple is deciding together; the desk keeps both partners in the conversation.',
+      'Lead Decision-Maker: The Couple. Emphasize cinematic reels, modern color grading, candid storytelling, and creative rapport.',
     stage2Line:
-      'Describe the celebration in your own words — contemporary, artistic, or a blend.',
+      'Aesthetic storytelling and cinematic vision. The desk matches auteurs and filmmakers who capture modern movement, natural candids, and authentic emotion.',
   },
   {
     id: 'council',
-    label: 'Multiple family members (family council)',
+    label: 'Multiple Family Members (Family Council)',
     emphasis: 'comprehensive-coordination',
     vocabulary: ['family coordination', 'multi-generational', 'everyone included'],
-    respectLine:
-      "Each family member's portion is recorded separately, so every arrangement lands in the brief.",
     deskNote:
-      'Multiple family members will be involved in the final decision, so coordination may be needed.',
+      'Lead Decision-Maker: Family Council. Multi-host coordination required. Provide partitioned event quotes if requested.',
     stage2Line:
-      'Tell us who is hosting which portion of the day; each one is recorded separately.',
+      "Multi-host coordination made effortless. Whether the bride's side hosts the Mehndi and the groom's side hosts the Walima, billing and crew calls are partitioned cleanly.",
   },
   {
     id: 'discussing',
-    label: 'Still discussing within family',
+    label: 'Still Discussing Within Family',
     emphasis: 'balanced',
     vocabulary: ['professional', 'respectful', 'beautiful'],
-    respectLine:
-      "There's no deadline — the brief can be amended any time before booking.",
     deskNote:
-      'The family is still discussing; the desk follows up gently and lets them decide in their own time.',
-    stage2Line: "Share what's settled so far; the rest can wait.",
+      'Decision Status: Family deliberation. Share gentle estimates, avoid sales pressure, and hold inquiry open.',
+    stage2Line:
+      'Take your time—no pressure. The desk shares preliminary availability and estimated quote bands so your family can consult comfortably.',
   },
 ]);
 
@@ -291,6 +288,8 @@ export const TONE_PROFILE_BY_ID: Record<DecisionMakerId, ToneProfile> = TONE_PRO
 /* ------------------------------------------------------------------ */
 
 export interface TriggerPanel {
+  /** §4.1 panel eyebrow (kicker line above the heading). */
+  eyebrow: string;
   title: string;
   body: string;
 }
@@ -299,27 +298,36 @@ const slaLine = `within ${SLA_RESPONSE_WINDOW_HOURS} hours during business hours
 
 export const TRIGGER_PANELS: Record<EiTriggerId, TriggerPanel> = {
   vendor_trauma_callback: {
-    title: 'If a photographer let you down before',
+    eyebrow: 'Production Underwriting',
+    title: 'Protected Against Ghosting, Lateness & Data Loss',
     body:
-      'Your deposit is held by the network and released only when the work is delivered and you accept it. ' +
-      'If a crew cannot continue, a replacement is assigned so the date holds.',
+      'If an unverified photographer has let your family down before, our structural guarantees eliminate that risk. ' +
+      "Your date is locked on the lead artist's calendar, your deposit is held by the network under milestone escrow, " +
+      'and master raw files are secured in our central vault within 24–48 hours of wrap — released only when finished films and albums are in your hands.',
   },
   women_only_reassurance: {
-    title: 'Women-only portions',
+    eyebrow: 'Privacy & Cultural Protocol',
+    title: 'Dedicated Female Photographers & Absolute Social Media Discretion',
     body:
-      'Portions you mark women-only go only to suppliers who field women-only teams. ' +
-      'The desk confirms the roster with you before booking.',
+      'When you designate a celebration as ladies-only, accredited female camera operators manage the floor with complete ' +
+      'discretion—giving the bride, cousins, and guests total freedom to celebrate without male presence. Lighting is pre-set ' +
+      'before guests arrive or handled via unobtrusive on-camera setups, and our team provides advance warning before any male ' +
+      "family members enter the stage for rasmaat. Your family's izzat is strictly protected: zero footage is ever shared on " +
+      'Instagram, TikTok, or studio display screens without explicit, written permission (G7/R-11).',
   },
   decision_maker_tone: {
+    eyebrow: 'Family Decision Context',
     title: 'Who is this decision sitting with?',
     body:
       "Tell us who's deciding and the desk will plan around their preferences — family honor, " +
       'heritage, professional standards, or none of these. Optional.',
   },
   imminent_date_urgency: {
-    title: 'Your date is close',
+    eyebrow: 'Rapid Production Mobilization',
+    title: 'Short-Notice Date? Our Active Bench Is Mobilized.',
     body:
-      "Share what's settled so far and the desk will start on it straight away. First reply " +
-      `${slaLine}.`,
+      'Peak season or tight timelines are no barrier. Even when individual studio heads are booked, our regional bench and ' +
+      'equipment syndicate assemble accredited lead artists, second shooters, and cinema packages straight away. ' +
+      `Your brief receives priority desk evaluation, with a first reply ${slaLine}.`,
   },
 };

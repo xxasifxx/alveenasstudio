@@ -8,6 +8,10 @@
 // from the form data (R-08 record-only). Zero legacy fields: the seven
 // out-of-scope intake fields (B8/§5.8) and event-level women-only (G4)
 // appear nowhere in the intake.
+//
+// Production revision (2026-09-19, The Production Desk Brief): the matcher
+// brief is restructured into the §6 sections (OCCASION & REGION /
+// CELEBRATION SCHEDULE / PRODUCTION CONTEXT) with a desk-addressed greeting.
 import {
   type DayRow,
   type EventDayTable,
@@ -26,6 +30,28 @@ export function buildWhatsAppHref(message: string): string {
 export function openWhatsApp(message: string): void {
   window.open(buildWhatsAppHref(message), '_blank', 'noopener,noreferrer');
 }
+
+/* ------------------------------------------------------------------ */
+/* Global chrome pre-fills (§2/§3 navbar + footer + pricing desk       */
+/* dispatch)                                                           */
+/* ------------------------------------------------------------------ */
+
+export const CHROME_WHATSAPP_PREFILLS = {
+  NAVBAR_MOBILE:
+    "Hello — I'm exploring the Photo Studio Network and would like to ask a question.",
+  FOOTER_CONCIERGE:
+    'Hello — I\'d like to consult the desk regarding Photo Studio Network standards and availability.',
+  ERROR_BOUNDARY:
+    'Hello — I encountered an issue on photo-studio.online and need assistance from the desk.',
+  PRICING_DESK:
+    "Hello — I'm reviewing your published rate card floors and would like to check availability.",
+  OVERSEAS_DESK:
+    "Hello Overseas Desk — I'm planning a wedding in Pakistan from abroad (UK/US/Gulf) and would like to check availability and rates.",
+  PARTNER_TRADE_DESK:
+    'Hello Trade Desk — I represent an event company ([insert trade: planner/venue/decor/lighting/sound]) and would like to discuss the partner syndicate and category expansion.',
+  ABOUT_SENIOR_DESK:
+    'Hello Senior Desk — I am reading about the Photo Studio Network and would like to ask a question about your standards and governance.',
+} as const;
 
 /* ------------------------------------------------------------------ */
 /* Guild application brief                                             */
@@ -49,14 +75,14 @@ export function buildGuildBrief(v: GuildBriefInput): string {
     '',
     `Name: ${v.name.trim()}`,
     `Home city: ${v.homeCity.trim()}`,
-    `Cities I can work in: ${v.workCities.join(', ')}`,
+    `Territory: ${v.workCities.join(', ')}`,
     `Phone / WhatsApp: ${v.phone.trim()}`,
     `Craft: ${v.craft}`,
-    `My experience, in my own words: ${v.experience.trim()}`,
+    `Experience: ${v.experience.trim()}`,
   ];
 
   if (v.links && v.links.trim()) {
-    lines.push(`Where you can see my work: ${v.links.trim()}`);
+    lines.push(`Portfolio: ${v.links.trim()}`);
   }
 
   lines.push(
@@ -68,6 +94,39 @@ export function buildGuildBrief(v: GuildBriefInput): string {
   }
 
   lines.push('', 'Sent from photo-studio.online/join-guild');
+  return lines.join('\n');
+}
+
+/* ------------------------------------------------------------------ */
+/* Partner syndicate brief (/partners — B2B onboarding & alerts)       */
+/* ------------------------------------------------------------------ */
+
+export interface PartnerBriefInput {
+  organization: string;
+  disciplines: string[];
+  cities: string[];
+  goals: string[];
+}
+
+/** Compile the partner onboarding intake into a plain-English trade-desk alert. */
+export function buildPartnerBrief(v: PartnerBriefInput): string {
+  const lines: string[] = [
+    'Hello Trade Desk — Partner Brief from photo-studio.online/partners.',
+    '',
+    `Organization: ${v.organization.trim()}`,
+  ];
+
+  if (v.disciplines.length) {
+    lines.push(`Trade discipline: ${v.disciplines.join(', ')}`);
+  }
+  if (v.cities.length) {
+    lines.push(`Operational cities: ${v.cities.join(', ')}`);
+  }
+  if (v.goals.length) {
+    lines.push(`Collaboration goals: ${v.goals.join('; ')}`);
+  }
+
+  lines.push('', 'Sent from photo-studio.online/partners — Partner Syndicate intake');
   return lines.join('\n');
 }
 
@@ -140,14 +199,14 @@ export function toDayTable(intake: MatcherIntake): EventDayTable {
 }
 
 const OCCASION_HEADLINE: Record<OccasionCode, string> = {
-  WEDDING_ARC: 'wedding arc',
-  PORTRAITS_HERITAGE: 'portraits/heritage',
+  WEDDING_ARC: 'Wedding — the complete arc (multi-day shaadi)',
+  PORTRAITS_HERITAGE: 'Heritage portraits & couple sessions',
   ATELIER_STUDIO: 'Atelier studio',
-  CULTURAL_EVENT: 'cultural event',
+  CULTURAL_EVENT: 'Cultural & family occasion',
   MICRO_EVENT_ENCOUNTERS: 'micro-event/Encounters',
-  DESTINATION_ADVENTURE: 'destination/adventure',
-  CORPORATE: 'corporate',
-  OTHER: 'other',
+  DESTINATION_ADVENTURE: 'Destination wedding & multi-city tour',
+  CORPORATE: 'Commercial, institutional & brand work',
+  OTHER: 'Bespoke gathering',
 };
 
 export interface MatchBriefInput {
@@ -164,16 +223,26 @@ export interface MatchBriefInput {
  */
 export function buildMatchBrief(v: MatchBriefInput): string {
   const { table } = v;
+  const city = table.days[0]?.city ?? '';
   const lines: string[] = [
-    "Hello — I'd like to book through the Photo Studio Network.",
+    "Hello Production Desk — I'd like to book through the Photo Studio Network.",
     '',
-    `Occasion: ${OCCASION_HEADLINE[table.occasion]}`,
-    `City: ${table.days[0]?.city ?? ''}`,
+    'OCCASION & REGION:',
+    `• Occasion: ${OCCASION_HEADLINE[table.occasion]}`,
+    `• Primary City: ${city}`,
   ];
 
+  if (v.requestedSupplier) {
+    lines.push(
+      `Photographer requested: ${v.requestedSupplier} (the desk confirms availability first)`,
+    );
+  }
+
+  lines.push('', 'CELEBRATION SCHEDULE:');
+
   table.days.forEach((d, i) => {
-    const head = d.label ? `${d.label} — ${d.date}` : d.date;
-    lines.push(`Day ${i + 1} — ${head}`);
+    const head = d.label ? `• Day ${i + 1}: ${d.label} (${d.date})` : `• Day ${i + 1}: ${d.date}`;
+    lines.push(head);
     d.portions.forEach((p) => {
       lines.push(
         p.womenOnlyDesired
@@ -183,20 +252,20 @@ export function buildMatchBrief(v: MatchBriefInput): string {
     });
   });
 
-  if (table.contextBrief?.trim()) {
-    lines.push(`In the family's words: ${table.contextBrief.trim()}`);
+  const context = table.contextBrief?.trim();
+  if (context) {
+    lines.push('', 'PRODUCTION CONTEXT:');
+    context.split('\n').forEach((ln) => {
+      const trimmed = ln.trim();
+      if (trimmed) lines.push(`• ${trimmed}`);
+    });
   }
 
   if (table.adjacentFamilyEvents?.trim()) {
-    lines.push(`Around the same time: ${table.adjacentFamilyEvents.trim()}`);
+    if (!context) lines.push('', 'PRODUCTION CONTEXT:');
+    lines.push(`• Neighboring Events: ${table.adjacentFamilyEvents.trim()}`);
   }
 
-  if (v.requestedSupplier) {
-    lines.push(
-      `Photographer requested: ${v.requestedSupplier} (the desk confirms availability first)`
-    );
-  }
-
-  lines.push('', 'Sent from photo-studio.online');
+  lines.push('', 'Sent from photo-studio.online — The Production Desk Brief (/match)');
   return lines.join('\n');
 }

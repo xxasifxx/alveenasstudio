@@ -1,29 +1,36 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BadgeCheck, MessageCircle, RefreshCcw, ShieldCheck } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowRight,
+  BadgeCheck,
+  Camera,
+  HardDrive,
+  MessageCircle,
+  RefreshCcw,
+  Scale,
+  ShieldCheck,
+  Users,
+} from "lucide-react";
 import SEO from "@/components/SEO";
 import SiteFooter from "@/components/SiteFooter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { DESK_DEPUTY, SLA_RESPONSE_WINDOW_HOURS } from "@/config/deskConfig";
+import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 /**
- * TRUST-007 copy audit: every promise on this page traces to Spec v3
- * ("Spec v3 - Photo Studio Network.md") — §1 (1.3 takeover, 1.4 cancellation,
- * Banking), §3.2 escrow machine, §4.3 trust surfaces, §5 boundaries, §6 G7/G9 —
- * as amended by operator payment law (GOVERNANCE C-16): the received-side
- * ladder is 25 / (25 + stipulated nonrefundable fees) / 70 by T-14 / 90 / 100.
- * Zero unbacked claims.
+ * §8 — The Completion Guarantee & Client Charter. The monolithic legal memo
+ * is dismantled into the dual-ledger charter: client billing (3 cash-clean
+ * steps, 100% settled at wrap) is visually separated from supplier incentive
+ * gates (funds held until raw cards are vaulted and finished edits are
+ * delivered). The four network safety-net underwrites follow, then dignified
+ * summary cards delegate the deep operational rules to their dedicated
+ * routes: /cancellation (cancellation law) and /privacy (purdah & consent).
+ * The anchored law sections below remain as on-page references.
  *
- * TRUST-005 rework: premium-channel naming is stripped from this client-facing
- * page (operator ruling — the channel is invisible client-side by design).
+ * TRUST-002: cancellation law below remains §1.4 verbatim + operator fee law
+ * (C-16). Zero unbacked claims.
  *
  * TRUST-008: operator sign-off is a placeholder only — the operator has
  * NOT self-certified this page (ruling R-12). The orchestrator records
@@ -32,27 +39,90 @@ import {
 
 const POLICY_VERSION = "Policy version 2026-09-12";
 
-// §4.3: the 4 guarantees published on the trust surface.
-const GUARANTEES = [
+// §2.3 — the client billing journey (cash-clean, settled at wrap).
+const BILLING_STEPS = [
+  {
+    step: "Step 1",
+    headline: "25% Date Lock",
+    timing: "At Booking (Estimated Quote)",
+    body: "Confirms lead availability and blocks their calendar across the network. No gear or crew expenses are spent at this stage — this is purely a date reservation against an estimated quote.",
+  },
+  {
+    step: "Step 2",
+    headline: "Top up to 70% Preparation Lock",
+    timing: "T-14 (Two Weeks Before First Event — Exact Quote Locked)",
+    body: "Why T-14? Because suppliers spend zero out-of-pocket expenses until two weeks before your event. At T-14, shift workers (second shooters, lighting techs, assistants) are booked, equipment syndicate leases are confirmed, and production logistics are funded. Any early stipulated fees sit inside this 70% pool, not on top of it.",
+  },
+  {
+    step: "Step 3",
+    headline: "100% Final Wrap Settlement",
+    timing: "By End of Shooting Days",
+    body: "Collected before post-production begins. Your financial obligation is completely fulfilled once the cameras stop rolling — no awkward payment conversations or invoice chasing during the months your films and albums are being edited.",
+  },
+];
+
+// §2.4 — the supplier incentive ledger (why studios deliver).
+const INCENTIVE_GATES = [
+  {
+    icon: HardDrive,
+    title: "Gate 1: Shooting Payout Requires Vault Ingest (24–48h)",
+    body: "Studios and field crews do not receive their shooting payout just for packing up their tripods. Production funds are released only after raw camera cards are delivered to the network vault and verified. Your master footage is safely backed up and never trapped on an unbacked hard drive in someone's home.",
+  },
   {
     icon: BadgeCheck,
-    title: "No-show replacement",
-    body: "If a confirmed crew member fails to appear, the desk replaces them so the event proceeds.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Milestone refund governance",
-    body: "Refunds follow the published cancellation windows below — the same law for every booking, governed at each escrow milestone.",
-  },
-  {
-    icon: MessageCircle,
-    title: "Desk-mediated acceptance",
-    body: "Acceptance is mediated by the desk: objective defects and subjective taste are differentiated, revision rounds are capped, and payout releases are binding.",
+    title: "Gate 2: Post-Production Payout Requires Approved Delivery",
+    body: "The remaining editing allocation stays locked in network escrow until your cinematic teaser, full-length film, digital gallery, and heirloom albums are delivered to your complete satisfaction. The studio has a direct financial incentive to finish your edit with care and speed.",
   },
   {
     icon: RefreshCcw,
-    title: "Delivery-SLA takeover",
-    body: "If delivery exceeds the SLA, backup suppliers take over the work so it still completes. Continuity is guaranteed — see the takeover guarantee below.",
+    title: "The Delivery-SLA Takeover Guarantee",
+    body: "If a studio blows past the agreed delivery deadline or becomes unresponsive, you don't have to chase them. Because the network holds your master raw files and the withheld editing funds, our desk can immediately reassign your post-production to an accredited senior editor from our bench. Your films finish on time, and the delinquent studio forfeits their editing fee.",
+  },
+];
+
+// §2.5 — the network safety net: underwriting the four structural failure points.
+const SAFETY_NET = [
+  {
+    icon: Camera,
+    risk: "Lack of Equipment",
+    headline: "Local Syndicate Equipment Pool & Hot-Swapping",
+    body: "Independent creators shouldn't be limited by personal gear budgets. The network provides access to top-tier cinema bodies, prime lenses, wireless audio, and lighting setups through our local equipment syndicate. If a lens drops or a sensor fails on set, replacement gear is hot-swapped immediately from the local pool.",
+  },
+  {
+    icon: Users,
+    risk: "Lack of Day-Shift Crew",
+    headline: "Vetted Bench of Second Shooters & Purdah Operators",
+    body: "If an assistant falls ill, transport stalls, or a family needs emergency female photographers for a ladies-only function, the lead studio doesn't scramble on WhatsApp. The network dispatches accredited female shooters from our active regional bench.",
+  },
+  {
+    icon: HardDrive,
+    risk: "Lack of Editing Timeliness",
+    headline: "Anti-Hostage Media Vault & Bench Takeover",
+    body: "Peak winter season often buries studios under an editing backlog. Because raw camera cards are safely held in the central network vault, the client is never trapped. If a studio stalls, the network uses the held post-production funds to finish the film with an accredited backup editor.",
+  },
+  {
+    icon: Scale,
+    risk: "Failure to Satisfy Expectations",
+    headline: "Concierge Mediation & Uncompromised Set Adab",
+    body: "Acceptance is mediated calmly by the desk. We differentiate objective defects from subjective aesthetic preferences, enforce capped revision rounds, and ensure all crew members adhere to strict cultural decorum (adab) on stage — respecting elders, prayer times, and family boundaries.",
+  },
+];
+
+// §2.6 — deep-dive portals delegate to the anchored law sections below.
+const PORTALS = [
+  {
+    title: "Cancellation & Fair Refund Policy",
+    summary:
+      "Clear, documented rules for date shifts and cancellations. Explains why costs begin at T-14, our 48-hour full grace window, and our 50% transferable platform credit.",
+    cta: "View Cancellation Rules",
+    to: "/cancellation",
+  },
+  {
+    title: "Purdah, Modesty & Evidenced Consent",
+    summary:
+      "Strict privacy protocols for ladies-only functions. Dedicated female photographers, zero social media publication, and our two-step evidenced consent model (G7/R-11).",
+    cta: "View Modesty Charter",
+    to: "/privacy",
   },
 ];
 
@@ -72,94 +142,203 @@ const CANCELLATION_WINDOWS = [
   },
 ];
 
-// TRUST-004 — client escrow ladder, received-side machine (operator law C-16):
-// 25 / (25 + stipulated nonrefundable fees) / 70 by T-14 / 90 / 100.
-const LADDER = [
-  {
-    state: "RESERVED",
-    milestone: "Reservation",
-    collection: "25%",
-    basis: "The estimate confirms a specific crew for a specific date.",
-  },
-  {
-    state: "SECURED",
-    milestone: "After staff, equipment & transportation selection",
-    collection: "25% + nonrefundable fee",
-    basis: "An updated quote is issued; a supplier may stipulate a nonrefundable fee to lock their commitment.",
-  },
-  {
-    state: "FUNDED_70",
-    milestone: "T-14 before first event",
-    collection: "Top-up to 70% cumulative",
-    basis: "70% of the updated quote is due by T-14. Stipulated fees count inside this pool.",
-  },
-  {
-    state: "PRODUCTION_PAID",
-    milestone: "After last production day",
-    collection: "+20% (to 90%)",
-    basis: "Gates edit/color/print pipeline start.",
-  },
-  {
-    state: "ACCEPTED",
-    milestone: "On acceptance",
-    collection: "+10% (to 100%)",
-    basis: "At 100 you are at 100% invoice — client sign-off on digital media + heirloom prints.",
-  },
-];
-
 const Trust: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
-        title="Trust & Guarantees | Photo Studio Network"
-        description="The published terms of the Photo Studio Network: cancellation law, the client escrow ladder, the delivery-SLA takeover guarantee and our consent policy. Policy version 2026-09-12."
+        title="Completion Guarantee & Client Charter | Photo Studio Network"
+        description="Published standards for wedding bookings in Pakistan: 3-step client settlement, milestone escrow, anti-hostage data vault, and network equipment underwriting."
         canonical="/trust"
-        keywords="photo studio network trust, cancellation policy, escrow deposit photography Pakistan, booking guarantees"
-        breadcrumbs={[{ name: "Home", path: "/" }, { name: "Trust & Guarantees", path: "/trust" }]}
+        keywords="wedding photography guarantee, milestone escrow shaadi, anti-hostage wedding video, photographer network trust Pakistan, wedding cancellation policy"
+        breadcrumbs={[
+          { name: "Home", path: "/" },
+          { name: "The Completion Guarantee & Client Charter", path: "/trust" },
+        ]}
       />
 
-      {/* Hero */}
+      {/* §2.1 Hero */}
       <section className="bg-stone-900 text-white">
         <div className="max-w-6xl mx-auto px-6 py-20">
           <p className="text-xs uppercase tracking-[0.25em] text-yellow-400 mb-5">
-            Trust &amp; policy
+            The Completion Guarantee &amp; Client Charter
           </p>
           <h1 className="font-playfair text-4xl md:text-5xl leading-tight mb-6">
-            The rules we hold our own money to.
+            Every date protected. Every frame delivered.
           </h1>
-          <p className="text-white/75 text-lg max-w-2xl mb-4">
-            These terms govern every booking: how your money is held, when it is
-            refunded, what happens if a supplier stalls, and what consent means here.
+          <p className="text-white/75 text-lg max-w-3xl mb-4">
+            A wedding cannot be repeated. These published standards govern how your
+            dates are locked, how your investment is safeguarded in segregated
+            milestone escrow, and how our central network vault ensures your films
+            and heirloom albums are completed without delay.
           </p>
-          <p className="text-white/60 text-sm max-w-2xl mb-8">
-            Payment of the 25% reservation deposit constitutes acceptance of the published terms
-            on this page, versioned by date. {POLICY_VERSION}.
+          <p className="text-white/60 text-sm max-w-3xl mb-8">
+            Payment of the initial 25% date reservation deposit constitutes mutual
+            acceptance of the published standards on this page, versioned by date.{" "}
+            {POLICY_VERSION}.
           </p>
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/80">
-            <span className="inline-flex items-center gap-1.5">
+          <div className="flex flex-wrap gap-3 text-sm">
+            <span className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-2 text-white/90">
               <ShieldCheck className="h-4 w-4 text-yellow-400" />
-              Published SLA: 2h response within business hours on matcher submissions
+              {SLA_RESPONSE_WINDOW_HOURS}-Hour Response SLA on All Inquiries
             </span>
-            <span className="inline-flex items-center gap-1.5">
-              <MessageCircle className="h-4 w-4 text-yellow-400" />
-              A designated deputy keeps the SLA alive when the founder is unreachable
+            <span className="inline-flex items-center gap-2 bg-white/10 border border-white/15 rounded-full px-4 py-2 text-white/90">
+              <Users className="h-4 w-4 text-yellow-400" />
+              Active Deputy Desk ({DESK_DEPUTY.name}): Continuity Guaranteed 7 Days
+              a Week
             </span>
           </div>
         </div>
       </section>
 
-      {/* The four guarantees */}
+      {/* §2.2 The Two-Ledger Architecture */}
       <section className="max-w-6xl mx-auto px-6 py-20">
-        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">The guarantees</p>
-        <h2 className="font-playfair text-3xl md:text-4xl mb-10">The four guarantees.</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {GUARANTEES.map((g) => (
+        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+          Two Ledgers · One Complete Guarantee
+        </p>
+        <h2 className="font-playfair text-3xl md:text-4xl mb-4">
+          Aligned incentives. Zero post-event friction.
+        </h2>
+        <p className="text-stone-600 max-w-3xl mb-10">
+          Families need simple, predictable billing that wraps when the event
+          wraps. Studios need verified protection for committed dates, equipment
+          leases, and editing hours. We align both through two synchronized
+          ledgers.
+        </p>
+
+        <div className="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
+          {/* Client billing journey */}
+          <div className="p-8 border-b border-stone-200 bg-[#faf9f7]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500 mb-6">
+              Client Billing Journey — 3 Simple Steps, Paid by Wrap
+            </p>
+            <div className="flex flex-col md:flex-row md:items-stretch gap-3">
+              <div className="flex-1 bg-white border border-stone-200 rounded-xl p-5">
+                <p className="font-playfair text-lg text-stone-900 mb-1">1. Date Lock: 25%</p>
+                <p className="text-stone-600 text-sm">Calendar reserved · Estimated quote</p>
+              </div>
+              <ArrowRight className="hidden md:block self-center h-5 w-5 text-yellow-700 shrink-0" />
+              <ArrowDown className="md:hidden self-center h-5 w-5 text-yellow-700 mx-auto" />
+              <div className="flex-1 bg-white border border-stone-200 rounded-xl p-5">
+                <p className="font-playfair text-lg text-stone-900 mb-1">2. Prep Lock: Top up to 70%</p>
+                <p className="text-stone-600 text-sm">
+                  T-14: Exact quote locked. Shift crew &amp; cinema gear funded.
+                </p>
+              </div>
+              <ArrowRight className="hidden md:block self-center h-5 w-5 text-yellow-700 shrink-0" />
+              <ArrowDown className="md:hidden self-center h-5 w-5 text-yellow-700 mx-auto" />
+              <div className="flex-1 bg-white border border-stone-200 rounded-xl p-5">
+                <p className="font-playfair text-lg text-stone-900 mb-1">3. Wrap Settlement: 100%</p>
+                <p className="text-stone-600 text-sm">
+                  At shooting wrap. Fully paid. No awkward post-event invoices.
+                </p>
+              </div>
+            </div>
+            <p className="text-stone-500 text-sm mt-5 max-w-3xl">
+              Suppliers spend zero out-of-pocket until this 14-day threshold. The
+              client is completely settled — the network holds the remaining escrow.
+            </p>
+          </div>
+          {/* Supplier incentive gates */}
+          <div className="p-8 bg-stone-900 text-white">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-400 mb-6">
+              Supplier Incentive Gates — Skin in the Game &amp; Data Safety
+            </p>
+            <div className="flex flex-col md:flex-row md:items-stretch gap-3">
+              <div className="flex-1 bg-white/5 border border-white/15 rounded-xl p-5">
+                <p className="font-playfair text-lg mb-1">Gate 1: Vault Ingest Payout</p>
+                <p className="text-white/70 text-sm">
+                  Raw camera cards verified in the network master vault within
+                  24–48 hours of wrap to clear shooting fees.
+                </p>
+              </div>
+              <ArrowRight className="hidden md:block self-center h-5 w-5 text-yellow-400 shrink-0" />
+              <ArrowDown className="md:hidden self-center h-5 w-5 text-yellow-400 mx-auto" />
+              <div className="flex-1 bg-white/5 border border-white/15 rounded-xl p-5">
+                <p className="font-playfair text-lg mb-1">Gate 2: Delivery &amp; Acceptance Payout</p>
+                <p className="text-white/70 text-sm">
+                  Final films &amp; heirloom albums approved; forfeited to a backup
+                  editor if stalled.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* §2.3 The Client Billing Journey */}
+      <section className="bg-white border-y border-stone-200 py-20">
+        <div className="max-w-6xl mx-auto px-6">
+          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+            The Client Billing Journey
+          </p>
+          <h2 className="font-playfair text-3xl md:text-4xl mb-10">
+            3 steps to total settlement.
+          </h2>
+          <div className="space-y-6 max-w-4xl">
+            {BILLING_STEPS.map((s) => (
+              <div
+                key={s.step}
+                className="bg-[#faf9f7] border border-stone-200 rounded-xl p-7"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 mb-2">
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700 shrink-0">
+                    {s.step}
+                  </p>
+                  <h3 className="font-playfair text-xl text-stone-900">{s.headline}</h3>
+                </div>
+                <p className="text-sm text-stone-500 mb-3">{s.timing}</p>
+                <p className="text-stone-600 text-sm leading-relaxed">{s.body}</p>
+                {s.step === "Step 2" && (
+                  <p className="text-stone-600 text-sm leading-relaxed mt-4">
+                    <strong>Missed T-14?</strong> There is a ~72h grace window with
+                    direct outreach from the desk before any crew hold is released.
+                  </p>
+                )}
+              </div>
+            ))}
+            <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-7">
+              <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 mb-2">
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700 shrink-0">
+                  Callout
+                </p>
+                <h3 className="font-playfair text-xl text-stone-900">Conditional Early Lock</h3>
+              </div>
+              <p className="text-sm text-stone-500 mb-3">
+                Between Booking &amp; T-14 (Agreed in Writing)
+              </p>
+              <p className="text-stone-700 text-sm leading-relaxed">
+                In general, suppliers do not spend a dime until two weeks out.
+                However, if you require an exceptionally in-demand artist to lock
+                their calendar months early, or if the studio secures specialized
+                cinema gear at an early-bird leasing discount, a stipulated
+                nonrefundable fee is agreed upon and documented inside your quote.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* §2.4 The Supplier Incentive Ledger */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+          The Delivery Mechanism
+        </p>
+        <h2 className="font-playfair text-3xl md:text-4xl mb-4">
+          Why network studios finish your films on time.
+        </h2>
+        <p className="text-stone-600 max-w-3xl mb-10">
+          Solo photographers often take months to deliver because they collected
+          100% of the cash upfront and moved on to shooting the next wedding. We
+          eliminate this dynamic entirely.
+        </p>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {INCENTIVE_GATES.map((g) => (
             <Card key={g.title} className="bg-white border-stone-200 shadow-sm">
-              <CardContent className="p-8">
+              <CardContent className="p-7">
                 <span className="flex items-center justify-center h-11 w-11 rounded-full bg-yellow-50 border border-yellow-200 mb-4">
                   <g.icon className="h-5 w-5 text-yellow-700" />
                 </span>
-                <h3 className="font-playfair text-xl mb-2">{g.title}</h3>
+                <h3 className="font-playfair text-lg mb-2 leading-snug">{g.title}</h3>
                 <p className="text-stone-600 text-sm leading-relaxed">{g.body}</p>
               </CardContent>
             </Card>
@@ -167,24 +346,71 @@ const Trust: React.FC = () => {
         </div>
       </section>
 
-      {/* TRUST-002 — Cancellation law */}
+      {/* §2.5 The Network Safety Net */}
       <section className="bg-white border-y border-stone-200 py-20">
         <div className="max-w-6xl mx-auto px-6">
           <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
-            Cancellation law
+            The Network Safety Net
+          </p>
+          <h2 className="font-playfair text-3xl md:text-4xl mb-4">
+            Four ways the network underwrites your studio.
+          </h2>
+          <p className="text-stone-600 max-w-3xl mb-10">
+            The network acts as a completion guarantor — solving the four
+            structural points of failure in private event media.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {SAFETY_NET.map((n) => (
+              <Card key={n.headline} className="bg-[#faf9f7] border-stone-200 shadow-sm">
+                <CardContent className="p-7">
+                  <span className="flex items-center justify-center h-11 w-11 rounded-full bg-yellow-50 border border-yellow-200 mb-4">
+                    <n.icon className="h-5 w-5 text-yellow-700" />
+                  </span>
+                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500 mb-1">
+                    {n.risk}
+                  </p>
+                  <h3 className="font-playfair text-lg mb-2 leading-snug">{n.headline}</h3>
+                  <p className="text-stone-600 text-sm leading-relaxed">{n.body}</p>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* §2.6 Modular Deep-Dive Portals */}
+      <section className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {PORTALS.map((p) => (
+            <Card key={p.title} className="bg-stone-900 text-white border-stone-800 shadow-sm">
+              <CardContent className="p-8 flex flex-col h-full">
+                <h3 className="font-playfair text-2xl mb-3">{p.title}</h3>
+                <p className="text-white/70 text-sm leading-relaxed mb-6">{p.summary}</p>
+                <Link
+                  to={p.to}
+                  className="mt-auto inline-flex items-center text-yellow-400 hover:text-yellow-300 text-sm font-medium"
+                >
+                  {p.cta} <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Full law — cancellation (TRUST-002: §1.4 verbatim + C-16) */}
+      <section id="cancellation" className="bg-white border-y border-stone-200 py-20 scroll-mt-6">
+        <div className="max-w-6xl mx-auto px-6">
+          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+            Cancellation &amp; Fair Refund Policy
           </p>
           <h2 className="font-playfair text-3xl md:text-4xl mb-4">
             Refunds follow the windows below.
           </h2>
-          <p className="text-stone-600 max-w-3xl mb-3">
-            &ldquo;T-14&rdquo; means fourteen days before your first scheduled event — the point
-            where shift workers, equipment leases, and studio labor become non-refundable
-            commitments.
-          </p>
           <p className="text-stone-600 max-w-3xl mb-10">
-            The law below is the same for every booking. The desk is the sole arbiter of disputes:
-            objective defects and subjective taste are differentiated, revision rounds are capped,
-            and payout releases are binding.
+            &ldquo;T-14&rdquo; means fourteen days before your first scheduled event — the
+            point where shift workers, equipment leases, and studio labor become
+            non-refundable commitments. The law below is the same for every booking.
           </p>
           <div className="space-y-4 max-w-4xl">
             {CANCELLATION_WINDOWS.map((w) => (
@@ -201,158 +427,109 @@ const Trust: React.FC = () => {
                 Credit reconciliation
               </p>
               <p className="text-stone-700 text-sm leading-relaxed">
-                Any forfeited remainder converts to <strong>transferable</strong> platform credit
-                at 50% of face value, net of receipted sunk costs (shift retainers, gear deposits,
-                studio labor, stipulated fees). If sunk costs consume the pool, no credit is issued.
-                Credit is fully transferable to family or friends.
+                Any forfeited remainder converts to <strong>transferable</strong> platform
+                credit at 50% of face value, net of receipted sunk costs (shift
+                retainers, gear deposits, studio labor, stipulated fees). If sunk
+                costs consume the pool, no credit is issued. Credit is fully
+                transferable to family or friends.
               </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* TRUST-003 — Takeover guarantee: continuity, never payouts (B3: continuity-never-remuneration) */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
+      {/* Full law — privacy & consent (declared + evidenced, R-11/G7) */}
+      <section id="privacy" className="max-w-6xl mx-auto px-6 py-20 scroll-mt-6">
         <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
-          The delivery-SLA takeover guarantee
+          Purdah, Modesty &amp; Evidenced Consent
         </p>
         <h2 className="font-playfair text-3xl md:text-4xl mb-4">
-          If a supplier stalls, the work still completes.
+          Nothing publishes without declared consent and evidence.
         </h2>
         <div className="max-w-3xl space-y-4 text-stone-600 leading-relaxed">
           <p>
-            If delivery exceeds the SLA, backup suppliers take over the work — billed to the slow
-            supplier, paid from the held final 10%, and executing against the guild-held data
-            backup. Continuity is guaranteed: the work completes even if the original supplier
-            stalls.
+            Consent here is a two-step model. First, consent is <strong>declared</strong> —
+            a family or supplier says yes. Second, the declaration is{" "}
+            <strong>evidenced</strong> — the desk checks it against the record before
+            anything goes public. A verbal nod alone never publishes.
           </p>
           <p>
-            The mechanism already exists inside the escrow: the guild holds redundant backups of
-            your data — a physical drive delivered to the studio plus a cloud copy of criticals and
-            selects, verified before any final milestone releases — and the held final 10% funds
-            the bench. Guild-held data plus the held final 10% <em>is</em> the takeover mechanism.
+            Female camera operators cover the ladies' hall, project files never
+            face the studio's front desk, and your films and albums are delivered
+            directly to your nominated family contact — modesty safeguarded from
+            call time to heirloom delivery. The
+            guild-held backups tied to the escrow gates are for delivery continuity
+            — they do <strong>not</strong> confer any publication rights. Testimonials
+            are collected only at the acceptance milestone, when a project has
+            fully resolved.
           </p>
         </div>
       </section>
 
-      {/* TRUST-004 — client escrow ladder, received-side (C-16): 25 / 25+fee / 70 / 90 / 100 */}
+      {/* §2.7 Private Concierge Intake */}
       <section className="bg-white border-y border-stone-200 py-20">
         <div className="max-w-6xl mx-auto px-6">
           <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
-            The client escrow ladder
+            Private Intake
           </p>
-          <h2 className="font-playfair text-3xl md:text-4xl mb-4">
-            Your money climbs five rungs — never a lump sum.
+          <h2 className="font-playfair text-3xl md:text-4xl mb-6">
+            Discreet planning for high-profile and bespoke events.
           </h2>
-          <p className="text-stone-600 max-w-3xl mb-3">
-            100% of your payment flows through the network into a dedicated segregated account —
-            never mixed with personal or studio operating capital. The ladder releases against
-            evidence at each gate, and the desk&rsquo;s own fee is taken once, at T-14 of the first
-            scheduled event, within the spread between your quote and the supply-side booking.
-          </p>
-          <p className="text-stone-600 max-w-3xl mb-10">
-            When a supplier stipulates a fee to lock their commitment, that fee is part of your
-            invoice — it counts inside the 70% pool, not on top of it. It is nonrefundable once
-            stipulated, because it secures the supplier&rsquo;s own costs.
-          </p>
-          <Card className="bg-white border-stone-200 shadow-sm max-w-5xl">
-            <CardContent className="p-0">
-              <Table>
-                <TableHeader>
-                  <TableRow>
-                    <TableHead className="pl-6">Escrow state</TableHead>
-                    <TableHead>Milestone</TableHead>
-                    <TableHead>Collected</TableHead>
-                    <TableHead className="pr-6">Gate</TableHead>
-                  </TableRow>
-                </TableHeader>
-                <TableBody>
-                  {LADDER.map((r) => (
-                    <TableRow key={r.state}>
-                      <TableCell className="pl-6 font-medium text-stone-900">{r.state}</TableCell>
-                      <TableCell>{r.milestone}</TableCell>
-                      <TableCell className="font-medium">{r.collection}</TableCell>
-                      <TableCell className="pr-6 text-stone-600">{r.basis}</TableCell>
-                    </TableRow>
-                  ))}
-                </TableBody>
-              </Table>
-            </CardContent>
-          </Card>
-          <p className="text-stone-600 text-sm max-w-3xl mt-6">
-            <strong>Missed T-14:</strong> there is a ~72h grace window with direct outreach from
-            Alveena. If non-payment continues, the crew hold is released and unrecoverable
-            commitments are liquidated per the cancellation law above.
-          </p>
-        </div>
-      </section>
-
-      {/* TRUST-005 — private desk intake: exists, conversational. Premium-channel naming
-          stripped per operator ruling — the channel is invisible client-side by design;
-          no premium pricing/matching mechanics revealed (B4 seam intact, G6). */}
-      <section className="max-w-6xl mx-auto px-6 py-20">
-        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">Private intake</p>
-        <h2 className="font-playfair text-3xl md:text-4xl mb-4">
-          A separate door to the same catalog.
-        </h2>
-        <div className="max-w-3xl space-y-4 text-stone-600 leading-relaxed">
-          <p>
-            Some bookings are made through a private, conversational intake with the desk over
-            WhatsApp — gathered directly with you, event by event.
-          </p>
-          <p>
-            Terms are bespoke per event and quoted by the desk — nothing is published in advance.
-          </p>
-        </div>
-      </section>
-
-      {/* TRUST-006 — Privacy & consent: declared + evidence (R-11, G7) */}
-      <section className="bg-white border-y border-stone-200 py-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
-            Privacy &amp; consent
-          </p>
-          <h2 className="font-playfair text-3xl md:text-4xl mb-4">
-            Nothing publishes without declared consent and evidence.
-          </h2>
-          <div className="max-w-3xl space-y-4 text-stone-600 leading-relaxed">
+          <div className="max-w-3xl space-y-4 text-stone-600 leading-relaxed mb-8">
             <p>
-              Consent here is a two-step model. First, consent is <strong>declared</strong> — a
-              family or supplier says yes. Second, the declaration is <strong>evidenced</strong> —
-              the desk checks it against the record before anything goes public. A verbal nod alone
-              never publishes.
+              Certain celebrations require tailored production configurations —
+              including strict non-disclosure agreements, custom security
+              coordination, or specialized multi-city coverage.
             </p>
             <p>
-              In practice: every published testimonial, image, and supplier entry maps to a consent
-              record, and every gallery image traces to a per-event grant. Suppliers retain rights
-              to their own work; the network curates solely from granted sets.
-            </p>
-            <p>
-              The guild-held backups tied to the escrow gates are for delivery continuity — they do
-              <strong> not</strong> confer any publication rights. Testimonials are collected only
-              at the acceptance milestone, when a project has fully resolved.
+              Connect directly with our senior desk on WhatsApp for a confidential
+              consultation. Terms and crew allocations are customized per occasion.
             </p>
           </div>
+          <a
+            href={buildWhatsAppHref(
+              "Hello — I would like a confidential consultation with the senior desk about a bespoke event."
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Button className="bg-yellow-700 hover:bg-yellow-800 text-white h-12 px-8 text-base">
+              <MessageCircle className="mr-2 h-4 w-4" />
+              Consult the Senior Desk
+            </Button>
+          </a>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="max-w-6xl mx-auto px-6 py-16 text-center">
-        <h2 className="font-playfair text-2xl md:text-3xl mb-6">
-          Questions about a term on this page? Ask the desk directly.
+      {/* §2.8 Closing CTA */}
+      <section className="max-w-6xl mx-auto px-6 py-20 text-center">
+        <h2 className="font-playfair text-2xl md:text-3xl mb-4">
+          Questions about a term or how your dates are protected?
         </h2>
-        <Link to="/match">
+        <p className="text-stone-600 max-w-2xl mx-auto mb-8">
+          Our human booking desk is available seven days a week to review your
+          brief, clarify payment milestones, and confirm crew availability.
+        </p>
+        <a
+          href={buildWhatsAppHref(
+            "Hello — I have a question about the Completion Guarantee & Client Charter."
+          )}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <Button className="bg-yellow-700 hover:bg-yellow-800 text-white h-12 px-8 text-base">
-            Start with the desk <ArrowRight className="ml-2 h-4 w-4" />
+            <MessageCircle className="mr-2 h-4 w-4" />
+            Message the Desk on WhatsApp ({WHATSAPP_DISPLAY})
           </Button>
-        </Link>
+        </a>
       </section>
 
-      {/* TRUST-008 — operator sign-off gate: placeholder only, NOT self-certified (R-12) */}
+      {/* TRUST-008 — governance strip: version pin + operator sign-off placeholder (R-12) */}
       <section className="border-t border-stone-200 bg-[#faf9f7]">
         <div className="max-w-6xl mx-auto px-6 py-6">
           <p className="text-xs text-stone-500">
-            {POLICY_VERSION} · Operator sign-off: pending — Alveena
+            {POLICY_VERSION} · Institutional Completion Charter · Operator sign-off:
+            pending — Alveena
           </p>
         </div>
       </section>

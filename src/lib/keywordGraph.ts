@@ -2,6 +2,10 @@
 // Models: client-type x event x city x modifier
 // Backed by a normalized trie so we can do O(prefix) keyword lookups across
 // thousands of synonym tokens (e.g. "shaadi" -> wedding-full, "valima" -> walima).
+//
+// Programmatic landing engine (docs/copy_inventory.md §11):
+// cities carry Production Archetypes (spatial fluency, never venue guesswork)
+// and intent modifiers carry verified reassurance hooks + matcher deep-links.
 
 import { EVENTS, type EventDefinition, type EventCategory } from './packageOptions';
 
@@ -40,7 +44,7 @@ export const CLIENT_TYPES: ClientType[] = [
     id: 'wedding',
     label: 'Wedding & Cultural Ceremony Photography',
     shortLabel: 'Weddings',
-    tagline: 'Mehndi, Nikkah, Barat & Walima — captured with grace.',
+    tagline: 'Mehndi, Nikah, Baraat & Walima — captured with grace.',
     path: '/',
     eventCategories: ['wedding', 'ceremony'],
     defaultCity: 'lahore',
@@ -155,14 +159,20 @@ export const getEventsForClientType = (id: ClientTypeId): EventDefinition[] => {
 };
 
 // ============================================================
-// Cities & neighbourhoods (Pakistan's Golden Triangle + nearby)
+// Cities — reconciled geographic core (§11.1)
+// Production Archetypes describe spatial reality, never specific
+// bookable venues, so every page stays accurate without maintenance.
 // ============================================================
 
-export type CityId = 'lahore' | 'islamabad' | 'rawalpindi' | 'gujranwala';
+export type CityId = 'lahore' | 'islamabad' | 'rawalpindi' | 'sialkot' | 'gujranwala';
 
-export interface City {
+export interface CityConfig {
   id: CityId;
   label: string;
+  districtLabel: string;
+  regionalHub: string;
+  /** Spatial production realities for this circuit (rendered on landing pages). */
+  productionArchetypes: string[];
   slug: string;
   /** Search synonyms users actually type. */
   synonyms: string[];
@@ -172,10 +182,17 @@ export interface City {
   paths: Partial<Record<ClientTypeId, string>>;
 }
 
-export const CITIES: City[] = [
-  {
+export const CITIES: Record<CityId, CityConfig> = {
+  lahore: {
     id: 'lahore',
     label: 'Lahore',
+    districtLabel: 'Lahore District & Environs',
+    regionalHub: 'Central Punjab Hub',
+    productionArchetypes: [
+      "Sprawling farmhouse lawns & estate marquees (Bedian, Raiwind, Defence Raya)",
+      "Heritage courtyards & low-light Mughal brickwork (Walled City, Badshahi, Faletti's)",
+      'High-capacity DHA and Gulberg banquet ballrooms',
+    ],
     slug: 'lahore',
     synonyms: ['lahore', 'lhr'],
     neighbourhoods: ['DHA', 'Bahria Town', 'Gulberg', 'Model Town', 'Cantt', 'Johar Town'],
@@ -184,9 +201,16 @@ export const CITIES: City[] = [
       family: '/family-photographer-lahore',
     },
   },
-  {
+  islamabad: {
     id: 'islamabad',
     label: 'Islamabad',
+    districtLabel: 'Islamabad Capital Territory',
+    regionalHub: 'Twin Cities Desk',
+    productionArchetypes: [
+      'Margalla terrace golden hours & open-air foothill banquets',
+      'Diplomatic protocol & institutional security coordination',
+      'Contemporary sector residences (F-6, F-7, E-11, Bahria Enclave)',
+    ],
     slug: 'islamabad',
     synonyms: ['islamabad', 'isb', 'isloo'],
     neighbourhoods: ['F-7', 'F-8', 'F-10', 'F-11', 'E-11', 'DHA Islamabad', 'Bahria Enclave'],
@@ -196,9 +220,16 @@ export const CITIES: City[] = [
       property: '/real-estate-photography-islamabad',
     },
   },
-  {
+  rawalpindi: {
     id: 'rawalpindi',
     label: 'Rawalpindi',
+    districtLabel: 'Rawalpindi & Cantt Circuit',
+    regionalHub: 'Twin Cities Desk',
+    productionArchetypes: [
+      'Regimental and cantonment protocol (Army Auditorium, PAF Messes)',
+      'Multi-generational family residences in Saddar & Bahria Town',
+      'Grand covered marquees along the GT Road corridor',
+    ],
     slug: 'rawalpindi',
     synonyms: ['rawalpindi', 'pindi', 'rwp'],
     neighbourhoods: ['Saddar', 'Bahria Town Phase 1-8', 'DHA Rawalpindi', 'Gulraiz'],
@@ -206,42 +237,101 @@ export const CITIES: City[] = [
       wedding: '/rawalpindi-wedding-photographer',
     },
   },
-  {
+  sialkot: {
+    id: 'sialkot',
+    label: 'Sialkot',
+    districtLabel: 'Sialkot Industrial Triangle',
+    regionalHub: 'Founding Hub Desk',
+    productionArchetypes: [
+      'Heritage club lawns & family estate grounds (Chenab Club, Kotli Loharan)',
+      'Purdah-observing multi-hall family celebrations along Paris & Ugoki Roads',
+      'Industrial & export family private estate gatherings',
+    ],
+    slug: 'sialkot',
+    synonyms: ['sialkot', 'skt'],
+    neighbourhoods: ['Paris Road', 'Ugoki Road', 'Kotli Loharan', 'Cantt', 'Shahabpura'],
+    paths: {},
+  },
+  gujranwala: {
     id: 'gujranwala',
     label: 'Gujranwala',
+    districtLabel: 'Gujranwala & Central Hub',
+    regionalHub: 'Central Punjab Hub',
+    productionArchetypes: [
+      'High-density banquet complexes & grand reception halls (GT Road)',
+      'Spacious Model Town & Satellite Town private estates',
+      'High-energy multi-camera baraat and sangeet stages',
+    ],
     slug: 'gujranwala',
     synonyms: ['gujranwala', 'gjw'],
     neighbourhoods: ['Model Town', 'Satellite Town', 'Wapda Town', 'Civil Lines', 'Cantt'],
     paths: {},
   },
-];
+};
 
-export const getCity = (id: CityId): City | undefined => CITIES.find((c) => c.id === id);
+export const getCity = (id: CityId): CityConfig | undefined => CITIES[id];
 
 // ============================================================
-// Intent modifiers (long-tail multipliers)
+// Intent modifiers (§11.2) — high-value search intent only.
+// Discount-bin phrasing ("affordable", "cheap") is deliberately
+// excluded from the graph; rate transparency lives on the desk.
 // ============================================================
 
-export type IntentModifierId =
-  | 'best' | 'affordable' | 'luxury' | 'ladies-only'
-  | 'halal-friendly' | 'drone' | 'same-day';
+export type IntentModifierId = 'ladies-only' | 'luxury' | 'verified' | 'halal';
 
 export interface IntentModifier {
   id: IntentModifierId;
-  label: string;
-  /** Modifier phrasings inserted into title/H1. */
+  /** Query slug tokens that trigger this modifier (trailing hyphen convention). */
+  slugs: string[];
+  /** Canonical slug token used when generating this modifier's URLs. */
+  slugToken: string;
+  /** Rendered title/H1 modifier. */
   phrasing: string;
+  /** Operational reassurance hook rendered on the landing page. */
+  reassurance: string;
+  /** Passed into /match as womenOnly=true for pre-selected modesty preferences. */
+  womenOnly?: boolean;
   keywords: string[];
 }
 
 export const INTENT_MODIFIERS: IntentModifier[] = [
-  { id: 'best', label: 'Best',                phrasing: 'Best',                       keywords: ['best', 'top', 'top rated', 'award winning'] },
-  { id: 'affordable', label: 'Affordable',    phrasing: 'Affordable',                 keywords: ['affordable', 'cheap', 'budget', 'low cost'] },
-  { id: 'luxury', label: 'Luxury',            phrasing: 'Luxury',                     keywords: ['luxury', 'premium', 'high end', 'platinum'] },
-  { id: 'ladies-only', label: 'Ladies-only',  phrasing: 'Ladies-only',                keywords: ['ladies only', 'female photographer', 'pardah', 'parda', 'women only'] },
-  { id: 'halal-friendly', label: 'Halal-friendly', phrasing: 'Halal-friendly',        keywords: ['halal', 'islamic', 'modest', 'shariah'] },
-  { id: 'drone', label: 'Drone',              phrasing: 'Drone-equipped',             keywords: ['drone', 'aerial'] },
-  { id: 'same-day', label: 'Same-day',        phrasing: 'Same-day delivery',          keywords: ['same day', 'same-day', 'fast turnaround', 'rush'] },
+  {
+    id: 'ladies-only',
+    slugs: ['ladies-only-', 'purdah-'],
+    slugToken: 'ladies-only',
+    phrasing: 'Purdah & Ladies-Only',
+    reassurance:
+      'Female floor camera operators, advance stage warning coordination (adab), and default zero social media exhibition (G7/R-11).',
+    womenOnly: true,
+    keywords: ['ladies only', 'female photographer', 'purdah', 'pardah', 'parda', 'women only'],
+  },
+  {
+    id: 'luxury',
+    slugs: ['luxury-', 'cinematic-'],
+    slugToken: 'luxury',
+    phrasing: 'Cinematic & Heirloom',
+    reassurance:
+      'High-definition cinema bodies, prime lenses, multi-camera gimbal coverage, and natural color grading.',
+    keywords: ['luxury', 'cinematic', 'heirloom', 'premium', 'high end', 'platinum'],
+  },
+  {
+    id: 'verified',
+    slugs: ['best-', 'verified-'],
+    slugToken: 'best',
+    phrasing: 'Accredited Lead',
+    reassurance:
+      'Vetted studio heads, lead calendar lock (no date swapping), and Anti-Hostage Vault ingest within 24–48h.',
+    keywords: ['best', 'top', 'top rated', 'verified', 'accredited', 'vetted'],
+  },
+  {
+    id: 'halal',
+    slugs: ['halal-friendly-'],
+    slugToken: 'halal-friendly',
+    phrasing: 'Culturally Grounded',
+    reassurance:
+      'Strict observance of family boundaries, prayer intervals, and dignified set decorum.',
+    keywords: ['halal', 'halal friendly', 'islamic', 'modest', 'shariah'],
+  },
 ];
 
 // ============================================================
@@ -346,7 +436,7 @@ for (const ev of EVENTS) {
 }
 
 // Index cities (and neighbourhoods)
-for (const city of CITIES) {
+for (const city of Object.values(CITIES)) {
   const hit: KeywordHit = { kind: 'city', id: city.id, label: city.label, token: '' };
   trie.insert(city.label, hit);
   for (const syn of city.synonyms) trie.insert(syn, hit);
@@ -355,15 +445,16 @@ for (const city of CITIES) {
 
 // Index intent modifiers
 for (const mod of INTENT_MODIFIERS) {
-  const hit: KeywordHit = { kind: 'modifier', id: mod.id, label: mod.label, token: '' };
+  const hit: KeywordHit = { kind: 'modifier', id: mod.id, label: mod.phrasing, token: '' };
   for (const kw of mod.keywords) trie.insert(kw, hit);
+  for (const slug of mod.slugs) trie.insert(slug.replace(/-$/, ''), hit);
 }
 
 export const searchKeywords = (query: string, limit = 12): KeywordHit[] =>
   trie.search(query, limit);
 
 // ============================================================
-// Landing-page builder (used by sitemap + future generation)
+// Landing-page builder (used by sitemap + runtime rendering)
 // ============================================================
 
 export interface LandingPageDescriptor {
@@ -378,19 +469,19 @@ export interface LandingPageDescriptor {
   keywords: string[];
 }
 
-/** Returns one descriptor per pillar hub. The full long-tail expansion ships in phase 2. */
+/** Returns one descriptor per pillar hub. */
 export const buildHubLandings = (): LandingPageDescriptor[] =>
   CLIENT_TYPES.map((ct) => ({
     slug: ct.path,
     clientTypeId: ct.id,
     title: `${ct.label} | Photo Studio · Pakistan's Golden Triangle`,
-    description: `${ct.tagline} Serving Lahore, Islamabad and Rawalpindi.`,
+    description: `${ct.tagline} Serving Lahore, Islamabad, Rawalpindi, Sialkot & Gujranwala.`,
     h1: ct.label,
     keywords: ct.keywords.slice(0, 12),
   }));
 
 // ============================================================
-// Phase 2 — Programmatic long-tail expansion
+// Programmatic long-tail expansion
 // city × event × modifier  →  LandingPageDescriptor[]
 // ============================================================
 
@@ -424,8 +515,8 @@ const fitDescription = (variants: string[]): string => {
 
 /**
  * Per-pillar config controlling which combinatorial axes get expanded into
- * long-tail landing slugs. Tuned to keep the sitemap focused (≈ 60–120 URLs)
- * rather than blowing up to thousands of thin pages.
+ * long-tail landing slugs. Tuned to keep the sitemap focused rather than
+ * blowing up to thousands of thin pages.
  */
 interface PillarExpansion {
   /** Which event ids inside the pillar deserve their own city pages. */
@@ -439,31 +530,31 @@ interface PillarExpansion {
 const PILLAR_EXPANSION: Record<ClientTypeId, PillarExpansion> = {
   wedding: {
     cityExpandEventIds: ['wedding-full', 'mehndi', 'barat', 'walima', 'nikkah', 'engagement'],
-    modifiers: ['best', 'luxury', 'affordable', 'ladies-only', 'halal-friendly'],
+    modifiers: ['verified', 'luxury', 'ladies-only', 'halal'],
     template: ({ modifier, event, city }) =>
       modifier ? `/${modifier}-${event}-photographer-${city}` : `/${event}-photographer-${city}`,
   },
   family: {
-    cityExpandEventIds: ['maternity', 'newborn', 'birthday', 'anniversary', 'aqiqah'],
-    modifiers: ['best', 'affordable'],
+    cityExpandEventIds: ['maternity', 'newborn-aqiqah', 'birthday', 'anniversary'],
+    modifiers: ['verified'],
     template: ({ modifier, event, city }) =>
       modifier ? `/${modifier}-${event}-photographer-${city}` : `/${event}-photographer-${city}`,
   },
   property: {
     cityExpandEventIds: ['real-estate', 'airbnb-hospitality', 'restaurant-cafe'],
-    modifiers: ['drone', 'luxury'],
+    modifiers: ['luxury'],
     template: ({ modifier, event, city }) =>
       modifier ? `/${modifier}-${event}-photography-${city}` : `/${event}-photography-${city}`,
   },
   brand: {
     cityExpandEventIds: ['product-ecom', 'fashion-lookbook', 'corporate-headshots'],
-    modifiers: ['best', 'affordable'],
+    modifiers: ['verified'],
     template: ({ modifier, event, city }) =>
       modifier ? `/${modifier}-${event}-photographer-${city}` : `/${event}-photographer-${city}`,
   },
   event: {
     cityExpandEventIds: ['corporate-event', 'conference-stage', 'product-launch', 'concert-performance'],
-    modifiers: ['best'],
+    modifiers: ['verified'],
     template: ({ modifier, event, city }) =>
       modifier ? `/${modifier}-${event}-photographer-${city}` : `/${event}-photographer-${city}`,
   },
@@ -471,19 +562,19 @@ const PILLAR_EXPANSION: Record<ClientTypeId, PillarExpansion> = {
 
 /**
  * Build the full long-tail descriptor list. Pure function — no I/O.
- * Called by both the sitemap generator (build-time) and any future runtime
- * landing-page renderer.
+ * Called by the sitemap generator (build-time), the router (App.tsx) and the
+ * runtime landing-page renderer.
  */
 export const buildLongTailLandings = (): LandingPageDescriptor[] => {
   const out: LandingPageDescriptor[] = [];
   const seen = new Set<string>();
 
   // Display-friendly event label (strip ugly disambiguators like
-  // " Only", " (only)", " (full)" that exist in the source matrix only to
-  // disambiguate package SKUs but read poorly in landing-page H1s/URLs).
+  // " (only)", " (standalone)", " (multi-day)" that exist in the source
+  // matrix only to disambiguate package SKUs but read poorly in H1s/URLs).
   const displayLabel = (label: string): string =>
     label
-      .replace(/\s*\((?:only|full)\)\s*/gi, ' ')
+      .replace(/\s*\((?:only|full|standalone|multi-day)\)\s*/gi, ' ')
       .replace(/\s+\bOnly\b\s*/gi, ' ')
       .replace(/\s{2,}/g, ' ')
       .trim();
@@ -497,7 +588,10 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
     for (const ev of events) {
       const evDisplay = displayLabel(ev.label);
       const evSlug = slugify(evDisplay.replace(/photography|photographer/gi, '').trim());
-      for (const city of CITIES) {
+      // §4 title pattern: "... Photography in {{City}}" unless the label
+      // already carries the word (e.g. "Food & Menu Photography").
+      const evHeadline = /photography/i.test(evDisplay) ? evDisplay : `${evDisplay} Photography`;
+      for (const city of Object.values(CITIES)) {
         // Base (no modifier)
         const baseSlug = cfg.template({ event: evSlug, city: city.slug });
         if (!seen.has(baseSlug)) {
@@ -508,15 +602,16 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
             cityId: city.id,
             eventId: ev.id,
             title: fitTitle([
-              `${evDisplay} in ${city.label} | ${ct.shortLabel}`,
-              `${evDisplay} Photographer in ${city.label} | ${ct.shortLabel}`,
-              `${evDisplay} in ${city.label}`,
+              `${evHeadline} in ${city.label} | Photo Studio Network`,
+              `${evHeadline} in ${city.label}`,
+              `${evDisplay} — ${city.label}`,
             ]),
             description: fitDescription([
-              `${evDisplay} services across ${city.label}${city.neighbourhoods.length ? ` (${city.neighbourhoods.slice(0, 3).join(', ')})` : ''}. ${ct.tagline}`,
-              `${evDisplay} services across ${city.label}. ${ct.tagline}`,
+              `Book accredited ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
+              `Book accredited ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
+              `Book accredited ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone escrow.`,
             ]),
-            h1: `${evDisplay} in ${city.label}`,
+            h1: `${evHeadline} in ${city.label}`,
             keywords: [
               `${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`,
               ...ct.keywords.slice(0, 4).map((k) => `${k} ${city.label.toLowerCase()}`),
@@ -529,7 +624,7 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
           const mod = INTENT_MODIFIERS.find((m) => m.id === modId);
           if (!mod) continue;
           const modSlug = cfg.template({
-            modifier: mod.id,
+            modifier: mod.slugToken,
             event: evSlug,
             city: city.slug,
           });
@@ -542,11 +637,16 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
             eventId: ev.id,
             modifierId: mod.id,
             title: fitTitle([
-              `${mod.phrasing} ${evDisplay} in ${city.label}`,
-              `${mod.phrasing} ${evDisplay} Photographer in ${city.label}`,
+              `${mod.phrasing} ${evHeadline} in ${city.label} | Photo Studio Network`,
+              `${mod.phrasing} ${evHeadline} in ${city.label}`,
+              `${evHeadline} in ${city.label}`,
             ]),
-            description: `${mod.phrasing} ${evDisplay.toLowerCase()} in ${city.label}. ${ct.tagline}`,
-            h1: `${mod.phrasing} ${evDisplay} — ${city.label}`,
+            description: fitDescription([
+              `Book accredited ${mod.phrasing} ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
+              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
+              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone escrow.`,
+            ]),
+            h1: `${mod.phrasing} ${evHeadline} in ${city.label}`,
             keywords: [
               ...mod.keywords.map((k) => `${k} ${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`),
               `${evDisplay.toLowerCase()} ${city.label.toLowerCase()}`,

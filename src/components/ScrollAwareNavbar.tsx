@@ -1,16 +1,30 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Aperture } from 'lucide-react';
-import { buildWhatsAppHref, WHATSAPP_DISPLAY } from '@/lib/whatsapp';
+import { Menu, X, Aperture, MessageCircle, ShieldCheck, Clock } from 'lucide-react';
+import { buildWhatsAppHref, WHATSAPP_DISPLAY, CHROME_WHATSAPP_PREFILLS } from '@/lib/whatsapp';
+import { SLA_RESPONSE_WINDOW_HOURS } from '@/config/deskConfig';
 
 // Routes with a full-bleed photo hero — the navbar starts transparent over them
 // and turns solid light once scrolled. Everywhere else it is solid from the top.
 const HERO_ROUTES = ['/', '/work', '/join-guild'];
 
 const NAV_LINKS = [
-  { to: '/talent', label: 'Network' },
-  { to: '/work', label: 'Work' },
-  { to: '/join-guild', label: 'Join Guild' },
+  { to: '/talent', label: 'Accredited Studios' },
+  { to: '/work', label: 'Visual Archive' },
+  { to: '/join-guild', label: 'Guild Portal' },
+  { to: '/trust', label: 'Trust & Escrow' },
+];
+
+const MOBILE_LINKS = [
+  { to: '/talent', label: 'Accredited Studios & Filmmakers' },
+  { to: '/work', label: 'The Visual Archive' },
+  { to: '/join-guild', label: 'Join the Guild (Creators & Studios)' },
+];
+
+const MOBILE_GUARANTEE_LINKS = [
+  { to: '/trust', label: 'The Completion Guarantee & Escrow' },
+  { to: '/privacy', label: 'Purdah & Modesty Charter (G7/R-11)' },
+  { to: '/cancellation', label: 'Fair Cancellation Ladder (§1.4)' },
 ];
 
 const ScrollAwareNavbar = () => {
@@ -77,7 +91,7 @@ const ScrollAwareNavbar = () => {
               to="/match"
               className="bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-5 py-2.5 rounded-full hover:from-yellow-600 hover:to-yellow-700 transition-all duration-300 text-sm font-semibold shadow-sm"
             >
-              Book Now
+              Brief the Desk →
             </Link>
           </div>
 
@@ -85,42 +99,73 @@ const ScrollAwareNavbar = () => {
           <button
             className={`md:hidden p-2 ${textColor}`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
+            aria-label="Toggle Navigation Menu"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile drawer — full concierge surface, not a desktop mirror (§2.2) */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-3 bg-[#faf9f7] rounded-xl border border-stone-200 p-4 shadow-lg">
-            <div className="flex flex-col">
-              {NAV_LINKS.map((link) => (
+          <div className="md:hidden mt-3 bg-[#faf9f7] rounded-xl border border-stone-200 p-5 shadow-lg">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-yellow-700">
+              Photo Studio Network
+            </p>
+
+            <div className="mt-3 flex flex-col">
+              {MOBILE_LINKS.map((link) => (
                 <Link
                   key={link.to}
                   to={link.to}
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="py-3 px-2 text-stone-800 hover:text-yellow-700 font-medium border-b border-stone-100 last:border-0"
+                  className="py-3 px-2 text-stone-800 hover:text-yellow-700 font-medium border-b border-stone-100"
                 >
                   {link.label}
                 </Link>
               ))}
-              <Link
-                to="/match"
-                onClick={() => setIsMobileMenuOpen(false)}
-                className="mt-3 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-5 py-3.5 rounded-full text-center font-semibold"
-              >
-                Book Now
-              </Link>
-              <a
-                href={buildWhatsAppHref('Hello — I have a question about the Photo Studio Network.')}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 text-center text-sm text-stone-500 hover:text-yellow-700 py-2"
-              >
-                WhatsApp the desk · {WHATSAPP_DISPLAY}
-              </a>
             </div>
+
+            {/* Production Guarantees — high-priority policy access */}
+            <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.2em] text-stone-400">
+              Production Guarantees
+            </p>
+            <div className="mt-1 flex flex-col">
+              {MOBILE_GUARANTEE_LINKS.map((link) => (
+                <Link
+                  key={link.to}
+                  to={link.to}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center gap-2 py-2.5 px-2 text-sm text-stone-600 hover:text-yellow-700 border-b border-stone-100"
+                >
+                  <ShieldCheck className="h-3.5 w-3.5 text-yellow-700 shrink-0" aria-hidden="true" />
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+
+            <Link
+              to="/match"
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="mt-5 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-5 py-3.5 rounded-full text-center font-semibold"
+            >
+              Start Production Brief →
+            </Link>
+
+            {/* One-tap human concierge */}
+            <a
+              href={buildWhatsAppHref(CHROME_WHATSAPP_PREFILLS.NAVBAR_MOBILE)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-3 flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-5 py-3 text-sm font-medium text-stone-800 hover:border-yellow-600 hover:text-yellow-800"
+            >
+              <MessageCircle className="h-4 w-4 text-yellow-700" aria-hidden="true" />
+              Chat with Human Desk on WhatsApp
+            </a>
+            <p className="mt-2 flex items-center justify-center gap-1.5 text-center text-[11px] text-stone-500">
+              <Clock className="h-3 w-3" aria-hidden="true" />
+              Guaranteed reply within {SLA_RESPONSE_WINDOW_HOURS}h during business hours ·{' '}
+              {WHATSAPP_DISPLAY}
+            </p>
           </div>
         )}
       </div>
