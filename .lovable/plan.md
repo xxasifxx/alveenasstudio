@@ -35,7 +35,7 @@ Lahore, Islamabad and Rawalpindi floors stay at their current figures and move t
 
 `guild-apprentice` becomes `solo-practitioner`, matching the label it already renders internally.
 
-## 5. Payment lands on the first day of shooting
+## 5. Final balance lands on the first day of shooting
 
 - 25% at booking: unchanged, the earned Reservation & Management Service Fee.
 - Fourteen days out: the exact quote is fixed and the client tops up to 70% of it.
