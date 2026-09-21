@@ -255,12 +255,22 @@ export const SUPPLIERS: Supplier[] = [
     languages: ['Urdu', 'Punjabi', 'English'],
     headline: 'Lead cinema director and founder of HS Film Productions, covering the Gujranwala and Central Punjab circuit.',
     bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and milestone escrow standards while full guild accreditation is finalized.',
-    gallery: [],
+    gallery: [
+      '/lovable-uploads/baraat-family-entrance.jpg',
+      '/lovable-uploads/groom-sherwani-turban.jpg',
+      '/lovable-uploads/couple-sparklers-entry.jpg',
+      '/lovable-uploads/wedding-celebration-dance.jpg',
+      '/lovable-uploads/wedding-celebration-joy.jpg',
+      '/lovable-uploads/couple-chandeliers-backdrop.jpg',
+      '/lovable-uploads/wedding-venue-chandeliers.jpg',
+      '/lovable-uploads/wedding-festive-moment.jpg',
+    ],
     instagramHandle: 'hs.film.productions',
     featured: true,
     showroom: {
       order: 2,
       styleNote: 'Multi-camera cinema, high-energy baraat, modern grade.',
+      directorPortrait: '/lovable-uploads/groom-sherwani-turban.jpg',
       badges: ['Multi-camera', 'Second baraat unit', 'Feature film'],
       usps: [
         'Director leads the camera team on the day',
@@ -272,7 +282,42 @@ export const SUPPLIERS: Supplier[] = [
         'Crew size and camera count confirmed by T-14',
         'Raw cards ingested to the central vault after wrap',
       ],
+      album: {
+        cover: '/lovable-uploads/baraat-family-entrance.jpg',
+        coverNote: 'Cinema stills · 12×12 inch lay-flat',
+        spreads: [
+          {
+            ceremony: 'Baraat',
+            note: 'Entrance and procession',
+            images: [
+              '/lovable-uploads/baraat-family-entrance.jpg',
+              '/lovable-uploads/groom-sherwani-turban.jpg',
+              '/lovable-uploads/couple-sparklers-entry.jpg',
+            ],
+          },
+          {
+            ceremony: 'Reception',
+            note: 'Hall, lighting and the floor',
+            images: [
+              '/lovable-uploads/couple-chandeliers-backdrop.jpg',
+              '/lovable-uploads/wedding-venue-chandeliers.jpg',
+              '/lovable-uploads/wedding-celebration-dance.jpg',
+              '/lovable-uploads/wedding-celebration-joy.jpg',
+            ],
+          },
+          {
+            ceremony: 'Portraits',
+            note: 'Couple stills from the film unit',
+            images: [
+              '/lovable-uploads/wedding-couple-portrait.jpg',
+              '/lovable-uploads/couple-formal-portrait.jpg',
+              '/lovable-uploads/wedding-festive-moment.jpg',
+            ],
+          },
+        ],
+      },
     },
+
     reels: [
       {
         permalink: 'https://www.instagram.com/reel/DYruKiGERvT/',
