@@ -21,7 +21,9 @@
 /** Provenance a public floor must carry (G5). A floor is NEVER a raw supplier rate. */
 export type CityFloorSource =
   | { kind: 'association-minimum'; association: string }
-  | { kind: 'first-supplier-seeding'; supplierSlug: string; product: string };
+  | { kind: 'first-supplier-seeding'; supplierSlug: string; product: string }
+  /** Desk-registered floor for a city with no partner association yet. */
+  | { kind: 'desk-set'; setBy: string };
 
 export interface CityFloor {
   /** Canonical network city (NETWORK_CITIES spelling). */
@@ -41,9 +43,9 @@ export interface CityFloor {
  */
 export const CITY_FLOORS: readonly CityFloor[] = Object.freeze([
   { city: 'Sialkot', fromRatePKR: 35000, source: { kind: 'association-minimum', association: 'asva-sialkot' } },
-  { city: 'Islamabad', fromRatePKR: 45000, source: { kind: 'association-minimum', association: 'rcta-twin' } },
-  { city: 'Rawalpindi', fromRatePKR: 45000, source: { kind: 'association-minimum', association: 'rcta-twin' } },
-  { city: 'Lahore', fromRatePKR: 50000, source: { kind: 'association-minimum', association: 'lwpg-lahore' } },
+  { city: 'Islamabad', fromRatePKR: 45000, source: { kind: 'desk-set', setBy: 'booking desk' } },
+  { city: 'Rawalpindi', fromRatePKR: 45000, source: { kind: 'desk-set', setBy: 'booking desk' } },
+  { city: 'Lahore', fromRatePKR: 50000, source: { kind: 'desk-set', setBy: 'booking desk' } },
 ]);
 
 /**
