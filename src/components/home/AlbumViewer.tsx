@@ -223,7 +223,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         >
           <figure className="w-full max-w-5xl">
             <div
-              key={spread.ceremony}
+              key={`${spread.ceremony}-${index}`}
               className="relative bg-[#f6f2ea] p-2 sm:p-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] motion-safe:animate-fade-in"
             >
               <div
