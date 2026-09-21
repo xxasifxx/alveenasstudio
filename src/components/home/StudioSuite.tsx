@@ -219,6 +219,8 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 {albumOpen ? (
                   <AlbumViewer
                     studioName={studio.name}
+                    studioSlug={studio.slug}
+
                     coverSrc={show.album!.cover}
                     coverNote={show.album!.coverNote}
                     spreads={show.album!.spreads}
