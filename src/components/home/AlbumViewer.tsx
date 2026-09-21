@@ -215,9 +215,16 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
               key={spread.ceremony}
               className="relative bg-[#f6f2ea] p-2 sm:p-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] motion-safe:animate-fade-in"
             >
-              <div className="h-[46vh] sm:h-[52vh]">
+              <div
+                className={
+                  spread.images.every((s) => s.endsWith('.png'))
+                    ? 'flex max-h-[64vh] items-center justify-center overflow-hidden'
+                    : 'h-[46vh] sm:h-[52vh]'
+                }
+              >
                 <SpreadCollage spread={spread} />
               </div>
+
               {/* Centre gutter */}
               <div
                 aria-hidden
