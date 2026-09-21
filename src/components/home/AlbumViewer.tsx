@@ -16,8 +16,57 @@ interface AlbumViewerProps {
 /** Collage grid for one spread, chosen by how many frames there are. */
 const SpreadCollage: React.FC<{ spread: AlbumSpread }> = ({ spread }) => {
   const n = spread.images.length;
+  // Pre-composed collage sheets must never be cropped — show them whole.
+  const sheets = spread.images.every((src) => src.endsWith('.png'));
+
+  if (sheets) {
+    return (
+      <div className={`grid w-full gap-[3px] ${n === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
+        {spread.images.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={`${spread.ceremony} — page ${i + 1}`}
+            loading="lazy"
+            className="max-h-[64vh] w-full object-contain"
+          />
+        ))}
+      </div>
+    );
+  }
+
+
+
+
+  if (n === 1) {
+    return (
+      <img
+        src={spread.images[0]}
+        alt={spread.ceremony}
+        loading="lazy"
+        className="h-full w-full object-contain"
+      />
+    );
+  }
+
+  if (n === 2) {
+    return (
+      <div className="grid h-full grid-cols-2 gap-[3px]">
+        {spread.images.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={`${spread.ceremony} — page ${i + 1}`}
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
+        ))}
+      </div>
+    );
+  }
 
   if (n <= 3) {
+
     return (
       <div className="grid h-full grid-cols-2 gap-[3px]">
         <img
@@ -72,10 +121,21 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   studioName,
   coverSrc,
   coverNote,
-  spreads,
+  spreads: rawSpreads,
   onClose,
   inline = false,
 }) => {
+  // Pre-composed collage sheets are already whole pages — give each its own turn.
+  const spreads = React.useMemo(
+    () =>
+      rawSpreads.flatMap((s) =>
+        s.images.length > 1 && s.images.every((i) => i.endsWith('.png'))
+          ? s.images.map((img) => ({ ...s, images: [img] }))
+          : [s],
+      ),
+    [rawSpreads],
+  );
+
   const [opened, setOpened] = useState(false);
   const [index, setIndex] = useState(0);
 
@@ -84,6 +144,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
     [spreads.length],
   );
   const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), []);
+
 
   useEffect(() => {
     const t = window.setTimeout(() => setOpened(true), 120);
@@ -162,12 +223,19 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         >
           <figure className="w-full max-w-5xl">
             <div
-              key={spread.ceremony}
+              key={`${spread.ceremony}-${index}`}
               className="relative bg-[#f6f2ea] p-2 sm:p-3 shadow-[0_40px_90px_-30px_rgba(0,0,0,0.9)] motion-safe:animate-fade-in"
             >
-              <div className="h-[46vh] sm:h-[52vh]">
+              <div
+                className={
+                  spread.images.every((s) => s.endsWith('.png'))
+                    ? 'flex max-h-[64vh] items-center justify-center overflow-hidden'
+                    : 'h-[46vh] sm:h-[52vh]'
+                }
+              >
                 <SpreadCollage spread={spread} />
               </div>
+
               {/* Centre gutter */}
               <div
                 aria-hidden
@@ -200,7 +268,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           <div className="flex flex-wrap items-center gap-1">
             {spreads.map((s, i) => (
               <button
-                key={s.ceremony}
+                key={`${s.ceremony}-${i}`}
                 onClick={() => setIndex(i)}
                 aria-current={i === index}
                 className={`px-3 py-1.5 text-xs tracking-wide transition-colors ${
@@ -209,9 +277,12 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                     : 'text-[#C8A45C]/70 hover:text-[#C8A45C]'
                 }`}
               >
-                {s.ceremony}
+                {spreads.filter((x) => x.ceremony === s.ceremony).length > 1
+                  ? `${s.ceremony} ${spreads.slice(0, i + 1).filter((x) => x.ceremony === s.ceremony).length}`
+                  : s.ceremony}
               </button>
             ))}
+
           </div>
           <button
             onClick={next}

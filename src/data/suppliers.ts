@@ -170,15 +170,17 @@ export const SUPPLIERS: Supplier[] = [
     headline: 'Specialist in ladies-only wedding coverage, heirloom bridal portraits, and complete purdah discretion.',
     bio: 'Alveena Asif is the founding creative anchor of the Photo Studio Network and President-designate of the Women\u2019s Wing of the All Sialkot Movie & Photographer Association. Specializing in ladies-only celebrations, segregated wedding halls, and intimate bridal preparations, she manages the floor with absolute cultural adab\u2014ensuring brides, mothers, and female guests can celebrate freely without male presence. From Advance Stage Coordination before male relatives enter to the network\u2019s default zero social media exhibition standard, Alveena provides families across Sialkot, Lahore, and Islamabad with world-class visual craft rooted in honor and complete privacy.',
     gallery: [
-      '/lovable-uploads/bride-red-bridal-closeup.jpg',
-      '/lovable-uploads/wedding-couple-portrait.jpg',
-      '/lovable-uploads/mehndi-bride-hands.jpg',
-      '/lovable-uploads/couple-chandeliers-backdrop.jpg',
-      '/lovable-uploads/nikah-ceremony-prayer.jpg',
-      '/lovable-uploads/baraat-family-entrance.jpg',
-      '/lovable-uploads/three-generations-women.jpg',
-      '/lovable-uploads/bride-traditional-jewelry.jpg',
+      '/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png',
+      '/lovable-uploads/b4eeb7cd-0564-427e-a74b-c8931625ff7d.png',
+      '/lovable-uploads/7f94f308-0cae-4c12-8ee3-caa1e239f796.png',
+      '/lovable-uploads/831c6006-f4df-47cc-a6ad-ce4822fe4c3e.png',
+      '/lovable-uploads/480dcb34-4771-4507-bb69-a2b9767745cc.png',
+      '/lovable-uploads/35efef7e-ce55-45a5-9c8d-396f5358e171.png',
+      '/lovable-uploads/bc0f3efa-2236-48ab-a4cc-6954b6644a76.png',
+      '/lovable-uploads/751de498-a06f-411c-abfd-6bf45d3607a7.png',
+      '/lovable-uploads/ed03a55a-ad43-49c7-bc34-958f47a75848.png',
     ],
+
     associationRole:
       "President-designate, Women's Wing — All Sialkot Movie & Photographer Association",
     quoteIds: ['khan-nikah-2024', 'malik-mehndi-2024', 'syed-wedding-2023'],
@@ -186,7 +188,7 @@ export const SUPPLIERS: Supplier[] = [
     showroom: {
       order: 1,
       styleNote: 'Quiet natural light, close to the family, never a posed line-up.',
-      directorPortrait: '/lovable-uploads/three-generations-women.jpg',
+      directorPortrait: '/lovable-uploads/bride-elegant-pose.jpg',
       badges: ['Female crew', 'Lead shoots every date', 'Heirloom album'],
       usps: [
         'Lead shoots every booking — no substitution on the day',
@@ -205,54 +207,40 @@ export const SUPPLIERS: Supplier[] = [
         spreads: [
           {
             ceremony: 'Mehndi',
-            note: 'Sialkot, family home',
+            note: 'Garden evening, flower jewellery',
             images: [
-              '/lovable-uploads/mehndi-bride-hands.jpg',
-              '/lovable-uploads/mehndi-hand-detail.jpg',
-              '/lovable-uploads/bride-mehndi-closeup.jpg',
-              '/lovable-uploads/wedding-celebration-dance.jpg',
+              '/lovable-uploads/7f94f308-0cae-4c12-8ee3-caa1e239f796.png',
+              '/lovable-uploads/751de498-a06f-411c-abfd-6bf45d3607a7.png',
             ],
           },
           {
             ceremony: 'Nikah',
-            note: 'Islamabad',
+            note: 'Cream and gold, indoor hall',
             images: [
-              '/lovable-uploads/nikah-ceremony-prayer.jpg',
-              '/lovable-uploads/bride-white-outfit-red-door.jpg',
-              '/lovable-uploads/family-intimate-moment.jpg',
+              '/lovable-uploads/b4eeb7cd-0564-427e-a74b-c8931625ff7d.png',
+              '/lovable-uploads/35efef7e-ce55-45a5-9c8d-396f5358e171.png',
             ],
           },
           {
             ceremony: 'Baraat',
-            note: 'Lahore',
+            note: 'Entrance, rituals and rukhsati',
             images: [
-              '/lovable-uploads/baraat-family-entrance.jpg',
-              '/lovable-uploads/groom-sherwani-turban.jpg',
-              '/lovable-uploads/couple-sparklers-entry.jpg',
-              '/lovable-uploads/wedding-celebration-joy.jpg',
+              '/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png',
+              '/lovable-uploads/480dcb34-4771-4507-bb69-a2b9767745cc.png',
+              '/lovable-uploads/bc0f3efa-2236-48ab-a4cc-6954b6644a76.png',
             ],
           },
           {
             ceremony: 'Walima',
-            note: 'Rawalpindi',
+            note: 'Floral arches, reception',
             images: [
-              '/lovable-uploads/couple-chandeliers-backdrop.jpg',
-              '/lovable-uploads/wedding-couple-portrait.jpg',
-              '/lovable-uploads/bride-traditional-jewelry.jpg',
-              '/lovable-uploads/three-generations-women.jpg',
-            ],
-          },
-          {
-            ceremony: 'Portraits',
-            note: 'Bridal and family',
-            images: [
-              '/lovable-uploads/bride-red-bridal-closeup.jpg',
-              '/lovable-uploads/bride-elegant-pose.jpg',
-              '/lovable-uploads/family-group-portrait.jpg',
+              '/lovable-uploads/831c6006-f4df-47cc-a6ad-ce4822fe4c3e.png',
+              '/lovable-uploads/ed03a55a-ad43-49c7-bc34-958f47a75848.png',
             ],
           },
         ],
       },
+
     },
   },
   {
@@ -267,12 +255,22 @@ export const SUPPLIERS: Supplier[] = [
     languages: ['Urdu', 'Punjabi', 'English'],
     headline: 'Lead cinema director and founder of HS Film Productions, covering the Gujranwala and Central Punjab circuit.',
     bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and milestone escrow standards while full guild accreditation is finalized.',
-    gallery: [],
+    gallery: [
+      '/lovable-uploads/baraat-family-entrance.jpg',
+      '/lovable-uploads/groom-sherwani-turban.jpg',
+      '/lovable-uploads/couple-sparklers-entry.jpg',
+      '/lovable-uploads/wedding-celebration-dance.jpg',
+      '/lovable-uploads/wedding-celebration-joy.jpg',
+      '/lovable-uploads/couple-chandeliers-backdrop.jpg',
+      '/lovable-uploads/wedding-venue-chandeliers.jpg',
+      '/lovable-uploads/wedding-festive-moment.jpg',
+    ],
     instagramHandle: 'hs.film.productions',
     featured: true,
     showroom: {
       order: 2,
       styleNote: 'Multi-camera cinema, high-energy baraat, modern grade.',
+      directorPortrait: '/lovable-uploads/groom-sherwani-turban.jpg',
       badges: ['Multi-camera', 'Second baraat unit', 'Feature film'],
       usps: [
         'Director leads the camera team on the day',
@@ -284,7 +282,42 @@ export const SUPPLIERS: Supplier[] = [
         'Crew size and camera count confirmed by T-14',
         'Raw cards ingested to the central vault after wrap',
       ],
+      album: {
+        cover: '/lovable-uploads/baraat-family-entrance.jpg',
+        coverNote: 'Cinema stills · 12×12 inch lay-flat',
+        spreads: [
+          {
+            ceremony: 'Baraat',
+            note: 'Entrance and procession',
+            images: [
+              '/lovable-uploads/baraat-family-entrance.jpg',
+              '/lovable-uploads/groom-sherwani-turban.jpg',
+              '/lovable-uploads/couple-sparklers-entry.jpg',
+            ],
+          },
+          {
+            ceremony: 'Reception',
+            note: 'Hall, lighting and the floor',
+            images: [
+              '/lovable-uploads/couple-chandeliers-backdrop.jpg',
+              '/lovable-uploads/wedding-venue-chandeliers.jpg',
+              '/lovable-uploads/wedding-celebration-dance.jpg',
+              '/lovable-uploads/wedding-celebration-joy.jpg',
+            ],
+          },
+          {
+            ceremony: 'Portraits',
+            note: 'Couple stills from the film unit',
+            images: [
+              '/lovable-uploads/wedding-couple-portrait.jpg',
+              '/lovable-uploads/couple-formal-portrait.jpg',
+              '/lovable-uploads/wedding-festive-moment.jpg',
+            ],
+          },
+        ],
+      },
     },
+
     reels: [
       {
         permalink: 'https://www.instagram.com/reel/DYruKiGERvT/',
@@ -304,12 +337,22 @@ export const SUPPLIERS: Supplier[] = [
     languages: ['Urdu', 'Punjabi'],
     headline: 'Agile wedding photographer and female floor shooter specializing in intimate nikahs and candid family moments.',
     bio: 'Sobia Mughal is a rising visual storyteller based in Gujranwala, accredited through the network\u2019s professional mentorship program under Alveena Asif. Specializing in natural light portraits, candid ceremony moments, and dedicated female floor coverage for family functions, Sobia brings a calm, observant presence to fast-moving wedding days. Backed by the network\u2019s equipment syndicate and central raw data vault, her bookings carry complete deposit protection and delivery guarantees.',
-    gallery: [],
+    gallery: [
+      '/lovable-uploads/bride-mehndi-closeup.jpg',
+      '/lovable-uploads/mehndi-bride-hands.jpg',
+      '/lovable-uploads/mehndi-hand-detail.jpg',
+      '/lovable-uploads/nikah-ceremony-prayer.jpg',
+      '/lovable-uploads/three-generations-women.jpg',
+      '/lovable-uploads/family-group-portrait.jpg',
+      '/lovable-uploads/couple-outdoor-portrait.jpg',
+      '/lovable-uploads/bride-white-outfit-red-door.jpg',
+    ],
     instagramHandle: 'sobi.photographer',
     featured: true,
     showroom: {
       order: 3,
       styleNote: 'Calm, observant, candid — built for intimate nikahs.',
+      directorPortrait: '/lovable-uploads/three-generations-women.jpg',
       badges: ['Female floor shooter', 'Natural light', 'Mentored'],
       usps: [
         'Female floor shooter for family and ladies-only functions',
@@ -321,7 +364,42 @@ export const SUPPLIERS: Supplier[] = [
         'Hours and second shooter adjustable until T-14',
         'Mentored and reviewed under network accreditation',
       ],
+      album: {
+        cover: '/lovable-uploads/bride-mehndi-closeup.jpg',
+        coverNote: 'Linen bound · 10×10 inch, matte pages',
+        spreads: [
+          {
+            ceremony: 'Mehndi',
+            note: 'Hands, henna and the close detail',
+            images: [
+              '/lovable-uploads/mehndi-bride-hands.jpg',
+              '/lovable-uploads/mehndi-hand-detail.jpg',
+              '/lovable-uploads/bride-mehndi-closeup.jpg',
+            ],
+          },
+          {
+            ceremony: 'Nikah',
+            note: 'Quiet room, family only',
+            images: [
+              '/lovable-uploads/nikah-ceremony-prayer.jpg',
+              '/lovable-uploads/bride-white-outfit-red-door.jpg',
+              '/lovable-uploads/family-intimate-moment.jpg',
+            ],
+          },
+          {
+            ceremony: 'Family',
+            note: 'Groups and generations',
+            images: [
+              '/lovable-uploads/three-generations-women.jpg',
+              '/lovable-uploads/family-group-portrait.jpg',
+              '/lovable-uploads/family-group-venue.jpg',
+              '/lovable-uploads/couple-outdoor-portrait.jpg',
+            ],
+          },
+        ],
+      },
     },
+
     reels: [
       {
         permalink: 'https://www.instagram.com/reel/DcLwLQRKJJa/',

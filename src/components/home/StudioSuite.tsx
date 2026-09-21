@@ -19,25 +19,31 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
   const show = studio.showroom!;
   const portrait = show.directorPortrait ?? studio.gallery[0];
   const hasAlbum = Boolean(show.album);
+  const dark = position % 2 === 1;
 
   return (
     <article className="relative isolate">
-      {/* Layered ground: ink band, paper panel, bronze rule */}
+      {/* Alternating ground so the rows separate without borders */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-ink"
-        style={{
-          backgroundImage:
-            'radial-gradient(120% 90% at 12% 0%, hsl(var(--bronze-accent) / 0.30), transparent 60%), radial-gradient(90% 80% at 100% 100%, hsl(var(--bronze-accent) / 0.16), transparent 65%)',
-        }}
+        className={`absolute inset-0 -z-10 ${dark ? 'bg-ink' : 'bg-sand/50'}`}
+        style={
+          dark
+            ? {
+                backgroundImage:
+                  'radial-gradient(120% 90% at 12% 0%, hsl(var(--bronze-accent) / 0.30), transparent 60%), radial-gradient(90% 80% at 100% 100%, hsl(var(--bronze-accent) / 0.16), transparent 65%)',
+              }
+            : undefined
+        }
       />
 
-      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 py-10 md:py-14">
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 py-12 md:py-20">
         <div className="relative bg-background shadow-[0_30px_70px_-40px_rgba(0,0,0,0.65)]">
           {/* Position marker */}
           <span className="absolute -top-3 left-6 bg-bronze px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-background">
             Featured · {String(position).padStart(2, '0')}
           </span>
+
 
           <div className="grid gap-0 lg:grid-cols-12">
             {/* Left — identity and key facts */}
@@ -60,38 +66,39 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
                   </span>
                 )}
                 <div>
-                  <h3 className="font-newsreader text-2xl leading-tight text-ink">
+                  <h3 className="font-newsreader text-3xl leading-[1.05] text-ink lg:text-4xl">
                     {studio.name}
                   </h3>
-                  <p className="text-sm text-muted-foreground">{studio.homeCity}</p>
+                  <p className="text-[13px] text-muted-foreground">{studio.homeCity}</p>
                 </div>
               </div>
 
-              <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-bronze">
+              <p className="mt-4 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-bronze">
                 <BadgeCheck className="h-3.5 w-3.5" />
                 {BADGE_LABELS[studio.badge]}
               </p>
 
-              <p className="mt-5 font-newsreader text-lg leading-snug text-ink/90">
+              <p className="mt-5 font-newsreader text-lg leading-snug text-ink/80">
                 {show.styleNote}
               </p>
 
-              <dl className="mt-6 divide-y divide-sand border-y border-sand text-sm">
-                <div className="flex justify-between gap-4 py-2.5">
+              <dl className="mt-7 divide-y divide-sand border-y border-sand text-[13px]">
+                <div className="flex justify-between gap-4 py-2">
                   <dt className="text-muted-foreground">Covers</dt>
-                  <dd className="text-right text-ink">
+                  <dd className="text-right text-ink/70">
                     {studio.citiesServed.join(' · ')}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-4 py-2.5">
+                <div className="flex justify-between gap-4 py-2">
                   <dt className="text-muted-foreground">Female crew</dt>
-                  <dd className="text-ink">{studio.womenOnlyCrew ? 'Yes' : 'On request'}</dd>
+                  <dd className="text-ink/70">{studio.womenOnlyCrew ? 'Yes' : 'On request'}</dd>
                 </div>
-                <div className="flex justify-between gap-4 py-2.5">
+                <div className="flex justify-between gap-4 py-2">
                   <dt className="text-muted-foreground">Languages</dt>
-                  <dd className="text-right text-ink">{studio.languages.join(', ')}</dd>
+                  <dd className="text-right text-ink/70">{studio.languages.join(', ')}</dd>
                 </div>
               </dl>
+
 
               <Link
                 to={`/talent/${studio.slug}`}
@@ -131,18 +138,18 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
                 ))}
               </ul>
 
-              <p className="mt-6 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              <p className="mt-7 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
                 Booking terms
               </p>
               <ul className="mt-3 space-y-1.5">
                 {show.terms.map((t) => (
-                  <li key={t} className="text-sm leading-relaxed text-muted-foreground">
+                  <li key={t} className="text-[13px] leading-relaxed text-muted-foreground">
                     {t}
                   </li>
                 ))}
               </ul>
 
-              <p className="mt-6 font-newsreader text-xl text-ink">
+              <p className="mt-7 font-newsreader text-2xl text-ink">
                 {studio.fromRatePKR
                   ? `From PKR ${studio.fromRatePKR.toLocaleString()}`
                   : 'Rate advised on enquiry'}
@@ -150,6 +157,7 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
               <p className="text-xs text-muted-foreground">
                 Deposit held by the desk until delivery.
               </p>
+
 
               <a
                 href={buildWhatsAppHref(
@@ -184,8 +192,9 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
                       src={show.album!.cover}
                       alt={`${studio.name} album cover`}
                       loading="lazy"
-                      className="mx-auto w-full max-w-[280px] object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
+                      className="mx-auto aspect-[3/4] w-full max-w-[300px] object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
                     />
+
                     <p className="mt-5 text-center font-newsreader text-lg text-background">
                       Open the album
                     </p>
