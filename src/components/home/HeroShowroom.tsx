@@ -16,8 +16,9 @@ const HeroShowroom: React.FC = () => (
 
     <div className="relative w-full max-w-6xl mx-auto px-6 pb-14 pt-28">
       <p className="text-[10px] uppercase tracking-[0.35em] text-bronze">
-        Accredited studios · Punjab
+        Accredited studios
       </p>
+
       <h1 className="mt-3 font-newsreader text-[2.35rem] leading-[1.06] text-background sm:text-5xl lg:text-6xl max-w-3xl">
         Book a wedding studio the guild stands behind.
       </h1>
