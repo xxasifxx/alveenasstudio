@@ -14,7 +14,7 @@ const SialkotWedding = () => (
     quoteIds={["khan-nikah-2024", "malik-mehndi-2024", "ahmed-heritage-2023", "syed-wedding-2023"]}
     benefits={[
       { title: "The founding city", body: "The network was founded in Sialkot and its founding members sit within the All Sialkot Photography and Movie Association. Local bookings get first priority and the closest attention." },
-      { title: "Women-only crews", body: "Sialkot families value purdah, and the network answers. Women-only crews cover ladies-only mehndi and dholki nights with complete privacy — footage delivered to the family alone." },
+      { title: "Women-only crews", body: "Sialkot families value privacy, and the network answers. Women-only crews cover ladies-only mehndi and dholki nights with complete privacy — footage delivered to the family alone." },
       { title: "Booked with confidence", body: "Every booking runs through the network desk. Your deposit is held centrally and released only on delivery — no handshake risk with a stranger." },
     ]}
     venues={[
@@ -29,7 +29,7 @@ const SialkotWedding = () => (
     ]}
     faqs={[
       { q: "Are these photographers local to Sialkot?", a: "Yes — the network was founded in Sialkot, and its core members live and work here. The desk also arranges coverage in Daska, Sambrial, Wazirabad and surrounding areas by verified members who know the venues." },
-      { q: "Do you offer ladies-only wedding coverage in Sialkot?", a: "Yes. Women-only crews are available for purdah-observing functions — mehndi, dholki and ladies-only walimas. Nothing is shared publicly; everything is delivered to the family in confidence." },
+      { q: "Do you offer ladies-only wedding coverage in Sialkot?", a: "Yes. Women-only crews are available for privacy-observing functions — mehndi, dholki and ladies-only walimas. Nothing is shared publicly; everything is delivered to the family in confidence." },
       { q: "How does booking and payment work?", a: "You send one brief, the desk matches you with a verified member, and your deposit is held by the network — released only on delivery. Rates are advised on enquiry, matched to your coverage and budget band." },
       { q: "Can you cover multi-day events across Sialkot and nearby towns?", a: "Yes. Nikah in the city, mehndi in Daska, walima at a Kotli Loharan farmhouse — one coordinated member team with a consistent style across every event." },
       { q: "Do you provide cinematic videography as well as photography?", a: "Yes. Members shoot both stills and film; highlight reels and full-length cinematic films can be added to any booking — mention it in your brief." },

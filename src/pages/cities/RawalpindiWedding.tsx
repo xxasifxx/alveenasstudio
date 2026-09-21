@@ -31,7 +31,7 @@ const RawalpindiWedding = () => (
     faqs={[
       { q: "Do you cover military-family weddings at Army Auditorium or Officers' Messes?", a: "Yes — network members have extensive experience with regimental protocol, including dress codes, seating arrangements, and the ceremonial moments unique to military weddings." },
       { q: "Are Rawalpindi and Islamabad covered as twin cities?", a: "Yes. Travel between Rawalpindi and Islamabad within the same wedding is included at no extra charge." },
-      { q: "Do you offer ladies-only photographers in Pindi?", a: "Yes — the network's women-only crews are available for purdah-observing functions throughout Rawalpindi." },
+      { q: "Do you offer ladies-only photographers in Pindi?", a: "Yes — the network's women-only crews are available for privacy-observing functions throughout Rawalpindi." },
       { q: "How does booking, deposit and cancellation work?", a: "Bookings run through the network desk. Your deposit secures the date and is held by the network — released only on delivery. Cancellation terms are confirmed in writing with your match, and genuine emergencies are always handled fairly." },
       { q: "Do you have backup photographers if there's an emergency?", a: "Always. The desk keeps verified backup members on call, and every member carries full equipment redundancy. Your day will be covered." },
     ]}

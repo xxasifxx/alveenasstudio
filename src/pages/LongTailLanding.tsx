@@ -336,7 +336,7 @@ const LongTailLanding: React.FC = () => {
         <h2 className="mt-3 text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
           {city
             ? ladiesOnly
-              ? `Purdah-Observing Crews Covering ${city.label}`
+              ? `Privacy-Observing Crews Covering ${city.label}`
               : `Accredited Members Covering ${city.label}`
             : 'Accredited Network Members'}
         </h2>

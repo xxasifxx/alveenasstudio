@@ -97,7 +97,7 @@ const CIRCUITS: CircuitSpec[] = [
         arcRate: "PKR 450,000+",
         features: [
           "Studio Founder + 6–8 Crew",
-          "Full Cinema Primes + Purdah",
+          "Full Cinema Primes + Female Crew",
           "2 Heirloom Flush-Mounts",
           "Feature Documentary Film",
           "Priority Central Vaulting",
@@ -198,7 +198,7 @@ const CIRCUITS: CircuitSpec[] = [
         features: [
           "Studio head + 5–6 crew",
           "Signature cinema primes",
-          "Purdah floor ready",
+          "Privacy floor ready",
           "2 archival albums",
           "Full doc film",
         ],

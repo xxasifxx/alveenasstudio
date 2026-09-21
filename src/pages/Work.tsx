@@ -96,11 +96,11 @@ const Work: React.FC = () => {
             Our Non-Exhibition Guarantee
           </p>
           <h2 className="mt-2 font-playfair text-xl font-semibold text-stone-900">
-            Why you won't see our private purdah celebrations in this public archive.
+            Why you won't see our private privacy celebrations in this public archive.
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-600">
             Many of our collective's most moving celebrations — ladies-only dholkis, segregated
-            mehndi halls, and intimate bridal preparations — are protected under strict purdah
+            mehndi halls, and intimate bridal preparations — are protected under strict privacy
             protocol. Under our two-step written consent standard, zero
             frames from these events are ever published online or exhibited in public. What you
             see in this archive represents exclusively client-authorized moments released with
@@ -110,7 +110,7 @@ const Work: React.FC = () => {
             to="/privacy"
             className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-rose-800 underline underline-offset-4 hover:text-rose-900"
           >
-            Review Our Modesty &amp; Purdah Charter
+            Review Our Modesty &amp; Privacy Charter
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>

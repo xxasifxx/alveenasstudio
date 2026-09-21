@@ -110,7 +110,7 @@ const OVERSEAS_TIERS: OverseasTier[] = [
     pkrArc: "PKR 450,000+ · 3-Day Arc",
     features: [
       "Studio Head + 6–8 Crew",
-      "Full Cinema Primes + Purdah",
+      "Full Cinema Primes + Female Crew",
       "2 Heirloom Flush-Mounts",
       "4K Feature Documentary Film",
       "Priority Master Vaulting",
@@ -178,7 +178,7 @@ const LIAISON_CARDS = [
   {
     icon: ShieldCheck,
     title: "You Hold the Contractual Reins",
-    body: "Your local relatives shouldn't have to carry bags of cash or negotiate package details. You sign the digital brief, set the purdah standards, approve the moodboard, and authorize milestone releases from your phone.",
+    body: "Your local relatives shouldn't have to carry bags of cash or negotiate package details. You sign the digital brief, set the privacy standards, approve the moodboard, and authorize milestone releases from your phone.",
   },
   {
     icon: Users,
@@ -203,7 +203,7 @@ const FAQS = [
   },
   {
     q: "Can we schedule a video consultation before booking?",
-    a: "Yes. The senior desk coordinates private video calls over Google Meet or WhatsApp during UK (GMT), US (EST/CST), or Gulf (GST) evening hours to review your schedule, venue lighting, purdah requirements, and portfolio preferences.",
+    a: "Yes. The senior desk coordinates private video calls over Google Meet or WhatsApp during UK (GMT), US (EST/CST), or Gulf (GST) evening hours to review your schedule, venue lighting, privacy requirements, and portfolio preferences.",
   },
   {
     q: "Who handles day-of coordination if we only arrive in Pakistan 3 days before the Mehndi?",

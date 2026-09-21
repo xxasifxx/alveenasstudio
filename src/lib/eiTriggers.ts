@@ -218,9 +218,9 @@ export const TONE_PROFILES: readonly ToneProfile[] = Object.freeze([
     emphasis: 'family-honor',
     vocabulary: ['respectful', 'dignified', 'family pride', 'community standing'],
     deskNote:
-      'Lead Decision-Maker: Ammi. Emphasize set adab, purdah protocols, modesty, stage warnings, and respectful presence.',
+      'Lead Decision-Maker: Ammi. Emphasize set adab, privacy protocols, modesty, stage warnings, and respectful presence.',
     stage2Line:
-      'Family adab and modesty are our first priority. The desk ensures all camera teams maintain gracious stage conduct, observe purdah boundaries, and coordinate stage entries with family organizers.',
+      'Family adab and modesty are our first priority. The desk ensures all camera teams maintain gracious stage conduct, observe privacy boundaries, and coordinate stage entries with family organizers.',
   },
   {
     id: 'father',

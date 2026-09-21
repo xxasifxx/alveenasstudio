@@ -118,7 +118,7 @@ const CONTRAST_ROWS: ContrastRow[] = [
       "Understands natural shaadi pacing; maintains calm presence and shoots through delays.",
   },
   {
-    label: "Purdah & Modesty",
+    label: "Privacy & Modesty",
     liabilityStatus: "Awkward",
     liabilityBody: "Male camera operators wander into private ladies' sections, embarrassing family.",
     standardTitle: "Discrete Floor Control",
@@ -163,7 +163,7 @@ const PILLARS: Pillar[] = [
   },
   {
     icon: ShieldCheck,
-    title: "Purdah Partition Harmony",
+    title: "Screened Seating",
     bullets: ["Dedicated female operators", "Strict hall barrier respect", "Verified non-exhibition"],
     detail:
       "When a family requests a segregated or ladies-only celebration, our protocol is airtight. We deploy accredited female floor operators who manage the stage with total cultural discretion, coordinating advance stage warnings before male family members enter for ceremonial moments.",
@@ -280,8 +280,8 @@ const FAQS = [
     a: "When you register as a syndicate partner, your firm receives a dedicated desk reference code. When clients book using your reference, your credit is logged in our central register and disbursed via bank transfer immediately upon project wrap.",
   },
   {
-    q: "Can we request specific female floor operators for our purdah-observing clients?",
-    a: "Yes. We maintain an accredited roster of female camera operators and stills photographers led by our Women's Wing trade leadership. You can specify purdah requirements directly during initial date checks.",
+    q: "Can we request specific female floor operators for our clients who require strict privacy?",
+    a: "Yes. We maintain an accredited roster of female camera operators and stills photographers led by our Women's Wing trade leadership. You can specify privacy requirements directly during initial date checks.",
   },
   {
     q: "When will the network launch underwriting for decor, catering, or lighting?",

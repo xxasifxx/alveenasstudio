@@ -26,7 +26,7 @@ import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
  * gates (funds held until raw cards are vaulted and finished edits are
  * delivered). The four network safety-net underwrites follow, then dignified
  * summary cards delegate the deep operational rules to their dedicated
- * routes: /cancellation (cancellation law) and /privacy (purdah & consent).
+ * routes: /cancellation (cancellation law) and /privacy (privacy & consent).
  * The anchored law sections below remain as on-page references.
  *
  * TRUST-002: cancellation law below remains §1.4 verbatim + operator fee law
@@ -91,7 +91,7 @@ const SAFETY_NET = [
   {
     icon: Users,
     risk: "Lack of Day-Shift Crew",
-    headline: "Vetted Bench of Second Shooters & Purdah Operators",
+    headline: "Vetted Bench of Second Shooters & Privacy Operators",
     body: "If an assistant falls ill, transport stalls, or a family needs emergency female photographers for a ladies-only function, the lead studio doesn't scramble on WhatsApp. The network dispatches accredited female shooters from our active regional bench.",
   },
   {
@@ -118,7 +118,7 @@ const PORTALS = [
     to: "/cancellation",
   },
   {
-    title: "Purdah, Modesty & Evidenced Consent",
+    title: "Privacy, Modesty & Evidenced Consent",
     summary:
       "Strict privacy protocols for ladies-only functions. Dedicated female photographers, zero social media publication, and a two-step written consent model.",
     cta: "View Modesty Charter",
@@ -441,7 +441,7 @@ const Trust: React.FC = () => {
       {/* Full law — privacy & consent (declared + evidenced, R-11/G7) */}
       <section id="privacy" className="max-w-6xl mx-auto px-6 py-20 scroll-mt-6">
         <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
-          Purdah, Modesty &amp; Evidenced Consent
+          Privacy, Modesty &amp; Evidenced Consent
         </p>
         <h2 className="font-playfair text-3xl md:text-4xl mb-4">
           Nothing publishes without declared consent and evidence.

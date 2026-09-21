@@ -178,7 +178,7 @@ const Cancellation: React.FC = () => {
             </p>
             <p>
               At T-14, shift workers (second cameras, lighting assistants,
-              purdah crews) turn down other jobs and lock their calendars,
+              privacy crews) turn down other jobs and lock their calendars,
               equipment syndicate leases are paid, and production transport is
               funded. Before T-14, your funds are overwhelmingly preserved.
               Inside T-14, committed production expenses must be cleared.

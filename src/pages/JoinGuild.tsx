@@ -283,7 +283,7 @@ const JoinGuild = () => {
               {
                 icon: Camera,
                 title: 'Specialist & Solo Leads',
-                body: 'Take dedicated bookings under your own profile — intimate nikahs, portrait sessions, commercial runs, or purdah functions — with complete contract and deposit protection. You shoot the day; the desk handles client administration.',
+                body: 'Take dedicated bookings under your own profile — intimate nikahs, portrait sessions, commercial runs, or privacy functions — with complete contract and deposit protection. You shoot the day; the desk handles client administration.',
               },
               {
                 icon: TrendingUp,
@@ -664,7 +664,7 @@ const JoinGuild = () => {
                   />
                   <Label htmlFor="womenOnlyCapable" className="font-normal cursor-pointer">
                     <span className="font-medium">
-                      I can serve as a dedicated female camera operator for ladies-only (purdah) functions.
+                      I can serve as a dedicated female camera operator for ladies-only (privacy) functions.
                     </span>{' '}
                     <span className="text-stone-500">
                       Checked members are eligible for dedicated women-only

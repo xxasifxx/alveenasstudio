@@ -24,7 +24,7 @@ import { DESK_DEPUTY, SLA_RESPONSE_WINDOW_HOURS } from "@/config/deskConfig";
 import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 /**
- * §8 (Privacy & Consent) / Spec v3 G7/R-11 — Purdah, Modesty & Family Privacy.
+ * §8 (Privacy & Consent) / Spec v3 G7/R-11 — Privacy, Modesty & Family Media.
  * Grounded in operational reality: Pakistani families are not asking for
  * enterprise cybersecurity — they are preventing five specific embarrassments.
  * No hallucinated claims: no "all-female grip/lighting crews" (technical crews
@@ -146,13 +146,13 @@ const Privacy: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
-        title="Purdah, Modesty & Consent Charter | Photo Studio Network"
-        description="Purdah-conscious wedding privacy standards in Pakistan: female camera operators, zero social media publication, and two-step evidenced consent."
+        title="Privacy, Modesty & Consent Charter | Photo Studio Network"
+        description="Privacy-first wedding privacy standards in Pakistan: female camera operators, zero social media publication, and two-step evidenced consent."
         canonical="/privacy"
-        keywords="purdah wedding photographer Pakistan, ladies only photographer Lahore, female wedding videographer Islamabad, modesty wedding photography Sialkot, private wedding photo consent"
+        keywords="private wedding photographer Pakistan, ladies only photographer Lahore, female wedding videographer Islamabad, modesty wedding photography Sialkot, private wedding photo consent"
         breadcrumbs={[
           { name: "Home", path: "/" },
-          { name: "Purdah, Modesty & Evidenced Consent Charter", path: "/privacy" },
+          { name: "Privacy, Modesty & Consent Charter", path: "/privacy" },
         ]}
       />
 
@@ -160,14 +160,14 @@ const Privacy: React.FC = () => {
       <section className="bg-stone-900 text-white">
         <div className="max-w-6xl mx-auto px-6 py-20">
           <p className="text-xs uppercase tracking-[0.25em] text-yellow-400 mb-5">
-            Purdah, Modesty &amp; Family Privacy
+            Privacy, Modesty &amp; Family Media
           </p>
           <h1 className="font-playfair text-4xl md:text-5xl leading-tight mb-6">
             Your family&rsquo;s privacy is sacred. Our protection is absolute.
           </h1>
           <p className="text-white/75 text-lg max-w-3xl mb-4">
             A wedding celebration is an intimate gathering of family, tradition,
-            and personal joy. For families observing purdah and individuals who
+            and personal joy. For families who keep strict privacy and individuals who
             value discretion, our promise is simple and absolute: a hall free of
             the male gaze, media that never surfaces online, and films and
             albums that go straight into your hands.
@@ -201,7 +201,7 @@ const Privacy: React.FC = () => {
           Five privacy standards, in plain words.
         </h2>
         <p className="text-stone-600 max-w-3xl mb-12">
-          When a mother or elder requests purdah arrangements, the request is
+          When a mother or elder requests privacy arrangements, the request is
           never about technology — it is about <em>izzat</em>. These are the
           five promises that matter, exactly as the desk honors them.
         </p>
@@ -351,7 +351,7 @@ const Privacy: React.FC = () => {
             </p>
             <a
               href={buildWhatsAppHref(
-                "Hello — I would like to discuss privacy requirements or purdah arrangements for our event."
+                "Hello — I would like to discuss privacy requirements or privacy arrangements for our event."
               )}
               target="_blank"
               rel="noopener noreferrer"

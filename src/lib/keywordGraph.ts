@@ -244,7 +244,7 @@ export const CITIES: Record<CityId, CityConfig> = {
     regionalHub: 'Founding Hub Desk',
     productionArchetypes: [
       'Heritage club lawns & family estate grounds (Chenab Club, Kotli Loharan)',
-      'Purdah-observing multi-hall family celebrations along Paris & Ugoki Roads',
+      'Privacy-observing multi-hall family celebrations along Paris & Ugoki Roads',
       'Industrial & export family private estate gatherings',
     ],
     slug: 'sialkot',
@@ -297,13 +297,13 @@ export interface IntentModifier {
 export const INTENT_MODIFIERS: IntentModifier[] = [
   {
     id: 'ladies-only',
-    slugs: ['ladies-only-', 'purdah-'],
+    slugs: ['ladies-only-', 'privacy-'],
     slugToken: 'ladies-only',
-    phrasing: 'Purdah & Ladies-Only',
+    phrasing: 'Privacy & Ladies-Only',
     reassurance:
       'Female floor camera operators, advance stage warning coordination (adab), and default zero social media exhibition.',
     womenOnly: true,
-    keywords: ['ladies only', 'female photographer', 'purdah', 'pardah', 'parda', 'women only'],
+    keywords: ['ladies only', 'female photographer', 'privacy', 'pardah', 'parda', 'women only'],
   },
   {
     id: 'luxury',

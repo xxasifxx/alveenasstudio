@@ -166,7 +166,7 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
                 {...register(`days.${dayIndex}.portions.${pIndex}.womenOnlyDesired` as const)}
                 className="h-4 w-4 accent-yellow-700 mt-0.5"
               />
-              <span>Ladies-Only / Purdah (Female Camera Operators Required)</span>
+              <span>Ladies-Only / Privacy (Female Camera Operators Required)</span>
             </label>
             <button
               type="button"
@@ -636,7 +636,7 @@ const Match: React.FC = () => {
                     Add each day of your celebration. Approximate dates are completely
                     fine. For each day, you can specify key portions (e.g., ladies&rsquo;
                     mehndi, couple portraits, stage entrance) and mark segments that
-                    require female camera operators for purdah.
+                    require female camera operators for privacy.
                   </p>
                   {dayFields.map((field, dayIndex) => (
                     <DayRowEditor
@@ -753,7 +753,7 @@ const Match: React.FC = () => {
                   <p className="text-sm text-stone-600">
                     Name the key portions of each day directly on the day rows above —
                     and flag any segment that requires female camera operators for
-                    purdah.
+                    privacy.
                   </p>
 
                   <div className="space-y-1">

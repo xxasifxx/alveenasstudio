@@ -159,7 +159,7 @@ export default function TalentProfile() {
                 <BadgeChip badge={supplier.badge} />
                 {supplier.womenOnlyCrew && (
                   <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700">
-                    Female Floor Shooters &amp; Purdah Protocol
+                    Female Floor Shooters &amp; Privacy Protocol
                   </span>
                 )}
               </div>

@@ -55,7 +55,7 @@ const ABOUT_JSON_LD = {
     knowsAbout: [
       "Wedding Photography Underwriting",
       "Milestone Protection Governance",
-      "Purdah and Ladies-Only Event Media",
+      "Privacy and Ladies-Only Event Media",
       "Secure Data Vaulting",
     ],
   },
@@ -86,7 +86,7 @@ const CLIENT_TRAUMA = [
     body: "Six-month ghosting, lost SD cards, and arbitrary 40,000 PKR ransoms demanded just to release unedited files.",
   },
   {
-    title: "Purdah Violations",
+    title: "Privacy Violations",
     body: "Male assistants barging into ladies' halls, and private family dances leaking onto public TikTok reels.",
   },
 ];
@@ -162,7 +162,7 @@ const CHARTERS = [
   },
   {
     icon: Flower2,
-    title: "Modesty & Purdah Integrity",
+    title: "Modesty & Privacy Integrity",
     tag: "The Women's Floor Standard",
     principle: "A family's izzat and modesty are sacred trusts, never marketing collateral.",
     operation:
@@ -247,7 +247,7 @@ const ACCREDITATION = [
   },
   {
     icon: Flower2,
-    standard: "Purdah Protocol",
+    standard: "Privacy Protocol",
     criteria: "Vetted female camera operators trained in segregated floor safety.",
     benefit: "Complete freedom for female guests to celebrate unobserved.",
   },
@@ -278,7 +278,7 @@ const FAQS = [
   },
   {
     q: "What is the network's relationship with Alveena Asif and female photographers?",
-    a: "Alveena Asif is our founding creative anchor for ladies-only wedding cinema and purdah protocol. Her work in Sialkot established our standards for female floor coverage, advance stage warnings, and private file handling. She mentors rising female shooters across our Central Punjab and Twin Cities benches.",
+    a: "Alveena Asif is our founding creative anchor for ladies-only wedding cinema and privacy protocol. Her work in Sialkot established our standards for female floor coverage, advance stage warnings, and private file handling. She mentors rising female shooters across our Central Punjab and Twin Cities benches.",
   },
   {
     q: "How does the network fund its operations?",
