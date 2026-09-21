@@ -199,8 +199,8 @@ const Trust: React.FC = () => {
           Aligned incentives. Zero post-event friction.
         </h2>
         <p className="text-stone-600 max-w-3xl mb-10">
-          Families need simple, predictable billing that wraps when the event
-          wraps. Studios need verified protection for committed dates, equipment
+          Families need simple, predictable billing that is finished before the
+          event begins. Studios need verified protection for committed dates, equipment
           leases, and editing hours. We align both through two synchronized
           ledgers.
         </p>
@@ -209,7 +209,7 @@ const Trust: React.FC = () => {
           {/* Client billing journey */}
           <div className="p-8 border-b border-stone-200 bg-[#faf9f7]">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500 mb-6">
-              Client Billing Journey — 3 Simple Steps, Paid by Wrap
+              Client Billing Journey — 3 Simple Steps, Paid Before the First Frame
             </p>
             <div className="flex flex-col md:flex-row md:items-stretch gap-3">
               <div className="flex-1 bg-white border border-stone-200 rounded-xl p-5">
@@ -227,9 +227,9 @@ const Trust: React.FC = () => {
               <ArrowRight className="hidden md:block self-center h-5 w-5 text-yellow-700 shrink-0" />
               <ArrowDown className="md:hidden self-center h-5 w-5 text-yellow-700 mx-auto" />
               <div className="flex-1 bg-white border border-stone-200 rounded-xl p-5">
-                <p className="font-playfair text-lg text-stone-900 mb-1">3. Wrap Settlement: 100%</p>
+                <p className="font-playfair text-lg text-stone-900 mb-1">3. Final 30%</p>
                 <p className="text-stone-600 text-sm">
-                  At shooting wrap. Fully paid. No awkward post-event invoices.
+                  First day of shooting, before call time. No post-event invoices.
                 </p>
               </div>
             </div>
