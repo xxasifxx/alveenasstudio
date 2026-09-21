@@ -309,13 +309,19 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
           <div
             key={index}
-            className={`relative mx-auto aspect-[3/2] max-h-[72vh] w-full bg-[#f7f3ec] p-4 shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] sm:p-7 ${
+            className={`relative mx-auto max-h-[72vh] w-full bg-[#f7f3ec] p-3 shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] sm:p-5 ${
               turning === 'next'
                 ? 'motion-safe:animate-[page-next_500ms_ease-out]'
                 : turning === 'prev'
                   ? 'motion-safe:animate-[page-prev_500ms_ease-out]'
                   : ''
             } motion-reduce:animate-fade-in`}
+            style={{
+              // A finished sheet is the spread, so the paper takes its shape.
+              // Loose frames are printed on a standard open 12×16 book: 3:2.
+              aspectRatio:
+                leaf.kind === 'sheet' ? (ratios[leaf.src] ?? 3) : 1.5,
+            }}
           >
             {leaf.kind === 'sheet' ? (
               <img
