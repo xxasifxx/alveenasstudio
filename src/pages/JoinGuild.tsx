@@ -224,7 +224,7 @@ const JoinGuild = () => {
               { figure: '44', label: 'weddings and functions booked' },
               { figure: 'PKR 7.28m', label: 'invoiced across those dates' },
               { figure: 'PKR 165,000', label: 'average booking value' },
-              { figure: '3 days', label: 'average coverage per wedding' },
+              { figure: '3 days', label: 'average length of each wedding booking' },
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="font-playfair text-3xl text-white sm:text-4xl">{stat.figure}</p>
@@ -255,7 +255,7 @@ const JoinGuild = () => {
               {
                 icon: TrendingUp,
                 title: 'Lead volume, matched to your city',
-                body: 'Families arrive through city and ceremony pages — mehndi photographers in Lahore, ladies-only nikah coverage in Islamabad, walima film crews in Karachi. The desk confirms the dates and the ceremony list before the enquiry reaches you, and routes it to the studios that cover that city.',
+                body: 'Families arrive through city and ceremony pages — mehndi photographers in Lahore, ladies-only nikah teams in Islamabad, walima film crews in Karachi. The desk confirms the dates and the ceremony list before the enquiry reaches you, and routes it to the studios that cover that city.',
               },
               {
                 icon: Wallet,
