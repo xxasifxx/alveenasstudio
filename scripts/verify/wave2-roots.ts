@@ -1419,21 +1419,21 @@ check('TN-007: asset-handling standard — single source of truth with the §1.2
 
 check('TN-008: due-process chain — no skipped steps, decision applied through the §A1.1 machine', () => {
   const rec = tnRecord(1);
-  let c = tnWalkToPool(rec, 'gateway:qamar-studio:0001');
-  let chain = recordViolation({ studioSlug: rec.slug, ref: 'dueprocess:qamar-studio:violation:1', at: TN_T3, evidence: ['desk:violation-log:qamar-studio:1'] });
+  let c = tnWalkToPool(rec, `gateway:${rec.slug}:0001`);
+  let chain = recordViolation({ studioSlug: rec.slug, ref: `dueprocess:${rec.slug}:violation:1`, at: TN_T3, evidence: ['desk:violation-log:qamar-studio:1'] });
   assert(chain.stage === 'VIOLATION_RECORDED' && chain.artifacts.length === 1, 'step 1: violation evidence recorded');
-  assertThrows(() => holdReview({ chain, ref: 'dueprocess:qamar-studio:review:1', noticeRef: 'dueprocess:qamar-studio:notice:1', at: TN_T4, evidence: ['desk:x'] }), 'review before notice refused — due process cannot skip steps');
-  assertThrows(() => issueNotice({ chain, ref: 'dueprocess:qamar-studio:notice:1', violationRef: 'dueprocess:qamar-studio:violation:99', at: TN_T4, evidence: ['desk:x'] }), 'notice must cite a recorded violation artifact');
-  chain = issueNotice({ chain, ref: 'dueprocess:qamar-studio:notice:1', violationRef: 'dueprocess:qamar-studio:violation:1', at: TN_T4, evidence: ['desk:notice-sent'] });
-  assertThrows(() => decideDueProcessOutcome({ chain, reviewRef: 'dueprocess:qamar-studio:review:1', decision: 'SUSPENDED', at: TN_T5, evidence: ['desk:x'] }), 'decision before a held review refused');
-  chain = holdReview({ chain, ref: 'dueprocess:qamar-studio:review:1', noticeRef: 'dueprocess:qamar-studio:notice:1', at: TN_T4, evidence: ['desk:review-minutes'] });
-  chain = decideDueProcessOutcome({ chain, reviewRef: 'dueprocess:qamar-studio:review:1', decision: 'SUSPENDED', at: TN_T5, evidence: ['desk:decision-memo'] });
-  assert(chain.decision === 'SUSPENDED' && chain.decisionRef === 'dueprocess:qamar-studio:decision:4', 'decision ref derived from the chain (4th artifact)');
+  assertThrows(() => holdReview({ chain, ref: `dueprocess:${rec.slug}:review:1`, noticeRef: `dueprocess:${rec.slug}:notice:1`, at: TN_T4, evidence: ['desk:x'] }), 'review before notice refused — due process cannot skip steps');
+  assertThrows(() => issueNotice({ chain, ref: `dueprocess:${rec.slug}:notice:1`, violationRef: `dueprocess:${rec.slug}:violation:99`, at: TN_T4, evidence: ['desk:x'] }), 'notice must cite a recorded violation artifact');
+  chain = issueNotice({ chain, ref: `dueprocess:${rec.slug}:notice:1`, violationRef: `dueprocess:${rec.slug}:violation:1`, at: TN_T4, evidence: ['desk:notice-sent'] });
+  assertThrows(() => decideDueProcessOutcome({ chain, reviewRef: `dueprocess:${rec.slug}:review:1`, decision: 'SUSPENDED', at: TN_T5, evidence: ['desk:x'] }), 'decision before a held review refused');
+  chain = holdReview({ chain, ref: `dueprocess:${rec.slug}:review:1`, noticeRef: `dueprocess:${rec.slug}:notice:1`, at: TN_T4, evidence: ['desk:review-minutes'] });
+  chain = decideDueProcessOutcome({ chain, reviewRef: `dueprocess:${rec.slug}:review:1`, decision: 'SUSPENDED', at: TN_T5, evidence: ['desk:decision-memo'] });
+  assert(chain.decision === 'SUSPENDED' && chain.decisionRef === `dueprocess:${rec.slug}:decision:4`, 'decision ref derived from the chain (4th artifact)');
   assertThrows(() => applyDueProcessDecision({ ...chain, decision: undefined, decisionRef: undefined }, c, TN_T5), 'nothing to apply without a decided outcome');
   c = applyDueProcessDecision(chain, c, TN_T5);
   const applied = c.statusHistory[c.statusHistory.length - 1];
   assert(applied.from === 'POOL_ACTIVE' && applied.to === 'SUSPENDED' && c.status === 'SUSPENDED', 'SUSPENDED applied THROUGH the machine — a legal edge only');
-  assert(applied.evidence.includes('dueprocess:qamar-studio:decision:4'), 'application cites the decision artifact (R-11)');
+  assert(applied.evidence.includes(`dueprocess:${rec.slug}:decision:4`), 'application cites the decision artifact (R-11)');
   const revokedC = transitionCandidate(c, 'REVOKED', { at: TN_T5, evidence: ['desk:escalation:qamar-studio'] });
   assert(revokedC.status === 'REVOKED', 'SUSPENDED → REVOKED escalation stays machine-gated');
 });
@@ -1442,15 +1442,15 @@ check('TN-009: deployment-ready roster — status ∩ record-active ∩ MSA gate
   const msa = signStudioMsa({ studioSlug: 'alveena', templateVersion: 'MSA-v1', signedAt: TN_T0, evidence: ['desk:msa-scan:alveena'] });
   const msaFor = (slug: string) => (slug === 'alveena' ? msa : undefined);
   const pooledA = tnWalkToPool(tnRecord(0), 'gateway:alveena:0002');
-  const pooledB = tnWalkToPool(tnRecord(1), 'gateway:qamar-studio:0002'); // POOL_ACTIVE, no MSA on file
-  const applied = openCandidate({ record: tnRecord(2), gatewayRef: 'gateway:silwat-studio:0002', at: TN_T0 }); // APPLIED
-  const inactive = tnWalkToPool({ ...tnRecord(2), status: { active: false } }, 'gateway:silwat-studio:0003'); // record inactive
+  const pooledB = tnWalkToPool(tnRecord(1), `gateway:${tnRecord(1).slug}:0002`); // POOL_ACTIVE, no MSA on file
+  const applied = openCandidate({ record: tnRecord(2), gatewayRef: `gateway:${tnRecord(2).slug}:0002`, at: TN_T0 }); // APPLIED
+  const inactive = tnWalkToPool({ ...tnRecord(2), status: { active: false } }, `gateway:${tnRecord(2).slug}:0003`); // record inactive
   const view = deploymentReadyRoster([pooledA, pooledB, applied, inactive], msaFor, TN_LATER);
   assert(eq(view.entries.map((e) => e.candidateId), ['candidate:alveena']), 'roster = status ∧ record-active ∧ MSA-ok, nothing else');
   assert(
     eq(
       view.excluded.map((x) => `${x.candidateId}:${x.reason}`).sort(),
-      ['candidate:qamar-studio:MSA_GATE', 'candidate:silwat-studio:NOT_POOL_ACTIVE', 'candidate:silwat-studio:RECORD_INACTIVE'],
+      [`candidate:${tnRecord(1).slug}:MSA_GATE`, `candidate:${tnRecord(2).slug}:NOT_POOL_ACTIVE`, `candidate:${tnRecord(2).slug}:RECORD_INACTIVE`].sort(),
     ),
     'every exclusion is explicit and typed — an under-filled roster is a desk-visible fact',
   );
