@@ -1,56 +1,67 @@
-# Anonymised imagery and a 15-studio network
+# Anonymised imagery, a 15-studio network, and a pitch built for the first cohort
 
-Every photograph on the public site is replaced with generated stand-ins, the image library grows so all 15 studios have full galleries, and the homepage features studios near the visitor.
+Every photograph becomes a generated stand-in, the roster grows to Alveena plus 14 studios with full galleries and designed albums, the homepage features studios near the visitor, and the join page becomes a real pitch.
 
 ## 1. Replace all public photography
 
-- 37 images are currently published (27 loose wedding photos, 9 finished collage sheets, 1 album cover).
-- Each real photo becomes the input to an image edit that keeps the framing, ceremony, wardrobe, light and mood, and produces different, non-identifiable people. Same shape and size, so no layout shifts.
-- The 9 collage sheets are regenerated sheet by sheet, preserving the designed panel layout so they still read as finished album pages.
-- Generated files go to `public/generated/` with descriptive names. The original photographs are removed from the published folder so nothing real ships.
+- 37 images are currently published (27 loose photos, 9 finished collage sheets, 1 album cover).
+- Each real photo becomes the input to an image edit that keeps framing, ceremony, wardrobe, light and mood, and produces different, non-identifiable people. Same shape and size, so no layout shifts.
+- Generated files go to `public/generated/`. The original photographs are removed from the published folder so nothing real ships.
 - Alt text is rewritten to describe the scene without naming a real person.
 
 ## 2. Supplement the library so every profile is full
 
-- 37 stand-ins are not enough for 15 studios. Each is generated in two to three variations (different couple, venue, palette, time of day), lifting the library to roughly 100 to 120 frames.
-- Gaps are filled with fresh generations for scenes the current set lacks: qawwali night, dholki, sangeet, mayun, walima stage, outdoor mountain shoot, beach walima for Karachi, drone venue wide, studio portrait, corporate and property work for the studios whose crafts include them.
-- Every profile ends up with a gallery of 8 to 12 frames, a director portrait, and a spotlight studio also gets an album cover plus 3 to 4 ceremony spreads. No frame is reused as two studios' own work.
+- Each stand-in is generated in two to three variations (different couple, venue, palette, hour), lifting the library to roughly 100 to 120 frames.
+- Fresh generations fill the gaps: dholki, mayun, qawwali night, walima stage, rukhsati, mountain shoot, Karachi beach walima, drone venue wide, studio portrait, plus commercial and property frames for studios whose crafts include them.
+- Every profile ends with 8 to 12 gallery frames, a director portrait, an album cover and 3 to 4 ceremony spreads.
 
-## 3. Rebuild the roster: Alveena plus 14 fictional studios
+## 3. Album sheets: real collage grammar, randomized, with a studio signature
 
-- Alveena Asif stays exactly as she is: real name, real city, her association office, her album.
-- Rana Azaz, HS Film Productions and Sobia Mughal are removed everywhere — registry, verification scripts, testimonials, docs.
-- 14 fictional studios are added with brand names and a named lead director each, spread across Sialkot, Lahore, Islamabad, Rawalpindi, Gujranwala, Faisalabad, Multan, Sargodha, Karachi and Peshawar; several cover multiple cities.
-- A handful of leads are listed as also shooting for another studio, so the working relationships in the network are visible.
-- Memberships appear only on Alveena. No other studio claims association office.
-- Every studio gets showroom content, so any of them can appear on the homepage.
+The nine analysed sheets follow recognisable patterns: one dominant emotional frame with a vertical vignette strip, ritual detail triptychs, jewellery and hand close-ups against a wide portrait, tearful rukhsati sequences read as a row.
+
+- A library of about 8 sheet layouts is built from those patterns — hero plus vignette column, triptych, offset asymmetric grid, full-bleed with insets, detail filmstrip over a wide frame, diptych with caption band, stacked ritual sequence, portrait pair with corner detail.
+- Each studio draws its own mix of layouts, seeded by studio so the album is stable between visits but different from its neighbours. No two studios show the same ceremony in the same arrangement.
+- Each studio also gets a design signature: gutter width, page edge treatment, corner radius, caption typography and paper tone. Albums read as different designers' work.
+- This replaces the current hardcoded pairing logic in the album viewer.
 
 ## 4. Homepage features chosen by visitor location
 
-- On load the site looks up the visitor's approximate city from their IP through a free public geolocation endpoint, entirely in the browser — nothing stored, no backend.
-- Studios serving the nearest network city are shortlisted, then shuffled, and three or four are shown as that visit's spotlights. A different visit shows a different set, so placement rotates fairly.
-- Visitors outside the covered cities, or where the lookup fails or is blocked, get a random shortlist from the full roster. Nothing hangs waiting for the lookup: the page renders a default set immediately and swaps in the local one when the answer arrives.
-- A quiet line above the spotlights says which city they are near, with a link to the full directory.
+- On load the site reads the visitor's approximate city from their IP through a free public lookup, in the browser. Nothing stored, no backend.
+- Studios serving the nearest network city are shortlisted, shuffled, and three or four become that visit's spotlights, so placement rotates instead of being fixed.
+- Outside the covered cities, or when the lookup fails or is blocked, a random shortlist from the full roster is shown. The page renders a default set immediately and swaps in the local one when the answer arrives.
+- A quiet line names the city the spotlights are near, with a link to the full directory.
 
-## 5. Prices and selling points from the real transaction history
+## 5. Prices, selling points, and reviews
 
-`business_analysis.csv` (45 past bookings) sets the shape: Bronze / Silver / Gold tiers, 3 to 4 day weddings, PKR 30,000 photo and video day rates, 15,000 to 25,000 editing, add-ons 10,000 to 20,000, package totals 180,000 to 245,000.
+`business_analysis.csv` (45 bookings, Nov 2021 onward) sets the shape: Bronze / Silver / Gold tiers, 3 to 4 day weddings, PKR 30,000 photo and video day rates, 15,000 to 25,000 editing, add-ons 10,000 to 20,000, totals 180,000 to 245,000. The real operating rhythm gives the fiction its rigor.
 
-- Each studio gets a starting rate from that band, varied by city and standing — Karachi and Islamabad above Gujranwala and Sargodha.
-- Selling points are concrete per studio: crew size, camera count, female floor coverage, drone, same-day teaser, album stock, delivery window.
-- Booking terms stay on the agreed network schedule: 25% to hold the date, up to 70% at fourteen days, the last 30% on the first shooting day.
+- Each studio's starting rate comes from that band, varied by city and standing — Karachi and Islamabad above Sargodha and Gujranwala.
+- Selling points are concrete: crew size, camera count, female floor coverage, drone, same-day teaser, album stock, delivery window.
+- Booking terms stay on the agreed schedule: 25% to hold the date, up to 70% at fourteen days, the last 30% on the first shooting day.
+- About 100 reviews spread across the 15 studios (6 to 8 each), drawn from the event types and seasons in the history, attributed by family name only. They carry an `illustrative` flag in the data so genuine quotes can replace them later.
 
-## 6. About 100 client reviews
+## 6. Rebuild the join page as the cohort pitch
 
-- Around 100 reviews spread over the 15 studios (6 to 8 each), written from the events and tiers in the CSV: weddings, nikahs, mehndis, walimas, family shoots, 2021 through 2026.
-- Family-name attribution only, in the existing style ("Malik family — mehndi, 2024").
-- They render on studio profiles and feed the existing quote surfaces.
-- These are illustrative for the cohort pitch, not real client words. They carry an `illustrative` flag in the data so they can be swapped for genuine quotes later, and the publication gate keeps treating real quotes as requiring consent on file.
+Four arguments, each with its own section and real numbers on the page:
 
-## 7. Files touched
+- **Demand** — enquiries by city and month, the wedding season curve, dates still open this season.
+- **Payment certainty** — the payment schedule shown as a timeline, protected milestones, payout released after media ingest and edit approval, no chasing families for balances.
+- **Crew sharing** — borrow female shooters, second units, drone and gear from other members; be borrowed and paid.
+- **Shopfront** — the profile itself: album, reviews, rates, city pages carrying their name into search.
 
-`src/data/suppliers.ts`, `src/data/quoteRegistry.ts`, `src/data/work.ts`, `src/content/WeddingImageAssets.ts`, `src/components/HeroPortfolioTeaser.tsx`, `src/components/FeaturedWeddingAlbum.tsx`, `src/components/CityLandingPage.tsx`, `src/components/home/HeroShowroom.tsx`, `src/pages/Index.tsx`, `src/pages/Work.tsx`, `src/pages/JoinGuild.tsx`, the four city pages, a new `src/lib/visitorCity.ts` for the location lookup, and the verification scripts naming the removed studios (`scripts/verify/wave1-matcher.ts`, `scripts/verify/wave2-roots.ts`, `scripts/exercises/wave3-ops-drills.ts`).
+Closing with the existing application route into the desk.
 
-## 8. Checks before it is called done
+## 7. Roster changes
 
-Typecheck, landing validation, `verify:all`, sitemap generation, production build, and a browser pass over the homepage (including the location fallback path), `/talent`, several new profiles and `/pricing` — confirming no reference to a removed photo or a removed studio, and no console errors.
+- Alveena Asif unchanged: real name, real city, her association office, her album.
+- Rana Azaz, HS Film Productions and Sobia Mughal removed everywhere, including verification scripts and docs.
+- 14 studios added with brand names and named lead directors across Sialkot, Lahore, Islamabad, Rawalpindi, Gujranwala, Faisalabad, Multan, Sargodha, Karachi and Peshawar; several cover multiple cities and some leads shoot for another studio, so relationships are visible.
+- Memberships stay only on Alveena.
+
+## 8. Files touched
+
+`src/data/suppliers.ts`, `src/data/quoteRegistry.ts`, `src/data/work.ts`, `src/content/WeddingImageAssets.ts`, `src/components/home/AlbumViewer.tsx`, `src/components/home/StudioSuite.tsx`, `src/components/home/HeroShowroom.tsx`, `src/components/HeroPortfolioTeaser.tsx`, `src/components/FeaturedWeddingAlbum.tsx`, `src/components/CityLandingPage.tsx`, `src/pages/Index.tsx`, `src/pages/Work.tsx`, `src/pages/JoinGuild.tsx`, the four city pages, new `src/lib/albumLayouts.ts` and `src/lib/visitorCity.ts`, and the verification scripts naming the removed studios.
+
+## 9. Checks before it is called done
+
+Typecheck, landing validation, `verify:all`, sitemap generation, production build, and a browser pass over the homepage (including the location fallback), `/talent`, several profiles, an opened album at desktop and phone width, `/pricing` and the join page — no reference to a removed photo or studio, no console errors.
