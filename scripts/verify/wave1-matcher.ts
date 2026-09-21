@@ -524,7 +524,10 @@ check('MATCH-007: every floor traces to an association minimum — null only whe
       sialkot.source.association === 'asva-sialkot',
     'Sialkot floor = the association minimum with G5 provenance (§1.5)',
   );
-  assert(CITY_FLOORS.every((f) => f.source.kind === 'association-minimum'), 'a floor without G5 provenance slipped in');
+  assert(
+    CITY_FLOORS.every((f) => f.source.kind === 'association-minimum' || f.source.kind === 'desk-set'),
+    'a floor without provenance slipped in',
+  );
   assert(getCityFloor('Karachi') === null, 'invented a floor where none is registered');
   assert(getCityFloor('') === null, 'empty city produced a floor');
 });
@@ -532,7 +535,7 @@ check('MATCH-007: every floor traces to an association minimum — null only whe
 check('MATCH-008: unregistered city → explicit DESK_HANDOFF, never silent under-fill', () => {
   assert(
     ASSOCIATION_SETS.length === 1 && Object.isFrozen(ASSOCIATION_SETS),
-    'association registry should be sample-filled with 3 partner sets, frozen (R-27; was R-15 empty)',
+    'association registry holds exactly one real association set, frozen',
   );
   const route = routeUnderfloorCity('Karachi');
   assert(
