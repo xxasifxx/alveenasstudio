@@ -104,11 +104,14 @@ function validateInstitutionalLayer(errors, suppliers, quoteRegistry, appSrc) {
     errors.push('legacy src/pages/JoinDignitas.tsx still exists — the redirect is live, retire the file');
   }
 
-  // 11. Milestone Protection terminology ban across src/.
+  // 11. Banned terminology across src/ — regulatory exposure and jargon.
+  const BANNED = ['escrow', 'anti-hostage', 'air-gapped', 'purdah', 'g7/r-11'];
   for (const f of walkFiles(join(ROOT, 'src'))) {
-    const src = readFileSync(f, 'utf8');
-    if (src.toLowerCase().includes('milestone protection')) {
-      errors.push(`banned term "milestone protection" found in ${relative(ROOT, f)}`);
+    const src = readFileSync(f, 'utf8').toLowerCase();
+    for (const term of BANNED) {
+      if (src.includes(term)) {
+        errors.push(`banned term "${term}" found in ${relative(ROOT, f)}`);
+      }
     }
   }
 }
