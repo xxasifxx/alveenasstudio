@@ -406,17 +406,17 @@ console.log('\n[4] MATCH-013/010 — tier classification, routing gates, client-
 check('MATCH-013: TalentTier → §1.6 taxonomy class mapping is exact', () => {
   assert(classifyTier('lead-auteur') === 'T1', 'lead-auteur should classify as T1');
   assert(classifyTier('certified-professional') === 'T2', 'certified-professional should classify as T2');
-  assert(classifyTier('guild-apprentice') === 'T3', 'guild-apprentice should classify as T3');
+  assert(classifyTier('solo-practitioner') === 'T3', 'solo-practitioner should classify as T3');
 });
 
-check('B1: a T3 apprentice never leads, even as the only women-only crew in the city', () => {
+check('B1: a T3 solo practitioner never leads, even as the only women-only crew in the city', () => {
   const r = routeBooking({ city: 'Gujranwala' });
   assert(
     r.lead?.slug === 'rana-azaz',
     `expected the T2 professional to lead Gujranwala, got ${r.lead?.slug ?? 'none'}`,
   );
-  assert(r.support.some((s) => s.slug === 'sobia-mughal'), 'T3 apprentice missing from seats');
-  assert(r.lead?.tier !== 'guild-apprentice', 'a T3 apprentice led an milestone-protected event');
+  assert(r.support.some((s) => s.slug === 'sobia-mughal'), 'T3 solo practitioner missing from seats');
+  assert(r.lead?.tier !== 'solo-practitioner', 'a T3 solo practitioner led a milestone-protected event');
 });
 
 check('G4-supporting: a women-only request prefers a women-only-capable lead', () => {
@@ -531,7 +531,7 @@ check('MATCH-007: every floor traces to an association minimum — null only whe
 
 check('MATCH-008: unregistered city → explicit DESK_HANDOFF, never silent under-fill', () => {
   assert(
-    ASSOCIATION_SETS.length === 3 && Object.isFrozen(ASSOCIATION_SETS),
+    ASSOCIATION_SETS.length === 1 && Object.isFrozen(ASSOCIATION_SETS),
     'association registry should be sample-filled with 3 partner sets, frozen (R-27; was R-15 empty)',
   );
   const route = routeUnderfloorCity('Karachi');

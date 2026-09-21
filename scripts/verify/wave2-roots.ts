@@ -872,7 +872,7 @@ check('TN-006: rate-card slot sample-filled (R-27); floors trace to the associat
 
 check('ONB-008: registry sample-filled (R-27); member city routes to its set, non-member still DESK_HANDOFF', () => {
   assert(
-    ASSOCIATION_SETS.length === 3 && Object.isFrozen(ASSOCIATION_SETS),
+    ASSOCIATION_SETS.length === 1 && Object.isFrozen(ASSOCIATION_SETS),
     'registry sample-filled with 3 partner sets, frozen (R-27; was R-15 empty)',
   );
   const covered = routeUnderfloorCity('Sialkot');

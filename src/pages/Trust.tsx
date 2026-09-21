@@ -86,7 +86,7 @@ const SAFETY_NET = [
     icon: Camera,
     risk: "Lack of Equipment",
     headline: "Local Syndicate Equipment Pool & Hot-Swapping",
-    body: "Independent creators shouldn't be limited by personal gear budgets. The network provides access to top-tier cinema bodies, prime lenses, wireless audio, and lighting setups through our local equipment syndicate. If a lens drops or a sensor fails on set, replacement gear is hot-swapped immediately from the local pool.",
+    body: "Independent creators shouldn't be limited by personal gear budgets. The network provides access to top-tier cinema bodies, prime lenses, wireless audio, and lighting setups through our local shared equipment pool. If a lens drops or a sensor fails on set, replacement gear is hot-swapped immediately from the local pool.",
   },
   {
     icon: Users,
