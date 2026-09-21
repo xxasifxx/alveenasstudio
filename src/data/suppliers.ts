@@ -280,3 +280,9 @@ export const activeSuppliers = (): Supplier[] =>
 /** Cities that actually have at least one active supplier — drives the directory filter chips. */
 export const citiesWithSuppliers = (): string[] =>
   Array.from(new Set(activeSuppliers().flatMap((s) => s.citiesServed))).sort();
+
+/** Featured studios for the homepage showroom, in studio-set order. */
+export const featuredStudios = (): Supplier[] =>
+  activeSuppliers()
+    .filter((s) => s.showroom)
+    .sort((a, b) => (a.showroom!.order ?? 99) - (b.showroom!.order ?? 99));
