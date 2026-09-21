@@ -7,6 +7,8 @@
  * "Rate advised on enquiry".
  */
 
+import albumCoverHeirloom from '@/assets/album-cover-heirloom.jpg';
+
 /** Public badge. Never expose `tier` — that is internal desk grading. */
 export type VerificationBadge = 'network-verified' | 'association-verified';
 
