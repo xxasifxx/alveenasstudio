@@ -11,7 +11,24 @@ import {
   ArrowRight,
   Check,
   Users,
+  Instagram,
+  Facebook,
+  Youtube,
+  Music2,
 } from 'lucide-react';
+import {
+  PLATFORM_LABELS,
+  socialPresenceFor,
+  type SocialPlatform,
+} from '@/data/socialProfiles';
+
+const PLATFORM_ICONS: Record<SocialPlatform, typeof Instagram> = {
+  instagram: Instagram,
+  facebook: Facebook,
+  tiktok: Music2,
+  youtube: Youtube,
+  whatsapp: MessageCircle,
+};
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
 import { Button } from '@/components/ui/button';
