@@ -125,7 +125,7 @@ async function main() {
   const errors = [];
   const warnings = [];
 
-  const cityIds = new Set(kg.CITIES.map((c) => c.id));
+  const cityIds = new Set(Object.values(kg.CITIES).map((c) => c.id));
   const modifierIds = new Set(kg.INTENT_MODIFIERS.map((m) => m.id));
   const pillarEvents = new Map(
     kg.CLIENT_TYPES.map((ct) => [ct.id, new Set(kg.getEventsForClientType(ct.id).map((e) => e.id))]),
