@@ -323,7 +323,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         </div>
 
         <figure
-          className={`relative w-full max-w-[1480px] transition-opacity duration-500 ${
+          className={`relative w-full min-w-0 max-w-[1480px] transition-opacity duration-500 ${
             opened ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
@@ -361,7 +361,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                 src={leaf.src}
                 alt={`${leaf.ceremony} — album spread`}
                 draggable={false}
-                className="mx-auto min-h-0 w-full flex-1 object-contain"
+                className="mx-auto min-h-0 w-full min-w-0 flex-1 object-contain"
               />
             ) : (
               <div
