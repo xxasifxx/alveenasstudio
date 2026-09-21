@@ -101,7 +101,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                   </span>
                 )}
                 <div>
-                  <h3 className="font-newsreader text-3xl leading-[1.05] text-ink lg:text-4xl">
+                  <h3 className="font-newsreader text-3xl leading-[1.05] text-ink lg:text-[2.6rem]">
                     {studio.name}
                   </h3>
                   <p className="text-[13px] text-muted-foreground">{studio.homeCity}</p>
@@ -112,6 +112,12 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 <BadgeCheck className="h-3.5 w-3.5" />
                 {BADGE_LABELS[studio.badge]}
               </p>
+
+              {studio.associationRole && (
+                <p className="mt-2 text-[12px] leading-snug text-muted-foreground">
+                  {studio.associationRole}
+                </p>
+              )}
 
               <p className="mt-5 font-newsreader text-lg leading-snug text-ink/80">
                 {show.styleNote}
