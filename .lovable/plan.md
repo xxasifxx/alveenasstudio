@@ -57,5 +57,5 @@ This wording has to change everywhere it appears: client terms, the trust page, 
 - `src/lib/cityFloors.ts`: add a `{ kind: 'desk-set' }` source variant and move Lahore/Islamabad/Rawalpindi onto it; Sialkot keeps its association provenance.
 - `scripts/verify/wave1-matcher.ts` and `scripts/verify/wave2-roots.ts` assert `ASSOCIATION_SETS.length === 3`; update to 1. `scripts/exercises/wave3-ops-drills.ts` asserts length 0 and is already stale — align it to the registry.
 - `src/config/deskConfig.ts` comments referencing the removed sample sets get corrected.
-- Payment schedule is untouched.
+- Payment wording: `src/pages/Terms.tsx`, `Trust.tsx`, `Pricing.tsx`, `Match.tsx`, `Overseas.tsx`, `TalentProfile.tsx`, `LongTailLanding.tsx`, and the `terms` lines in `src/data/suppliers.ts`. Check `src/config/deskConfig.ts` and `src/lib/desk/paymentWindow.ts` for the pinned collection point and adjust the anchor from T-14 to first shooting day, keeping the cancellation ladder intact.
 - Verification: typecheck, `validate-landings`, the wave verify scripts, sitemap generation, production build, and a browser pass over `/`, `/talent`, `/talent/sobia-mughal`, `/talent/alveena`.
