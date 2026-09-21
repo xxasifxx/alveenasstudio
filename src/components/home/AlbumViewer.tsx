@@ -365,12 +365,12 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
               />
             ) : (
               <div
-                className={`grid min-h-0 w-full flex-1 grid-cols-6 ${ROW_CLASS[layout?.rows ?? 2]} ${sig.gutter}`}
+                className={`grid min-h-0 w-full min-w-0 flex-1 grid-cols-6 ${ROW_CLASS[layout?.rows ?? 2]} ${sig.gutter}`}
               >
                 {leaf.images.map((src, i) => (
                   <div
                     key={src}
-                    className={`${layout?.slots[i] ?? 'col-span-3 row-span-1'} overflow-hidden ${sig.edge}`}
+                    className={`${layout?.slots[i] ?? 'col-span-3 row-span-1'} min-h-0 min-w-0 overflow-hidden ${sig.edge}`}
                   >
                     <img
                       src={src}
