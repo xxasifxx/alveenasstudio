@@ -476,7 +476,7 @@ const MilestoneStepper = () => (
   <section className="border-y border-stone-200 bg-white px-6 py-16">
     <div className="mx-auto max-w-6xl">
       <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-        Milestone Protection
+        Protected Milestone Payments
       </p>
       <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
         Three milestones. Zero surprises.
@@ -692,7 +692,7 @@ const Pricing = () => {
         {/* ── 4. Guild shield ─────────────────────────────────────── */}
         <GuildShield />
 
-        {/* ── 5. Milestone Protection stepper ───────────────────────────────────── */}
+        {/* ── 5. Protected Milestone Payments stepper ───────────────────────────────────── */}
         <MilestoneStepper />
 
         {/* ── 6. FAQ ──────────────────────────────────────────────── */}

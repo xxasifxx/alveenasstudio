@@ -54,7 +54,7 @@ const ABOUT_JSON_LD = {
     ],
     knowsAbout: [
       "Wedding Photography Underwriting",
-      "Milestone Protection Governance",
+      "Milestone Payment Governance",
       "Privacy and Ladies-Only Event Media",
       "Secure Data Vaulting",
     ],
@@ -116,7 +116,7 @@ const MOR_ROWS = [
     body: "The network signs your booking agreement. We are legally accountable for delivery.",
   },
   {
-    title: "Fiduciary Milestone Protection",
+    title: "Protected Milestone Payments",
     body: "Your deposit is held in the network's segregated collection account. Released to crews only upon vault ingest.",
   },
   {
@@ -298,7 +298,7 @@ export default function About() {
     <>
       <SEO
         title="About the Collective | Trade Pedigree & Production Governance | Photo Studio Network"
-        description="Learn about Photo Studio Network: Pakistan's accredited wedding photography collective and production guarantor founded in Sialkot. Discover our governance, milestone protection, and regional hubs."
+        description="Learn about Photo Studio Network: Pakistan's accredited wedding photography collective and production guarantor founded in Sialkot. Discover our governance, protected milestone payments, and regional hubs."
         canonical="/about"
         keywords="about photo studio network, accredited wedding photographers pakistan, wedding production guarantor, sialkot wedding photography guild, lahore wedding film collective, wedding payment protection pakistan"
         jsonLd={ABOUT_JSON_LD}
@@ -416,7 +416,7 @@ export default function About() {
                 In 2024, a circle of veteran wedding filmmakers, boutique studio owners, and female
                 photographers in Sialkot decided that creative craft could not thrive without
                 institutional structure. We established the Photo Studio Network: a formal
-                collective where client funds are held under transparent milestone protection, master raw
+                collective where client funds are held under transparent protected milestone payments, master raw
                 files are safeguarded centrally within 48 hours of shooting, and every crew member
                 on stage is held to the highest standards of cultural adab.
               </p>

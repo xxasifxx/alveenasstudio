@@ -78,7 +78,7 @@ export function classifyCancellationWindow(params: {
 }
 
 export interface CancellationInput {
-  /** Total client milestone protection collected so far (integer PKR). */
+  /** Total client protected milestone payments collected so far (integer PKR). */
   collectedPkr: number;
   /** The initial 25% reservation payment (received-side ladder, C-16). */
   initialDepositPkr: number;

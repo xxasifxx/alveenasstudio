@@ -9,7 +9,7 @@
  *   - the network holds merchant-of-record LEGAL IDENTITY ONLY;
  *   - supplier talent is PAID DIRECTLY BY THE NETWORK (never via the studio,
  *     never via the client);
- *   - money mechanics stay the wave-1 milestone protection ladder, payout anchors and
+ *   - money mechanics stay the wave-1 protected milestone payments ladder, payout anchors and
  *     platform-cut timing (§1.1/§1.2, MI3/MI4) — the MSA adds no new money
  *     path (R-08).
  *
@@ -52,7 +52,7 @@ const BASE_CLAUSES: readonly MsaClause[] = Object.freeze([
   {
     id: 'TALENT-PAYMENT',
     title: 'Direct payment of supplier talent by the network',
-    summary: 'Supplier talent is paid directly by the network under the milestone protection ladder and payout anchors; no party may reroute talent payment through the studio or the client, and the MSA creates no new money mechanics.',
+    summary: 'Supplier talent is paid directly by the network under the protected milestone payments ladder and payout anchors; no party may reroute talent payment through the studio or the client, and the MSA creates no new money mechanics.',
     specAnchor: '§A3.3; §1.1; §1.2; R-17; R-08',
   },
   {

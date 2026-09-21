@@ -519,7 +519,7 @@ const Match: React.FC = () => {
                   </dt>
                   <dd className="text-stone-700">
                     Raw media ingested into the network vault within 24–48 hours of
-                    wrap. Balance held under milestone protection until finished films are delivered.
+                    wrap. Balance held under the Secured Milestone Protocol until finished films are delivered.
                   </dd>
                 </div>
               </dl>

@@ -147,7 +147,7 @@ const Trust: React.FC = () => {
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
         title="Completion Guarantee & Client Charter | Photo Studio Network"
-        description="Published standards for wedding bookings in Pakistan: 3-step client settlement, milestone protection, secure data vault, and network equipment underwriting."
+        description="Published standards for wedding bookings in Pakistan: 3-step client settlement, protected milestone payments, secure data vault, and network equipment underwriting."
         canonical="/trust"
         keywords="wedding photography guarantee, protected payments shaadi, secure wedding video custody, photographer network trust Pakistan, wedding cancellation policy"
         breadcrumbs={[
@@ -168,7 +168,7 @@ const Trust: React.FC = () => {
           <p className="text-white/75 text-lg max-w-3xl mb-4">
             A wedding cannot be repeated. These published standards govern how your
             dates are locked, how your investment is safeguarded in segregated
-            milestone protection, and how our central network vault ensures your films
+            protected milestone payments, and how our central network vault ensures your films
             and heirloom albums are completed without delay.
           </p>
           <p className="text-white/60 text-sm max-w-3xl mb-8">

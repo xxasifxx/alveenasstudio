@@ -238,7 +238,7 @@ const TRADE_CATEGORIES = [
 const EXPANSION_PROVIDES = [
   {
     icon: FileCheck,
-    title: "Contract-Backed Milestone Protection",
+    title: "Contract-Backed Protected Milestone Payments",
     body: "Funds deposited into segregated collection account before load-in; zero chasing families for final stage balances at 3:00 AM.",
   },
   {
@@ -583,7 +583,7 @@ export default function Partners() {
                 <h3 className="mt-3 font-semibold text-stone-900">Reputational shield</h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">
                   Because all bookings carry our Lead Calendar Lock, Secure Media Vault, and
-                  Milestone Protection, referring clients to the network never comes back to bite you.
+                  Protected Milestone Payments, referring clients to the network never comes back to bite you.
                   If a lead artist falls ill, our active regional bench steps in automatically.
                 </p>
               </div>
@@ -627,7 +627,7 @@ export default function Partners() {
             <div className="mx-auto mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-stone-600">
               <p>
                 We proved in photography and film that you can eradicate vendor fraud, eliminate
-                stage friction, and protect supplier cash flow through milestone protection, equipment
+                stage friction, and protect supplier cash flow through protected milestone payments, equipment
                 syndicates, and centralized quality underwrite. Now, we are preparing to extend the
                 exact same operational infrastructure to the trades that build the rest of the
                 celebration.

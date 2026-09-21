@@ -269,7 +269,7 @@ export const SUPPLIERS: Supplier[] = [
     womenOnlyCrew: false,
     languages: ['Urdu', 'Punjabi', 'English'],
     headline: 'Lead cinema director and founder of HS Film Productions, covering the Gujranwala and Central Punjab circuit.',
-    bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and milestone protection standards while full guild accreditation is finalized.',
+    bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and protected milestone payments standards while full guild accreditation is finalized.',
     gallery: [
       '/lovable-uploads/baraat-family-entrance.jpg',
       '/lovable-uploads/groom-sherwani-turban.jpg',

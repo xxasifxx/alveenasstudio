@@ -233,7 +233,7 @@ const JoinGuild = () => {
               {
                 icon: Wallet,
                 title: 'Immediate Shoot Payouts on Vault Data Ingest',
-                body: 'Traditional clients hold final balances for months while albums are designed. In our network, all client funds are locked under milestone protection before call time. Hand off your raw camera cards to the studio vault after wrap, and your shoot payout is released immediately. Your post-production fee is safely locked and waiting for delivery.',
+                body: 'Traditional clients hold final balances for months while albums are designed. In our network, all client funds are locked under the Secured Milestone Protocol before call time. Hand off your raw camera cards to the studio vault after wrap, and your shoot payout is released immediately. Your post-production fee is safely locked and waiting for delivery.',
               },
               {
                 icon: Users,
@@ -372,7 +372,7 @@ const JoinGuild = () => {
                 },
                 {
                   lead: 'Absolute Calendar Integrity:',
-                  rest: ' When a date is locked and funded under milestone protection, your commitment to that family is non-negotiable.',
+                  rest: ' When a date is locked and funded under the Secured Milestone Protocol, your commitment to that family is non-negotiable.',
                 },
               ].map((line) => (
                 <li key={line.lead} className="flex gap-3 text-stone-600">
@@ -431,7 +431,7 @@ const JoinGuild = () => {
                   Within 24 hours of wrap, original camera cards are backed up across
                   physical studio drives and our redundant cloud vault. Data ingest
                   immediately clears your production day-rate. Because client funds
-                  are already secured under milestone protection, you never wait on album approvals to
+                  are already secured under the Secured Milestone Protocol, you never wait on album approvals to
                   get paid for shooting.
                 </p>
               </CardContent>

@@ -6,7 +6,7 @@
  * module. This module is ASSEMBLY ONLY — it re-exports the existing
  * contracts and adds no logic, so nothing exported can contradict §1–§7:
  * the candidate schema is the §3.3 record (ONB-001) extended per §A1.1
- * (TN-001); money mechanics stay the wave-1 milestone protection/payout rails (the bundle
+ * (TN-001); money mechanics stay the wave-1 protected milestone payments/payout rails (the bundle
  * references the standard, never re-implements money); the MSA is tripartite
  * per R-17; floors stay floors (B10/R-18); revocation stays record-only
  * (R-08).

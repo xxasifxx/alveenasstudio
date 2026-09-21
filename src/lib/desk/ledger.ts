@@ -12,7 +12,7 @@
  * Alveena (§3.2 Deputy).
  *
  * Append-only: entries are frozen objects in a frozen array; appending
- * returns a NEW ledger. Sequence numbers are strictly monotonic. Milestone Protection
+ * returns a NEW ledger. Sequence numbers are strictly monotonic. Protected Milestone Payments
  * state must never be memory-dependent (§3.2).
  */
 import { z } from 'zod';

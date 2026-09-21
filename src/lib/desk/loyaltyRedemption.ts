@@ -5,7 +5,7 @@
  *
  * §1.7.5: referral rewards are TRANSFERABLE CREDIT. The network issues
  * credit and the network honors credit — the ONLY redemption path is
- * application against a FUTURE network booking's milestone protection obligation.
+ * application against a FUTURE network booking's protected milestone payments obligation.
  * `REDEMPTION_PATHS` is the exhaustive enumeration: there is no cash-out,
  * no payout, no conversion entry kind anywhere in the rails — credit can
  * reduce what a client owes, never move money out (G9).

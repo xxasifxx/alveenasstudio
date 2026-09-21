@@ -23,7 +23,7 @@
 export const COLLECTION_ACCOUNT = {
   /** SAMPLE (R-27) — real segregated account reference is desk-filled post hoc. */
   ref: 'HBL-0142-PKR-ALVS-COLLECT-01',
-  note: 'Segregated milestone protection account (Spec §1 Banking). SAMPLE per R-27 (Wave-4); not desk-confirmed.',
+  note: 'Segregated protected milestone payments account (Spec §1 Banking). SAMPLE per R-27 (Wave-4); not desk-confirmed.',
 } as const;
 
 /**

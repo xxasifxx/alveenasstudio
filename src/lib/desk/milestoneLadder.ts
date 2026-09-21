@@ -1,5 +1,5 @@
 /**
- * Client milestone protection ladder — received-side payment ladder per OPERATOR LAW
+ * Client protected milestone payments ladder — received-side payment ladder per OPERATOR LAW
  * (C-16, 2026-09-13), which supersedes Spec §1.1/§3.2 percentages until the
  * spec is re-issued. §1.4 cancellation windows remain law (C-16 touched only
  * §1.1/§3.2 percentages). DESK-002 (G1; MI2): every booking shows its current
@@ -96,7 +96,7 @@ export function assertStageAdvance(from: ClientLadderState, to: ClientLadderStat
   const allowed = ALLOWED_TRANSITIONS[from] ?? [];
   if (!allowed.includes(to)) {
     throw new Error(
-      `[milestone protection-ladder] illegal stage transition ${from} → ${to} (received-side ladder: no stage out of order)`,
+      `[protected milestone payments-ladder] illegal stage transition ${from} → ${to} (received-side ladder: no stage out of order)`,
     );
   }
 }
@@ -110,10 +110,10 @@ export function assertStageAdvance(from: ClientLadderState, to: ClientLadderStat
  */
 export function cumulativeTargetPkr(stage: ClientMilestoneStage, quotePkr: number, stipulatedFeesPkr = 0): number {
   if (!Number.isInteger(quotePkr) || quotePkr < 0) {
-    throw new Error(`[milestone protection-ladder] quotePkr must be a non-negative integer, got ${quotePkr}`);
+    throw new Error(`[protected milestone payments-ladder] quotePkr must be a non-negative integer, got ${quotePkr}`);
   }
   if (!Number.isInteger(stipulatedFeesPkr) || stipulatedFeesPkr < 0) {
-    throw new Error(`[milestone protection-ladder] stipulatedFeesPkr must be a non-negative integer, got ${stipulatedFeesPkr}`);
+    throw new Error(`[protected milestone payments-ladder] stipulatedFeesPkr must be a non-negative integer, got ${stipulatedFeesPkr}`);
   }
   if (stage === 'SECURED') {
     return Math.round((CLIENT_STAGE_CUMULATIVE_PERCENT.RESERVED * quotePkr) / 100) + stipulatedFeesPkr;
@@ -129,7 +129,7 @@ export function cumulativeTargetPkr(stage: ClientMilestoneStage, quotePkr: numbe
 /** T-14 = first scheduled event date minus 14 calendar days (§1.1, §1.2). */
 export function tMinus14Iso(firstEventDate: string): string {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(firstEventDate)) {
-    throw new Error(`[milestone protection-ladder] firstEventDate must be YYYY-MM-DD, got ${firstEventDate}`);
+    throw new Error(`[protected milestone payments-ladder] firstEventDate must be YYYY-MM-DD, got ${firstEventDate}`);
   }
   const ms = Date.parse(`${firstEventDate}T00:00:00Z`) - 14 * 24 * 60 * 60 * 1000;
   return new Date(ms).toISOString().slice(0, 10);
@@ -171,10 +171,10 @@ export function evaluatePlatformCutAlarm(params: {
  */
 export function computePlatformCutPkr(clientQuotePkr: number, supplySideContractPkr: number): number {
   if (!Number.isInteger(clientQuotePkr) || !Number.isInteger(supplySideContractPkr)) {
-    throw new Error('[milestone protection-ladder] amounts must be integer PKR');
+    throw new Error('[protected milestone payments-ladder] amounts must be integer PKR');
   }
   if (clientQuotePkr <= supplySideContractPkr) {
-    throw new Error('[milestone protection-ladder] G1 violation: client quote must exceed the supply-side booking (spread > 0)');
+    throw new Error('[protected milestone payments-ladder] G1 violation: client quote must exceed the supply-side booking (spread > 0)');
   }
   return clientQuotePkr - supplySideContractPkr;
 }
@@ -191,7 +191,7 @@ export function platformCutEntry(params: {
   note?: string;
 }): LedgerEntryInput {
   if (params.amountPkr <= 0) {
-    throw new Error('[milestone protection-ladder] platform cut amount must be positive (spread)');
+    throw new Error('[protected milestone payments-ladder] platform cut amount must be positive (spread)');
   }
   return {
     at: params.at,
@@ -222,7 +222,7 @@ export function quoteUpdateEntry(params: {
   note?: string;
 }): LedgerEntryInput {
   if (!Number.isInteger(params.updatedQuotePkr) || params.updatedQuotePkr < 0) {
-    throw new Error(`[milestone protection-ladder] updatedQuotePkr must be a non-negative integer, got ${params.updatedQuotePkr}`);
+    throw new Error(`[protected milestone payments-ladder] updatedQuotePkr must be a non-negative integer, got ${params.updatedQuotePkr}`);
   }
   return {
     at: params.at,
@@ -247,7 +247,7 @@ export function supplierFeeStipulationEntry(params: {
   note?: string;
 }): LedgerEntryInput {
   if (!Number.isInteger(params.feePkr) || params.feePkr <= 0) {
-    throw new Error(`[milestone protection-ladder] feePkr must be a positive integer, got ${params.feePkr}`);
+    throw new Error(`[protected milestone payments-ladder] feePkr must be a positive integer, got ${params.feePkr}`);
   }
   return {
     at: params.at,
@@ -285,10 +285,10 @@ export function milestoneCollectionEntry(params: {
   note?: string;
 }): LedgerEntryInput {
   if (!(CLIENT_MILESTONE_STAGES as readonly string[]).includes(params.stage)) {
-    throw new Error(`[milestone protection-ladder] unknown success stage: ${params.stage}`);
+    throw new Error(`[protected milestone payments-ladder] unknown success stage: ${params.stage}`);
   }
   if (!Number.isInteger(params.amountPkr) || params.amountPkr < 0) {
-    throw new Error(`[milestone protection-ladder] amountPkr must be a non-negative integer, got ${params.amountPkr}`);
+    throw new Error(`[protected milestone payments-ladder] amountPkr must be a non-negative integer, got ${params.amountPkr}`);
   }
   return {
     at: params.at,
@@ -298,7 +298,7 @@ export function milestoneCollectionEntry(params: {
     clientStage: params.stage,
     amountPkr: params.amountPkr,
     evidence: params.evidence,
-    note: params.note ?? `Client milestone protection collection at ${params.stage} (received-side ladder, C-16)`,
+    note: params.note ?? `Client protected milestone payments collection at ${params.stage} (received-side ladder, C-16)`,
     recordedBy: 'DESK',
   };
 }
@@ -350,7 +350,7 @@ export function updatedQuotePkr(ledger: DeskLedger, bookingId: string): number |
 /**
  * Fold the ledger into the current ladder state for a booking: latest
  * stage-bearing entry wins (seq order), collected = sum of collection
- * amounts. Memory-independent — §3.2: "Milestone Protection state must never be
+ * amounts. Memory-independent — §3.2: "Protected Milestone Payments state must never be
  * memory-dependent."
  */
 export function milestoneStateForBooking(ledger: DeskLedger, bookingId: string): MilestoneStateReadModel {

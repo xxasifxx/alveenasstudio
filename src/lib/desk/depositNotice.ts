@@ -11,7 +11,7 @@
  *
  * R-08: this module RECORDS the notice as a ledger artifact — nothing moves
  * money. The §A2.3 ladder interaction is untouched: an interim deposit is an
- * early partial application of the FUNDED_70 tranche; milestone protection receipts are
+ * early partial application of the FUNDED_70 tranche; protected milestone payments receipts are
  * recorded via the §3.2 ladder (milestoneLadder.ts), never here.
  *
  * R-15: default sliding factors live in deskConfig (DEPOSIT_SLIDING_FACTORS)

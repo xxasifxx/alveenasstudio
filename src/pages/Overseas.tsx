@@ -154,7 +154,7 @@ const PARITY_ROWS = [
     note: "Exact same published rates local families pay",
   },
   {
-    label: "Segregated Milestone Protection",
+    label: "Segregated Protected Milestone Payments",
     value: "GUARANTEED",
     note: "Funds secured in protected milestone payments; released only upon vault ingest and client sign-off",
   },
@@ -242,7 +242,7 @@ const SERVICE_JSON_LD = {
     { "@type": "Country", name: "Pakistan" },
   ],
   description:
-    "Remote wedding media planning for overseas Pakistani diaspora. Published domestic rate parity, digital milestone protection, local relative coordination, and insured worldwide delivery.",
+    "Remote wedding media planning for overseas Pakistani diaspora. Published domestic rate parity, digital protected milestone payments, local relative coordination, and insured worldwide delivery.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -312,7 +312,7 @@ const Overseas = () => {
     <>
       <SEO
         title="Overseas Pakistani Wedding Photography Desk | Photo Studio Network"
-        description="Plan your Pakistan wedding from the UK, US, Canada, or Gulf with complete peace of mind. Published domestic rate parity, zero overseas markups, remote milestone protection, and DHL album delivery."
+        description="Plan your Pakistan wedding from the UK, US, Canada, or Gulf with complete peace of mind. Published domestic rate parity, zero overseas markups, remote protected milestone payments, and DHL album delivery."
         canonical="/overseas"
         keywords="overseas pakistani wedding photography, book wedding photographer pakistan from uk, wedding videography lahore from abroad, british pakistani shaadi photographer, diaspora wedding photography pakistan, wedding photo payment protection pakistan"
         jsonLd={SERVICE_JSON_LD}
@@ -330,7 +330,7 @@ const Overseas = () => {
           <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-stone-600">
             The moment most Pakistani studios see a +44, +1, or +971 number, rates double and
             coordination turns into chaotic voice notes. We offer direct parity with our published
-            domestic rate floors, contract terms in plain English, remote milestone protection, and
+            domestic rate floors, contract terms in plain English, remote protected milestone payments, and
             dedicated coordinators aligned to GMT, EST, and GST.
           </p>
 
@@ -572,22 +572,22 @@ const Overseas = () => {
           </div>
         </section>
 
-        {/* ── 5. Remote milestone protection & courier ──────────────────────────── */}
+        {/* ── 5. Remote protected milestone payments & courier ──────────────────────────── */}
         <section className="px-6 py-16">
           <div className="mx-auto max-w-6xl">
             <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-              Remote Milestone Protection &amp; Courier
+              Remote Protected Milestone Payments &amp; Courier
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
               Pay safely from abroad. Receive everything at home.
             </h2>
 
             <div className="mt-10 grid gap-6 lg:grid-cols-2">
-              {/* Milestone Protection */}
+              {/* Protected Milestone Payments */}
               <div className="border border-stone-200 bg-white p-6 md:p-8">
                 <Banknote className="h-7 w-7 text-yellow-700" strokeWidth={1.5} aria-hidden="true" />
                 <h3 className="mt-4 font-playfair text-xl text-stone-900">
-                  1. Frictionless Remote Milestone Protection
+                  1. Frictionless Remote Protected Milestone Payments
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-stone-600">
                   <span className="font-semibold text-stone-800">
@@ -629,7 +629,7 @@ const Overseas = () => {
                     />
                     <span>
                       <span className="font-semibold text-stone-800">Wrap Settlement:</span>{" "}
-                      Collected at shooting wrap. Post-production funds remain locked under milestone protection
+                      Collected at shooting wrap. Post-production funds remain locked under the Secured Milestone Protocol
                       until you approve your films online.
                     </span>
                   </li>

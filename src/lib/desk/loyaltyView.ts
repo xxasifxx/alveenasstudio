@@ -44,7 +44,7 @@ export interface FamilyChainRow {
   vaultRewardPkr: number;
   /** Cancellation-law credit issued to this family (§1.4; transferable). */
   cancellationCreditPkr: number;
-  /** Client milestone protection collected across the family's bookings (ledger-folded). */
+  /** Client protected milestone payments collected across the family's bookings (ledger-folded). */
   milestoneCollectedPkr: number;
 }
 
@@ -155,7 +155,7 @@ export interface LoyaltyReconciliation {
 
 /**
  * Reconcile the view to the ledger TO THE RUPEE (W1 DESK-009 verification):
- * for each family, every credit rupee and milestone protection rupee in the view must equal
+ * for each family, every credit rupee and protected milestone payments rupee in the view must equal
  * the ledger sums.
  */
 export function reconcileLoyaltyView(view: FamilyChainView, ledger: DeskLedger): LoyaltyReconciliation {
