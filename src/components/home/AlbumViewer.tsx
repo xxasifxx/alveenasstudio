@@ -361,9 +361,10 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           </div>
 
           <figcaption className="pointer-events-none mt-3 text-center">
-            <span className="font-newsreader text-sm italic text-[#C8A45C]/70">
+            <span className={`${sig.caption} text-[#C8A45C]/70`}>
               {leaf.ceremony}
               {leaf.note ? ` — ${leaf.note}` : ''}
+
             </span>
           </figcaption>
         </figure>
