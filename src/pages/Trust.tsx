@@ -71,7 +71,7 @@ const INCENTIVE_GATES = [
   {
     icon: BadgeCheck,
     title: "Gate 2: Post-Production Payout Requires Approved Delivery",
-    body: "The remaining editing allocation stays locked in milestone protection until your cinematic teaser, full-length film, digital gallery, and heirloom albums are delivered to your complete satisfaction. The studio has a direct financial incentive to finish your edit with care and speed.",
+    body: "The remaining editing allocation stays protected until your cinematic teaser, full-length film, digital gallery, and heirloom albums are delivered to your complete satisfaction. The studio has a direct financial incentive to finish your edit with care and speed.",
   },
   {
     icon: RefreshCcw,
@@ -235,7 +235,7 @@ const Trust: React.FC = () => {
             </div>
             <p className="text-stone-500 text-sm mt-5 max-w-3xl">
               Suppliers spend zero out-of-pocket until this 14-day threshold. The
-              client is completely settled — the network holds the remaining milestone protection.
+              client is completely settled — the network holds the remaining balance until delivery.
             </p>
           </div>
           {/* Supplier incentive gates */}

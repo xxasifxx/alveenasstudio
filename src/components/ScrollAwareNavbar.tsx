@@ -10,7 +10,7 @@ const HERO_ROUTES = ['/', '/join-guild'];
 const NAV_LINKS = [
   { to: '/talent', label: 'Studios by City' },
   { to: '/pricing', label: 'Pricing Guide' },
-  { to: '/trust', label: 'Trust & Milestone Protection' },
+  { to: '/trust', label: 'Trust & guarantees' },
 ];
 
 const ScrollAwareNavbar = () => {

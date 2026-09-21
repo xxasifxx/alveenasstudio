@@ -414,7 +414,7 @@ const StreetMath = () => (
               <span className="font-playfair text-2xl text-stone-900">PKR 135,000</span>
             </div>
             <p className="mt-1 text-xs text-emerald-700">
-              + Guaranteed vault backup &amp; milestone protection security
+              + Guaranteed vault backup &amp; protected milestone payments
             </p>
           </div>
         </div>
@@ -436,7 +436,7 @@ const GUILD_CARDS = [
   {
     icon: Banknote,
     title: "100% Cash Realization",
-    body: "In Pakistan, studios lose 30% of income to unpaid balances. Through our milestone protection, studios receive shooting pay within 24–48 hours upon raw card ingest—ending ghosted edits.",
+    body: "In Pakistan, studios lose 30% of income to unpaid balances. Through protected milestone payments, studios receive shooting pay within 24–48 hours upon raw card ingest—ending ghosted edits.",
   },
   {
     icon: Camera,
@@ -507,7 +507,7 @@ const MilestoneStepper = () => (
             icon: FileCheck,
             step: "Step 3",
             title: "100% Wrap Settlement",
-            body: "Collected at shooting wrap. Clients are fully paid with zero awkward post-event invoices. Remaining milestone protection holds until album approval.",
+            body: "Collected at shooting wrap. Clients are fully paid with zero awkward post-event invoices. The remaining balance stays protected until album approval.",
           },
         ].map((s) => (
           <div key={s.step} className="relative text-center">
