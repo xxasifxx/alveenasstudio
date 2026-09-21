@@ -111,7 +111,7 @@ export interface Supplier {
   headline: string;
   /** Profile page paragraph, plain words. */
   bio: string;
-  /** Image paths under /lovable-uploads/. */
+  /** Image paths under /generated/. */
   gallery: string[];
   /** Optional starting rate. Omit = "Rate advised on enquiry". */
   fromRatePKR?: number;

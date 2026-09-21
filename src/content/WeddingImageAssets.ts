@@ -6,55 +6,55 @@
 
 export const weddingImages = {
   venue: {
-    chandeliers: '/lovable-uploads/wedding-venue-chandeliers.jpg',
-    stage: '/lovable-uploads/wedding-venue-chandeliers.jpg',
-    hall: '/lovable-uploads/wedding-venue-chandeliers.jpg',
-    chandelier_backdrop: '/lovable-uploads/couple-chandeliers-backdrop.jpg'
+    chandeliers: '/generated/meraas-film-house-walima-hall.jpg',
+    stage: '/generated/meraas-film-house-walima-hall.jpg',
+    hall: '/generated/meraas-film-house-walima-hall.jpg',
+    chandelier_backdrop: '/generated/meraas-film-house-couple-stage.jpg'
   },
   couple: {
-    portrait: '/lovable-uploads/wedding-couple-portrait.jpg',
-    sparklers: '/lovable-uploads/couple-sparklers-entry.jpg',
-    romantic: '/lovable-uploads/wedding-couple-portrait.jpg',
-    red_door: '/lovable-uploads/couple-portrait-red-door.jpg',
-    chandeliers: '/lovable-uploads/couple-chandeliers-backdrop.jpg',
-    formal: '/lovable-uploads/couple-formal-portrait.jpg',
-    casual: '/lovable-uploads/couple-casual-attire.jpg',
-    outdoor_portrait: '/lovable-uploads/couple-outdoor-portrait.jpg',
-    romantic_moment: '/lovable-uploads/couple-romantic-moment.jpg'
+    portrait: '/generated/bandar-light-couple-outdoor.jpg',
+    sparklers: '/generated/saraab-pictures-baraat-entry.jpg',
+    romantic: '/generated/bandar-light-couple-outdoor.jpg',
+    red_door: '/generated/darbar-films-bride-portrait.jpg',
+    chandeliers: '/generated/meraas-film-house-couple-stage.jpg',
+    formal: '/generated/chinar-light-bride-portrait.jpg',
+    casual: '/generated/kohsar-frames-couple-outdoor.jpg',
+    outdoor_portrait: '/generated/chinar-light-couple-outdoor.jpg',
+    romantic_moment: '/generated/bandar-light-couple-night.jpg'
   },
   bride: {
-    closeup: '/lovable-uploads/bride-mehndi-closeup.jpg',
-    mehndi: '/lovable-uploads/bride-mehndi-closeup.jpg',
-    details: '/lovable-uploads/bride-mehndi-closeup.jpg',
-    white_outfit: '/lovable-uploads/bride-white-outfit-red-door.jpg',
-    red_bridal: '/lovable-uploads/bride-red-bridal-closeup.jpg',
-    mehndi_hands: '/lovable-uploads/mehndi-bride-hands.jpg',
-    mehndi_detail: '/lovable-uploads/mehndi-hand-detail.jpg',
-    traditional_jewelry: '/lovable-uploads/bride-traditional-jewelry.jpg',
-    elegant_pose: '/lovable-uploads/bride-elegant-pose.jpg'
+    closeup: '/generated/alveena-mehndi-hands.jpg',
+    mehndi: '/generated/alveena-mehndi-hands.jpg',
+    details: '/generated/alveena-mehndi-hands.jpg',
+    white_outfit: '/generated/darbar-films-haveli-courtyard.jpg',
+    red_bridal: '/generated/mahtaab-studio-bride-portrait.jpg',
+    mehndi_hands: '/generated/alveena-mehndi-hands.jpg',
+    mehndi_detail: '/generated/silwat-studio-mehndi-hands.jpg',
+    traditional_jewelry: '/generated/mahtaab-studio-jewellery-detail.jpg',
+    elegant_pose: '/generated/alveena-bride-portrait.jpg'
   },
   groom: {
-    sherwani: '/lovable-uploads/groom-sherwani-turban.jpg',
-    turban: '/lovable-uploads/groom-sherwani-turban.jpg',
-    traditional: '/lovable-uploads/groom-sherwani-turban.jpg'
+    sherwani: '/generated/meraas-film-house-groom-portrait.jpg',
+    turban: '/generated/meraas-film-house-groom-portrait.jpg',
+    traditional: '/generated/meraas-film-house-groom-portrait.jpg'
   },
   ceremony: {
-    baraat: '/lovable-uploads/baraat-family-entrance.jpg',
-    entrance: '/lovable-uploads/baraat-family-entrance.jpg',
-    procession: '/lovable-uploads/baraat-family-entrance.jpg',
-    nikah: '/lovable-uploads/nikah-ceremony-prayer.jpg',
-    prayer: '/lovable-uploads/nikah-ceremony-prayer.jpg',
-    celebration_dance: '/lovable-uploads/wedding-celebration-dance.jpg',
-    celebration_joy: '/lovable-uploads/wedding-celebration-joy.jpg',
-    festive_moment: '/lovable-uploads/wedding-festive-moment.jpg'
+    baraat: '/generated/anjuman-cinema-baraat-entry.jpg',
+    entrance: '/generated/anjuman-cinema-baraat-entry.jpg',
+    procession: '/generated/anjuman-cinema-baraat-entry.jpg',
+    nikah: '/generated/alveena-nikah-prayer.jpg',
+    prayer: '/generated/alveena-nikah-prayer.jpg',
+    celebration_dance: '/generated/nishan-weddings-kids-run.jpg',
+    celebration_joy: '/generated/roshni-frames-mehndi-floor.jpg',
+    festive_moment: '/generated/nishan-weddings-mehndi-floor.jpg'
   },
   family: {
-    group: '/lovable-uploads/family-group-portrait.jpg',
-    intimate: '/lovable-uploads/family-intimate-moment.jpg',
-    multigenerational: '/lovable-uploads/family-group-portrait.jpg',
-    celebration: '/lovable-uploads/family-intimate-moment.jpg',
-    venue_group: '/lovable-uploads/family-group-venue.jpg',
-    three_generations: '/lovable-uploads/three-generations-women.jpg'
+    group: '/generated/qamar-studio-family-group.jpg',
+    intimate: '/generated/alveena-family-group.jpg',
+    multigenerational: '/generated/qamar-studio-family-group.jpg',
+    celebration: '/generated/alveena-family-group.jpg',
+    venue_group: '/generated/sarhad-studio-family-group.jpg',
+    three_generations: '/generated/alveena-three-generations.jpg'
   }
 };
 

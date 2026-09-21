@@ -6,7 +6,7 @@ import { ArrowRight } from 'lucide-react';
 const HeroShowroom: React.FC = () => (
   <section className="relative min-h-[72vh] md:min-h-[80vh] flex items-end">
     <img
-      src="/lovable-uploads/bride-red-bridal-closeup.jpg"
+      src="/generated/mahtaab-studio-bride-portrait.jpg"
       alt="Bride photographed by an accredited studio"
       className="absolute inset-0 h-full w-full object-cover object-[60%_20%]"
     />

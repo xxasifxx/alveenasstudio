@@ -9,7 +9,7 @@ const RawalpindiWedding = () => (
     city="Rawalpindi"
     service="Wedding"
     h1="Wedding Photography in Rawalpindi"
-    heroImage="/lovable-uploads/groom-sherwani-turban.jpg"
+    heroImage="/generated/meraas-film-house-groom-portrait.jpg"
     intro="Rawalpindi weddings carry a deep-rooted family pride that the network knows how to honour — from the regimental dignity of the Army Auditorium to the close-knit warmth of Saddar's old family homes. Whether your celebration is at Pearl Continental Rawalpindi, a banquet hall in Bahria Town, or a heritage residence in Cantt, verified members of the Photo Studio Network bring cinematic photography rooted in Punjabi tradition and Islamic respect."
     quoteIds={["syed-wedding-2023", "malik-mehndi-2024", "qureshi-bridal-2024"]}
     benefits={[

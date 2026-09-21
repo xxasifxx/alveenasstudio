@@ -7,10 +7,10 @@ const albumPages = [
   {
     event: "Complete Wedding Journey",
     images: [
-      "/lovable-uploads/nikah-ceremony-prayer.jpg",
-      "/lovable-uploads/couple-chandeliers-backdrop.jpg",
-      "/lovable-uploads/couple-sparklers-entry.jpg",
-      "/lovable-uploads/family-group-venue.jpg",
+      "/generated/alveena-nikah-prayer.jpg",
+      "/generated/meraas-film-house-couple-stage.jpg",
+      "/generated/saraab-pictures-baraat-entry.jpg",
+      "/generated/sarhad-studio-family-group.jpg",
     ],
     narrative: (
       <>
@@ -34,10 +34,10 @@ const albumPages = [
   {
     event: "Traditional Elegance",
     images: [
-      "/lovable-uploads/bride-red-bridal-closeup.jpg",
-      "/lovable-uploads/groom-sherwani-turban.jpg",
-      "/lovable-uploads/couple-formal-portrait.jpg",
-      "/lovable-uploads/three-generations-women.jpg",
+      "/generated/mahtaab-studio-bride-portrait.jpg",
+      "/generated/meraas-film-house-groom-portrait.jpg",
+      "/generated/chinar-light-bride-portrait.jpg",
+      "/generated/alveena-three-generations.jpg",
     ],
     narrative: (
       <>
@@ -61,9 +61,9 @@ const albumPages = [
   {
     event: "Modern & Classic Blend",
     images: [
-      "/lovable-uploads/couple-portrait-red-door.jpg",
-      "/lovable-uploads/bride-white-outfit-red-door.jpg",
-      "/lovable-uploads/couple-casual-attire.jpg",
+      "/generated/darbar-films-bride-portrait.jpg",
+      "/generated/darbar-films-haveli-courtyard.jpg",
+      "/generated/kohsar-frames-couple-outdoor.jpg",
     ],
     narrative: (
       <>
@@ -87,10 +87,10 @@ const albumPages = [
   {
     event: "Family Heritage Celebration",
     images: [
-      "/lovable-uploads/family-group-portrait.jpg",
-      "/lovable-uploads/family-intimate-moment.jpg",
-      "/lovable-uploads/baraat-family-entrance.jpg",
-      "/lovable-uploads/wedding-couple-portrait.jpg",
+      "/generated/qamar-studio-family-group.jpg",
+      "/generated/alveena-family-group.jpg",
+      "/generated/anjuman-cinema-baraat-entry.jpg",
+      "/generated/bandar-light-couple-outdoor.jpg",
     ],
     narrative: (
       <>

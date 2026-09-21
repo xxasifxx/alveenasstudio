@@ -39,7 +39,7 @@ const Work: React.FC = () => {
       {/* Photo hero */}
       <section className="relative min-h-[62vh] flex items-end">
         <img
-          src="/lovable-uploads/wedding-venue-chandeliers.jpg"
+          src="/generated/meraas-film-house-walima-hall.jpg"
           alt="Grand wedding ballroom bathed in warm chandelier light, captured with cinematic depth by an accredited Photo Studio Network member"
           className="absolute inset-0 h-full w-full object-cover"
         />

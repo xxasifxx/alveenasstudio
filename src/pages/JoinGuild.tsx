@@ -176,7 +176,7 @@ const JoinGuild = () => {
       <section className="relative min-h-[70vh] flex items-center">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/lovable-uploads/three-generations-women.jpg')" }}
+          style={{ backgroundImage: "url('/generated/alveena-three-generations.jpg')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
