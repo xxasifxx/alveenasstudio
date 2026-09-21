@@ -121,10 +121,21 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   studioName,
   coverSrc,
   coverNote,
-  spreads,
+  spreads: rawSpreads,
   onClose,
   inline = false,
 }) => {
+  // Pre-composed collage sheets are already whole pages — give each its own turn.
+  const spreads = React.useMemo(
+    () =>
+      rawSpreads.flatMap((s) =>
+        s.images.length > 1 && s.images.every((i) => i.endsWith('.png'))
+          ? s.images.map((img) => ({ ...s, images: [img] }))
+          : [s],
+      ),
+    [rawSpreads],
+  );
+
   const [opened, setOpened] = useState(false);
   const [index, setIndex] = useState(0);
 
@@ -133,6 +144,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
     [spreads.length],
   );
   const prev = useCallback(() => setIndex((i) => Math.max(i - 1, 0)), []);
+
 
   useEffect(() => {
     const t = window.setTimeout(() => setOpened(true), 120);
