@@ -15,9 +15,10 @@ const NETWORK_LINKS = [
 ];
 
 const POLICY_LINKS = [
+  { to: '/terms', label: 'Client terms' },
+  { to: '/vendor-terms', label: 'Studio terms' },
+  { to: '/privacy', label: 'Privacy & vault' },
   { to: '/trust', label: 'Completion guarantee' },
-  { to: '/cancellation', label: 'Cancellation & refunds' },
-  { to: '/privacy', label: 'Privacy & modesty charter' },
   { to: '/about', label: 'The collective' },
 ];
 
