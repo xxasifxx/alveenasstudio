@@ -35,11 +35,11 @@ Lahore, Islamabad and Rawalpindi floors stay at their current figures and move t
 
 `guild-apprentice` becomes `solo-practitioner`, matching the label it already renders internally.
 
-## 5. Payment lands on the first day of shooting
+## 5. Final balance lands on the first day of shooting
 
 - 25% at booking: unchanged, the earned Reservation & Management Service Fee.
-- Fourteen days out: the exact quote is fixed. No money moves.
-- First day of shooting, before first call time: the remaining balance is collected.
+- Fourteen days out: the exact quote is fixed and the client tops up to 70% of it.
+- First day of shooting, before first call time: the final 30% is collected. This replaces settlement at wrap.
 - Studio payouts stay held until raw media reaches the vault and the client approves the final edit.
 - Cancellation windows unchanged, including the inside-14-days rule.
 
