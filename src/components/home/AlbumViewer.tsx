@@ -432,7 +432,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
         {/* Zoom affordance, briefly */}
         <span
-          className={`pointer-events-none absolute bottom-3 left-3 text-[10px] uppercase tracking-[0.24em] text-[#C8A45C]/55 transition-opacity duration-700 sm:bottom-5 sm:left-6 ${
+          className={`pointer-events-none absolute bottom-3 left-3 text-[10px] uppercase tracking-[0.24em] text-[#C8A45C]/55 transition-opacity duration-700 max-sm:hidden sm:bottom-5 sm:left-6 ${
             hint && zoom === 1 ? 'opacity-100' : 'opacity-0'
           }`}
         >
