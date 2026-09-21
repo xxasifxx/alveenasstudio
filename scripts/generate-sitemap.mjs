@@ -36,7 +36,6 @@ const EVERGREEN = [
   { loc: '/talent', priority: '1.0', changefreq: 'daily' },
   { loc: '/join-guild', priority: '0.9', changefreq: 'weekly' },
   { loc: '/match', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/work', priority: '0.7', changefreq: 'monthly' },
   // Strategic revenue & audience expansions
   { loc: '/pricing', priority: '0.9', changefreq: 'weekly' },
   { loc: '/overseas', priority: '0.9', changefreq: 'weekly' },
