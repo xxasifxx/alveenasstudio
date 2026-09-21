@@ -170,6 +170,34 @@ export const SUPPLIERS: Supplier[] = [
     associationRole:
       "President-designate, Women's Wing — All Sialkot Movie & Photographer Association",
     quoteIds: ['khan-nikah-2024', 'malik-mehndi-2024', 'syed-wedding-2023'],
+    showroom: {
+      order: 1,
+      styleNote: 'Quiet natural light, close to the family, never a posed line-up.',
+      directorPortrait: '/lovable-uploads/three-generations-women.jpg',
+      usps: [
+        'Lead shoots every booking — no substitution on the day',
+        'Full female crew available for segregated halls',
+        'Bridal prep covered from first hour of styling',
+        'Delivery: edited gallery, heirloom album, 24-hour teaser',
+      ],
+      terms: [
+        'Date held on an initial retainer through the desk',
+        'Coverage and upgrades adjustable until T-14',
+        'Zero social publication unless the family asks for it',
+      ],
+      album: {
+        cover: '/lovable-uploads/bride-red-bridal-closeup.jpg',
+        coverNote: 'Signature album — sample spreads',
+        spreads: [
+          { src: '/lovable-uploads/bride-red-bridal-closeup.jpg', caption: 'Bridal portrait, Sialkot' },
+          { src: '/lovable-uploads/mehndi-bride-hands.jpg', caption: 'Mehndi detail' },
+          { src: '/lovable-uploads/nikah-ceremony-prayer.jpg', caption: 'Nikah, Islamabad' },
+          { src: '/lovable-uploads/couple-chandeliers-backdrop.jpg', caption: 'Reception, Lahore' },
+          { src: '/lovable-uploads/three-generations-women.jpg', caption: 'Three generations' },
+          { src: '/lovable-uploads/wedding-couple-portrait.jpg', caption: 'Walima portrait, Rawalpindi' },
+        ],
+      },
+    },
   },
   {
     slug: 'rana-azaz',
@@ -185,6 +213,20 @@ export const SUPPLIERS: Supplier[] = [
     bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and milestone escrow standards while full guild accreditation is finalized.',
     gallery: [],
     instagramHandle: 'hs.film.productions',
+    showroom: {
+      order: 2,
+      styleNote: 'Multi-camera cinema, high-energy baraat, modern grade.',
+      usps: [
+        'Director leads the camera team on the day',
+        'Multi-camera coverage with second-unit baraat crew',
+        'Deliverables: feature film, short cut, full ceremony record',
+      ],
+      terms: [
+        'Date held on an initial retainer through the desk',
+        'Crew size and camera count confirmed by T-14',
+        'Raw cards ingested to the central vault after wrap',
+      ],
+    },
     reels: [
       {
         permalink: 'https://www.instagram.com/reel/DYruKiGERvT/',
@@ -206,6 +248,20 @@ export const SUPPLIERS: Supplier[] = [
     bio: 'Sobia Mughal is a rising visual storyteller based in Gujranwala, accredited through the network\u2019s professional mentorship program under Alveena Asif. Specializing in natural light portraits, candid ceremony moments, and dedicated female floor coverage for family functions, Sobia brings a calm, observant presence to fast-moving wedding days. Backed by the network\u2019s equipment syndicate and central raw data vault, her bookings carry complete deposit protection and delivery guarantees.',
     gallery: [],
     instagramHandle: 'sobi.photographer',
+    showroom: {
+      order: 3,
+      styleNote: 'Calm, observant, candid — built for intimate nikahs.',
+      usps: [
+        'Female floor shooter for family and ladies-only functions',
+        'Natural-light portraits, no imposed setups',
+        'Deliverables: edited gallery and print-ready selects',
+      ],
+      terms: [
+        'Date held on an initial retainer through the desk',
+        'Hours and second shooter adjustable until T-14',
+        'Mentored and reviewed under network accreditation',
+      ],
+    },
     reels: [
       {
         permalink: 'https://www.instagram.com/reel/DcLwLQRKJJa/',
