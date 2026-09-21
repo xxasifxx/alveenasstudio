@@ -16,6 +16,28 @@ interface AlbumViewerProps {
 /** Collage grid for one spread, chosen by how many frames there are. */
 const SpreadCollage: React.FC<{ spread: AlbumSpread }> = ({ spread }) => {
   const n = spread.images.length;
+  // Pre-composed collage sheets must never be cropped — show them whole.
+  const sheets = spread.images.every((src) => src.endsWith('.png'));
+
+  if (sheets) {
+    return (
+      <div
+        className={`grid h-full gap-[3px] ${n === 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}
+      >
+        {spread.images.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={`${spread.ceremony} — page ${i + 1}`}
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
+        ))}
+      </div>
+    );
+  }
+
+
 
   if (n === 1) {
     return (
