@@ -246,7 +246,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
     leaf.kind === 'sheet' || (layout?.slots.some((s) => s.includes('col-span-6')) ?? false);
 
   const edgeBtn =
-    'absolute top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#8A6A2F]/50 bg-[#18110d]/80 text-[#C8A45C] backdrop-blur transition-colors hover:bg-[#8A6A2F] hover:text-background disabled:pointer-events-none disabled:opacity-0';
+    'absolute top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#8A6A2F]/50 bg-[#18110d]/80 text-[#C8A45C] backdrop-blur transition-colors hover:bg-[#8A6A2F] hover:text-background disabled:pointer-events-none disabled:opacity-0 sm:grid';
 
   return (
     <div
