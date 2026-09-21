@@ -118,13 +118,24 @@ export interface Supplier {
   showroom?: SupplierShowroom;
 }
 
-/** One double-page spread: a single ceremony, several frames. */
+/**
+ * One entry in a studio album, for a single ceremony.
+ *
+ * `kind: 'sheet'` — each image is already a finished, designed collage sheet.
+ * Every image is a complete open spread on its own: shown whole, at its own
+ * shape, never paired with another and never cropped.
+ *
+ * `kind: 'frames'` (default) — loose photographs. The viewer composes them
+ * into one designed spread per ceremony, placing tall and wide frames by shape.
+ */
 export interface AlbumSpread {
   /** Mehndi, Nikah, Baraat, Walima… */
   ceremony: string;
   /** Where and when, in one short line. */
   note?: string;
-  /** 3–6 frames laid out as a collage across the two pages. */
+  /** Finished collage sheets, or loose frames to compose. */
+  kind?: 'sheet' | 'frames';
+  /** Pre-composed sheets (one spread each) or 2–4 loose frames for one spread. */
   images: string[];
 }
 
@@ -168,7 +179,7 @@ export const SUPPLIERS: Supplier[] = [
     womenOnlyCrew: true,
     languages: ['Urdu', 'Punjabi', 'English'],
     headline: 'Specialist in ladies-only wedding coverage, heirloom bridal portraits, and complete purdah discretion.',
-    bio: 'Alveena Asif is the founding creative anchor of the Photo Studio Network and President-designate of the Women\u2019s Wing of the All Sialkot Movie & Photographer Association. Specializing in ladies-only celebrations, segregated wedding halls, and intimate bridal preparations, she manages the floor with absolute cultural adab\u2014ensuring brides, mothers, and female guests can celebrate freely without male presence. From Advance Stage Coordination before male relatives enter to the network\u2019s default zero social media exhibition standard, Alveena provides families across Sialkot, Lahore, and Islamabad with world-class visual craft rooted in honor and complete privacy.',
+    bio: 'Alveena Asif is the founding creative anchor of the Photo Studio Network and President of the Women\u2019s Wing of the All Sialkot Photography and Movie Association. Specializing in ladies-only celebrations, segregated wedding halls, and intimate bridal preparations, she manages the floor with absolute cultural adab\u2014ensuring brides, mothers, and female guests can celebrate freely without male presence. From Advance Stage Coordination before male relatives enter to the network\u2019s default zero social media exhibition standard, Alveena provides families across Sialkot, Lahore, and Islamabad with world-class visual craft rooted in honor and complete privacy.',
     gallery: [
       '/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png',
       '/lovable-uploads/b4eeb7cd-0564-427e-a74b-c8931625ff7d.png',
@@ -182,7 +193,7 @@ export const SUPPLIERS: Supplier[] = [
     ],
 
     associationRole:
-      "President-designate, Women's Wing — All Sialkot Movie & Photographer Association",
+      "President, Women's Wing — All Sialkot Photography and Movie Association",
     quoteIds: ['khan-nikah-2024', 'malik-mehndi-2024', 'syed-wedding-2023'],
     featured: true,
     showroom: {
@@ -207,6 +218,7 @@ export const SUPPLIERS: Supplier[] = [
         spreads: [
           {
             ceremony: 'Mehndi',
+            kind: 'sheet',
             note: 'Garden evening, flower jewellery',
             images: [
               '/lovable-uploads/7f94f308-0cae-4c12-8ee3-caa1e239f796.png',
@@ -215,6 +227,7 @@ export const SUPPLIERS: Supplier[] = [
           },
           {
             ceremony: 'Nikah',
+            kind: 'sheet',
             note: 'Cream and gold, indoor hall',
             images: [
               '/lovable-uploads/b4eeb7cd-0564-427e-a74b-c8931625ff7d.png',
@@ -223,6 +236,7 @@ export const SUPPLIERS: Supplier[] = [
           },
           {
             ceremony: 'Baraat',
+            kind: 'sheet',
             note: 'Entrance, rituals and rukhsati',
             images: [
               '/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png',
@@ -232,6 +246,7 @@ export const SUPPLIERS: Supplier[] = [
           },
           {
             ceremony: 'Walima',
+            kind: 'sheet',
             note: 'Floral arches, reception',
             images: [
               '/lovable-uploads/831c6006-f4df-47cc-a6ad-ce4822fe4c3e.png',

@@ -10,10 +10,10 @@ const SialkotWedding = () => (
     service="Wedding"
     h1="Wedding Photography in Sialkot"
     heroImage="/lovable-uploads/nikah-ceremony-prayer.jpg"
-    intro="Sialkot is where the Photo Studio Network began — and where its standards are set. From the lawns of Chenab Club to the marriage halls of Paris Road and the farmhouses of Kotli Loharan, the network documents Sialkoti weddings with the dignity, modesty and craft this city's families deserve. The network works hand-in-hand with the All Sialkot Movie & Photographer Association, so every member listed here is known by name and reputation — not just a profile on a page."
+    intro="Sialkot is where the Photo Studio Network began — and where its standards are set. From the lawns of Chenab Club to the marriage halls of Paris Road and the farmhouses of Kotli Loharan, the network documents Sialkoti weddings with the dignity, modesty and craft this city's families deserve. The network works hand-in-hand with the All Sialkot Photography and Movie Association, so every member listed here is known by name and reputation — not just a profile on a page."
     quoteIds={["khan-nikah-2024", "malik-mehndi-2024", "ahmed-heritage-2023", "syed-wedding-2023"]}
     benefits={[
-      { title: "The founding city", body: "The network was founded in Sialkot and its founding members sit within the All Sialkot Movie & Photographer Association. Local bookings get first priority and the closest attention." },
+      { title: "The founding city", body: "The network was founded in Sialkot and its founding members sit within the All Sialkot Photography and Movie Association. Local bookings get first priority and the closest attention." },
       { title: "Women-only crews", body: "Sialkot families value purdah, and the network answers. Women-only crews cover ladies-only mehndi and dholki nights with complete privacy — footage delivered to the family alone." },
       { title: "Booked with confidence", body: "Every booking runs through the network desk. Your deposit is held centrally and released only on delivery — no handshake risk with a stranger." },
     ]}

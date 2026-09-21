@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import SEO from "@/components/SEO";
 import SiteFooter from "@/components/SiteFooter";
 import HeroShowroom from "@/components/home/HeroShowroom";
@@ -76,6 +77,18 @@ const Index: React.FC = () => {
       />
 
       <HeroShowroom />
+
+      {/* Where the network comes from — one line, stated plainly */}
+      <section className="border-b border-sand bg-ink">
+        <p className="mx-auto max-w-6xl px-6 py-4 text-[13px] leading-relaxed text-background/75">
+          Founded by{" "}
+          <Link to="/talent/alveena" className="text-bronze hover:underline">
+            Alveena Asif
+          </Link>
+          , President of the Women&rsquo;s Wing of the All Sialkot Photography and Movie
+          Association, where every studio listed here holds its accreditation.
+        </p>
+      </section>
 
       <DirectoryStrip />
 

@@ -21,7 +21,7 @@
 export interface AssociationSet {
   /** Stable partner id (ledger reference). */
   id: string;
-  /** Association display name, e.g. "All Sialkot Videography & Photography Association". */
+  /** Association display name, e.g. "All Sialkot Photography and Movie Association". */
   name: string;
   /** Cities whose public floor this association underwrites. */
   cities: string[];
@@ -37,7 +37,7 @@ export interface AssociationSet {
 export const ASSOCIATION_SETS: readonly AssociationSet[] = Object.freeze([
   {
     id: 'asva-sialkot',
-    name: 'All Sialkot Videography & Photography Association',
+    name: 'All Sialkot Photography and Movie Association',
     cities: ['Sialkot'],
     minimumFromPKR: 35000,
   },
