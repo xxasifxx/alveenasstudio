@@ -156,7 +156,7 @@ const PARITY_ROWS = [
   {
     label: "Segregated Milestone Protection",
     value: "GUARANTEED",
-    note: "Funds secured in formal milestone protection; released only upon vault ingest and client sign-off",
+    note: "Funds secured in protected milestone payments; released only upon vault ingest and client sign-off",
   },
   {
     label: "Dual-Liaison Coordination",
@@ -314,7 +314,7 @@ const Overseas = () => {
         title="Overseas Pakistani Wedding Photography Desk | Photo Studio Network"
         description="Plan your Pakistan wedding from the UK, US, Canada, or Gulf with complete peace of mind. Published domestic rate parity, zero overseas markups, remote milestone protection, and DHL album delivery."
         canonical="/overseas"
-        keywords="overseas pakistani wedding photography, book wedding photographer pakistan from uk, wedding videography lahore from abroad, british pakistani shaadi photographer, diaspora wedding photography pakistan, wedding photo milestone protection pakistan"
+        keywords="overseas pakistani wedding photography, book wedding photographer pakistan from uk, wedding videography lahore from abroad, british pakistani shaadi photographer, diaspora wedding photography pakistan, wedding photo payment protection pakistan"
         jsonLd={SERVICE_JSON_LD}
       />
 
@@ -337,7 +337,7 @@ const Overseas = () => {
           <ul className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
             {[
               "Published Domestic Rate Parity",
-              "Wise / International Wire Milestone Protection",
+              "Wise / International Wire Transfer",
               "Dedicated Ground Liaison Protocol",
               "Insured Worldwide Album Courier",
             ].map((p) => (
@@ -483,7 +483,7 @@ const Overseas = () => {
                     "Controls master brief & dates",
                     "Selects visual aesthetic",
                     "Holds digital contract & veto",
-                    "Releases milestone protection",
+                    "Releases milestone payment",
                   ].map((b) => (
                     <li key={b} className="flex items-start gap-2 text-sm text-stone-600">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-yellow-700" aria-hidden="true" />
@@ -595,7 +595,7 @@ const Overseas = () => {
                   </span>{" "}
                   Never wire money to an unverified individual's personal account. Payments clear
                   safely through international wire (SWIFT), Wise, or foreign debit/credit rails
-                  into verified corporate milestone protection.
+                  into the network's corporate collection account.
                 </p>
 
                 <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.25em] text-stone-400">

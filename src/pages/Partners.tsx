@@ -218,7 +218,7 @@ const ARCHETYPES: Archetype[] = [
 
 const REFERRAL_STEPS = [
   { title: "Refer Client", body: "Share desk WhatsApp or custom partner link." },
-  { title: "Desk Coordinates", body: "We match accredited leads under full milestone protection & contract." },
+  { title: "Desk Coordinates", body: "We match accredited leads under protected milestone payments & contract." },
   { title: "Credit / Payout", body: "Formal referral credit logged & paid on wrap." },
 ];
 
@@ -285,7 +285,7 @@ const FAQS = [
   },
   {
     q: "When will the network launch underwriting for decor, catering, or lighting?",
-    a: "Category expansion is slated in rolling seasonal cohorts across Lahore, Islamabad, and the Golden Triangle. Registering your interest below places your firm on the priority advisory board, giving you early access to pilot the milestone protection and booking engine before public launch.",
+    a: "Category expansion is slated in rolling seasonal cohorts across Lahore, Islamabad, and the Golden Triangle. Registering your interest below places your firm on the priority advisory board, giving you early access to pilot the payments and booking engine before public launch.",
   },
 ];
 
@@ -357,7 +357,7 @@ export default function Partners() {
         title="Event Planners, Venues & Multi-Vendor Syndicate | Photo Studio Network"
         description="Partner with Pakistan's premier event media collective. Zero electrical overload, respectful stage etiquette, schedule fluidity, and structured B2B referral credits. Sign up for the multi-vendor guild expansion."
         canonical="/partners"
-        keywords="wedding planner partner pakistan, venue photography syndicate lahore, event media production partner islamabad, marquee photography protocol, banquet media referral program sialkot, event vendor guild pakistan, decor and lighting milestone protection pakistan"
+        keywords="wedding planner partner pakistan, venue photography syndicate lahore, event media production partner islamabad, marquee photography protocol, banquet media referral program sialkot, event vendor guild pakistan, decor and lighting payment protection pakistan"
         jsonLd={SERVICE_JSON_LD}
       />
       <main className="bg-[#faf9f7] text-stone-800">

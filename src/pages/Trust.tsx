@@ -71,7 +71,7 @@ const INCENTIVE_GATES = [
   {
     icon: BadgeCheck,
     title: "Gate 2: Post-Production Payout Requires Approved Delivery",
-    body: "The remaining editing allocation stays locked in network milestone protection until your cinematic teaser, full-length film, digital gallery, and heirloom albums are delivered to your complete satisfaction. The studio has a direct financial incentive to finish your edit with care and speed.",
+    body: "The remaining editing allocation stays locked in milestone protection until your cinematic teaser, full-length film, digital gallery, and heirloom albums are delivered to your complete satisfaction. The studio has a direct financial incentive to finish your edit with care and speed.",
   },
   {
     icon: RefreshCcw,
@@ -149,7 +149,7 @@ const Trust: React.FC = () => {
         title="Completion Guarantee & Client Charter | Photo Studio Network"
         description="Published standards for wedding bookings in Pakistan: 3-step client settlement, milestone protection, anti-hostage data vault, and network equipment underwriting."
         canonical="/trust"
-        keywords="wedding photography guarantee, milestone protection shaadi, anti-hostage wedding video, photographer network trust Pakistan, wedding cancellation policy"
+        keywords="wedding photography guarantee, protected payments shaadi, anti-hostage wedding video, photographer network trust Pakistan, wedding cancellation policy"
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "The Completion Guarantee & Client Charter", path: "/trust" },
@@ -458,7 +458,7 @@ const Trust: React.FC = () => {
             face the studio's front desk, and your films and albums are delivered
             directly to your nominated family contact — modesty safeguarded from
             call time to heirloom delivery. The
-            guild-held backups tied to the milestone protection gates are for delivery continuity
+            guild-held backups tied to the milestone gates are for delivery continuity
             — they do <strong>not</strong> confer any publication rights. Testimonials
             are collected only at the acceptance milestone, when a project has
             fully resolved.

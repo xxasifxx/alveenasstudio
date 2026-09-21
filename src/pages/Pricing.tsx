@@ -50,7 +50,7 @@ interface CircuitSpec {
 const TRUST_PILLS = [
   "Published Regional Floors",
   "Dual-Slot Stills + Cinema",
-  "100% Milestone Protection",
+  "100% Protected Milestone Payments",
   "Zero Raw File Fees",
 ];
 
