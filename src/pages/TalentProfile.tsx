@@ -434,7 +434,13 @@ export default function TalentProfile() {
                   </blockquote>
                   <figcaption className="mt-4 border-t border-stone-100 pt-3 text-xs text-stone-500">
                     <span className="font-medium text-stone-700">{q.attribution}</span> · {q.occasion}
+                    {q.illustrative && (
+                      <span className="mt-2 block text-[11px] uppercase tracking-[0.18em] text-stone-400">
+                        Illustrative example
+                      </span>
+                    )}
                   </figcaption>
+
                 </figure>
               ))}
             </div>
