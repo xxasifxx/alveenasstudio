@@ -1304,5 +1304,28 @@ export const featuredStudios = (): Supplier[] =>
     .filter((s) => s.featured && s.showroom)
     .sort((a, b) => (a.showroom!.order ?? 99) - (b.showroom!.order ?? 99));
 
+/**
+ * Studios on the front page for this visitor.
+ *
+ * Studios that cover the visitor's own city come first, then the rest of the
+ * spotlight list. Within each band the order is shuffled per visit, so no
+ * studio owns the top of the homepage. Called with no city — the first paint,
+ * or a visitor we cannot place — it simply shuffles the whole list.
+ */
+export const spotlightStudios = (cities: string[] = [], count = 4): Supplier[] => {
+  const pool = featuredStudios();
+  const near = cities.length
+    ? pool.filter((s) => s.citiesServed.some((c) => cities.includes(c)))
+    : [];
+  const rest = pool.filter((s) => !near.includes(s));
+  const shuffle = (list: Supplier[]) =>
+    list
+      .map((s) => ({ s, k: Math.random() }))
+      .sort((a, b) => a.k - b.k)
+      .map(({ s }) => s);
+  return [...shuffle(near), ...shuffle(rest)].slice(0, count);
+};
+
 /** Total accredited studios on the directory — used for homepage counts. */
 export const supplierCount = (): number => activeSuppliers().length;
+
