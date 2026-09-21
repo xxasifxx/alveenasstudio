@@ -20,7 +20,7 @@ const HeroShowroom: React.FC = () => (
       </p>
 
       <h1 className="mt-2 max-w-2xl font-newsreader text-[1.85rem] leading-[1.08] text-background sm:text-4xl lg:text-6xl">
-        Book a wedding studio the guild stands behind.
+        Book a wedding studio the network stands behind.
       </h1>
 
       <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
