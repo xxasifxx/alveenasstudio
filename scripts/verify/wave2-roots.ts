@@ -352,7 +352,9 @@ check('ONB-001: schema gates — staging coherence, eligibility basis, crafts', 
 });
 
 check('ONB-001: §1.5 first-supplier floor seeding + ONB-002 from-rate invariant', () => {
-  const records = SUPPLIERS.map(fromLegacySupplier);
+  // Floor seeding is tested on an unpriced roster: published presentation rates
+  // live on the legacy profile and are asserted separately in ONB-002.
+  const records = SUPPLIERS.map((s) => fromLegacySupplier({ ...s, fromRatePKR: undefined }));
   assert(seededFloorForProduct(records, 'wedding-coverage') === null, 'unseeded floor must be null (never guessed)');
   const seeded = records.map((r, i) =>
     i === 1
@@ -948,14 +950,23 @@ check('TALENT-003: no guarantee/insured/assured language on talent-facing surfac
 //    whitelist vs association city floors
 // ---------------------------------------------------------------------------
 
-check('ONB-002: every active supplier is an explicit null from-rate today; one append fills it', () => {
-  const records = SUPPLIERS.filter((s) => s.active !== false).map(fromLegacySupplier);
-  assert(records.length >= 2, 'registry has active suppliers');
-  for (const r of records) {
-    assert(fromRatePkrOf(r) === null, `${r.slug} from-rate must stay null until the desk fills productFields (R-15)`);
+check('ONB-002: published from-rates are typed registry facts; unpriced suppliers stay null', () => {
+  const active = SUPPLIERS.filter((s) => s.active !== false);
+  assert(active.length >= 2, 'registry has active suppliers');
+  for (const s of active) {
+    const rate = fromRatePkrOf(fromLegacySupplier(s));
+    if (s.fromRatePKR === undefined) {
+      assert(rate === null, `${s.slug} from-rate must stay null until it is filled (R-15)`);
+    } else {
+      assert(
+        rate === s.fromRatePKR && Number.isInteger(rate) && rate > 0,
+        `${s.slug} from-rate must equal its registry value as a positive integer`,
+      );
+    }
   }
-  // Fill shape: a single productFields append flips the invariant — zero code change.
-  const seeded = records.map((r, i) =>
+  // Fill shape: a single productFields append seeds an unpriced supplier — zero code change.
+  const unpriced = active.map((s) => fromLegacySupplier({ ...s, fromRatePKR: undefined }));
+  const seeded = unpriced.map((r, i) =>
     i === 0 ? { ...r, productFields: [{ product: 'wedding-coverage', fromRatePkr: 90000 }] } : r,
   );
   assert(fromRatePkrOf(seeded[0]) === 90000, 'append seeds the public from-rate (§3.3/§1.5)');
@@ -1174,12 +1185,12 @@ check('ONB-006: the legacy event-level flag is never consumed for routing (sourc
 });
 
 check('ONB-007: sample registry (R-27) → covered-but-unseeded cities flag UNSEEDED; non-members NO_ASSOCIATION_SET', () => {
-  const report = whitelistFloorReport(SUPPLIERS.map(fromLegacySupplier));
+  const report = whitelistFloorReport(SUPPLIERS.map((s) => fromLegacySupplier({ ...s, fromRatePKR: undefined })));
   assert(report.length >= 1, 'report covers the active roster');
   for (const c of report) {
     assert(
       c.status === 'UNSEEDED' || c.status === 'NO_ASSOCIATION_SET',
-      `${c.city}: with every from-rate still null (ONB-002) only UNSEEDED or NO_ASSOCIATION_SET verdicts are possible — floors are never invented`,
+      `${c.city}: with from-rates stripped only UNSEEDED or NO_ASSOCIATION_SET verdicts are possible — floors are never invented`,
     );
   }
   const firstUnseeded = report.find((c) => c.status === 'UNSEEDED');
@@ -1201,7 +1212,7 @@ check('ONB-007: floors sourced from association minimums — under-floor and uns
     ...r,
     productFields: [{ product: 'wedding-coverage', fromRatePkr: pkr }],
   });
-  const alveena = fromLegacySupplier(SUPPLIERS[0]);
+  const alveena = fromLegacySupplier({ ...SUPPLIERS[0], fromRatePKR: undefined });
   const unseeded = checkSupplierCityFloors(alveena, sets).find((c) => c.city === 'Sialkot');
   assert(!!unseeded && unseeded.status === 'UNSEEDED' && unseeded.associationSetId === 'asvp-sialkot', 'unseeded in a covered city is flagged, never silently OK (R-15)');
   const under = checkSupplierCityFloors(seed(alveena, 20000), sets).find((c) => c.city === 'Sialkot');
