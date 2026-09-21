@@ -1,10 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, MessageCircle, X } from 'lucide-react';
 import type { AlbumSpread } from '@/data/suppliers';
+import { sheetLayout, sheetSignature } from '@/lib/albumLayouts';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 
 interface AlbumViewerProps {
   studioName: string;
+  /** Drives this studio's layout mix and printing signature. */
+  studioSlug: string;
   coverSrc: string;
   coverNote: string;
   spreads: AlbumSpread[];
@@ -29,13 +32,6 @@ type Leaf =
       parts: number;
     };
 
-/** Slot placement on a six-column, two-row page grid — deliberately off-centre. */
-const COMPOSITIONS: Record<number, string[]> = {
-  1: ['col-span-6 row-span-2'],
-  2: ['col-span-4 row-span-2', 'col-span-2 row-span-2 self-center max-h-[78%]'],
-  3: ['col-span-3 row-span-2', 'col-span-3', 'col-span-2 col-start-4'],
-  4: ['col-span-3 row-span-2', 'col-span-3', 'col-start-4 col-span-1', 'col-span-2'],
-};
 
 /** Measure images once so tall frames take the anchor slot and wide frames the stepped ones. */
 const useRatios = (srcs: string[]) => {
