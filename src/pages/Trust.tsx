@@ -115,7 +115,7 @@ const PORTALS = [
     summary:
       "Clear, documented rules for date shifts and cancellations. Explains why costs begin at T-14, our 48-hour full grace window, and our 50% transferable platform credit.",
     cta: "View Cancellation Rules",
-    to: "/cancellation",
+    to: "/terms#cancellation",
   },
   {
     title: "Privacy, Modesty & Evidenced Consent",
