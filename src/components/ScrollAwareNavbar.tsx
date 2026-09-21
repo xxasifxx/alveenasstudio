@@ -5,11 +5,10 @@ import { buildWhatsAppHref, WHATSAPP_DISPLAY, CHROME_WHATSAPP_PREFILLS } from '@
 
 // Routes with a full-bleed photo hero — the navbar starts transparent over them
 // and turns solid once scrolled. Everywhere else it is solid from the top.
-const HERO_ROUTES = ['/', '/work', '/join-guild'];
+const HERO_ROUTES = ['/', '/join-guild'];
 
 const NAV_LINKS = [
   { to: '/talent', label: 'Studios by City' },
-  { to: '/work', label: 'Visual Archive' },
   { to: '/pricing', label: 'Pricing Guide' },
   { to: '/trust', label: 'Trust & Escrow' },
 ];

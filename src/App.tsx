@@ -16,7 +16,6 @@ import { buildLongTailLandings } from "./lib/keywordGraph";
 const Talent = lazy(() => import("./pages/Talent"));
 const TalentProfile = lazy(() => import("./pages/TalentProfile"));
 const Match = lazy(() => import("./pages/Match"));
-const Work = lazy(() => import("./pages/Work"));
 
 // Commercial — published rate card
 const Pricing = lazy(() => import("./pages/Pricing"));
@@ -66,7 +65,7 @@ const App = () => (
               <Route path="/talent" element={<Talent />} />
               <Route path="/talent/:slug" element={<TalentProfile />} />
               <Route path="/match" element={<Match />} />
-              <Route path="/work" element={<Work />} />
+              <Route path="/work" element={<Navigate to="/talent" replace />} />
               <Route path="/pricing" element={<Pricing />} />
               <Route path="/rates" element={<Pricing />} />
               <Route path="/overseas" element={<Overseas />} />

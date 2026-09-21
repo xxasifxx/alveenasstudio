@@ -7,6 +7,7 @@
  * "Rate advised on enquiry".
  */
 
+
 /** Public badge. Never expose `tier` — that is internal desk grading. */
 export type VerificationBadge = 'network-verified' | 'association-verified';
 
@@ -106,23 +107,32 @@ export interface Supplier {
   active?: boolean;
   /** Instagram handle (without @) shown as credit. */
   instagramHandle?: string;
-  /** Reels embedded on the profile page and /work. */
+  /** Reels embedded on the profile page. */
   reels?: SupplierReel[];
-  /** Homepage showroom row. Omit and the studio simply isn't featured. */
+  /**
+   * Earned homepage spotlight. The directory at /talent is the full list;
+   * this flag only decides who is on the front page this month.
+   */
+  featured?: boolean;
+  /** Homepage showroom row content. Required for a featured studio. */
   showroom?: SupplierShowroom;
 }
 
-/** A single double-page spread inside a sample album. */
+/** One double-page spread: a single ceremony, several frames. */
 export interface AlbumSpread {
-  src: string;
-  caption: string;
+  /** Mehndi, Nikah, Baraat, Walima… */
+  ceremony: string;
+  /** Where and when, in one short line. */
+  note?: string;
+  /** 3–6 frames laid out as a collage across the two pages. */
+  images: string[];
 }
 
 /**
  * Homepage showroom content for a featured studio.
  *
- * `album` is optional: with no photographed album we show the studio's
- * strongest frame on the shelf and hide the open action rather than fake one.
+ * `album` is optional. A studio with no photographed album simply shows no
+ * album — we never fake one and never show an empty placeholder.
  */
 export interface SupplierShowroom {
   /** Order on the homepage. Lowest first. */
@@ -131,6 +141,8 @@ export interface SupplierShowroom {
   styleNote: string;
   /** Lead director portrait. Falls back to the first gallery frame. */
   directorPortrait?: string;
+  /** Short badges rendered over the card — three at most read well. */
+  badges?: string[];
   /** Studio-set selling points — attendance policy, crew, deliverables. */
   usps: string[];
   /** Studio-set booking terms — retainer, timeline rules. */
@@ -170,10 +182,12 @@ export const SUPPLIERS: Supplier[] = [
     associationRole:
       "President-designate, Women's Wing — All Sialkot Movie & Photographer Association",
     quoteIds: ['khan-nikah-2024', 'malik-mehndi-2024', 'syed-wedding-2023'],
+    featured: true,
     showroom: {
       order: 1,
       styleNote: 'Quiet natural light, close to the family, never a posed line-up.',
       directorPortrait: '/lovable-uploads/three-generations-women.jpg',
+      badges: ['Female crew', 'Lead shoots every date', 'Heirloom album'],
       usps: [
         'Lead shoots every booking — no substitution on the day',
         'Full female crew available for segregated halls',
@@ -183,18 +197,60 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         'Date held on an initial retainer through the desk',
         'Coverage and upgrades adjustable until T-14',
-        'Zero social publication unless the family asks for it',
+        'Nothing posted online unless the family asks for it',
       ],
       album: {
-        cover: '/lovable-uploads/bride-red-bridal-closeup.jpg',
-        coverNote: 'Signature album — sample spreads',
+        cover: '/lovable-uploads/album-cover-heirloom.jpg',
+        coverNote: 'Velvet and gold foil · 12×16 inch, hand-bound in Sialkot',
         spreads: [
-          { src: '/lovable-uploads/bride-red-bridal-closeup.jpg', caption: 'Bridal portrait, Sialkot' },
-          { src: '/lovable-uploads/mehndi-bride-hands.jpg', caption: 'Mehndi detail' },
-          { src: '/lovable-uploads/nikah-ceremony-prayer.jpg', caption: 'Nikah, Islamabad' },
-          { src: '/lovable-uploads/couple-chandeliers-backdrop.jpg', caption: 'Reception, Lahore' },
-          { src: '/lovable-uploads/three-generations-women.jpg', caption: 'Three generations' },
-          { src: '/lovable-uploads/wedding-couple-portrait.jpg', caption: 'Walima portrait, Rawalpindi' },
+          {
+            ceremony: 'Mehndi',
+            note: 'Sialkot, family home',
+            images: [
+              '/lovable-uploads/mehndi-bride-hands.jpg',
+              '/lovable-uploads/mehndi-hand-detail.jpg',
+              '/lovable-uploads/bride-mehndi-closeup.jpg',
+              '/lovable-uploads/wedding-celebration-dance.jpg',
+            ],
+          },
+          {
+            ceremony: 'Nikah',
+            note: 'Islamabad',
+            images: [
+              '/lovable-uploads/nikah-ceremony-prayer.jpg',
+              '/lovable-uploads/bride-white-outfit-red-door.jpg',
+              '/lovable-uploads/family-intimate-moment.jpg',
+            ],
+          },
+          {
+            ceremony: 'Baraat',
+            note: 'Lahore',
+            images: [
+              '/lovable-uploads/baraat-family-entrance.jpg',
+              '/lovable-uploads/groom-sherwani-turban.jpg',
+              '/lovable-uploads/couple-sparklers-entry.jpg',
+              '/lovable-uploads/wedding-celebration-joy.jpg',
+            ],
+          },
+          {
+            ceremony: 'Walima',
+            note: 'Rawalpindi',
+            images: [
+              '/lovable-uploads/couple-chandeliers-backdrop.jpg',
+              '/lovable-uploads/wedding-couple-portrait.jpg',
+              '/lovable-uploads/bride-traditional-jewelry.jpg',
+              '/lovable-uploads/three-generations-women.jpg',
+            ],
+          },
+          {
+            ceremony: 'Portraits',
+            note: 'Bridal and family',
+            images: [
+              '/lovable-uploads/bride-red-bridal-closeup.jpg',
+              '/lovable-uploads/bride-elegant-pose.jpg',
+              '/lovable-uploads/family-group-portrait.jpg',
+            ],
+          },
         ],
       },
     },
@@ -213,9 +269,11 @@ export const SUPPLIERS: Supplier[] = [
     bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and milestone escrow standards while full guild accreditation is finalized.',
     gallery: [],
     instagramHandle: 'hs.film.productions',
+    featured: true,
     showroom: {
       order: 2,
       styleNote: 'Multi-camera cinema, high-energy baraat, modern grade.',
+      badges: ['Multi-camera', 'Second baraat unit', 'Feature film'],
       usps: [
         'Director leads the camera team on the day',
         'Multi-camera coverage with second-unit baraat crew',
@@ -248,9 +306,11 @@ export const SUPPLIERS: Supplier[] = [
     bio: 'Sobia Mughal is a rising visual storyteller based in Gujranwala, accredited through the network\u2019s professional mentorship program under Alveena Asif. Specializing in natural light portraits, candid ceremony moments, and dedicated female floor coverage for family functions, Sobia brings a calm, observant presence to fast-moving wedding days. Backed by the network\u2019s equipment syndicate and central raw data vault, her bookings carry complete deposit protection and delivery guarantees.',
     gallery: [],
     instagramHandle: 'sobi.photographer',
+    featured: true,
     showroom: {
       order: 3,
       styleNote: 'Calm, observant, candid — built for intimate nikahs.',
+      badges: ['Female floor shooter', 'Natural light', 'Mentored'],
       usps: [
         'Female floor shooter for family and ladies-only functions',
         'Natural-light portraits, no imposed setups',
@@ -281,8 +341,14 @@ export const activeSuppliers = (): Supplier[] =>
 export const citiesWithSuppliers = (): string[] =>
   Array.from(new Set(activeSuppliers().flatMap((s) => s.citiesServed))).sort();
 
-/** Featured studios for the homepage showroom, in studio-set order. */
+/**
+ * Studios spotlighted on the homepage. Placement is earned and set per studio
+ * with `featured`; the full, filterable list always lives at /talent.
+ */
 export const featuredStudios = (): Supplier[] =>
   activeSuppliers()
-    .filter((s) => s.showroom)
+    .filter((s) => s.featured && s.showroom)
     .sort((a, b) => (a.showroom!.order ?? 99) - (b.showroom!.order ?? 99));
+
+/** Total accredited studios on the directory — used for homepage counts. */
+export const supplierCount = (): number => activeSuppliers().length;

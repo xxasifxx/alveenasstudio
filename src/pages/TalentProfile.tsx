@@ -300,10 +300,10 @@ export default function TalentProfile() {
                 </h2>
               </div>
               <Link
-                to="/work"
+                to="/talent"
                 className="text-sm font-medium text-stone-500 underline underline-offset-4 hover:text-yellow-800"
               >
-                Explore All Archive Frames
+                Browse more studios
               </Link>
             </div>
             <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
