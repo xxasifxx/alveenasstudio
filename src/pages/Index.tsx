@@ -7,7 +7,9 @@ import DirectoryStrip from "@/components/home/DirectoryStrip";
 import StudioSuite from "@/components/home/StudioSuite";
 import LedgerItem from "@/components/home/LedgerItem";
 import IntakeBar from "@/components/home/IntakeBar";
-import { featuredStudios } from "@/data/suppliers";
+import { spotlightStudios } from "@/data/suppliers";
+import { lookupVisitorCity, nearbyCities } from "@/lib/visitorCity";
+
 
 /** Plain-language reasons to book through the desk rather than a cheap ad. */
 const PROTECTIONS = [
