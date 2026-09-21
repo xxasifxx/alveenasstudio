@@ -62,6 +62,8 @@ const PROTECTIONS = [
 
 const Index: React.FC = () => {
   const studios = featuredStudios();
+  const [openAlbum, setOpenAlbum] = React.useState<string | null>(null);
+
 
   return (
     <div className="min-h-screen bg-background text-ink font-barlow">
@@ -92,8 +94,15 @@ const Index: React.FC = () => {
         </div>
         <div className="mt-10">
           {studios.map((s, i) => (
-            <StudioSuite key={s.slug} studio={s} position={i + 1} />
+            <StudioSuite
+              key={s.slug}
+              studio={s}
+              position={i + 1}
+              albumOpen={openAlbum === s.slug}
+              onAlbumOpenChange={(open) => setOpenAlbum(open ? s.slug : null)}
+            />
           ))}
+
         </div>
       </section>
 

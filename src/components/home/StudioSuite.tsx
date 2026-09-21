@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BadgeCheck, MessageCircle } from 'lucide-react';
 import type { Supplier } from '@/data/suppliers';
@@ -6,16 +6,46 @@ import { BADGE_LABELS } from '@/data/suppliers';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import AlbumViewer from './AlbumViewer';
 
+interface StudioSuiteProps {
+  studio: Supplier;
+  position: number;
+  /** Controlled: only one studio album may be open at a time. */
+  albumOpen?: boolean;
+  onAlbumOpenChange?: (open: boolean) => void;
+}
+
 /**
  * One featured studio, owning a full-width band.
  * Wide screens: facts · terms · album. Opening the album collapses the first
  * two columns and runs the album across the whole band.
  */
-const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
+const StudioSuite: React.FC<StudioSuiteProps> = ({
   studio,
   position,
+  albumOpen: controlledOpen,
+  onAlbumOpenChange,
 }) => {
-  const [albumOpen, setAlbumOpen] = useState(false);
+  const [uncontrolled, setUncontrolled] = useState(false);
+  const albumOpen = controlledOpen ?? uncontrolled;
+  const setAlbumOpen = (v: boolean) => {
+    setUncontrolled(v);
+    onAlbumOpenChange?.(v);
+  };
+
+  const rowRef = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(false);
+
+  useLayoutEffect(() => {
+    if (albumOpen === wasOpen.current) return;
+    wasOpen.current = albumOpen;
+    const el = rowRef.current;
+    if (!el) return;
+    // Bring the expanded row (or the restored cover) into view.
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [albumOpen]);
+
   const show = studio.showroom!;
   const portrait = show.directorPortrait ?? studio.gallery[0];
   const hasAlbum = Boolean(show.album);
@@ -23,6 +53,7 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
 
   return (
     <article className="relative isolate">
+
       {/* Alternating ground so the rows separate without borders */}
       <div
         aria-hidden
@@ -37,7 +68,10 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
         }
       />
 
-      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 py-12 md:py-20">
+      <div
+        ref={rowRef}
+        className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 py-12 md:py-20 scroll-mt-20"
+      >
         <div className="relative bg-background shadow-[0_30px_70px_-40px_rgba(0,0,0,0.65)]">
           {/* Position marker */}
           <span className="absolute -top-3 left-6 bg-bronze px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-background">
@@ -49,9 +83,10 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
             {/* Left — identity and key facts */}
             <div
               className={`p-7 lg:p-9 border-b lg:border-b-0 lg:border-r border-sand ${
-                albumOpen ? 'lg:hidden' : 'lg:col-span-4'
+                albumOpen ? 'hidden' : 'lg:col-span-4'
               }`}
             >
+
               <div className="flex items-center gap-4">
                 {portrait ? (
                   <img
@@ -111,8 +146,9 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
             {/* Middle — USPs, requirements, rate */}
             <div
               className={`p-7 lg:p-9 border-b lg:border-b-0 lg:border-r border-sand ${
-                albumOpen ? 'lg:hidden' : 'lg:col-span-4'
+                albumOpen ? 'hidden' : 'lg:col-span-4'
               }`}
+
             >
               {show.badges && show.badges.length > 0 && (
                 <div className="-mt-1 mb-5 flex flex-wrap gap-2">
