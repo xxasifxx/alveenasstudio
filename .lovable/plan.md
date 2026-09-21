@@ -1,19 +1,26 @@
 # Terms, cancellation and language cleanup
 
-Bring the public site in line with the operating directive: no "escrow" anywhere a client can read it, no internal code-words, and three clean legal pages carrying all the fine print.
+Bring the site and its source in line with the operating directive: the word "escrow" leaves the project entirely, internal code-words leave the public pages, and three clean legal pages carry all the fine print.
 
-## 1. Language sweep (client-facing only)
+## 1. Language sweep (whole project, not just visible text)
 
-Replace "escrow" across every page, navigation label, footer link, page title and meta description:
+"Escrow" is a regulatory liability wherever it is written down — screen copy, file names, function names, comments, docs and commit-visible source all get read in due diligence. So the term is removed everywhere:
 
-- Money held for a booking → "Protected Milestone Payments" (short form: "milestone protection").
+Client-facing wording:
+
+- Money protected across a booking → "Protected Milestone Payments" (short form: "milestone protection").
 - The overall arrangement → "Secured Milestone Protocol".
 - Footer link "Completion guarantee & escrow" → "Completion guarantee".
 - Header link "Trust & Escrow" → "Trust & guarantees".
 
-Remove theatrical and internal shorthand from anything visible: no "G7", "R-11", "§1.4", "air-gapped", "forensic", "anti-hostage". Replace with plain sentences, e.g. "Your files are stored on encrypted cloud storage the network controls" and "Your full-length film and gallery are delivered before the studio's final payment is released."
+Source code and docs:
 
-Internal engineering files under `src/lib/desk/` keep their names and comments; they are not user-facing. Only the strings that render on screen change.
+- `src/lib/desk/escrowLadder.ts` → `milestoneLadder.ts`, with exported symbols and imports renamed to match.
+- `ESCROW_ACCOUNT` in `src/config/deskConfig.ts` → `COLLECTION_ACCOUNT`; every other identifier, type, variable and comment carrying "escrow" renamed to milestone wording across `src/lib/desk/`, `src/lib/talent/`, `src/lib/postEvent/`, `src/data/` and the verification scripts.
+- Markdown under `docs/` and the spec/governance files updated the same way.
+- Archived files under `archive/` are left alone; they ship to nobody.
+
+Remove theatrical and internal shorthand from anything visible: no "G7", "R-11", "§1.4", "air-gapped", "forensic", "anti-hostage". Replace with plain sentences, e.g. "Your files are stored on encrypted cloud storage the network controls" and "Your full-length film and gallery are delivered before the studio's final payment is released." Section references inside engineering comments may stay; they never render.
 
 ## 2. Platform role
 
@@ -48,4 +55,5 @@ Footer legal column becomes exactly: Client Terms, Studio Terms, Privacy & Vault
 - New pages `src/pages/Terms.tsx` and `src/pages/VendorTerms.tsx` follow the existing page shell (SEO component, navbar, footer, ivory/ink/bronze tokens, Newsreader headings).
 - Routes added in `src/App.tsx`; `/cancellation` and `/trust/cancellation` redirect to `/terms`. Sitemap script picks up the two new evergreen URLs.
 - Copy edits land in `Trust.tsx`, `Pricing.tsx`, `Match.tsx`, `About.tsx`, `Overseas.tsx`, `Partners.tsx`, `JoinGuild.tsx`, `Talent.tsx`, `TalentProfile.tsx`, `LongTailLanding.tsx`, `SiteFooter.tsx`, `ScrollAwareNavbar.tsx`, plus keyword/meta strings in `src/lib/keywordGraph.ts` and `src/lib/eiTriggers.ts`.
-- A check script greps the built page copy for banned words (escrow, air-gapped, forensic, G7, R-11, §) so they cannot creep back in.
+- A check script fails the build if "escrow" appears anywhere under `src/`, `docs/`, `scripts/` or `public/`, and if "air-gapped", "forensic", "anti-hostage", "G7" or "R-11" appear in rendered copy.
+- The renames are mechanical: after them, a typecheck and the existing verification scripts must pass unchanged.
