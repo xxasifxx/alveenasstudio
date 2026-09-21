@@ -19,6 +19,8 @@ import {
   BADGE_LABELS,
   CRAFT_LABELS,
   getSupplierBySlug,
+  membershipLine,
+  namedCreditLine,
   type Supplier,
   type VerificationBadge,
 } from '@/data/suppliers';
