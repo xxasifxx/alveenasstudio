@@ -188,7 +188,7 @@ export const SUPPLIERS: Supplier[] = [
     showroom: {
       order: 1,
       styleNote: 'Quiet natural light, close to the family, never a posed line-up.',
-      directorPortrait: '/lovable-uploads/three-generations-women.jpg',
+      directorPortrait: '/lovable-uploads/bride-elegant-pose.jpg',
       badges: ['Female crew', 'Lead shoots every date', 'Heirloom album'],
       usps: [
         'Lead shoots every booking — no substitution on the day',
