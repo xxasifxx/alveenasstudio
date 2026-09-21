@@ -55,4 +55,5 @@ Footer legal column becomes exactly: Client Terms, Studio Terms, Privacy & Vault
 - New pages `src/pages/Terms.tsx` and `src/pages/VendorTerms.tsx` follow the existing page shell (SEO component, navbar, footer, ivory/ink/bronze tokens, Newsreader headings).
 - Routes added in `src/App.tsx`; `/cancellation` and `/trust/cancellation` redirect to `/terms`. Sitemap script picks up the two new evergreen URLs.
 - Copy edits land in `Trust.tsx`, `Pricing.tsx`, `Match.tsx`, `About.tsx`, `Overseas.tsx`, `Partners.tsx`, `JoinGuild.tsx`, `Talent.tsx`, `TalentProfile.tsx`, `LongTailLanding.tsx`, `SiteFooter.tsx`, `ScrollAwareNavbar.tsx`, plus keyword/meta strings in `src/lib/keywordGraph.ts` and `src/lib/eiTriggers.ts`.
-- A check script greps the built page copy for banned words (escrow, air-gapped, forensic, G7, R-11, §) so they cannot creep back in.
+- A check script fails the build if "escrow" appears anywhere under `src/`, `docs/`, `scripts/` or `public/`, and if "air-gapped", "forensic", "anti-hostage", "G7" or "R-11" appear in rendered copy.
+- The renames are mechanical: after them, a typecheck and the existing verification scripts must pass unchanged.
