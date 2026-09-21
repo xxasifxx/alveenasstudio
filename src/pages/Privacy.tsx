@@ -273,6 +273,56 @@ const Privacy: React.FC = () => {
         </div>
       </section>
 
+      {/* Vault — storage, retention, access, non-disclosure */}
+      <section id="vault" className="max-w-6xl mx-auto px-6 py-20 scroll-mt-28">
+        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+          The vault
+        </p>
+        <h2 className="font-playfair text-3xl md:text-4xl mb-6 max-w-3xl">
+          Where your photos and films are kept, and who can open them.
+        </h2>
+        <div className="grid gap-8 md:grid-cols-2 max-w-5xl text-stone-600 leading-relaxed">
+          <div>
+            <h3 className="font-playfair text-xl text-stone-900 mb-2">Storage</h3>
+            <p className="text-sm">
+              Raw camera cards are handed to the network after each event and copied
+              into encrypted cloud storage the network controls, with a second copy
+              held separately. Studios work from that copy; they do not keep the only
+              set of your files.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-playfair text-xl text-stone-900 mb-2">How long we keep it</h3>
+            <p className="text-sm">
+              Finished work stays available to you for twelve months after delivery.
+              Raw files are kept for ninety days after final approval, then deleted
+              unless you ask us in writing to hold them longer. You can ask for
+              earlier deletion at any time.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-playfair text-xl text-stone-900 mb-2">Who can access it</h3>
+            <p className="text-sm">
+              Only the desk and the named crew and editor on your booking. Access is
+              per booking, logged, and removed when the work is signed off. Crew who
+              leave the network lose access the same day.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-playfair text-xl text-stone-900 mb-2">Non-disclosure</h3>
+            <p className="text-sm">
+              Every accredited studio and crew member signs a written non-disclosure
+              covering family media. Nothing is posted, entered into competitions,
+              shown to other clients or used in advertising without your written
+              consent for the specific images. Breaking this removes a studio from
+              the roster.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+
       {/* §2.4 The Founding Charter & Trade Association Partnership */}
       <section className="max-w-6xl mx-auto px-6 py-20">
         <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
