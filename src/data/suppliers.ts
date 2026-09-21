@@ -106,23 +106,32 @@ export interface Supplier {
   active?: boolean;
   /** Instagram handle (without @) shown as credit. */
   instagramHandle?: string;
-  /** Reels embedded on the profile page and /work. */
+  /** Reels embedded on the profile page. */
   reels?: SupplierReel[];
-  /** Homepage showroom row. Omit and the studio simply isn't featured. */
+  /**
+   * Earned homepage spotlight. The directory at /talent is the full list;
+   * this flag only decides who is on the front page this month.
+   */
+  featured?: boolean;
+  /** Homepage showroom row content. Required for a featured studio. */
   showroom?: SupplierShowroom;
 }
 
-/** A single double-page spread inside a sample album. */
+/** One double-page spread: a single ceremony, several frames. */
 export interface AlbumSpread {
-  src: string;
-  caption: string;
+  /** Mehndi, Nikah, Baraat, Walima… */
+  ceremony: string;
+  /** Where and when, in one short line. */
+  note?: string;
+  /** 3–6 frames laid out as a collage across the two pages. */
+  images: string[];
 }
 
 /**
  * Homepage showroom content for a featured studio.
  *
- * `album` is optional: with no photographed album we show the studio's
- * strongest frame on the shelf and hide the open action rather than fake one.
+ * `album` is optional. A studio with no photographed album simply shows no
+ * album — we never fake one and never show an empty placeholder.
  */
 export interface SupplierShowroom {
   /** Order on the homepage. Lowest first. */
@@ -131,6 +140,8 @@ export interface SupplierShowroom {
   styleNote: string;
   /** Lead director portrait. Falls back to the first gallery frame. */
   directorPortrait?: string;
+  /** Short badges rendered over the card — three at most read well. */
+  badges?: string[];
   /** Studio-set selling points — attendance policy, crew, deliverables. */
   usps: string[];
   /** Studio-set booking terms — retainer, timeline rules. */
