@@ -323,12 +323,14 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         </div>
 
         <figure
-          className={`relative w-full min-w-0 max-w-[1480px] transition-opacity duration-500 ${
+          className={`relative mx-auto w-full min-w-0 transition-opacity duration-500 ${
             opened ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
             transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
             transition: zoom === 1 ? 'transform 260ms ease-out' : 'none',
+            // Fit the whole page in the screen height by narrowing the book.
+            maxWidth: `min(1480px, calc(${pageRatio} * ${narrow ? '58vh' : '68vh'}))`,
           }}
         >
           {/* page edges stacked behind the open sheet */}
