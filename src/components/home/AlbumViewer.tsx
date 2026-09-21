@@ -63,6 +63,7 @@ const useRatios = (srcs: string[]) => {
  */
 const AlbumViewer: React.FC<AlbumViewerProps> = ({
   studioName,
+  studioSlug,
   coverSrc,
   coverNote,
   spreads: rawSpreads,
@@ -70,6 +71,9 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 }) => {
   const allImages = useMemo(() => rawSpreads.flatMap((s) => s.images), [rawSpreads]);
   const ratios = useRatios(allImages);
+  /** Paper, gutter and binding character — this studio's own print house. */
+  const sig = sheetSignature(studioSlug);
+
 
   /** Build the book: finished sheets stay whole, loose frames become one spread per ceremony. */
   const leaves = useMemo<Leaf[]>(() => {
