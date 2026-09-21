@@ -341,7 +341,7 @@ const Privacy: React.FC = () => {
             professional ethics, set conduct, and female leadership.
           </p>
           <p>
-            Our founding member is Alveena Asif, President-designate of the
+            Our founding member is Alveena Asif, President of the
             Women&rsquo;s Wing. Under her leadership, our network trains,
             accredits, and deploys female media professionals across Punjab and
             Islamabad, guaranteeing that families receive world-class visual
