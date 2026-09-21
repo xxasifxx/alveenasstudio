@@ -13,61 +13,57 @@ interface AlbumViewerProps {
   inline?: boolean;
 }
 
-/** A physical spread: a left page and a right page. */
-interface Leaf {
-  ceremony: string;
-  note?: string;
-  left: string;
-  right?: string;
-  part?: number;
-  parts?: number;
-}
+/**
+ * One open spread of the book.
+ * `sheet` — a finished collage, printed across the whole open sheet.
+ * `frames` — loose photographs the viewer arranges into a designed spread.
+ */
+type Leaf =
+  | { kind: 'sheet'; ceremony: string; note?: string; src: string; part: number; parts: number }
+  | {
+      kind: 'frames';
+      ceremony: string;
+      note?: string;
+      images: string[];
+      part: number;
+      parts: number;
+    };
 
-/** One printed page: half the spread, image sized to the paper. */
-const Page: React.FC<{
-  src?: string;
-  alt: string;
-  side: 'left' | 'right';
-  full?: boolean;
-}> = ({ src, alt, side, full }) => (
-  <div
-    className={`relative bg-[#f7f3ec] ${full ? 'w-full px-3' : 'w-1/2'} ${
-      full
-        ? ''
-        : side === 'left'
-          ? 'pl-2 pr-1 sm:pl-5 sm:pr-2.5'
-          : 'pl-1 pr-2 sm:pl-2.5 sm:pr-5'
-    } py-3 sm:py-5`}
-  >
+/** Slot placement on a six-column, two-row page grid — deliberately off-centre. */
+const COMPOSITIONS: Record<number, string[]> = {
+  1: ['col-span-6 row-span-2'],
+  2: ['col-span-4 row-span-2', 'col-span-2 row-span-2 self-center max-h-[78%]'],
+  3: ['col-span-3 row-span-2', 'col-span-3', 'col-span-2 col-start-4'],
+  4: ['col-span-3 row-span-2', 'col-span-3', 'col-start-4 col-span-1', 'col-span-2'],
+};
 
-    {src ? (
-      <img
-        src={src}
-        alt={alt}
-        loading="lazy"
-        draggable={false}
-        className="mx-auto h-auto max-h-[62vh] w-full object-contain"
-      />
-    ) : null}
-    {/* gutter shading */}
-    {!full && (
-      <div
-        aria-hidden
-        className={`pointer-events-none absolute inset-y-0 w-6 sm:w-10 ${
-          side === 'left'
-            ? 'right-0 bg-gradient-to-r from-transparent to-black/20'
-            : 'left-0 bg-gradient-to-l from-transparent to-black/20'
-        }`}
-      />
-    )}
-
-  </div>
-
-);
+/** Measure images once so tall frames take the anchor slot and wide frames the stepped ones. */
+const useRatios = (srcs: string[]) => {
+  const [ratios, setRatios] = useState<Record<string, number>>({});
+  const key = srcs.join('|');
+  useEffect(() => {
+    let live = true;
+    srcs.forEach((src) => {
+      const img = new Image();
+      img.onload = () => {
+        if (!live || !img.naturalHeight) return;
+        setRatios((r) =>
+          r[src] ? r : { ...r, [src]: img.naturalWidth / img.naturalHeight },
+        );
+      };
+      img.src = src;
+    });
+    return () => {
+      live = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [key]);
+  return ratios;
+};
 
 /**
- * The studio album. Opens inside the studio row as one wide landscape spread,
- * two pages at a time, with paper page-turns and pinch / double-tap zoom.
+ * The studio album. Opens inside the studio row as a landscape book:
+ * warm paper, a centre fold, page turns and pinch / double-tap zoom.
  */
 const AlbumViewer: React.FC<AlbumViewerProps> = ({
   studioName,
@@ -76,38 +72,45 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   spreads: rawSpreads,
   onClose,
 }) => {
-  // Phones read one page at a time; wider screens get the full two-page spread.
-  const [phone, setPhone] = useState(
-    typeof window !== 'undefined' ? window.matchMedia('(max-width: 639px)').matches : false,
-  );
-  useEffect(() => {
-    const mq = window.matchMedia('(max-width: 639px)');
-    const on = () => setPhone(mq.matches);
-    mq.addEventListener('change', on);
-    return () => mq.removeEventListener('change', on);
-  }, []);
+  const allImages = useMemo(() => rawSpreads.flatMap((s) => s.images), [rawSpreads]);
+  const ratios = useRatios(allImages);
 
-  /** Pair every ceremony's frames into left/right pages of wide spreads. */
+  /** Build the book: finished sheets stay whole, loose frames become one spread per ceremony. */
   const leaves = useMemo<Leaf[]>(() => {
     const out: Leaf[] = [];
-    const step = phone ? 1 : 2;
     rawSpreads.forEach((s) => {
-      const pairs: string[][] = [];
-      for (let i = 0; i < s.images.length; i += step) pairs.push(s.images.slice(i, i + step));
-      pairs.forEach((p, i) =>
+      if (s.kind === 'sheet') {
+        s.images.forEach((src, i) =>
+          out.push({
+            kind: 'sheet',
+            ceremony: s.ceremony,
+            note: s.note,
+            src,
+            part: i + 1,
+            parts: s.images.length,
+          }),
+        );
+        return;
+      }
+      // Loose photographs: up to four to a spread, tallest frame anchoring it.
+      const chunks: string[][] = [];
+      for (let i = 0; i < s.images.length; i += 4) chunks.push(s.images.slice(i, i + 4));
+      chunks.forEach((chunk, i) => {
+        const ordered = [...chunk].sort(
+          (a, b) => (ratios[a] ?? 1.5) - (ratios[b] ?? 1.5),
+        );
         out.push({
+          kind: 'frames',
           ceremony: s.ceremony,
           note: s.note,
-          left: p[0],
-          right: p[1],
+          images: ordered,
           part: i + 1,
-          parts: pairs.length,
-        }),
-      );
+          parts: chunks.length,
+        });
+      });
     });
     return out;
-  }, [rawSpreads, phone]);
-
+  }, [rawSpreads, ratios]);
 
   const [opened, setOpened] = useState(false);
   const [index, setIndex] = useState(0);
@@ -163,12 +166,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
     }
     if (pointers.current.size === 2) {
       const [a, b] = [...pointers.current.values()];
-      gesture.current = {
-        dist: Math.hypot(a.x - b.x, a.y - b.y),
-        zoom,
-        x: pan.x,
-        y: pan.y,
-      };
+      gesture.current = { dist: Math.hypot(a.x - b.x, a.y - b.y), zoom, x: pan.x, y: pan.y };
       swipe.current = null;
     }
   };
@@ -181,7 +179,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
     if (pointers.current.size === 2 && gesture.current) {
       const [a, b] = [...pointers.current.values()];
       const dist = Math.hypot(a.x - b.x, a.y - b.y);
-      const next = Math.min(3, Math.max(1, (gesture.current.zoom * dist) / gesture.current.dist));
+      const next = Math.min(4, Math.max(1, (gesture.current.zoom * dist) / gesture.current.dist));
       setZoom(next);
       if (next === 1) setPan({ x: 0, y: 0 });
       return;
@@ -210,23 +208,25 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   const onDoubleClick = (e: React.MouseEvent) => {
     if (zoom > 1) return resetZoom();
     const box = stageRef.current?.getBoundingClientRect();
-    if (!box) return setZoom(2.2);
+    if (!box) return setZoom(2.4);
     const cx = e.clientX - (box.left + box.width / 2);
     const cy = e.clientY - (box.top + box.height / 2);
-    setZoom(2.2);
-    setPan({ x: -cx * 1.2, y: -cy * 1.2 });
+    setZoom(2.4);
+    setPan({ x: -cx * 1.3, y: -cy * 1.3 });
   };
 
   const onWheel = (e: React.WheelEvent) => {
     if (!(e.ctrlKey || e.metaKey)) return;
-    const next = Math.min(3, Math.max(1, zoom - e.deltaY * 0.004));
+    const next = Math.min(4, Math.max(1, zoom - e.deltaY * 0.004));
     setZoom(next);
     if (next === 1) setPan({ x: 0, y: 0 });
   };
 
   const leaf = leaves[index];
+  if (!leaf) return null;
   const atStart = index === 0;
   const atEnd = index === leaves.length - 1;
+  const slots = leaf.kind === 'frames' ? COMPOSITIONS[Math.min(leaf.images.length, 4)] : null;
 
   return (
     <div
@@ -238,7 +238,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
       <div className="flex items-center justify-between gap-4 border-b border-[#8A6A2F]/30 px-4 py-2.5 sm:px-6">
         <p className="truncate text-[11px] uppercase tracking-[0.28em] text-[#C8A45C]">
           {studioName} · {leaf.ceremony}
-          {leaf.parts && leaf.parts > 1 ? ` ${leaf.part}/${leaf.parts}` : ''}
+          {leaf.parts > 1 ? ` ${leaf.part}/${leaf.parts}` : ''}
           <span className="ml-3 text-[#C8A45C]/50">
             {index + 1} / {leaves.length}
           </span>
@@ -263,7 +263,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         </div>
       </div>
 
-      {/* Stage — one wide landscape spread, fitted to the screen */}
+      {/* Stage — the open book, fitted to the space it has */}
       <div
         ref={stageRef}
         onPointerDown={onPointerDown}
@@ -272,15 +272,13 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         onPointerCancel={onPointerUp}
         onDoubleClick={onDoubleClick}
         onWheel={onWheel}
-        className="relative flex touch-none select-none items-center justify-center overflow-hidden px-6 py-6 sm:px-14 sm:py-10"
+        className="relative flex touch-none select-none items-center justify-center overflow-hidden px-8 py-6 sm:px-16 sm:py-10"
         style={{ perspective: '2200px' }}
-
-
       >
         {/* Cover, opening into the first spread */}
         <div
           aria-hidden={opened}
-          className={`absolute inset-0 flex items-center justify-center p-6 transition-opacity duration-300 ${
+          className={`absolute inset-0 z-20 flex items-center justify-center p-6 transition-opacity duration-300 ${
             opened ? 'pointer-events-none opacity-0' : 'opacity-100'
           }`}
           style={{ perspective: '1800px' }}
@@ -288,13 +286,13 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           <img
             src={coverSrc}
             alt={`${studioName} album cover`}
-            className="h-[52vh] w-auto origin-left object-cover shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,0.61,0.36,1)]"
+            className="h-[46vh] w-auto origin-left object-cover shadow-[0_40px_80px_-20px_rgba(0,0,0,0.85)] transition-transform duration-[900ms] ease-[cubic-bezier(0.22,0.61,0.36,1)]"
             style={{ transform: opened ? 'rotateY(-150deg)' : 'rotateY(0deg)' }}
           />
         </div>
 
         <figure
-          className={`relative w-full max-w-[1500px] transition-opacity duration-500 ${
+          className={`relative w-full max-w-[1480px] transition-opacity duration-500 ${
             opened ? 'opacity-100' : 'opacity-0'
           }`}
           style={{
@@ -302,28 +300,51 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
             transition: zoom === 1 ? 'transform 260ms ease-out' : 'none',
           }}
         >
+          {/* page edges stacked behind the open sheet */}
+          <div
+            aria-hidden
+            className="absolute inset-x-3 -bottom-1.5 top-2 bg-[#e6ddcd] shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]"
+          />
+          <div aria-hidden className="absolute inset-x-1.5 -bottom-0.5 top-1 bg-[#efe7d9]" />
+
           <div
             key={index}
-            className={`mx-auto flex items-center bg-[#f7f3ec] shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] ${
+            className={`relative mx-auto aspect-[3/2] max-h-[72vh] w-full bg-[#f7f3ec] p-4 shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] sm:p-7 ${
               turning === 'next'
                 ? 'motion-safe:animate-[page-next_500ms_ease-out]'
                 : turning === 'prev'
                   ? 'motion-safe:animate-[page-prev_500ms_ease-out]'
                   : ''
             } motion-reduce:animate-fade-in`}
-            style={{ maxWidth: '100%' }}
-
           >
-            <Page
-              src={leaf.left}
-              alt={`${leaf.ceremony} — page`}
-              side="left"
-              full={phone}
-            />
-            {!phone && (
-              <Page src={leaf.right} alt={`${leaf.ceremony} — right page`} side="right" />
+            {leaf.kind === 'sheet' ? (
+              <img
+                src={leaf.src}
+                alt={`${leaf.ceremony} — album spread`}
+                draggable={false}
+                className="mx-auto h-full w-full object-contain"
+              />
+            ) : (
+              <div className="grid h-full w-full grid-cols-6 grid-rows-2 gap-3 sm:gap-5">
+                {leaf.images.map((src, i) => (
+                  <div key={src} className={`${slots?.[i] ?? 'col-span-2'} overflow-hidden`}>
+                    <img
+                      src={src}
+                      alt={`${leaf.ceremony} — frame ${i + 1}`}
+                      loading="lazy"
+                      draggable={false}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
             )}
 
+            {/* centre fold */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-y-0 left-1/2 w-10 -translate-x-1/2 bg-[linear-gradient(to_right,transparent,rgba(28,25,23,0.16),rgba(28,25,23,0.05),rgba(28,25,23,0.16),transparent)]"
+            />
           </div>
 
           <figcaption className="pointer-events-none mt-3 text-center">
@@ -332,7 +353,6 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
               {leaf.note ? ` — ${leaf.note}` : ''}
             </span>
           </figcaption>
-
         </figure>
 
         {/* Edge page turns */}
@@ -340,7 +360,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           onClick={() => go('prev')}
           disabled={atStart || zoom > 1}
           aria-label="Previous spread"
-          className="absolute inset-y-0 left-0 grid w-8 place-items-center text-[#C8A45C] transition-colors hover:bg-black/30 disabled:opacity-25 sm:w-14"
+          className="absolute inset-y-0 left-0 z-10 grid w-8 place-items-center text-[#C8A45C] transition-colors hover:bg-black/30 disabled:opacity-25 sm:w-14"
         >
           <ChevronLeft className="h-6 w-6" />
         </button>
@@ -348,7 +368,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           onClick={() => go('next')}
           disabled={atEnd || zoom > 1}
           aria-label="Next spread"
-          className="absolute inset-y-0 right-0 grid w-8 place-items-center text-[#C8A45C] transition-colors hover:bg-black/30 disabled:opacity-25 sm:w-14"
+          className="absolute inset-y-0 right-0 z-10 grid w-8 place-items-center text-[#C8A45C] transition-colors hover:bg-black/30 disabled:opacity-25 sm:w-14"
         >
           <ChevronRight className="h-6 w-6" />
         </button>
