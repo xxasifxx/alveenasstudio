@@ -181,10 +181,12 @@ export const SUPPLIERS: Supplier[] = [
     associationRole:
       "President-designate, Women's Wing — All Sialkot Movie & Photographer Association",
     quoteIds: ['khan-nikah-2024', 'malik-mehndi-2024', 'syed-wedding-2023'],
+    featured: true,
     showroom: {
       order: 1,
       styleNote: 'Quiet natural light, close to the family, never a posed line-up.',
       directorPortrait: '/lovable-uploads/three-generations-women.jpg',
+      badges: ['Female crew', 'Lead shoots every date', 'Heirloom album'],
       usps: [
         'Lead shoots every booking — no substitution on the day',
         'Full female crew available for segregated halls',
@@ -194,18 +196,60 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         'Date held on an initial retainer through the desk',
         'Coverage and upgrades adjustable until T-14',
-        'Zero social publication unless the family asks for it',
+        'Nothing posted online unless the family asks for it',
       ],
       album: {
-        cover: '/lovable-uploads/bride-red-bridal-closeup.jpg',
-        coverNote: 'Signature album — sample spreads',
+        cover: albumCoverHeirloom,
+        coverNote: 'Velvet and gold foil · 12×16 inch, hand-bound in Sialkot',
         spreads: [
-          { src: '/lovable-uploads/bride-red-bridal-closeup.jpg', caption: 'Bridal portrait, Sialkot' },
-          { src: '/lovable-uploads/mehndi-bride-hands.jpg', caption: 'Mehndi detail' },
-          { src: '/lovable-uploads/nikah-ceremony-prayer.jpg', caption: 'Nikah, Islamabad' },
-          { src: '/lovable-uploads/couple-chandeliers-backdrop.jpg', caption: 'Reception, Lahore' },
-          { src: '/lovable-uploads/three-generations-women.jpg', caption: 'Three generations' },
-          { src: '/lovable-uploads/wedding-couple-portrait.jpg', caption: 'Walima portrait, Rawalpindi' },
+          {
+            ceremony: 'Mehndi',
+            note: 'Sialkot, family home',
+            images: [
+              '/lovable-uploads/mehndi-bride-hands.jpg',
+              '/lovable-uploads/mehndi-hand-detail.jpg',
+              '/lovable-uploads/bride-mehndi-closeup.jpg',
+              '/lovable-uploads/wedding-celebration-dance.jpg',
+            ],
+          },
+          {
+            ceremony: 'Nikah',
+            note: 'Islamabad',
+            images: [
+              '/lovable-uploads/nikah-ceremony-prayer.jpg',
+              '/lovable-uploads/bride-white-outfit-red-door.jpg',
+              '/lovable-uploads/family-intimate-moment.jpg',
+            ],
+          },
+          {
+            ceremony: 'Baraat',
+            note: 'Lahore',
+            images: [
+              '/lovable-uploads/baraat-family-entrance.jpg',
+              '/lovable-uploads/groom-sherwani-turban.jpg',
+              '/lovable-uploads/couple-sparklers-entry.jpg',
+              '/lovable-uploads/wedding-celebration-joy.jpg',
+            ],
+          },
+          {
+            ceremony: 'Walima',
+            note: 'Rawalpindi',
+            images: [
+              '/lovable-uploads/couple-chandeliers-backdrop.jpg',
+              '/lovable-uploads/wedding-couple-portrait.jpg',
+              '/lovable-uploads/bride-traditional-jewelry.jpg',
+              '/lovable-uploads/three-generations-women.jpg',
+            ],
+          },
+          {
+            ceremony: 'Portraits',
+            note: 'Bridal and family',
+            images: [
+              '/lovable-uploads/bride-red-bridal-closeup.jpg',
+              '/lovable-uploads/bride-elegant-pose.jpg',
+              '/lovable-uploads/family-group-portrait.jpg',
+            ],
+          },
         ],
       },
     },
