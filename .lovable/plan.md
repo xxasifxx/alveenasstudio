@@ -8,55 +8,62 @@ Keep the structure already specified:
 | logo + key studio facts | USPs, special requirements + base rates | album cover |
 ```
 
-The cover belongs to that studio row. The album must not become a detached modal, a generic viewer, or a separate box elsewhere on the page.
+The cover belongs to that studio row. The album must not become a detached modal or a separate box elsewhere on the page.
 
 ## Opening the album
 
 - Clicking the cover expands that same studio row in place.
 - The left and middle columns collapse completely.
 - The album takes the full available row width.
-- As soon as expansion starts, move the viewport to the top of the expanded row so the viewer is immediately visible.
-- Do not leave the user at the old scroll position below the album.
-- Do not render an extra ceremony-link strip below the visible area.
+- The viewport moves to the top of the expanded row as it opens, so the album is immediately in view.
+- No ceremony-link strip stacked below the fold.
 
-## Album layout
+## The spread is a wide album, not a storybook page
 
-- Start with the physical Indian album cover, then open into a large two-page spread.
-- Show one ceremony per spread, using its collage pages without cropping the pre-composed sheets.
-- Put previous and next controls on the left and right edges of the spread.
-- Show only the current ceremony name, page position, and close control around the album.
-- Keep the spread and essential controls within the current viewport height; no navigation should require scrolling.
-- Use a restrained page-turn transition, with a reduced-motion fallback.
+- Each spread is landscape: two pages side by side across the full row, roughly 2:1, with a visible centre gutter and page edges.
+- The whole spread fits the screen height at rest. Nothing oversized, nothing cut off.
+- One ceremony per spread. Existing pre-composed collage sheets are re-laid as left and right pages of one wide spread rather than shown as single tall sheets.
+- Where a ceremony has loose photos, they are composed into a wide asymmetric collage across both pages: one dominant frame, supporting frames, uneven margins — printed-album rhythm, not a uniform grid.
 
-## Closing and changing studios
+## Storybook feel
 
-- Closing collapses the album back into its original three-column studio row.
-- Restore the viewport to that studio's album cover, not to an arbitrary page position.
-- Only one studio album may be open at a time.
-- Opening another studio closes the current album before expanding the new row.
+- Paper stock: warm off-white page with a soft inner shadow at the gutter and a subtle edge shadow so pages read as physical.
+- Turning a page lifts and sweeps from the outer edge with the gutter shading following it; cross-fade for reduced motion.
+- Ceremony name and short note set as a small printed caption on the page itself, not as interface text floating nearby.
+- Cover opens into the first spread as one continuous motion.
 
-## Phone behavior
+## Zoom
 
-- Preserve the same in-place relationship to the studio row: opening the cover expands the row and directs the viewport to it.
-- Use the full screen width and available screen height, but do not create a disconnected overlay.
-- Keep close and page-turn controls fixed within the visible album area.
-- Support swipe between spreads as an additional control, not as the only control.
+- Pinch to zoom on touch, up to about 3x, with two-finger pan while zoomed.
+- Double-tap or double-click zooms to the point touched, again to reset.
+- Scroll-wheel with modifier zooms on desktop.
+- Page turns are suspended while zoomed; a reset control returns to the fitted spread.
+
+## Controls
+
+- Previous and next sit on the left and right edges of the spread.
+- A single close control, plus the current ceremony and page position, in one compact bar.
+- Everything reachable without scrolling.
+
+## Closing and switching studios
+
+- Closing collapses the album back into the three-column row and returns the viewport to that studio's cover.
+- Only one studio album open at a time; opening another closes the first.
+
+## Phone
+
+- The row still owns the album; the expanded row fills the screen width and available height.
+- Landscape spread is preserved; the phone fits it to width and zoom/pan covers the detail.
+- Swipe turns pages when not zoomed.
 
 ## Verification
 
-Test the complete interaction at 390×600 and desktop:
-
-1. Scroll to a studio and open its cover.
-2. Confirm the viewport lands at the expanded row.
-3. Confirm facts and terms are gone and the spread owns the full row.
-4. Confirm all navigation is visible without scrolling.
-5. Turn through every ceremony.
-6. Close and confirm the cover returns in the same row and the viewport remains correctly positioned.
-7. Repeat with another studio and confirm no previous album remains open.
+At 390x600 and desktop: open a cover, confirm the viewport lands on the expanded row, the spread is wide and fully visible, pinch and double-tap zoom work, page turns feel like paper, close restores the cover, and opening another studio closes the first.
 
 ## Technical scope
 
-- `src/components/home/StudioSuite.tsx`: row-owned expansion, refs, viewport movement, collapse/restore behavior.
-- `src/components/home/AlbumViewer.tsx`: full-row spread, edge controls, compact status, page turns, swipe.
-- `src/pages/Index.tsx`: coordinate the single open studio state so two albums cannot remain open.
-- No modal portal, no detached full-screen overlay, no ceremony button list, no backend or data changes.
+- `src/components/home/StudioSuite.tsx`: row-owned expansion, refs, scroll-into-view and restore.
+- `src/components/home/AlbumViewer.tsx`: wide two-page spread geometry, paper treatment, page-turn motion, zoom/pan via pointer events, edge controls.
+- `src/pages/Index.tsx`: single-open-album coordination.
+- `src/data/suppliers.ts`: regroup spread images into left/right page pairs per ceremony where needed.
+- No new dependencies, no backend, no routing changes.
