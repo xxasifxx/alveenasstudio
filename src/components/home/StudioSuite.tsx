@@ -51,7 +51,7 @@ const StudioSuite: React.FC<{ studio: Supplier }> = ({ studio }) => {
         </div>
 
         {/* Terms set by the studio */}
-        <div className="md:col-span-4">
+        <div className={`md:col-span-4 ${albumOpen ? 'md:hidden' : ''}`}>
           <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
             Set by the studio
           </p>
