@@ -31,7 +31,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 24 10% 10%;
 
-    --primary: 36 92% 33%;      /* yellow-700 — AA against white text */
+    --primary: 39 49% 36%;      /* #8A6A2F bronze — AA against white text */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 40 5% 96%;     /* stone-100 */
@@ -46,9 +46,14 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
-    --border: 40 6% 90%;        /* stone-200 */
-    --input: 40 6% 90%;
-    --ring: 36 92% 33%;
+    --border: 40 22% 92%;       /* #EFECE6 sand */
+    --input: 40 22% 92%;
+    --ring: 39 49% 36%;
+
+    /* Editorial surface tokens */
+    --ink: 24 10% 10%;          /* #1C1917 */
+    --bronze-accent: 39 49% 36%;/* #8A6A2F */
+    --sand: 40 22% 92%;         /* #EFECE6 */
 
     --radius: 0.5rem;
 
