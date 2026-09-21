@@ -21,21 +21,20 @@ const SpreadCollage: React.FC<{ spread: AlbumSpread }> = ({ spread }) => {
 
   if (sheets) {
     return (
-      <div
-        className={`grid h-full gap-[3px] ${n === 1 ? 'grid-cols-1' : n === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}
-      >
+      <div className={`grid w-full gap-[3px] ${n === 1 ? 'grid-cols-1' : 'grid-cols-2'}`}>
         {spread.images.map((src, i) => (
           <img
             key={src}
             src={src}
             alt={`${spread.ceremony} — page ${i + 1}`}
             loading="lazy"
-            className="h-full w-full object-contain"
+            className="max-h-[64vh] w-full object-contain"
           />
         ))}
       </div>
     );
   }
+
 
 
 
