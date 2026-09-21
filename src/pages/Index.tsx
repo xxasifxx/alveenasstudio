@@ -62,8 +62,21 @@ const PROTECTIONS = [
 ];
 
 const Index: React.FC = () => {
-  const studios = featuredStudios();
+  // Paint a spotlight straight away, then re-pick around the visitor's own city.
+  const [studios, setStudios] = React.useState(() => spotlightStudios());
   const [openAlbum, setOpenAlbum] = React.useState<string | null>(null);
+
+  React.useEffect(() => {
+    let live = true;
+    lookupVisitorCity().then((city) => {
+      if (!live || !city) return;
+      setStudios(spotlightStudios(nearbyCities(city)));
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+
 
 
   return (
