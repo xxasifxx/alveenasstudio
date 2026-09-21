@@ -12,7 +12,7 @@
 export type VerificationBadge = 'network-verified' | 'association-verified';
 
 /** Internal-only grading. Never render this on the public site. */
-export type TalentTier = 'lead-auteur' | 'certified-professional' | 'guild-apprentice';
+export type TalentTier = 'lead-auteur' | 'certified-professional' | 'solo-practitioner';
 
 export type CraftId =
   | 'wedding-photography'
@@ -76,6 +76,22 @@ export interface SupplierReel {
   caption?: string;
 }
 
+/** An organisation this member belongs to. Only real bodies go here. */
+export interface SupplierMembership {
+  organization: string;
+  /** Office held, e.g. "President, Women's Wing". Omit for plain membership. */
+  role?: string;
+}
+
+/** Another studio this member works for as a named creative. */
+export interface NamedCreativeCredit {
+  studio: string;
+  /** Slug of that studio's profile when it is on the network. */
+  slug?: string;
+  /** What they shoot there, e.g. "female floor coverage". */
+  credit?: string;
+}
+
 export interface Supplier {
   /** URL slug, e.g. /talent/alveena */
   slug: string;
@@ -99,8 +115,10 @@ export interface Supplier {
   gallery: string[];
   /** Optional starting rate. Omit = "Rate advised on enquiry". */
   fromRatePKR?: number;
-  /** e.g. association office held by this member. */
-  associationRole?: string;
+  /** Organisations this member belongs to, and any office held. */
+  memberships?: SupplierMembership[];
+  /** Other network studios this member works for as a named creative. */
+  alsoShootsFor?: NamedCreativeCredit[];
   /** Quote ids from quoteRegistry shown on the profile. */
   quoteIds?: string[];
   /** Set false to hide from the directory without deleting. */
