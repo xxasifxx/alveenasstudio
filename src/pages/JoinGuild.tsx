@@ -193,7 +193,7 @@ const JoinGuild = () => {
             filmmakers, and agile field crew.
           </p>
           <p className="mt-4 text-sm text-stone-300">
-            Founded with the Women's Wing of the All Sialkot Movie &amp; Photographer
+            Founded with the Women's Wing of the All Sialkot Photography and Movie
             Association.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -286,7 +286,7 @@ const Privacy: React.FC = () => {
           <p>
             Professional modesty standards cannot be enforced by software
             algorithms alone. Our collective was established in close
-            collaboration with the Women&rsquo;s Wing of the All Sialkot Movie
+            collaboration with the Women&rsquo;s Wing of the All Sialkot Photography and Movie
             &amp; Photographer Association, creating a formal code of
             professional ethics, set conduct, and female leadership.
           </p>
