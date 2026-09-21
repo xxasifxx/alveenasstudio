@@ -395,9 +395,9 @@ export function fromLegacySupplier(s: Supplier): SupplierRecord {
       quoteIds: s.quoteIds ? [...s.quoteIds] : undefined,
       active: s.active,
       instagramHandle: s.instagramHandle,
-      reels: s.reels ? s.reels.map((r) => ({ ...r })) : undefined,
       featured: s.featured,
       showroom: s.showroom ? (JSON.parse(JSON.stringify(s.showroom)) as Supplier['showroom']) : undefined,
+      reels: s.reels ? s.reels.map((r) => ({ ...r })) : undefined,
     },
   };
 }
@@ -425,9 +425,9 @@ export function toLegacySupplier(record: SupplierRecord): Supplier {
   if (lp.quoteIds !== undefined) out.quoteIds = [...lp.quoteIds];
   if (lp.active !== undefined) out.active = lp.active;
   if (lp.instagramHandle !== undefined) out.instagramHandle = lp.instagramHandle;
-  if (lp.reels !== undefined) out.reels = lp.reels.map((r) => ({ ...r }));
   if (lp.featured !== undefined) out.featured = lp.featured;
   if (lp.showroom !== undefined) out.showroom = JSON.parse(JSON.stringify(lp.showroom)) as Supplier['showroom'];
+  if (lp.reels !== undefined) out.reels = lp.reels.map((r) => ({ ...r }));
   return out;
 }
 
