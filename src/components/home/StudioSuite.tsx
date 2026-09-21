@@ -138,18 +138,18 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
                 ))}
               </ul>
 
-              <p className="mt-6 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              <p className="mt-7 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
                 Booking terms
               </p>
               <ul className="mt-3 space-y-1.5">
                 {show.terms.map((t) => (
-                  <li key={t} className="text-sm leading-relaxed text-muted-foreground">
+                  <li key={t} className="text-[13px] leading-relaxed text-muted-foreground">
                     {t}
                   </li>
                 ))}
               </ul>
 
-              <p className="mt-6 font-newsreader text-xl text-ink">
+              <p className="mt-7 font-newsreader text-2xl text-ink">
                 {studio.fromRatePKR
                   ? `From PKR ${studio.fromRatePKR.toLocaleString()}`
                   : 'Rate advised on enquiry'}
@@ -157,6 +157,7 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
               <p className="text-xs text-muted-foreground">
                 Deposit held by the desk until delivery.
               </p>
+
 
               <a
                 href={buildWhatsAppHref(
