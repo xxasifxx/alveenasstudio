@@ -367,13 +367,6 @@ export const SUPPLIERS: Supplier[] = [
     name: 'Sobia Mughal',
     badge: 'association-verified',
     tier: 'solo-practitioner',
-    alsoShootsFor: [
-      {
-        studio: 'Alveena Asif',
-        slug: 'alveena',
-        credit: 'female floor coverage',
-      },
-    ],
     homeCity: 'Gujranwala',
     citiesServed: ['Gujranwala', 'Sialkot'],
     crafts: ['wedding-photography', 'portrait-family'],
@@ -390,6 +383,13 @@ export const SUPPLIERS: Supplier[] = [
       '/lovable-uploads/family-group-portrait.jpg',
       '/lovable-uploads/couple-outdoor-portrait.jpg',
       '/lovable-uploads/bride-white-outfit-red-door.jpg',
+    ],
+    alsoShootsFor: [
+      {
+        studio: 'Alveena Asif',
+        slug: 'alveena',
+        credit: 'female floor coverage',
+      },
     ],
     instagramHandle: 'sobi.photographer',
     featured: true,
