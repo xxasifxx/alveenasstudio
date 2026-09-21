@@ -101,6 +101,7 @@ export default function TalentProfile() {
   }
 
   const others = activeSuppliers().filter((s) => s.slug !== supplier.slug);
+  const presence = socialPresenceFor(supplier.slug);
 
   const quotes: QuoteRegistryEntry[] = supplier.quoteIds?.length
     ? supplier.quoteIds
