@@ -431,10 +431,10 @@ check('G4-supporting: a women-only request prefers a women-only-capable lead', (
 });
 
 check('MATCH-008: an un-covered city hands off to the desk explicitly', () => {
-  const r = routeBooking({ city: 'Karachi' });
-  assert(r.lead === undefined, 'Karachi produced a lead without roster coverage');
+  const r = routeBooking({ city: 'Quetta' });
+  assert(r.lead === undefined, 'Quetta produced a lead without roster coverage');
   assert(r.underfloor.kind === 'DESK_HANDOFF', `expected DESK_HANDOFF, got ${r.underfloor.kind}`);
-  assert(r.underfloor.city === 'Karachi', 'handoff lost the city');
+  assert(r.underfloor.city === 'Quetta', 'handoff lost the city');
 });
 
 check('B2: no tier codes on any client-visible surface', () => {
