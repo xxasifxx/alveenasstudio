@@ -118,13 +118,24 @@ export interface Supplier {
   showroom?: SupplierShowroom;
 }
 
-/** One double-page spread: a single ceremony, several frames. */
+/**
+ * One entry in a studio album, for a single ceremony.
+ *
+ * `kind: 'sheet'` — each image is already a finished, designed collage sheet.
+ * Every image is a complete open spread on its own: shown whole, at its own
+ * shape, never paired with another and never cropped.
+ *
+ * `kind: 'frames'` (default) — loose photographs. The viewer composes them
+ * into one designed spread per ceremony, placing tall and wide frames by shape.
+ */
 export interface AlbumSpread {
   /** Mehndi, Nikah, Baraat, Walima… */
   ceremony: string;
   /** Where and when, in one short line. */
   note?: string;
-  /** 3–6 frames laid out as a collage across the two pages. */
+  /** Finished collage sheets, or loose frames to compose. */
+  kind?: 'sheet' | 'frames';
+  /** Pre-composed sheets (one spread each) or 2–4 loose frames for one spread. */
   images: string[];
 }
 
