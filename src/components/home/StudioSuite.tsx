@@ -19,25 +19,31 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
   const show = studio.showroom!;
   const portrait = show.directorPortrait ?? studio.gallery[0];
   const hasAlbum = Boolean(show.album);
+  const dark = position % 2 === 1;
 
   return (
     <article className="relative isolate">
-      {/* Layered ground: ink band, paper panel, bronze rule */}
+      {/* Alternating ground so the rows separate without borders */}
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-ink"
-        style={{
-          backgroundImage:
-            'radial-gradient(120% 90% at 12% 0%, hsl(var(--bronze-accent) / 0.30), transparent 60%), radial-gradient(90% 80% at 100% 100%, hsl(var(--bronze-accent) / 0.16), transparent 65%)',
-        }}
+        className={`absolute inset-0 -z-10 ${dark ? 'bg-ink' : 'bg-sand/50'}`}
+        style={
+          dark
+            ? {
+                backgroundImage:
+                  'radial-gradient(120% 90% at 12% 0%, hsl(var(--bronze-accent) / 0.30), transparent 60%), radial-gradient(90% 80% at 100% 100%, hsl(var(--bronze-accent) / 0.16), transparent 65%)',
+              }
+            : undefined
+        }
       />
 
-      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 py-10 md:py-14">
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 py-12 md:py-20">
         <div className="relative bg-background shadow-[0_30px_70px_-40px_rgba(0,0,0,0.65)]">
           {/* Position marker */}
           <span className="absolute -top-3 left-6 bg-bronze px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-background">
             Featured · {String(position).padStart(2, '0')}
           </span>
+
 
           <div className="grid gap-0 lg:grid-cols-12">
             {/* Left — identity and key facts */}
