@@ -174,7 +174,7 @@ async function main() {
 
   // ----- report -----
   console.log(`\nValidated ${landings.length} long-tail descriptors.`);
-  console.log(`  suppliers: ${suppliers.SUPPLIERS.length} · quotes: ${quoteRegistry.QUOTE_REGISTRY.length} · milestone protection scan: clean`);
+  console.log(`  suppliers: ${suppliers.SUPPLIERS.length} · quotes: ${quoteRegistry.QUOTE_REGISTRY.length} · banned terminology scan: clean`);
   console.log(`  pillars: ${pillarIds.size} · cities: ${cityIds.size} · events: ${new Set(landings.map((d) => d.eventId).filter(Boolean)).size} · modifiers: ${modifierIds.size}`);
 
   if (warnings.length) {
