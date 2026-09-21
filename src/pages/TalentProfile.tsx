@@ -11,7 +11,24 @@ import {
   ArrowRight,
   Check,
   Users,
+  Instagram,
+  Facebook,
+  Youtube,
+  Music2,
 } from 'lucide-react';
+import {
+  PLATFORM_LABELS,
+  socialPresenceFor,
+  type SocialPlatform,
+} from '@/data/socialProfiles';
+
+const PLATFORM_ICONS: Record<SocialPlatform, typeof Instagram> = {
+  instagram: Instagram,
+  facebook: Facebook,
+  tiktok: Music2,
+  youtube: Youtube,
+  whatsapp: MessageCircle,
+};
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
 import { Button } from '@/components/ui/button';
@@ -84,6 +101,7 @@ export default function TalentProfile() {
   }
 
   const others = activeSuppliers().filter((s) => s.slug !== supplier.slug);
+  const presence = socialPresenceFor(supplier.slug);
 
   const quotes: QuoteRegistryEntry[] = supplier.quoteIds?.length
     ? supplier.quoteIds
@@ -352,6 +370,58 @@ export default function TalentProfile() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+      )}
+
+      {/* Where the studio posts — shape differs studio to studio */}
+      {presence && (
+        <section className="border-t border-stone-200 bg-white">
+          <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-yellow-700">
+              Where they post
+            </p>
+            <h2 className="mt-1 font-playfair text-2xl font-bold text-stone-900">
+              {presence.summary}
+            </h2>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {presence.accounts.map((account) => {
+                const Icon = PLATFORM_ICONS[account.platform];
+                return (
+                  <a
+                    key={`${account.platform}-${account.handle}`}
+                    href={account.url}
+                    target="_blank"
+                    rel="noopener noreferrer nofollow"
+                    className="group flex gap-3 rounded-lg border border-stone-200 bg-[#faf9f7] p-4 transition hover:border-yellow-700/40 hover:bg-white"
+                  >
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0 text-yellow-800" aria-hidden="true" />
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-baseline gap-x-2">
+                        <span className="text-sm font-semibold text-stone-900">
+                          {PLATFORM_LABELS[account.platform]}
+                        </span>
+                        {account.audience && (
+                          <span className="text-xs text-stone-500">{account.audience} following</span>
+                        )}
+                        {account.primary && (
+                          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-emerald-800">
+                            Answers fastest
+                          </span>
+                        )}
+                      </div>
+                      <p className="truncate text-sm text-stone-600 group-hover:text-yellow-800">
+                        {account.platform === 'whatsapp' ? account.handle : `@${account.handle}`}
+                      </p>
+                      <p className="mt-1 text-xs leading-relaxed text-stone-500">{account.posts}</p>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+            <p className="mt-4 text-xs text-stone-400">
+              Illustrative example — handles and follower counts are placeholders for this preview.
+            </p>
           </div>
         </section>
       )}
