@@ -20,7 +20,7 @@
 | | |
 |---|---|
 | File / symbol | `src/config/deskConfig.ts` → `COLLECTION_ACCOUNT.ref` |
-| Sample value | `'HBL-0142-PKR-ALVS-ESCROW-01'` |
+| Sample value | `'HBL-0142-PKR-ALVS-COLLECT-01'` |
 | Justification | Spec §1 ("Banking"): 100% of client payment flows through the network into a dedicated segregated account. The sample reads as a real bank-style segregated-milestone protection ledger reference (bank code + currency + network code + sequence). |
 | Desk overwrite | Replace the string with the real account reference — zero code change. The `note` field already flags "not desk-confirmed". |
 

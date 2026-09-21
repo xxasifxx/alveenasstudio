@@ -26,7 +26,7 @@
 
 ## 2. Validation on the populated sample data (R-27)
 
-The nine sample-filled slots (milestone protection ref `HBL-0142-PKR-ALVS-ESCROW-01`; deputy `Hira Riaz`; fee matrix 5/8/12; referral PKR 5,000; deposit basis PEAK_MONTH @ 40%; 12-row rate card; TVC bars 80/85/75/70; 3 association sets; 4 city floors) were validated **as consumed**, not as constants:
+The nine sample-filled slots (milestone protection ref `HBL-0142-PKR-ALVS-COLLECT-01`; deputy `Hira Riaz`; fee matrix 5/8/12; referral PKR 5,000; deposit basis PEAK_MONTH @ 40%; 12-row rate card; TVC bars 80/85/75/70; 3 association sets; 4 city floors) were validated **as consumed**, not as constants:
 
 - **Settings:** every consumption point is slot-fed, zero hardcode — `bookingFeeDisplay`, `referralCreditDisplay`, `suggestedDepositTargetPercent`, `rateCardFloorFor`, `getCityFloor` all resolve from the filled config (verify:desk [10], verify:matcher [6][7], verify:wave2 R-27 rows).
 - **Integrations:** WhatsApp deep links live-verified in Chrome (both `/match` and `/join-guild` produce `https://wa.me/923275324081?text=…` with the compiled brief); static-server SPA fallback serves all registered routes; local-first persistence (R-21) — no cloud transport.

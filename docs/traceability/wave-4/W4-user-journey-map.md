@@ -52,7 +52,7 @@ Every desk decision lands in the append-only operator journal first (work-order 
 | Stage | Decision family | Journaled category | Hard law enforced by the machine |
 |---|---|---|---|
 | O1 Brief completion | Desk completes/advances a client brief | `BRIEF` | details never blank; trail must start here |
-| O2 Milestone Protection advance | Ladder stage moves | `ESCROW` | no skip/reorder; post-70% no failure path (MI2/C-16) |
+| O2 Milestone Protection advance | Ladder stage moves | `MILESTONE` | no skip/reorder; post-70% no failure path (MI2/C-16) |
 | O3 Payout | Anchor evidence + release | `PAYOUT` | gate order fixed 35/35/20/10; release requires RECORDED anchor, never calendar dates (MI4) |
 | O4 Platform cut | T-14 spread cut | `PLATFORM_CUT` | fires exactly at T-14, never earlier/never after refund exposure closes (MI3) |
 | O5 Cancellation | Window decision | `CANCELLATION` | §1.4 verbatim + C-16 fee law; ≤48h full; 48h→T-14 50% initial + fees; inside T-14 excess above the 70% pool; credit net of receipted sunk costs (MI5) |
@@ -62,7 +62,7 @@ Every desk decision lands in the append-only operator journal first (work-order 
 | O9 Supplier actions | engagements/availability/comms | `SUPPLIER` | laws of §3 above |
 | O10 Post-event | support/refunds/feedback/issues | `POST_EVENT` | laws of C5 above |
 
-**Booking-trail invariant:** per booking the trail must contain BRIEF → ESCROW → PAYOUT **in order** — `assertBookingTrail` throws on a missing or out-of-order entry, naming positions (the machine-check of "every operator action is properly logged"). **Full journey traversal:** `e2e-desk-journey.png` (6/6 checks green).
+**Booking-trail invariant:** per booking the trail must contain BRIEF → MILESTONE → PAYOUT **in order** — `assertBookingTrail` throws on a missing or out-of-order entry, naming positions (the machine-check of "every operator action is properly logged"). **Full journey traversal:** `e2e-desk-journey.png` (6/6 checks green).
 
 ## 5. Journey completion statement
 

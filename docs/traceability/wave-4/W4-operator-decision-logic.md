@@ -17,7 +17,7 @@ The work order's core assumption — **every operator action is logged with an a
 | "action details" | `details` is trimmed, min 1 — whitespace-only details refused; details are NEVER optional |
 | "all actions" | 10 categories cover the desk's full decision surface (§2); strict schema refuses unknown keys (no silent payload drift) |
 | "properly logged" | journal assigns `journalSeq` itself (caller-supplied seq refused); seq strictly monotonic; entries and arrays frozen; append-only (originals untouched) |
-| booking-level completeness | `assertBookingTrail(bookingId, …)` requires BRIEF → ESCROW → PAYOUT per booking, in order; a missing entry throws citing the work-order assumption; out-of-order throws naming positions |
+| booking-level completeness | `assertBookingTrail(bookingId, …)` requires BRIEF → MILESTONE → PAYOUT per booking, in order; a missing entry throws citing the work-order assumption; out-of-order throws naming positions |
 
 ## 2. Decision surface — all plausible operator decisions at the desk stage
 
@@ -26,7 +26,7 @@ Ten categories (`OPERATOR_ACTION_CATEGORIES`), six subject types (`BOOKING, SUPP
 | # | Category | Plausible operator decisions (scenario → journaled action) | Hard law the machine holds while the human decides |
 |---|---|---|---|
 | 1 | `BRIEF` | Desk completes a thin client brief; advances intake to handoff | Trail must START here per booking; details mandatory |
-| 2 | `ESCROW` | Advance RESERVED→SECURED→FUNDED_70→PRODUCTION_PAID→ACCEPTED; hold a stage; record updated quote / stipulated fee | No skip, no reorder; failure path only pre-70% (C-16/MI2); ledger cross-ref via `ledgerSeq` |
+| 2 | `MILESTONE` | Advance RESERVED→SECURED→FUNDED_70→PRODUCTION_PAID→ACCEPTED; hold a stage; record updated quote / stipulated fee | No skip, no reorder; failure path only pre-70% (C-16/MI2); ledger cross-ref via `ledgerSeq` |
 | 3 | `PAYOUT` | Record anchor evidence; desk-discretion 35% split across crews; release a tranche | Fixed order 35/35/20/10; release requires a RECORDED anchor moment — never a calendar date (MI4) |
 | 4 | `PLATFORM_CUT` | Take the T-14 spread cut once | Exactly at T-14 — never earlier, never after refund exposure closes (MI3); quote must exceed supply side (G1) |
 | 5 | `CANCELLATION` | Apply the §1.4 branch: ≤48h full refund; 48h→T-14 retain 50% initial + stipulated fees; inside T-14 refund excess above the 70% pool; credit net of receipted sunk costs | §1.4 verbatim + C-16 fee law; sunk costs consuming the pool → NO credit (MI5) |

@@ -1013,7 +1013,7 @@ Status note: per R-27 (Wave-4), desk-input slots are SAMPLE-FILLED for validatio
 | `DEPOSIT_SLIDING_FACTORS` | `PEAK_MONTH → 40%` (SAMPLE) | — |
 | `TALENT_RATE_CARD` | per-city/tier day-rate floors (Sialkot 35k/50k/75k; Lahore 50k/65k/90k; Islamabad+Rawalpindi 45k/60k/85k CORE/SENIOR/PRINCIPAL — SAMPLE) | floors, not quotes; no direct client copy |
 | `TVC_ASSOCIATION_CONFIG` | pass scores 80/85/75/70 across FILE_METADATA / DUAL_SLOT_REDUNDANCY / RAW_TURNAROUND / PROXY_SPEED (SAMPLE) | desk-side vetting |
-| `COLLECTION_ACCOUNT.ref` | `HBL-0142-PKR-ALVS-ESCROW-01` (SAMPLE) | never client-facing |
+| `COLLECTION_ACCOUNT.ref` | `HBL-0142-PKR-ALVS-COLLECT-01` (SAMPLE) | never client-facing |
 | `DESK_DEPUTY.name` | `Hira Riaz` (SAMPLE) | Trust page deputy chip |
 
 ### 12.2 `whatsapp.ts` — number + every message template

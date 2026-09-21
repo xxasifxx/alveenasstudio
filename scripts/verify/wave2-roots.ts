@@ -212,7 +212,7 @@ import {
 } from '../../src/lib/talent/franchise';
 import { TVC_ASSOCIATION_CONFIG } from '../../src/config/deskConfig';
 import {
-  CLIENT_ESCROW_STAGES,
+  CLIENT_MILESTONE_STAGES,
   cumulativeTargetPkr,
   milestoneStateForBooking,
   quoteUpdateEntry,
@@ -1637,7 +1637,7 @@ check('LOYAL-002: credit accrual fires on ACCEPTED only; gated issuance records 
     'vault reward refused pre-completion',
   );
   // Walk the full ladder to ACCEPTED on the quote in force (400000; fee 15000 banked at SECURED).
-  const walk: { stage: (typeof CLIENT_ESCROW_STAGES)[number]; amountPkr: number; at: string }[] = [
+  const walk: { stage: (typeof CLIENT_MILESTONE_STAGES)[number]; amountPkr: number; at: string }[] = [
     { stage: 'RESERVED', amountPkr: 100000, at: '2026-03-03T10:00:00.000Z' },
     { stage: 'SECURED', amountPkr: 15000, at: '2026-03-05T10:00:00.000Z' },
     { stage: 'FUNDED_70', amountPkr: 165000, at: '2026-04-01T10:00:00.000Z' },

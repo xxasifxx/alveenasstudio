@@ -43,7 +43,7 @@ import {
   createLedger,
 } from '../../src/lib/desk/ledger';
 import {
-  CLIENT_ESCROW_STAGES,
+  CLIENT_MILESTONE_STAGES,
   CLIENT_STAGE_CUMULATIVE_PERCENT,
   CLIENT_STAGE_TRANCHE_PERCENT,
   assertStageAdvance,
@@ -167,8 +167,8 @@ console.log('\n[2] DESK-002 — client milestone protection ladder (received-sid
 
 check('stage constants: RESERVED → SECURED → FUNDED_70 → PRODUCTION_PAID → ACCEPTED', () => {
   assert(
-    CLIENT_ESCROW_STAGES.join(' → ') === 'RESERVED → SECURED → FUNDED_70 → PRODUCTION_PAID → ACCEPTED',
-    `stage order: ${CLIENT_ESCROW_STAGES.join(' → ')}`,
+    CLIENT_MILESTONE_STAGES.join(' → ') === 'RESERVED → SECURED → FUNDED_70 → PRODUCTION_PAID → ACCEPTED',
+    `stage order: ${CLIENT_MILESTONE_STAGES.join(' → ')}`,
   );
   assert(CLIENT_STAGE_TRANCHE_PERCENT.RESERVED === 25, 'RESERVED must be 25%');
   assert(CLIENT_STAGE_CUMULATIVE_PERCENT.FUNDED_70 === 70, 'FUNDED_70 must be 70% cumulative');
@@ -426,7 +426,7 @@ check('ledger rejects bad entries: caller-supplied seq, negative amounts, missin
     'non-negative',
   );
   assertThrows(
-    () => appendEntry(ledger, { kind: 'CLIENT_ESCROW_COLLECTION', clientStage: 'RESERVED', amountPkr: 5, recordedBy: 'DESK' } as never),
+    () => appendEntry(ledger, { kind: 'CLIENT_MILESTONE_COLLECTION', clientStage: 'RESERVED', amountPkr: 5, recordedBy: 'DESK' } as never),
     'at',
   );
 });

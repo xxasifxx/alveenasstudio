@@ -17,7 +17,7 @@ export type OperatorActor = (typeof OPERATOR_ACTORS)[number];
 
 export const OPERATOR_ACTION_CATEGORIES = Object.freeze([
   'BRIEF', // brief intake / desk completion
-  'ESCROW', // ladder advances, stage holds
+  'MILESTONE', // ladder advances, stage holds
   'PAYOUT', // supplier anchors, desk-discretion distribution, releases
   'PLATFORM_CUT', // T-14 spread cut
   'CANCELLATION', // cancellation law decisions

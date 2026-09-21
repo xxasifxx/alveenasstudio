@@ -25,7 +25,7 @@ import { EventDayTableSchema, type EventDayTable } from './dayTable';
  * (§3.2 supplier side); the ledger is the recording instrument.
  */
 export const LEDGER_ENTRY_KINDS = [
-  'CLIENT_ESCROW_COLLECTION', // client money received against a ladder stage (received-side ladder, DESK-002)
+  'CLIENT_MILESTONE_COLLECTION', // client money received against a ladder stage (received-side ladder, DESK-002)
   'CLIENT_STAGE_CHANGE', // non-monetary client ladder transition (§3.2 failure line / recovery)
   'QUOTE_UPDATED', // updated quote issued after staff/equipment/transportation selection (operator law, C-16)
   'SUPPLIER_FEE_STIPULATED', // supplier-stipulated nonrefundable fee for a specific commitment (operator law, C-16)

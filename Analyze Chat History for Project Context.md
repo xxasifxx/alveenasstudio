@@ -455,7 +455,7 @@ Ledger contract confirmed. Now the rest of suppliers.ts (need `fromRatePKR` valu
 
 All dependencies confirmed. Notably: none of the three suppliers carry `fromRatePKR`, so the ONB test's `fromRatePkrOf(seeded[0]) === null` assertion holds. Two fixes needed in familyChainLedger.ts (`row.bookingIds` → `row.bookings`; stray `};`). Checking the milestone protection builder signature and tsconfig strictness before writing the LOYAL section.
 
-All signatures confirmed (`milestoneCollectionEntry` with stage `'RESERVED'`, CLIENT_ESCROW_STAGES valid; tsconfig won't flag unused imports but I'll keep them clean). Now the two fixes to familyChainLedger.ts — sequentially per D-11.
+All signatures confirmed (`milestoneCollectionEntry` with stage `'RESERVED'`, CLIENT_MILESTONE_STAGES valid; tsconfig won't flag unused imports but I'll keep them clean). Now the two fixes to familyChainLedger.ts — sequentially per D-11.
 
 Now the tail fix.
 

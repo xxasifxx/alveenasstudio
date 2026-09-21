@@ -35,8 +35,8 @@ import type { DeskLedger, LedgerEntryInput } from './ledger';
 import { entriesForBooking } from './ledger';
 
 /** Success path, in machine order (received-side ladder, C-16). */
-export const CLIENT_ESCROW_STAGES = ['RESERVED', 'SECURED', 'FUNDED_70', 'PRODUCTION_PAID', 'ACCEPTED'] as const;
-export type ClientMilestoneStage = (typeof CLIENT_ESCROW_STAGES)[number];
+export const CLIENT_MILESTONE_STAGES = ['RESERVED', 'SECURED', 'FUNDED_70', 'PRODUCTION_PAID', 'ACCEPTED'] as const;
+export type ClientMilestoneStage = (typeof CLIENT_MILESTONE_STAGES)[number];
 
 /** Failure path, in machine order (§3.2 failure line — pre-T-14 window only). */
 export const CLIENT_FAILURE_STATES = ['T14_MISSED', 'GRACE_72H', 'CREW_RELEASED'] as const;
@@ -264,14 +264,14 @@ export function supplierFeeStipulationEntry(params: {
 // Stage recording + read model (DESK-002: every booking shows its stage)
 // ---------------------------------------------------------------------------
 
-const ALL_CLIENT_STATES: readonly ClientLadderState[] = [...CLIENT_ESCROW_STAGES, ...CLIENT_FAILURE_STATES];
+const ALL_CLIENT_STATES: readonly ClientLadderState[] = [...CLIENT_MILESTONE_STAGES, ...CLIENT_FAILURE_STATES];
 
 function isClientLadderState(v: string): v is ClientLadderState {
   return (ALL_CLIENT_STATES as readonly string[]).includes(v);
 }
 
 /**
- * CLIENT_ESCROW_COLLECTION entry for a milestone. `amountPkr` is what the
+ * CLIENT_MILESTONE_COLLECTION entry for a milestone. `amountPkr` is what the
  * client actually paid (the desk records reality); use
  * `cumulativeTargetPkr` for the expected cumulative figure.
  */
@@ -284,7 +284,7 @@ export function milestoneCollectionEntry(params: {
   evidence?: string[];
   note?: string;
 }): LedgerEntryInput {
-  if (!(CLIENT_ESCROW_STAGES as readonly string[]).includes(params.stage)) {
+  if (!(CLIENT_MILESTONE_STAGES as readonly string[]).includes(params.stage)) {
     throw new Error(`[milestone protection-ladder] unknown success stage: ${params.stage}`);
   }
   if (!Number.isInteger(params.amountPkr) || params.amountPkr < 0) {
@@ -292,7 +292,7 @@ export function milestoneCollectionEntry(params: {
   }
   return {
     at: params.at,
-    kind: 'CLIENT_ESCROW_COLLECTION',
+    kind: 'CLIENT_MILESTONE_COLLECTION',
     bookingId: params.bookingId,
     familyId: params.familyId,
     clientStage: params.stage,
@@ -357,12 +357,12 @@ export function milestoneStateForBooking(ledger: DeskLedger, bookingId: string):
   const entries = entriesForBooking(ledger, bookingId);
   let stage: ClientLadderState = 'NONE';
   for (const e of entries) {
-    if ((e.kind === 'CLIENT_ESCROW_COLLECTION' || e.kind === 'CLIENT_STAGE_CHANGE') && e.clientStage && isClientLadderState(e.clientStage)) {
+    if ((e.kind === 'CLIENT_MILESTONE_COLLECTION' || e.kind === 'CLIENT_STAGE_CHANGE') && e.clientStage && isClientLadderState(e.clientStage)) {
       stage = e.clientStage;
     }
   }
   const collectedPkr = entries
-    .filter((e) => e.kind === 'CLIENT_ESCROW_COLLECTION')
+    .filter((e) => e.kind === 'CLIENT_MILESTONE_COLLECTION')
     .reduce((total, e) => total + (e.amountPkr ?? 0), 0);
   const readModel: MilestoneStateReadModel = {
     stage,

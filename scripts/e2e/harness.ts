@@ -149,7 +149,7 @@ function deskJourney(): JourneyResult {
         j = journalOperatorAction(j, {
           at: '2026-03-05T10:20:00Z',
           actor: 'ALVEENA',
-          category: 'ESCROW',
+          category: 'MILESTONE',
           action: 'advanced milestone protection to RESERVED',
           subjectType: 'BOOKING',
           subjectId: 'BK-E2E-01',
@@ -229,7 +229,7 @@ function deskJourney(): JourneyResult {
       },
     ],
     [
-      'assertBookingTrail machine-checks BRIEF → ESCROW → PAYOUT in order',
+      'assertBookingTrail machine-checks BRIEF → MILESTONE → PAYOUT in order',
       () => {
         let j: OperatorJournal = Object.freeze([]);
         j = journalOperatorAction(j, {
@@ -244,7 +244,7 @@ function deskJourney(): JourneyResult {
         j = journalOperatorAction(j, {
           at: '2026-03-05T10:20:00Z',
           actor: 'ALVEENA',
-          category: 'ESCROW',
+          category: 'MILESTONE',
           action: 'advanced milestone protection to RESERVED',
           subjectType: 'BOOKING',
           subjectId: 'BK-E2E-01',
@@ -261,7 +261,7 @@ function deskJourney(): JourneyResult {
           details: 'Anchor evidence filed against gate SHIFT_END.',
           ledgerSeq: 2,
         });
-        assertBookingTrail(j, 'BK-E2E-01', ['BRIEF', 'ESCROW', 'PAYOUT']);
+        assertBookingTrail(j, 'BK-E2E-01', ['BRIEF', 'MILESTONE', 'PAYOUT']);
       },
     ],
     [
@@ -277,7 +277,7 @@ function deskJourney(): JourneyResult {
           details: 'd',
         });
         assertThrows(
-          () => assertBookingTrail(j, 'BK-E2E-03', ['BRIEF', 'ESCROW']),
+          () => assertBookingTrail(j, 'BK-E2E-03', ['BRIEF', 'MILESTONE']),
           'every operator action must be logged',
         );
       },
@@ -298,7 +298,7 @@ function deskJourney(): JourneyResult {
         j = journalOperatorAction(j, {
           at: '2026-03-05T10:20:00Z',
           actor: 'ALVEENA',
-          category: 'ESCROW',
+          category: 'MILESTONE',
           action: 'milestone protection',
           subjectType: 'BOOKING',
           subjectId: 'BK-E2E-01',
@@ -327,7 +327,7 @@ function deskJourney(): JourneyResult {
         assert(r.byActor.ALVEENA === 3 && r.byActor.DEPUTY === 1, 'byActor wrong');
         assert(
           r.byCategory.BRIEF === 1 &&
-            r.byCategory.ESCROW === 1 &&
+            r.byCategory.MILESTONE === 1 &&
             r.byCategory.SLA === 1 &&
             r.byCategory.PAYOUT === 1,
           'byCategory wrong',

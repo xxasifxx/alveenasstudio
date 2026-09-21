@@ -81,10 +81,10 @@ export function buildFamilyChainView(ledger: DeskLedger): FamilyChainView {
     let milestoneCollectedPkr = 0;
 
     for (const e of entries) {
-      if (e.bookingId && (e.kind === 'CLIENT_ESCROW_COLLECTION' || e.kind === 'FAMILY_CHAIN_EVENT' || e.kind === 'CREDIT_ISSUED')) {
+      if (e.bookingId && (e.kind === 'CLIENT_MILESTONE_COLLECTION' || e.kind === 'FAMILY_CHAIN_EVENT' || e.kind === 'CREDIT_ISSUED')) {
         bookings.add(e.bookingId);
       }
-      if (e.kind === 'CLIENT_ESCROW_COLLECTION') milestoneCollectedPkr += e.amountPkr ?? 0;
+      if (e.kind === 'CLIENT_MILESTONE_COLLECTION') milestoneCollectedPkr += e.amountPkr ?? 0;
       if (e.kind === 'FAMILY_CHAIN_EVENT') {
         if (e.chainEvent === 'SEED' && e.note) seeds.push(e.note);
         if (e.chainEvent === 'MILESTONE') {
@@ -171,7 +171,7 @@ export function reconcileLoyaltyView(view: FamilyChainView, ledger: DeskLedger):
       .filter((e) => e.kind === 'CREDIT_ISSUED' && e.chainEvent === undefined)
       .reduce((t, e) => t + (e.amountPkr ?? 0), 0);
     const milestone protection = entries
-      .filter((e) => e.kind === 'CLIENT_ESCROW_COLLECTION')
+      .filter((e) => e.kind === 'CLIENT_MILESTONE_COLLECTION')
       .reduce((t, e) => t + (e.amountPkr ?? 0), 0);
     const viewTotal = row.referralCreditPkr + row.vaultRewardPkr + row.cancellationCreditPkr + row.milestoneCollectedPkr;
     const ledgerTotal = referralCredit + vault + cancellation + milestone protection;

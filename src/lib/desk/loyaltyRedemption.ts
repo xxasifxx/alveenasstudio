@@ -20,7 +20,7 @@
  *      transmute into change handed back over the desk.
  *
  * R-08: this module plans and gates only. The desk records the redemption
- * by attaching `redemptionEvidenceAnchor` to the next CLIENT_ESCROW_COLLECTION
+ * by attaching `redemptionEvidenceAnchor` to the next CLIENT_MILESTONE_COLLECTION
  * entry and collecting only the cash remainder — the shortfall on the receipt
  * carries its own provenance (R-11).
  */
@@ -64,7 +64,7 @@ export function appliedCreditForFamily(ledger: DeskLedger, familyId: string): nu
   const prefix = `CREDIT_REDEMPTION:${familyId}:`;
   let applied = 0;
   for (const e of ledger.entries) {
-    if (e.kind !== 'CLIENT_ESCROW_COLLECTION') continue;
+    if (e.kind !== 'CLIENT_MILESTONE_COLLECTION') continue;
     for (const ev of e.evidence ?? []) {
       if (ev.startsWith(prefix)) {
         const amount = Number(ev.split(':')[3]);
