@@ -43,7 +43,8 @@ const LongTailLanding = lazy(() => import("./pages/LongTailLanding"));
 
 // Policy & trust
 const Trust = lazy(() => import("./pages/Trust"));
-const Cancellation = lazy(() => import("./pages/Cancellation"));
+const Terms = lazy(() => import("./pages/Terms"));
+const VendorTerms = lazy(() => import("./pages/VendorTerms"));
 const Privacy = lazy(() => import("./pages/Privacy"));
 
 const queryClient = new QueryClient();
