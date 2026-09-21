@@ -311,7 +311,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
           <div
             key={index}
-            className={`relative mx-auto max-h-[72vh] w-full bg-[#f7f3ec] p-3 shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] sm:p-5 ${
+            className={`relative mx-auto max-h-[72vh] w-full ${sig.margin} shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] ${
               turning === 'next'
                 ? 'motion-safe:animate-[page-next_500ms_ease-out]'
                 : turning === 'prev'
@@ -319,6 +319,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                   : ''
             } motion-reduce:animate-fade-in`}
             style={{
+              backgroundColor: sig.paper,
               // A finished sheet is the spread, so the paper takes its shape.
               // Loose frames are printed on a standard open 12×16 book: 3:2.
               aspectRatio:
@@ -333,9 +334,12 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                 className="mx-auto h-full w-full object-contain"
               />
             ) : (
-              <div className="grid h-full w-full grid-cols-6 grid-rows-2 gap-3 sm:gap-5">
+              <div className={`grid h-full w-full grid-cols-6 grid-rows-4 ${sig.gutter}`}>
                 {leaf.images.map((src, i) => (
-                  <div key={src} className={`${slots?.[i] ?? 'col-span-2'} overflow-hidden`}>
+                  <div
+                    key={src}
+                    className={`${slots?.[i] ?? 'col-span-3 row-span-2'} overflow-hidden ${sig.edge}`}
+                  >
                     <img
                       src={src}
                       alt={`${leaf.ceremony} — frame ${i + 1}`}
@@ -347,6 +351,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                 ))}
               </div>
             )}
+
 
             {/* centre fold */}
             <div
