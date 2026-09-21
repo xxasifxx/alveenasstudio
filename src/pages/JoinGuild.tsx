@@ -201,13 +201,13 @@ const JoinGuild = () => {
               href="#apply"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-7 py-3.5 rounded-full font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all"
             >
-              Apply to the Bench <ArrowRight className="h-4 w-4" />
+              Apply to join <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="#why"
               className="text-white/90 hover:text-yellow-400 underline underline-offset-4 transition-colors"
             >
-              How the Collective Works
+              Why studios join
             </a>
           </div>
         </div>
