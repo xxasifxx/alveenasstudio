@@ -272,7 +272,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
           </div>
         </section>
 
-        {/* Quotes — G7/R-11: renders only when consent + evidence are on file */}
+        {/* Quotes — Consent rule: renders only when consent + evidence are on file */}
         {quotes.length > 0 && (
           <section className="border-y border-stone-200 bg-white">
             <div className="mx-auto max-w-6xl px-6 py-16">

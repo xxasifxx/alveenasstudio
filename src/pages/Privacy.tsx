@@ -24,15 +24,15 @@ import { DESK_DEPUTY, SLA_RESPONSE_WINDOW_HOURS } from "@/config/deskConfig";
 import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 /**
- * §8 (Privacy & Consent) / Spec v3 G7/R-11 — Privacy, Modesty & Family Media.
+ * §8 (Privacy & Consent) / Privacy, Modesty & Family Media.
  * Grounded in operational reality: Pakistani families are not asking for
  * enterprise cybersecurity — they are preventing five specific embarrassments.
  * No hallucinated claims: no "all-female grip/lighting crews" (technical crews
  * on the ground are men; heavy lights are pre-set before guests arrive), and
- * no "air-gapped female-only editing rooms" (boutique studios work from small
+ * no claims of sealed female-only editing rooms (boutique studios work from small
  * offices — clients care about walk-in discretion, not corporate fiction).
  *
- * G7/R-11: consent is declared in writing, then evidenced by the desk before
+ * Consent rule: consent is declared in writing, then evidenced by the desk before
  * any frame is shown publicly. Nothing publishes on a verbal nod alone.
  *
  * TRUST-008: operator sign-off is a placeholder only — the operator has

@@ -1,7 +1,7 @@
 /**
  * Quote registry — client words, site-wide.
  *
- * G7/R-11 gate (C-14, operator ruling): an entry renders NOWHERE until
+ * consent gate (C-14, operator ruling): an entry renders NOWHERE until
  * `consentOnFile` is true AND `evidenceRef` points at the consent record
  * collected at the acceptance milestone. Entries without both fields are
  * intake structure only — they never reach a client surface.
@@ -19,7 +19,7 @@ export interface QuoteRegistryEntry {
   occasion: string;
   supplierSlug?: string;
   image?: string;
-  /** G7/R-11: consent collected at the acceptance milestone. */
+  /** Consent rule: consent collected at the acceptance milestone. */
   consentOnFile?: boolean;
   /** Pointer to the consent/evidence record (required for publication). */
   evidenceRef?: string;
@@ -74,7 +74,7 @@ export const QUOTE_REGISTRY: QuoteRegistryEntry[] = [
 ];
 
 /**
- * Rendering accessors enforce the same G7/R-11 gate as `publishableQuotes`:
+ * Rendering accessors enforce the same consent gate as `publishableQuotes`:
  * an entry without consent + evidence on file never reaches a client surface,
  * no matter which accessor fetched it. The raw registry stays available for
  * desk-side intake work.
@@ -90,7 +90,7 @@ export const getQuotesForSupplier = (slug: string): QuoteRegistryEntry[] =>
   );
 
 /**
- * G7/R-11 publication gate: only entries with consent on file AND an
+ * Consent publication gate: only entries with consent on file AND an
  * evidence pointer may reach a client surface. Everything else stays
  * intake structure.
  */
