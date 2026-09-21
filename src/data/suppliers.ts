@@ -291,7 +291,7 @@ export const SUPPLIERS: Supplier[] = [
     womenOnlyCrew: false,
     languages: ['Urdu', 'Punjabi', 'English'],
     headline: 'Lead cinema director and founder of HS Film Productions, covering the Gujranwala and Central Punjab circuit.',
-    bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and protected milestone payments standards while full guild accreditation is finalized.',
+    bio: 'Rana Azaz heads HS Film Productions, a wedding cinema and documentary studio working across Gujranwala, Lahore, and Sialkot. He is known for high-energy baraat coverage, modern colour grading, and multi-camera production with a director on the floor for every booking. His bookings run on the network\u2019s standard terms: raw cards ingested to the central vault after wrap, and payouts released on protected milestones.',
     gallery: [
       '/lovable-uploads/baraat-family-entrance.jpg',
       '/lovable-uploads/groom-sherwani-turban.jpg',
@@ -380,7 +380,7 @@ export const SUPPLIERS: Supplier[] = [
     womenOnlyCrew: true,
     languages: ['Urdu', 'Punjabi'],
     headline: 'Agile wedding photographer and female floor shooter specializing in intimate nikahs and candid family moments.',
-    bio: 'Sobia Mughal is a rising visual storyteller based in Gujranwala, accredited through the network\u2019s professional mentorship program under Alveena Asif. Specializing in natural light portraits, candid ceremony moments, and dedicated female floor coverage for family functions, Sobia brings a calm, observant presence to fast-moving wedding days. Backed by the network\u2019s equipment syndicate and central raw data vault, her bookings carry complete deposit protection and delivery guarantees.',
+    bio: 'Sobia Mughal is a wedding photographer based in Gujranwala, covering Gujranwala and Sialkot. She shoots natural-light portraits and candid ceremony moments, and takes female floor coverage for family functions and ladies-only halls. She also shoots as a named creative on Alveena Asif\u2019s crew, where she covers the bridal floor. Her bookings run on the network\u2019s standard terms: raw cards ingested to the central vault after wrap, and payouts released on protected milestones.',
     gallery: [
       '/lovable-uploads/bride-mehndi-closeup.jpg',
       '/lovable-uploads/mehndi-bride-hands.jpg',
@@ -397,7 +397,7 @@ export const SUPPLIERS: Supplier[] = [
       order: 3,
       styleNote: 'Calm, observant, candid — built for intimate nikahs.',
       directorPortrait: '/lovable-uploads/three-generations-women.jpg',
-      badges: ['Female floor shooter', 'Natural light', 'Mentored'],
+      badges: ['Female floor shooter', 'Natural light', 'Shoots for Alveena Asif'],
       usps: [
         'Female floor shooter for family and ladies-only functions',
         'Natural-light portraits, no imposed setups',
@@ -406,7 +406,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         'Date held on an initial retainer through the desk',
         'Hours and second shooter adjustable until T-14',
-        'Mentored and reviewed under network accreditation',
+        'Nothing posted online unless the family asks for it',
       ],
       album: {
         cover: '/lovable-uploads/bride-mehndi-closeup.jpg',
