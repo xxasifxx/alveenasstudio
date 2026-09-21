@@ -74,6 +74,9 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
+				ink: 'hsl(var(--ink))',
+				sand: 'hsl(var(--sand))',
+				bronze: 'hsl(var(--bronze-accent))',
 				gold: {
 					pure: 'hsl(var(--pure-gold))',
 					warm: 'hsl(var(--warm-gold))',

@@ -108,6 +108,40 @@ export interface Supplier {
   instagramHandle?: string;
   /** Reels embedded on the profile page and /work. */
   reels?: SupplierReel[];
+  /** Homepage showroom row. Omit and the studio simply isn't featured. */
+  showroom?: SupplierShowroom;
+}
+
+/** A single double-page spread inside a sample album. */
+export interface AlbumSpread {
+  src: string;
+  caption: string;
+}
+
+/**
+ * Homepage showroom content for a featured studio.
+ *
+ * `album` is optional: with no photographed album we show the studio's
+ * strongest frame on the shelf and hide the open action rather than fake one.
+ */
+export interface SupplierShowroom {
+  /** Order on the homepage. Lowest first. */
+  order: number;
+  /** One line on how this studio shoots. */
+  styleNote: string;
+  /** Lead director portrait. Falls back to the first gallery frame. */
+  directorPortrait?: string;
+  /** Studio-set selling points — attendance policy, crew, deliverables. */
+  usps: string[];
+  /** Studio-set booking terms — retainer, timeline rules. */
+  terms: string[];
+  album?: {
+    /** Photograph of the physical album cover. */
+    cover: string;
+    /** Binding and stock, in the studio's own words. */
+    coverNote: string;
+    spreads: AlbumSpread[];
+  };
 }
 
 export const SUPPLIERS: Supplier[] = [
