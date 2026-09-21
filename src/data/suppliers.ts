@@ -270,9 +270,11 @@ export const SUPPLIERS: Supplier[] = [
     bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and milestone escrow standards while full guild accreditation is finalized.',
     gallery: [],
     instagramHandle: 'hs.film.productions',
+    featured: true,
     showroom: {
       order: 2,
       styleNote: 'Multi-camera cinema, high-energy baraat, modern grade.',
+      badges: ['Multi-camera', 'Second baraat unit', 'Feature film'],
       usps: [
         'Director leads the camera team on the day',
         'Multi-camera coverage with second-unit baraat crew',
