@@ -58,7 +58,7 @@ const Work: React.FC = () => {
             milestone delivery.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
-            {['Accredited Lead Auteurs', 'Protected Milestone Escrow', '100% Documented Consent (G7/R-11)'].map(
+            {['Accredited studios', 'Protected milestone escrow', 'Published only with written consent'].map(
               (badge) => (
                 <span
                   key={badge}
@@ -101,7 +101,7 @@ const Work: React.FC = () => {
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-600">
             Many of our collective's most moving celebrations — ladies-only dholkis, segregated
             mehndi halls, and intimate bridal preparations — are protected under strict purdah
-            protocol. In accordance with our two-step evidenced consent standard (G7/R-11), zero
+            protocol. Under our two-step written consent standard, zero
             frames from these events are ever published online or exhibited in public. What you
             see in this archive represents exclusively client-authorized moments released with
             full written family consent.
