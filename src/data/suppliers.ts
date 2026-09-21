@@ -7,7 +7,6 @@
  * "Rate advised on enquiry".
  */
 
-import albumCoverHeirloom from '@/assets/album-cover-heirloom.jpg';
 
 /** Public badge. Never expose `tier` — that is internal desk grading. */
 export type VerificationBadge = 'network-verified' | 'association-verified';
@@ -201,7 +200,7 @@ export const SUPPLIERS: Supplier[] = [
         'Nothing posted online unless the family asks for it',
       ],
       album: {
-        cover: albumCoverHeirloom,
+        cover: '/lovable-uploads/album-cover-heirloom.jpg',
         coverNote: 'Velvet and gold foil · 12×16 inch, hand-bound in Sialkot',
         spreads: [
           {
