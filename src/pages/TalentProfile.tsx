@@ -10,6 +10,7 @@ import {
   Quote as QuoteIcon,
   ArrowRight,
   Check,
+  Users,
 } from 'lucide-react';
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
