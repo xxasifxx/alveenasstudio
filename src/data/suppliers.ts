@@ -342,8 +342,14 @@ export const activeSuppliers = (): Supplier[] =>
 export const citiesWithSuppliers = (): string[] =>
   Array.from(new Set(activeSuppliers().flatMap((s) => s.citiesServed))).sort();
 
-/** Featured studios for the homepage showroom, in studio-set order. */
+/**
+ * Studios spotlighted on the homepage. Placement is earned and set per studio
+ * with `featured`; the full, filterable list always lives at /talent.
+ */
 export const featuredStudios = (): Supplier[] =>
   activeSuppliers()
-    .filter((s) => s.showroom)
+    .filter((s) => s.featured && s.showroom)
     .sort((a, b) => (a.showroom!.order ?? 99) - (b.showroom!.order ?? 99));
+
+/** Total accredited studios on the directory — used for homepage counts. */
+export const supplierCount = (): number => activeSuppliers().length;
