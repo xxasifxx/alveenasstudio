@@ -299,10 +299,10 @@ export const SupplierRecordSchema = z
           )
           .optional(),
         quoteIds: z.array(z.string().min(1)).optional(),
-        featured: z.boolean().optional(),
-        showroom: z.unknown().optional(),
         active: z.boolean().optional(),
         instagramHandle: z.string().min(1).optional(),
+        featured: z.boolean().optional(),
+        showroom: z.unknown().optional(),
         reels: z
           .array(z.object({ permalink: z.string().min(1), caption: z.string().optional() }).strict())
           .optional(),
