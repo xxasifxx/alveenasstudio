@@ -36,12 +36,12 @@ const STRUCTURAL_GUARANTEES = [
   },
   {
     icon: Archive,
-    title: 'Anti-Hostage Media Vault',
+    title: 'Secure Media Vault',
     body: "The biggest shaadi worry isn't the shoot—it's waiting months while an editor ghosts you. Raw cards hit our network vault within 24–48h of wrap.",
   },
   {
     icon: ShieldCheck,
-    title: 'Protected Milestone Escrow',
+    title: 'Protected Milestone Payments',
     body: 'Simple, predictable 3-step billing: 25% date lock on estimate, 70% preparation lock at T-14, settled at wrap. Funds release to the studio only as milestones pass.',
   },
 ];
@@ -160,9 +160,9 @@ const LongTailLanding: React.FC = () => {
         { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Lead Artist Calendar Lock' } },
         {
           '@type': 'Offer',
-          itemOffered: { '@type': 'Service', name: 'Anti-Hostage Raw Media Vault Custody' },
+          itemOffered: { '@type': 'Service', name: 'Secure Raw Media Vault Custody' },
         },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Protected Milestone Escrow' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Protected Milestone Payments' } },
       ],
     },
   };
@@ -193,7 +193,7 @@ const LongTailLanding: React.FC = () => {
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-stone-600">
             Book accredited lead filmmakers and photography studios across{' '}
             {city ? city.label : 'Pakistan'}. Guaranteed lead calendar locks, centralized
-            anti-hostage data custody, and milestone escrow protection on every date.
+            secure data custody, and protected milestone payments on every date.
           </p>
           {modifier && (
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-stone-500">
@@ -254,7 +254,7 @@ const LongTailLanding: React.FC = () => {
           <div className="mx-auto mt-10 max-w-2xl rounded-xl border border-rose-200 bg-rose-50 p-6 text-center">
             <p className="flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-[0.15em] text-rose-800">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              G7/R-11 Discretion Notice
+              Discretion and consent
             </p>
             <p className="mt-3 text-sm leading-relaxed text-rose-900">
               Frames from ladies-only productions are never exhibited publicly — by protocol, not
@@ -336,7 +336,7 @@ const LongTailLanding: React.FC = () => {
         <h2 className="mt-3 text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
           {city
             ? ladiesOnly
-              ? `Purdah-Observing Crews Covering ${city.label}`
+              ? `Privacy-Observing Crews Covering ${city.label}`
               : `Accredited Members Covering ${city.label}`
             : 'Accredited Network Members'}
         </h2>

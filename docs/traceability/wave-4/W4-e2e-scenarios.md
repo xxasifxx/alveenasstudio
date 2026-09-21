@@ -34,7 +34,7 @@
 
 | Journey | Checks | Scenario under test |
 |---|---|---|
-| `module:desk-journal (operator logging)` | 6 | Every action journaled (timestamp/actor/details; seq monotonic, frozen); whitespace details refused; booking-trail + actor filters; `assertBookingTrail` BRIEF→ESCROW→PAYOUT; missing entry FAILS the trail; `buildJournalReport` folds (`e2e-desk-journey.png`) |
+| `module:desk-journal (operator logging)` | 6 | Every action journaled (timestamp/actor/details; seq monotonic, frozen); whitespace details refused; booking-trail + actor filters; `assertBookingTrail` BRIEF→MILESTONE→PAYOUT; missing entry FAILS the trail; `buildJournalReport` folds (`e2e-desk-journey.png`) |
 | `module:supplier-operations` | 4 | Engagements append/dup-refused/checklist/order book; availability OPEN/LIMITED/BLOCKED + capacity law + truth table + calendar latest-wins; comms opening-message/awaited-party/dup-refused; reporting dashboard folds ledger + stores per supplier (`e2e-supplier-journey.png`) |
 | `module:post-event-resolution` | 5 | Support open + dup refused + desk transition = SLA moment; 2h SLA pending/responded; refunds 48h-full / T-14 pool law / R-08 nothing-on-zero; feedback G7 consent gate + public view stripping; escalation ladder + PRINCIPAL ceiling-first (`e2e-postevent-journey.png`) |
 

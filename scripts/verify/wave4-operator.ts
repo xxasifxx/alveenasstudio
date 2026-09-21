@@ -66,11 +66,11 @@ console.log('\n[1] W4-OP-1 — operator action schema refusals (logging assumpti
 const good = {
   at: '2026-03-05T10:00:00Z',
   actor: 'ALVEENA',
-  category: 'ESCROW',
-  action: 'advanced escrow to FUNDED_70',
+  category: 'MILESTONE',
+  action: 'advanced milestone protection to FUNDED_70',
   subjectType: 'BOOKING',
   subjectId: 'BK-W4-01',
-  details: 'Third client tranche confirmed against HBL escrow statement.',
+  details: 'Third client tranche confirmed against HBL milestone protection statement.',
 } as const;
 
 check('valid action parses and appends (happy path)', () => {
@@ -178,7 +178,7 @@ check('actionsForBooking returns only BOOKING-subject rows for the id', () => {
     },
   );
   const trail01 = actionsForBooking(j, 'BK-W4-01');
-  assert(trail01.length === 1 && trail01[0].category === 'ESCROW', 'booking filter wrong');
+  assert(trail01.length === 1 && trail01[0].category === 'MILESTONE', 'booking filter wrong');
   const trail02 = actionsForBooking(j, 'BK-W4-02');
   assert(trail02.length === 1 && trail02[0].category === 'BRIEF', 'booking filter wrong');
   assert(actionsForBooking(j, 'BK-W4-XX').length === 0, 'no-match must be empty');
@@ -217,8 +217,8 @@ check('full decision trail passes in order', () => {
   j = journalOperatorAction(j, {
     at: '2026-03-05T10:20:00Z',
     actor: 'ALVEENA',
-    category: 'ESCROW',
-    action: 'advanced escrow to RESERVED',
+    category: 'MILESTONE',
+    action: 'advanced milestone protection to RESERVED',
     subjectType: 'BOOKING',
     subjectId: 'BK-W4-01',
     details: '25% reservation payment received.',
@@ -234,7 +234,7 @@ check('full decision trail passes in order', () => {
     details: 'Anchor evidence filed against gate SHIFT_END.',
     ledgerSeq: 2,
   });
-  assertBookingTrail(j, 'BK-W4-01', ['BRIEF', 'ESCROW', 'PAYOUT']);
+  assertBookingTrail(j, 'BK-W4-01', ['BRIEF', 'MILESTONE', 'PAYOUT']);
 });
 
 check('missing journal entry throws citing the work-order assumption', () => {
@@ -249,7 +249,7 @@ check('missing journal entry throws citing the work-order assumption', () => {
     details: 'Brief completed.',
   });
   assertThrows(
-    () => assertBookingTrail(j, 'BK-W4-03', ['BRIEF', 'ESCROW']),
+    () => assertBookingTrail(j, 'BK-W4-03', ['BRIEF', 'MILESTONE']),
     'every operator action must be logged',
   );
 });
@@ -259,8 +259,8 @@ check('out-of-order trail throws naming the positions', () => {
   j = journalOperatorAction(j, {
     at: '2026-03-05T10:00:00Z',
     actor: 'ALVEENA',
-    category: 'ESCROW',
-    action: 'advanced escrow to RESERVED',
+    category: 'MILESTONE',
+    action: 'advanced milestone protection to RESERVED',
     subjectType: 'BOOKING',
     subjectId: 'BK-W4-04',
     details: 'Reservation received.',
@@ -275,7 +275,7 @@ check('out-of-order trail throws naming the positions', () => {
     details: 'Brief completed.',
   });
   assertThrows(
-    () => assertBookingTrail(j, 'BK-W4-04', ['BRIEF', 'ESCROW']),
+    () => assertBookingTrail(j, 'BK-W4-04', ['BRIEF', 'MILESTONE']),
     'out of order at position 1',
   );
 });
@@ -300,7 +300,7 @@ console.log('\n[5] W4-OP-5 — buildJournalReport totals');
 
 check('report folds actor/category totals, unique bookings, lastAt', () => {
   let j: OperatorJournal = Object.freeze([]);
-  j = journalOperatorAction(j, { ...good }); // ALVEENA / ESCROW / BK-W4-01
+  j = journalOperatorAction(j, { ...good }); // ALVEENA / MILESTONE / BK-W4-01
   j = journalOperatorAction(j, {
     at: '2026-03-05T11:30:00Z',
     actor: 'DEPUTY',
@@ -331,7 +331,7 @@ check('report folds actor/category totals, unique bookings, lastAt', () => {
   const report = buildJournalReport(j);
   assert(report.total === 4, `total ${report.total}`);
   assert(report.byActor.ALVEENA === 3 && report.byActor.DEPUTY === 1, 'byActor wrong');
-  assert(report.byCategory.ESCROW === 1 && report.byCategory.SLA === 1 && report.byCategory.PAYOUT === 2, 'byCategory wrong');
+  assert(report.byCategory.MILESTONE === 1 && report.byCategory.SLA === 1 && report.byCategory.PAYOUT === 2, 'byCategory wrong');
   assert(report.bookingsCovered === 2, 'bookingsCovered must count unique booking subjects');
   assert(report.lastAt === '2026-03-06T10:00:00Z', 'lastAt must be the last entry time');
 });

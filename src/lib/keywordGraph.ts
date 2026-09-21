@@ -244,7 +244,7 @@ export const CITIES: Record<CityId, CityConfig> = {
     regionalHub: 'Founding Hub Desk',
     productionArchetypes: [
       'Heritage club lawns & family estate grounds (Chenab Club, Kotli Loharan)',
-      'Purdah-observing multi-hall family celebrations along Paris & Ugoki Roads',
+      'Privacy-observing multi-hall family celebrations along Paris & Ugoki Roads',
       'Industrial & export family private estate gatherings',
     ],
     slug: 'sialkot',
@@ -297,13 +297,13 @@ export interface IntentModifier {
 export const INTENT_MODIFIERS: IntentModifier[] = [
   {
     id: 'ladies-only',
-    slugs: ['ladies-only-', 'purdah-'],
+    slugs: ['ladies-only-', 'privacy-'],
     slugToken: 'ladies-only',
-    phrasing: 'Purdah & Ladies-Only',
+    phrasing: 'Privacy & Ladies-Only',
     reassurance:
-      'Female floor camera operators, advance stage warning coordination (adab), and default zero social media exhibition (G7/R-11).',
+      'Female floor camera operators, advance stage warning coordination (adab), and default zero social media exhibition.',
     womenOnly: true,
-    keywords: ['ladies only', 'female photographer', 'purdah', 'pardah', 'parda', 'women only'],
+    keywords: ['ladies only', 'female photographer', 'privacy', 'pardah', 'parda', 'women only'],
   },
   {
     id: 'luxury',
@@ -320,7 +320,7 @@ export const INTENT_MODIFIERS: IntentModifier[] = [
     slugToken: 'best',
     phrasing: 'Accredited Lead',
     reassurance:
-      'Vetted studio heads, lead calendar lock (no date swapping), and Anti-Hostage Vault ingest within 24–48h.',
+      'Vetted studio heads, lead calendar lock (no date swapping), and Secure Media Vault ingest within 24–48h.',
     keywords: ['best', 'top', 'top rated', 'verified', 'accredited', 'vetted'],
   },
   {
@@ -607,9 +607,9 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
               `${evDisplay} — ${city.label}`,
             ]),
             description: fitDescription([
-              `Book accredited ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
-              `Book accredited ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
-              `Book accredited ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone escrow.`,
+              `Book accredited ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone payments.`,
+              `Book accredited ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone payments.`,
+              `Book accredited ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone payments.`,
             ]),
             h1: `${evHeadline} in ${city.label}`,
             keywords: [
@@ -642,9 +642,9 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
               `${evHeadline} in ${city.label}`,
             ]),
             description: fitDescription([
-              `Book accredited ${mod.phrasing} ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
-              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
-              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone escrow.`,
+              `Book accredited ${mod.phrasing} ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone payments.`,
+              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone payments.`,
+              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone payments.`,
             ]),
             h1: `${mod.phrasing} ${evHeadline} in ${city.label}`,
             keywords: [

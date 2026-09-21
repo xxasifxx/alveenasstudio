@@ -50,7 +50,7 @@ interface CircuitSpec {
 const TRUST_PILLS = [
   "Published Regional Floors",
   "Dual-Slot Stills + Cinema",
-  "100% Milestone Escrow",
+  "100% Protected Milestone Payments",
   "Zero Raw File Fees",
 ];
 
@@ -97,7 +97,7 @@ const CIRCUITS: CircuitSpec[] = [
         arcRate: "PKR 450,000+",
         features: [
           "Studio Founder + 6–8 Crew",
-          "Full Cinema Primes + Purdah",
+          "Full Cinema Primes + Female Crew",
           "2 Heirloom Flush-Mounts",
           "Feature Documentary Film",
           "Priority Central Vaulting",
@@ -198,7 +198,7 @@ const CIRCUITS: CircuitSpec[] = [
         features: [
           "Studio head + 5–6 crew",
           "Signature cinema primes",
-          "Purdah floor ready",
+          "Privacy floor ready",
           "2 archival albums",
           "Full doc film",
         ],
@@ -414,7 +414,7 @@ const StreetMath = () => (
               <span className="font-playfair text-2xl text-stone-900">PKR 135,000</span>
             </div>
             <p className="mt-1 text-xs text-emerald-700">
-              + Guaranteed vault backup &amp; escrow security
+              + Guaranteed vault backup &amp; protected milestone payments
             </p>
           </div>
         </div>
@@ -436,7 +436,7 @@ const GUILD_CARDS = [
   {
     icon: Banknote,
     title: "100% Cash Realization",
-    body: "In Pakistan, studios lose 30% of income to unpaid balances. Through our escrow, studios receive shooting pay within 24–48 hours upon raw card ingest—ending ghosted edits.",
+    body: "In Pakistan, studios lose 30% of income to unpaid balances. Through protected milestone payments, studios receive shooting pay within 24–48 hours upon raw card ingest—ending ghosted edits.",
   },
   {
     icon: Camera,
@@ -472,11 +472,11 @@ const GuildShield = () => (
 /* §2.5 The 3-Step Milestone Stepper (config-driven percentages)       */
 /* ------------------------------------------------------------------ */
 
-const EscrowStepper = () => (
+const MilestoneStepper = () => (
   <section className="border-y border-stone-200 bg-white px-6 py-16">
     <div className="mx-auto max-w-6xl">
       <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-        Milestone Escrow
+        Protected Milestone Payments
       </p>
       <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
         Three milestones. Zero surprises.
@@ -507,7 +507,7 @@ const EscrowStepper = () => (
             icon: FileCheck,
             step: "Step 3",
             title: "100% Wrap Settlement",
-            body: "Collected at shooting wrap. Clients are fully paid with zero awkward post-event invoices. Remaining escrow holds until album approval.",
+            body: "Collected at shooting wrap. Clients are fully paid with zero awkward post-event invoices. The remaining balance stays protected until album approval.",
           },
         ].map((s) => (
           <div key={s.step} className="relative text-center">
@@ -692,8 +692,8 @@ const Pricing = () => {
         {/* ── 4. Guild shield ─────────────────────────────────────── */}
         <GuildShield />
 
-        {/* ── 5. Escrow stepper ───────────────────────────────────── */}
-        <EscrowStepper />
+        {/* ── 5. Protected Milestone Payments stepper ───────────────────────────────────── */}
+        <MilestoneStepper />
 
         {/* ── 6. FAQ ──────────────────────────────────────────────── */}
         <PricingFAQ />

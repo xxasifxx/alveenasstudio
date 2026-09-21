@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// Post-event client feedback (Wave-4) — consent-gated per G7/R-11
+// Post-event client feedback (Wave-4) — consent-gated per the consent rule
 // (consent-before-publish), mirroring supplierConsent.ts:
 //
 // G7: a publish consent = DECLARATION + VERIFIABLE EVIDENCE ARTIFACT.

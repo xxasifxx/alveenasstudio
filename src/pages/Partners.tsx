@@ -118,7 +118,7 @@ const CONTRAST_ROWS: ContrastRow[] = [
       "Understands natural shaadi pacing; maintains calm presence and shoots through delays.",
   },
   {
-    label: "Purdah & Modesty",
+    label: "Privacy & Modesty",
     liabilityStatus: "Awkward",
     liabilityBody: "Male camera operators wander into private ladies' sections, embarrassing family.",
     standardTitle: "Discrete Floor Control",
@@ -163,7 +163,7 @@ const PILLARS: Pillar[] = [
   },
   {
     icon: ShieldCheck,
-    title: "Purdah Partition Harmony",
+    title: "Screened Seating",
     bullets: ["Dedicated female operators", "Strict hall barrier respect", "Verified non-exhibition"],
     detail:
       "When a family requests a segregated or ladies-only celebration, our protocol is airtight. We deploy accredited female floor operators who manage the stage with total cultural discretion, coordinating advance stage warnings before male family members enter for ceremonial moments.",
@@ -218,7 +218,7 @@ const ARCHETYPES: Archetype[] = [
 
 const REFERRAL_STEPS = [
   { title: "Refer Client", body: "Share desk WhatsApp or custom partner link." },
-  { title: "Desk Coordinates", body: "We match accredited leads under full escrow & contract." },
+  { title: "Desk Coordinates", body: "We match accredited leads under protected milestone payments & contract." },
   { title: "Credit / Payout", body: "Formal referral credit logged & paid on wrap." },
 ];
 
@@ -238,8 +238,8 @@ const TRADE_CATEGORIES = [
 const EXPANSION_PROVIDES = [
   {
     icon: FileCheck,
-    title: "Contract-Backed Milestone Escrow",
-    body: "Funds deposited into segregated escrow before load-in; zero chasing families for final stage balances at 3:00 AM.",
+    title: "Contract-Backed Protected Milestone Payments",
+    body: "Funds deposited into segregated collection account before load-in; zero chasing families for final stage balances at 3:00 AM.",
   },
   {
     icon: Package,
@@ -280,12 +280,12 @@ const FAQS = [
     a: "When you register as a syndicate partner, your firm receives a dedicated desk reference code. When clients book using your reference, your credit is logged in our central register and disbursed via bank transfer immediately upon project wrap.",
   },
   {
-    q: "Can we request specific female floor operators for our purdah-observing clients?",
-    a: "Yes. We maintain an accredited roster of female camera operators and stills photographers led by our Women's Wing trade leadership. You can specify purdah requirements directly during initial date checks.",
+    q: "Can we request specific female floor operators for our clients who require strict privacy?",
+    a: "Yes. We maintain an accredited roster of female camera operators and stills photographers led by our Women's Wing trade leadership. You can specify privacy requirements directly during initial date checks.",
   },
   {
     q: "When will the network launch underwriting for decor, catering, or lighting?",
-    a: "Category expansion is slated in rolling seasonal cohorts across Lahore, Islamabad, and the Golden Triangle. Registering your interest below places your firm on the priority advisory board, giving you early access to pilot the escrow and booking engine before public launch.",
+    a: "Category expansion is slated in rolling seasonal cohorts across Lahore, Islamabad, and the Golden Triangle. Registering your interest below places your firm on the priority advisory board, giving you early access to pilot the payments and booking engine before public launch.",
   },
 ];
 
@@ -357,7 +357,7 @@ export default function Partners() {
         title="Event Planners, Venues & Multi-Vendor Syndicate | Photo Studio Network"
         description="Partner with Pakistan's premier event media collective. Zero electrical overload, respectful stage etiquette, schedule fluidity, and structured B2B referral credits. Sign up for the multi-vendor guild expansion."
         canonical="/partners"
-        keywords="wedding planner partner pakistan, venue photography syndicate lahore, event media production partner islamabad, marquee photography protocol, banquet media referral program sialkot, event vendor guild pakistan, decor and lighting escrow pakistan"
+        keywords="wedding planner partner pakistan, venue photography syndicate lahore, event media production partner islamabad, marquee photography protocol, banquet media referral program sialkot, event vendor guild pakistan, decor and lighting payment protection pakistan"
         jsonLd={SERVICE_JSON_LD}
       />
       <main className="bg-[#faf9f7] text-stone-800">
@@ -582,8 +582,8 @@ export default function Partners() {
                 <ShieldCheck className="h-5 w-5 text-yellow-700" aria-hidden="true" />
                 <h3 className="mt-3 font-semibold text-stone-900">Reputational shield</h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                  Because all bookings carry our Lead Calendar Lock, Anti-Hostage Vault, and
-                  Milestone Escrow, referring clients to the network never comes back to bite you.
+                  Because all bookings carry our Lead Calendar Lock, Secure Media Vault, and
+                  Protected Milestone Payments, referring clients to the network never comes back to bite you.
                   If a lead artist falls ill, our active regional bench steps in automatically.
                 </p>
               </div>
@@ -627,7 +627,7 @@ export default function Partners() {
             <div className="mx-auto mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-stone-600">
               <p>
                 We proved in photography and film that you can eradicate vendor fraud, eliminate
-                stage friction, and protect supplier cash flow through milestone escrow, equipment
+                stage friction, and protect supplier cash flow through protected milestone payments, equipment
                 syndicates, and centralized quality underwrite. Now, we are preparing to extend the
                 exact same operational infrastructure to the trades that build the rest of the
                 celebration.

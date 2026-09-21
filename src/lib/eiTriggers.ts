@@ -9,7 +9,7 @@
  * ported EI heuristics").
  *
  * Harvest provenance (consultation-harvest.md):
- *  - vendor_trauma_callback  ← B1/B2 (empathy wrapper + escrow framing;
+ *  - vendor_trauma_callback  ← B1/B2 (empathy wrapper + protected milestone payments framing;
  *    continuity, never compensation — the compensation promise is DROP).
  *  - women_only_reassurance  ← C2/C4 (strongest reassurance pattern +
  *    privacy-detection vocabulary), re-anchored to portion level (G4).
@@ -37,7 +37,7 @@
  * Production revision (2026-09-19, The Production Desk Brief): panel and
  * tone-profile copy re-anchored to the /match directive (§4.1/§4.2) —
  * reassurance panels gain an eyebrow plus grounded operational copy
- * (female-floor operations, vault + milestone escrow, bench mobilization);
+ * (female-floor operations, vault + protected milestone payments, bench mobilization);
  * tone profiles collapse to one in-app line plus the desk note. Detection
  * logic remains unchanged.
  */
@@ -218,9 +218,9 @@ export const TONE_PROFILES: readonly ToneProfile[] = Object.freeze([
     emphasis: 'family-honor',
     vocabulary: ['respectful', 'dignified', 'family pride', 'community standing'],
     deskNote:
-      'Lead Decision-Maker: Ammi. Emphasize set adab, purdah protocols, modesty, stage warnings, and respectful presence.',
+      'Lead Decision-Maker: Ammi. Emphasize set adab, privacy protocols, modesty, stage warnings, and respectful presence.',
     stage2Line:
-      'Family adab and modesty are our first priority. The desk ensures all camera teams maintain gracious stage conduct, observe purdah boundaries, and coordinate stage entries with family organizers.',
+      'Family adab and modesty are our first priority. The desk ensures all camera teams maintain gracious stage conduct, observe privacy boundaries, and coordinate stage entries with family organizers.',
   },
   {
     id: 'father',
@@ -228,7 +228,7 @@ export const TONE_PROFILES: readonly ToneProfile[] = Object.freeze([
     emphasis: 'professional-competency',
     vocabulary: ['professional standards', 'technical excellence', 'clarity of process'],
     deskNote:
-      'Lead Decision-Maker: Abbu. Emphasize milestone escrow, locked T-14 pricing, calendar locks, and formal contract terms.',
+      'Lead Decision-Maker: Abbu. Emphasize protected milestone payments, locked T-14 pricing, calendar locks, and formal contract terms.',
     stage2Line:
       'Crystal-clear commercial clarity. The desk provides exact milestone terms, verified rate floors, and a plain-English contract before any deposit is paid.',
   },
@@ -282,7 +282,7 @@ export const TONE_PROFILE_BY_ID: Record<DecisionMakerId, ToneProfile> = TONE_PRO
 /* ------------------------------------------------------------------ */
 /* Stage-2 trigger panel copy (client-visible; §4.1)                   */
 /* Plain-voice rule — operator-revised 2026-09-12, C-13: name the      */
-/* mechanism, never the sentiment. Invariants kept: escrow framing in  */
+/* mechanism, never the sentiment. Invariants kept: protected milestone payments framing in  */
 /* the trauma panel; the spec-pinned business-hours-qualified SLA in   */
 /* the urgency panel; no unbacked refund/compensation promises.        */
 /* ------------------------------------------------------------------ */
@@ -302,7 +302,7 @@ export const TRIGGER_PANELS: Record<EiTriggerId, TriggerPanel> = {
     title: 'Protected Against Ghosting, Lateness & Data Loss',
     body:
       'If an unverified photographer has let your family down before, our structural guarantees eliminate that risk. ' +
-      "Your date is locked on the lead artist's calendar, your deposit is held by the network under milestone escrow, " +
+      "Your date is locked on the lead artist's calendar, your deposit is held by the network under the Secured Milestone Protocol, " +
       'and master raw files are secured in our central vault within 24–48 hours of wrap — released only when finished films and albums are in your hands.',
   },
   women_only_reassurance: {
@@ -313,7 +313,7 @@ export const TRIGGER_PANELS: Record<EiTriggerId, TriggerPanel> = {
       'discretion—giving the bride, cousins, and guests total freedom to celebrate without male presence. Lighting is pre-set ' +
       'before guests arrive or handled via unobtrusive on-camera setups, and our team provides advance warning before any male ' +
       "family members enter the stage for rasmaat. Your family's izzat is strictly protected: zero footage is ever shared on " +
-      'Instagram, TikTok, or studio display screens without explicit, written permission (G7/R-11).',
+      'Instagram, TikTok, or studio display screens without explicit, written permission.',
   },
   decision_maker_tone: {
     eyebrow: 'Family Decision Context',

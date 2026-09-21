@@ -24,15 +24,15 @@ import { DESK_DEPUTY, SLA_RESPONSE_WINDOW_HOURS } from "@/config/deskConfig";
 import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 /**
- * §8 (Privacy & Consent) / Spec v3 G7/R-11 — Purdah, Modesty & Family Privacy.
+ * §8 (Privacy & Consent) / Privacy, Modesty & Family Media.
  * Grounded in operational reality: Pakistani families are not asking for
  * enterprise cybersecurity — they are preventing five specific embarrassments.
  * No hallucinated claims: no "all-female grip/lighting crews" (technical crews
  * on the ground are men; heavy lights are pre-set before guests arrive), and
- * no "air-gapped female-only editing rooms" (boutique studios work from small
+ * no claims of sealed female-only editing rooms (boutique studios work from small
  * offices — clients care about walk-in discretion, not corporate fiction).
  *
- * G7/R-11: consent is declared in writing, then evidenced by the desk before
+ * Consent rule: consent is declared in writing, then evidenced by the desk before
  * any frame is shown publicly. Nothing publishes on a verbal nod alone.
  *
  * TRUST-008: operator sign-off is a placeholder only — the operator has
@@ -95,7 +95,7 @@ const GUARANTEES = [
     eyebrow: "Social Media & Portfolios",
     title: "Your Family's Izzat Is Not Our Marketing Material",
     body: "We operate on a strict zero-publication standard: no Instagram reels, no TikTok clips, and no studio sample albums without explicit written permission from the family.",
-    pin: "Strict compliance with G7/R-11 consent registry standards.",
+    pin: "Strict compliance with our written consent standards.",
   },
   {
     icon: Lock,
@@ -118,7 +118,7 @@ const FAQS = [
   {
     question: "Can our wedding photos or reels ever end up on Instagram without our permission?",
     answer:
-      "Never. Every member studio of our collective is bound by our strict G7/R-11 consent protocol. Unless the primary booking contact signs an explicit written consent release authorizing specific images, no supplier, shooter, or editor is permitted to post your footage on Instagram, TikTok, YouTube, or their personal portfolios. Violating this rule results in immediate de-verification and expulsion from the network.",
+      "Never. Every member studio of our collective is bound by our strict written consent protocol. Unless the primary booking contact signs an explicit written consent release authorizing specific images, no supplier, shooter, or editor is permitted to post your footage on Instagram, TikTok, YouTube, or their personal portfolios. Violating this rule results in immediate de-verification and expulsion from the network.",
   },
   {
     question: "What happens if our event is mixed during the baraat entrance, but ladies-only during the mehndi dances?",
@@ -146,13 +146,13 @@ const Privacy: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
-        title="Purdah, Modesty & Consent Charter | Photo Studio Network"
-        description="Purdah-conscious wedding privacy standards in Pakistan: female camera operators, zero social media publication, and two-step evidenced consent (G7/R-11)."
+        title="Privacy, Modesty & Consent Charter | Photo Studio Network"
+        description="Privacy-first wedding privacy standards in Pakistan: female camera operators, zero social media publication, and two-step evidenced consent."
         canonical="/privacy"
-        keywords="purdah wedding photographer Pakistan, ladies only photographer Lahore, female wedding videographer Islamabad, modesty wedding photography Sialkot, private wedding photo consent"
+        keywords="private wedding photographer Pakistan, ladies only photographer Lahore, female wedding videographer Islamabad, modesty wedding photography Sialkot, private wedding photo consent"
         breadcrumbs={[
           { name: "Home", path: "/" },
-          { name: "Purdah, Modesty & Evidenced Consent Charter", path: "/privacy" },
+          { name: "Privacy, Modesty & Consent Charter", path: "/privacy" },
         ]}
       />
 
@@ -160,14 +160,14 @@ const Privacy: React.FC = () => {
       <section className="bg-stone-900 text-white">
         <div className="max-w-6xl mx-auto px-6 py-20">
           <p className="text-xs uppercase tracking-[0.25em] text-yellow-400 mb-5">
-            Purdah, Modesty &amp; Family Privacy
+            Privacy, Modesty &amp; Family Media
           </p>
           <h1 className="font-playfair text-4xl md:text-5xl leading-tight mb-6">
             Your family&rsquo;s privacy is sacred. Our protection is absolute.
           </h1>
           <p className="text-white/75 text-lg max-w-3xl mb-4">
             A wedding celebration is an intimate gathering of family, tradition,
-            and personal joy. For families observing purdah and individuals who
+            and personal joy. For families who keep strict privacy and individuals who
             value discretion, our promise is simple and absolute: a hall free of
             the male gaze, media that never surfaces online, and films and
             albums that go straight into your hands.
@@ -201,7 +201,7 @@ const Privacy: React.FC = () => {
           Five privacy standards, in plain words.
         </h2>
         <p className="text-stone-600 max-w-3xl mb-12">
-          When a mother or elder requests purdah arrangements, the request is
+          When a mother or elder requests privacy arrangements, the request is
           never about technology — it is about <em>izzat</em>. These are the
           five promises that matter, exactly as the desk honors them.
         </p>
@@ -273,6 +273,56 @@ const Privacy: React.FC = () => {
         </div>
       </section>
 
+      {/* Vault — storage, retention, access, non-disclosure */}
+      <section id="vault" className="max-w-6xl mx-auto px-6 py-20 scroll-mt-28">
+        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+          The vault
+        </p>
+        <h2 className="font-playfair text-3xl md:text-4xl mb-6 max-w-3xl">
+          Where your photos and films are kept, and who can open them.
+        </h2>
+        <div className="grid gap-8 md:grid-cols-2 max-w-5xl text-stone-600 leading-relaxed">
+          <div>
+            <h3 className="font-playfair text-xl text-stone-900 mb-2">Storage</h3>
+            <p className="text-sm">
+              Raw camera cards are handed to the network after each event and copied
+              into encrypted cloud storage the network controls, with a second copy
+              held separately. Studios work from that copy; they do not keep the only
+              set of your files.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-playfair text-xl text-stone-900 mb-2">How long we keep it</h3>
+            <p className="text-sm">
+              Finished work stays available to you for twelve months after delivery.
+              Raw files are kept for ninety days after final approval, then deleted
+              unless you ask us in writing to hold them longer. You can ask for
+              earlier deletion at any time.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-playfair text-xl text-stone-900 mb-2">Who can access it</h3>
+            <p className="text-sm">
+              Only the desk and the named crew and editor on your booking. Access is
+              per booking, logged, and removed when the work is signed off. Crew who
+              leave the network lose access the same day.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-playfair text-xl text-stone-900 mb-2">Non-disclosure</h3>
+            <p className="text-sm">
+              Every accredited studio and crew member signs a written non-disclosure
+              covering family media. Nothing is posted, entered into competitions,
+              shown to other clients or used in advertising without your written
+              consent for the specific images. Breaking this removes a studio from
+              the roster.
+            </p>
+          </div>
+        </div>
+      </section>
+
+
+
       {/* §2.4 The Founding Charter & Trade Association Partnership */}
       <section className="max-w-6xl mx-auto px-6 py-20">
         <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
@@ -291,7 +341,7 @@ const Privacy: React.FC = () => {
             professional ethics, set conduct, and female leadership.
           </p>
           <p>
-            Our founding member is Alveena Asif, President-designate of the
+            Our founding member is Alveena Asif, President of the
             Women&rsquo;s Wing. Under her leadership, our network trains,
             accredits, and deploys female media professionals across Punjab and
             Islamabad, guaranteeing that families receive world-class visual
@@ -351,7 +401,7 @@ const Privacy: React.FC = () => {
             </p>
             <a
               href={buildWhatsAppHref(
-                "Hello — I would like to discuss privacy requirements or purdah arrangements for our event."
+                "Hello — I would like to discuss privacy requirements or privacy arrangements for our event."
               )}
               target="_blank"
               rel="noopener noreferrer"
@@ -369,7 +419,7 @@ const Privacy: React.FC = () => {
       <section className="border-t border-stone-200 bg-[#faf9f7]">
         <div className="max-w-6xl mx-auto px-6 py-6">
           <p className="text-xs text-stone-500">
-            {POLICY_VERSION} · Two-Step Evidenced Consent Standard (G7/R-11) ·
+            {POLICY_VERSION} · Two-Step Evidenced Consent Standard ·
             Operator sign-off: pending — Alveena
           </p>
         </div>

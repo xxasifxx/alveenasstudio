@@ -233,7 +233,7 @@ const JoinGuild = () => {
               {
                 icon: Wallet,
                 title: 'Immediate Shoot Payouts on Vault Data Ingest',
-                body: 'Traditional clients hold final balances for months while albums are designed. In our network, all client funds are locked in escrow before call time. Hand off your raw camera cards to the studio vault after wrap, and your shoot payout is released immediately. Your post-production fee is safely locked and waiting for delivery.',
+                body: 'Traditional clients hold final balances for months while albums are designed. In our network, all client funds are locked under the Secured Milestone Protocol before call time. Hand off your raw camera cards to the studio vault after wrap, and your shoot payout is released immediately. Your post-production fee is safely locked and waiting for delivery.',
               },
               {
                 icon: Users,
@@ -283,7 +283,7 @@ const JoinGuild = () => {
               {
                 icon: Camera,
                 title: 'Specialist & Solo Leads',
-                body: 'Take dedicated bookings under your own profile — intimate nikahs, portrait sessions, commercial runs, or purdah functions — with complete contract and deposit protection. You shoot the day; the desk handles client administration.',
+                body: 'Take dedicated bookings under your own profile — intimate nikahs, portrait sessions, commercial runs, or privacy functions — with complete contract and deposit protection. You shoot the day; the desk handles client administration.',
               },
               {
                 icon: TrendingUp,
@@ -372,7 +372,7 @@ const JoinGuild = () => {
                 },
                 {
                   lead: 'Absolute Calendar Integrity:',
-                  rest: ' When a date is locked and funded in escrow, your commitment to that family is non-negotiable.',
+                  rest: ' When a date is locked and funded under the Secured Milestone Protocol, your commitment to that family is non-negotiable.',
                 },
               ].map((line) => (
                 <li key={line.lead} className="flex gap-3 text-stone-600">
@@ -431,7 +431,7 @@ const JoinGuild = () => {
                   Within 24 hours of wrap, original camera cards are backed up across
                   physical studio drives and our redundant cloud vault. Data ingest
                   immediately clears your production day-rate. Because client funds
-                  are already secured in escrow, you never wait on album approvals to
+                  are already secured under the Secured Milestone Protocol, you never wait on album approvals to
                   get paid for shooting.
                 </p>
               </CardContent>
@@ -664,7 +664,7 @@ const JoinGuild = () => {
                   />
                   <Label htmlFor="womenOnlyCapable" className="font-normal cursor-pointer">
                     <span className="font-medium">
-                      I can serve as a dedicated female camera operator for ladies-only (purdah) functions.
+                      I can serve as a dedicated female camera operator for ladies-only (privacy) functions.
                     </span>{' '}
                     <span className="text-stone-500">
                       Checked members are eligible for dedicated women-only

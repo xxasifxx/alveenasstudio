@@ -54,9 +54,9 @@ const ABOUT_JSON_LD = {
     ],
     knowsAbout: [
       "Wedding Photography Underwriting",
-      "Milestone Escrow Governance",
-      "Purdah and Ladies-Only Event Media",
-      "Anti-Hostage Data Vaulting",
+      "Milestone Payment Governance",
+      "Privacy and Ladies-Only Event Media",
+      "Secure Data Vaulting",
     ],
   },
 };
@@ -86,7 +86,7 @@ const CLIENT_TRAUMA = [
     body: "Six-month ghosting, lost SD cards, and arbitrary 40,000 PKR ransoms demanded just to release unedited files.",
   },
   {
-    title: "Purdah Violations",
+    title: "Privacy Violations",
     body: "Male assistants barging into ladies' halls, and private family dances leaking onto public TikTok reels.",
   },
 ];
@@ -116,8 +116,8 @@ const MOR_ROWS = [
     body: "The network signs your booking agreement. We are legally accountable for delivery.",
   },
   {
-    title: "Fiduciary Milestone Escrow",
-    body: "Your deposit is held in segregated escrow. Released to crews only upon vault ingest.",
+    title: "Protected Milestone Payments",
+    body: "Your deposit is held in the network's segregated collection account. Released to crews only upon vault ingest.",
   },
   {
     title: "Active Bench Redundancy",
@@ -133,7 +133,7 @@ const TRIAD = [
   {
     icon: Ban,
     title: "We Are Not an Open Directory",
-    body: "Classifieds sites let anyone pay 5,000 PKR to post a profile and vanish when things go wrong. In our network, every booking is an underwritten production. The network acts as the contracting party and financial escrow guarantor.",
+    body: "Classifieds sites let anyone pay 5,000 PKR to post a profile and vanish when things go wrong. In our network, every booking is an underwritten production. The network acts as the contracting party and financial guarantor.",
   },
   {
     icon: Bot,
@@ -162,11 +162,11 @@ const CHARTERS = [
   },
   {
     icon: Flower2,
-    title: "Modesty & Purdah Integrity",
+    title: "Modesty & Privacy Integrity",
     tag: "The Women's Floor Standard",
     principle: "A family's izzat and modesty are sacred trusts, never marketing collateral.",
     operation:
-      "We field dedicated female floor operators for segregated halls and intimate bridal prep. We coordinate clear verbal warnings before male relatives step onto the stage, and we enforce a strict non-exhibition default (G7/R-11): zero footage or stills are ever published on social media without explicit, written family consent.",
+      "We field dedicated female floor operators for segregated halls and intimate bridal prep. We coordinate clear verbal warnings before male relatives step onto the stage, and we enforce a strict non-exhibition default: zero footage or stills are ever published on social media without explicit, written family consent.",
   },
   {
     icon: HeartHandshake,
@@ -247,13 +247,13 @@ const ACCREDITATION = [
   },
   {
     icon: Flower2,
-    standard: "Purdah Protocol",
+    standard: "Privacy Protocol",
     criteria: "Vetted female camera operators trained in segregated floor safety.",
     benefit: "Complete freedom for female guests to celebrate unobserved.",
   },
   {
     icon: FileCheck,
-    standard: "Evidenced Consent (G7)",
+    standard: "Evidenced Consent",
     criteria: "Two-step written authorization required prior to public exhibition.",
     benefit: "Guaranteed privacy: zero unauthorized Instagram posts.",
   },
@@ -266,7 +266,7 @@ const ACCREDITATION = [
 const FAQS = [
   {
     q: "Who am I paying? If something goes wrong, who is legally responsible?",
-    a: "You contract with and pay Photo Studio Network directly as the Merchant of Record. Your funds sit in segregated milestone escrow. If a studio head falls ill, we dispatch an accredited senior lead from our active bench at zero extra charge. If a studio defaults, your money is 100% safeguarded.",
+    a: "You contract with and pay Photo Studio Network directly as the Merchant of Record. Your funds sit in the network's segregated collection account. If a studio head falls ill, we dispatch an accredited senior lead from our active bench at zero extra charge. If a studio defaults, your money is 100% safeguarded.",
   },
   {
     q: "Is this a software platform or a real company in Pakistan?",
@@ -274,15 +274,15 @@ const FAQS = [
   },
   {
     q: "Why don't I just contact the photographer directly on Instagram and pay them cash?",
-    a: "You can, but you assume 100% of the risk. A solo studio can take your cash, swap themselves out when a higher-paying job appears, demand a 40,000 PKR ransom for your raw footage, or take 8 months to deliver an album. Booking through the network gives you guaranteed lead locks, central data vault protection, and milestone escrow leverage.",
+    a: "You can, but you assume 100% of the risk. A solo studio can take your cash, swap themselves out when a higher-paying job appears, demand a 40,000 PKR ransom for your raw footage, or take 8 months to deliver an album. Booking through the network gives you guaranteed lead locks, central data vault protection, and payment leverage.",
   },
   {
     q: "What is the network's relationship with Alveena Asif and female photographers?",
-    a: "Alveena Asif is our founding creative anchor for ladies-only wedding cinema and purdah protocol. Her work in Sialkot established our standards for female floor coverage, advance stage warnings, and private file handling. She mentors rising female shooters across our Central Punjab and Twin Cities benches.",
+    a: "Alveena Asif is our founding creative anchor for ladies-only wedding cinema and privacy protocol. Her work in Sialkot established our standards for female floor coverage, advance stage warnings, and private file handling. She mentors rising female shooters across our Central Punjab and Twin Cities benches.",
   },
   {
     q: "How does the network fund its operations?",
-    a: "Our operations are funded through a standard 25% underwriting spread built into our published retail rates. This spread covers the central data vault servers, syndicate equipment leasing, backup bench retainers, and escrow administration. We do not extract hidden fees or commissions from families.",
+    a: "Our operations are funded through a standard 25% underwriting spread built into our published retail rates. This spread covers the central data vault servers, syndicate equipment leasing, backup bench retainers, and payment administration. We do not extract hidden fees or commissions from families.",
   },
 ];
 
@@ -298,9 +298,9 @@ export default function About() {
     <>
       <SEO
         title="About the Collective | Trade Pedigree & Production Governance | Photo Studio Network"
-        description="Learn about Photo Studio Network: Pakistan's accredited wedding photography collective and production guarantor founded in Sialkot. Discover our governance, milestone escrow, and regional hubs."
+        description="Learn about Photo Studio Network: Pakistan's accredited wedding photography collective and production guarantor founded in Sialkot. Discover our governance, protected milestone payments, and regional hubs."
         canonical="/about"
-        keywords="about photo studio network, accredited wedding photographers pakistan, wedding production guarantor, sialkot wedding photography guild, lahore wedding film collective, wedding escrow pakistan"
+        keywords="about photo studio network, accredited wedding photographers pakistan, wedding production guarantor, sialkot wedding photography guild, lahore wedding film collective, wedding payment protection pakistan"
         jsonLd={ABOUT_JSON_LD}
       />
       <main className="bg-[#faf9f7] text-stone-800">
@@ -316,7 +316,7 @@ export default function About() {
             Photo Studio Network is not an anonymous directory or an automated tech middleman. We
             are an accredited production collective and risk underwriter founded in Sialkot by
             working wedding filmmakers and studio leads. We replace the unbacked handshake economy
-            with guaranteed lead locks, protected milestone escrow, and centralized anti-hostage
+            with guaranteed lead locks, protected milestone payments, and centralised secure
             data custody.
           </p>
 
@@ -416,7 +416,7 @@ export default function About() {
                 In 2024, a circle of veteran wedding filmmakers, boutique studio owners, and female
                 photographers in Sialkot decided that creative craft could not thrive without
                 institutional structure. We established the Photo Studio Network: a formal
-                collective where client funds are held in transparent milestone escrow, master raw
+                collective where client funds are held under transparent protected milestone payments, master raw
                 files are safeguarded centrally within 48 hours of shooting, and every crew member
                 on stage is held to the highest standards of cultural adab.
               </p>

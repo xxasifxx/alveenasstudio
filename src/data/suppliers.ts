@@ -178,7 +178,7 @@ export const SUPPLIERS: Supplier[] = [
     crafts: ['wedding-photography', 'wedding-film-cinema', 'portrait-family'],
     womenOnlyCrew: true,
     languages: ['Urdu', 'Punjabi', 'English'],
-    headline: 'Specialist in ladies-only wedding coverage, heirloom bridal portraits, and complete purdah discretion.',
+    headline: 'Specialist in ladies-only wedding coverage, heirloom bridal portraits, and complete privacy discretion.',
     bio: 'Alveena Asif is the founding creative anchor of the Photo Studio Network and President of the Women\u2019s Wing of the All Sialkot Photography and Movie Association. Specializing in ladies-only celebrations, segregated wedding halls, and intimate bridal preparations, she manages the floor with absolute cultural adab\u2014ensuring brides, mothers, and female guests can celebrate freely without male presence. From Advance Stage Coordination before male relatives enter to the network\u2019s default zero social media exhibition standard, Alveena provides families across Sialkot, Lahore, and Islamabad with world-class visual craft rooted in honor and complete privacy.',
     gallery: [
       '/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png',
@@ -269,7 +269,7 @@ export const SUPPLIERS: Supplier[] = [
     womenOnlyCrew: false,
     languages: ['Urdu', 'Punjabi', 'English'],
     headline: 'Lead cinema director and founder of HS Film Productions, covering the Gujranwala and Central Punjab circuit.',
-    bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and milestone escrow standards while full guild accreditation is finalized.',
+    bio: 'Rana Azaz heads HS Film Productions, one of the premier wedding cinema and documentary studios operating across Gujranwala, Lahore, and Sialkot. Known for high-energy baraat coverage, modern color grading, and dynamic multi-camera production, his cinema teams capture grand celebrations with technical rigor and visual flair. Azaz is association-verified, working under the network\u2019s central data vault ingest and protected milestone payments standards while full guild accreditation is finalized.',
     gallery: [
       '/lovable-uploads/baraat-family-entrance.jpg',
       '/lovable-uploads/groom-sherwani-turban.jpg',

@@ -127,10 +127,10 @@ function ledgerEntriesForBooking(b: VolumeBooking, at: string): LedgerEntryInput
   const first25 = Math.round(b.invoicePkr * 0.25);
   const finalTranche = b.invoicePkr - first25 - b.feePkr;
   return [
-    { at, kind: 'CLIENT_ESCROW_COLLECTION', bookingId: b.bookingId, familyId: b.familyId, amountPkr: first25, note: 'RESERVED 25% — estimate confirms a specific crew for a specific date', recordedBy: 'DESK' },
+    { at, kind: 'CLIENT_MILESTONE_COLLECTION', bookingId: b.bookingId, familyId: b.familyId, amountPkr: first25, note: 'RESERVED 25% — estimate confirms a specific crew for a specific date', recordedBy: 'DESK' },
     { at, kind: 'QUOTE_UPDATED', bookingId: b.bookingId, familyId: b.familyId, note: `updated quote ${b.invoicePkr} PKR after staff/equipment/transportation selection`, recordedBy: 'DESK' },
     { at, kind: 'SUPPLIER_FEE_STIPULATED', bookingId: b.bookingId, familyId: b.familyId, supplierId: b.supplierId, amountPkr: b.feePkr, note: 'supplier-stipulated nonrefundable commitment fee (operator law C-16)', recordedBy: 'DESK' },
-    { at, kind: 'CLIENT_ESCROW_COLLECTION', bookingId: b.bookingId, familyId: b.familyId, amountPkr: finalTranche, note: 'collections complete — at 100 you are at 100% invoice', recordedBy: 'DESK' },
+    { at, kind: 'CLIENT_MILESTONE_COLLECTION', bookingId: b.bookingId, familyId: b.familyId, amountPkr: finalTranche, note: 'collections complete — at 100 you are at 100% invoice', recordedBy: 'DESK' },
   ];
 }
 
@@ -203,7 +203,7 @@ function runSectionA(): { summary: Record<string, unknown> } {
 
   check('A4 C-16 fee-inside-pool closure per booking: 25% + fee + final === 100% invoice (1,000/1,000)', () => {
     assert(closureOk === VOLUME, `closure held on ${closureOk}/${VOLUME}`);
-    const grandCollected = sumPkr(ledger.entries.filter((e) => e.kind === 'CLIENT_ESCROW_COLLECTION'));
+    const grandCollected = sumPkr(ledger.entries.filter((e) => e.kind === 'CLIENT_MILESTONE_COLLECTION'));
     const grandFees = sumPkr(ledger.entries.filter((e) => e.kind === 'SUPPLIER_FEE_STIPULATED'));
     assert(grandCollected + grandFees === bookings.reduce((t, b) => t + b.invoicePkr, 0), 'grand totals drift');
   });
@@ -372,7 +372,7 @@ function runSectionB(): { summary: Record<string, unknown> } {
     });
     ledger = appendEntry(ledger, {
       at: r.iso,
-      kind: 'CLIENT_ESCROW_COLLECTION',
+      kind: 'CLIENT_MILESTONE_COLLECTION',
       bookingId,
       familyId: r.familyId,
       amountPkr: r.pricePkr,
@@ -430,11 +430,11 @@ function runSectionB(): { summary: Record<string, unknown> } {
   // Independent fold: straight from the parsed CSV, not through the ledger.
   const csvFold = new Map<string, number>();
   for (const r of records) csvFold.set(r.familyId, (csvFold.get(r.familyId) ?? 0) + r.pricePkr);
-  const viewFold = new Map(view.families.map((f) => [f.familyId, f.escrowCollectedPkr]));
+  const viewFold = new Map(view.families.map((f) => [f.familyId, f.milestoneCollectedPkr]));
   let tieOutOk = 0;
   for (const [familyId, pkr] of csvFold) if (viewFold.get(familyId) === pkr) tieOutOk++;
   const grandCsv = records.reduce((t, r) => t + r.pricePkr, 0);
-  const grandView = view.families.reduce((t, f) => t + f.escrowCollectedPkr, 0);
+  const grandView = view.families.reduce((t, f) => t + f.milestoneCollectedPkr, 0);
   const multiEvent = view.families
     .map((f) => ({ familyId: f.familyId, events: f.bookings.length, milestonesFired: f.milestonesFired, nextMilestone: f.nextMilestone }))
     .filter((f) => f.events >= 2)
@@ -490,7 +490,7 @@ function runSectionB(): { summary: Record<string, unknown> } {
       families: view.families.length,
       multiEventChains: multiEvent,
       milestoneEntries,
-      escrowGrandTotalPkr: grandView,
+      milestoneGrandTotalPkr: grandView,
       reconciliation: { reconciled: reconciliation.reconciled, driftPkr: reconciliation.driftPkr, perFamilyTieOut: `${tieOutOk}/${csvFold.size} exact` },
     },
   };

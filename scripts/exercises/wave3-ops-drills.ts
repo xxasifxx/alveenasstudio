@@ -6,7 +6,7 @@
  * Per [W3-desk-operations.md]: each drill walks the scenario an operator
  * would run on day 1, logs the arithmetic/decisions, and asserts the
  * refusal branches the law requires. R-15 placeholders stay placeholders
- * (deputy identity, association partner data, escrow account ref).
+ * (deputy identity, association partner data, milestone protection account ref).
  * OPS-014 (incident log template) and OPS-015 (handover pack) are
  * documented artifacts, not code drills.
  */
@@ -27,15 +27,15 @@ import {
   assertStageAdvance,
   computePlatformCutPkr,
   cumulativeTargetPkr,
-  escrowCollectionEntry,
-  escrowStateForBooking,
+  milestoneCollectionEntry,
+  milestoneStateForBooking,
   evaluatePlatformCutAlarm,
   platformCutEntry,
   quoteUpdateEntry,
   stageChangeEntry,
   supplierFeeStipulationEntry,
   tMinus14Iso,
-} from '../../src/lib/desk/escrowLadder';
+} from '../../src/lib/desk/milestoneLadder';
 import {
   assertGateRelease,
   supplierPayoutStateForBooking,
@@ -161,8 +161,8 @@ drill('OPS-002', 'Day-1 booking rehearsal — desk-first, thin brief to ledger t
   let ledger = createLedger();
   ledger = appendEntry(ledger, quoteUpdateEntry({ bookingId: 'OPS2-001', updatedQuotePkr: 200000, at: '2026-03-01T09:05:00.000Z' }));
   ledger = appendEntry(ledger, supplierFeeStipulationEntry({ bookingId: 'OPS2-001', supplierId: 'studio-nur', feePkr: 15000, at: '2026-03-01T09:06:00.000Z' }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'OPS2-001', familyId: 'family-rehman', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00.000Z' }));
-  const state = escrowStateForBooking(ledger, 'OPS2-001');
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'OPS2-001', familyId: 'family-rehman', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00.000Z' }));
+  const state = milestoneStateForBooking(ledger, 'OPS2-001');
   assert(state.stage === 'RESERVED' && state.collectedPkr === 50000, 'rehearsal booking opens RESERVED at 25%');
   assert(state.updatedQuotePkr === 200000 && state.stipulatedFeesPkr === 15000, 'quote in force + fees recorded');
   step(`booking OPS2-001 open: RESERVED, collected ${PKR(50000)} (25% of ${PKR(200000)}), fees ${PKR(15000)}`);
@@ -185,17 +185,17 @@ drill('OPS-003', 'Ladder transitions RESERVED→ACCEPTED in order; out-of-order 
   ];
   step(`targets: RESERVED ${PKR(cumulativeTargetPkr('RESERVED', 200000))} · SECURED ${PKR(cumulativeTargetPkr('SECURED', 200000, 15000))} (25%+fees) · FUNDED_70 ${PKR(cumulativeTargetPkr('FUNDED_70', 200000, 15000))} (fees inside pool) · PRODUCTION_PAID ${PKR(cumulativeTargetPkr('PRODUCTION_PAID', 200000))} · ACCEPTED ${PKR(cumulativeTargetPkr('ACCEPTED', 200000))}`);
   // opening RESERVED collection first
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'OPS3-001', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00.000Z' }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'OPS3-001', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00.000Z' }));
   let stage = 'RESERVED';
   for (const s of walk) {
     assertStageAdvance(stage as never, s.to as never);
-    ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'OPS3-001', stage: s.to as never, amountPkr: s.amountPkr, at: s.at }));
+    ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'OPS3-001', stage: s.to as never, amountPkr: s.amountPkr, at: s.at }));
     ledger = appendEntry(ledger, stageChangeEntry({ bookingId: 'OPS3-001', from: stage as never, to: s.to as never, at: s.at }));
     stage = s.to;
-    const st = escrowStateForBooking(ledger, 'OPS3-001');
+    const st = milestoneStateForBooking(ledger, 'OPS3-001');
     step(`advanced ${s.from} → ${s.to} with ${PKR(s.amountPkr)} (cumulative collected ${PKR(st.collectedPkr)})`);
   }
-  const final = escrowStateForBooking(ledger, 'OPS3-001');
+  const final = milestoneStateForBooking(ledger, 'OPS3-001');
   assert(final.stage === 'ACCEPTED' && final.collectedPkr === 200000, 'drill ends ACCEPTED at 100% invoice');
   // Out-of-order attempts are refused by the machine, not by desk discipline.
   assertThrows(() => assertStageAdvance('RESERVED', 'FUNDED_70'), 'illegal stage transition');
@@ -369,7 +369,7 @@ drill('OPS-008', 'Continuity takeover — a kit-holder completes a booking actio
   let ledger = createLedger();
   ledger = appendEntry(ledger, quoteUpdateEntry({ bookingId: 'OPS8-001', updatedQuotePkr: 200000, at: '2026-03-01T09:00:00.000Z' }));
   ledger = appendEntry(ledger, supplierFeeStipulationEntry({ bookingId: 'OPS8-001', supplierId: 'studio-nur', feePkr: 15000, at: '2026-03-01T09:01:00.000Z' }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'OPS8-001', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00.000Z' }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'OPS8-001', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00.000Z' }));
   let rows = createBookingRows();
   rows = appendBookingRow(rows, {
     bookingId: 'OPS8-001',
@@ -390,15 +390,15 @@ drill('OPS-008', 'Continuity takeover — a kit-holder completes a booking actio
   });
   const snap = kit.bookings[0];
   // The kit-holder reads everything needed from the snapshot alone…
-  assert(snap.bookingId === 'OPS8-001' && snap.escrow.stage === 'RESERVED' && snap.escrow.collectedPkr === 50000, 'kit shows booking + escrow state');
+  assert(snap.bookingId === 'OPS8-001' && snap.milestoneState.stage === 'RESERVED' && snap.milestoneState.collectedPkr === 50000, 'kit shows booking + milestone protection state');
   assert(snap.dayTable.days.length === 2 && snap.shotLists.length === 1 && snap.vendorContacts.length === 1, 'schedules, shot lists, vendor contacts present');
   assert(snap.dayTable.days[0].portions[0].womenOnlyDesired === true, 'portion-level flag carried into the kit');
   assert(kit.deputy.name === 'PENDING-DESK-FILL' && kit.deputy.compensationNote.includes('NOT a guarantee of compensation'), 'R-15 deputy placeholder + required statement');
   assert(kit.basis === 'CONTINUITY-NOT-COMPENSATION', 'takeover is continuity-never-compensation');
-  step('cold read from kit alone: booking, day schedule, flagged portion, vendor, escrow RESERVED @ 50k');
-  // …and completes a booking action unaided: the next escrow collection.
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: snap.bookingId, stage: 'SECURED', amountPkr: 15000, at: '2026-03-06T10:00:00.000Z' }));
-  const after = escrowStateForBooking(ledger, 'OPS8-001');
+  step('cold read from kit alone: booking, day schedule, flagged portion, vendor, milestone protection RESERVED @ 50k');
+  // …and completes a booking action unaided: the next milestone protection collection.
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: snap.bookingId, stage: 'SECURED', amountPkr: 15000, at: '2026-03-06T10:00:00.000Z' }));
+  const after = milestoneStateForBooking(ledger, 'OPS8-001');
   assert(after.stage === 'SECURED' && after.collectedPkr === 65000, 'booking action executed from kit data: SECURED at 25%+fees');
   step(`kit-holder booked the SECURED top-up ${PKR(15000)} → cumulative ${PKR(65000)} (25% + ${PKR(15000)} fees)`);
   assert(!('compensationPkr' in snap) && !('compensation' in snap), 'no compensation calculation anywhere in the kit');
@@ -520,9 +520,9 @@ drill('OPS-012', 'Loyalty accrual — posts on ACCEPTED only; reconciliation mat
     { stage: 'ACCEPTED', amountPkr: 40000, at: '2026-05-10T10:00:00.000Z' },
   ];
   for (const s of walk) {
-    ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'OPS12-001', familyId: 'family-rehman', stage: s.stage as never, amountPkr: s.amountPkr, at: s.at }));
+    ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'OPS12-001', familyId: 'family-rehman', stage: s.stage as never, amountPkr: s.amountPkr, at: s.at }));
   }
-  const state = escrowStateForBooking(ledger, 'OPS12-001');
+  const state = milestoneStateForBooking(ledger, 'OPS12-001');
   assert(state.stage === 'ACCEPTED' && state.collectedPkr === 400000, 'ladder walked to ACCEPTED at 100% of the quote in force');
   step('ladder walked to ACCEPTED (400k collected across five tranches)');
   const referral = referralCreditIssuance({ ledger, bookingId: 'OPS12-001', familyId: 'family-rehman', amountPkr: 5000, at: t, evidence: ['desk-memo:referral-family-malik'] });

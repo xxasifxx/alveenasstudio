@@ -2,7 +2,7 @@
 
 Sub-agent scope: §A2 Payment Window & Supplier-Securing Deposits. Reads: this doc + Spec v3 §A2, §1.1–§1.4, §3.2, §5.5, §6. Column legend in [00-index.md](../00-index.md). Rulings in [99-assumptions.md](../99-assumptions.md).
 
-Provenance: rows added 2026-09-12 by operator directive (Amendment A2 — payment window 48h→T-14; conditional supplier-securitizing deposits on a 25%–70% sliding scale). **No pre-existing row was amended.** PW rows extend the Wave-1 desk escrow rails (`src/lib/desk/escrowLadder.ts`); they do not replace them. **Amendment A3 (2026-09-16):** §A2.3 is reconciled by Spec §A3.1 — PW-003 cross-reference added; description text only; no Action IDs or statuses changed.
+Provenance: rows added 2026-09-12 by operator directive (Amendment A2 — payment window 48h→T-14; conditional supplier-securitizing deposits on a 25%–70% sliding scale). **No pre-existing row was amended.** PW rows extend the Wave-1 desk milestone protection rails (`src/lib/desk/milestoneLadder.ts`); they do not replace them. **Amendment A3 (2026-09-16):** §A2.3 is reconciled by Spec §A3.1 — PW-003 cross-reference added; description text only; no Action IDs or statuses changed.
 
 | Action ID | Action Description | Spec Requirement | Stakeholder | Dependencies | Milestone | Compliance | Status | Verification |
 |---|---|---|---|---|---|---|---|---|

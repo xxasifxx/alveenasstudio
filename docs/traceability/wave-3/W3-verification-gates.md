@@ -4,7 +4,7 @@ Sub-agent scope: §6 gate execution. Reads: this doc + Spec v3 §6 (all gates), 
 
 | Action ID | Action Description | Spec Requirement | Stakeholder | Dependencies | Milestone | Compliance | Status | Verification |
 |---|---|---|---|---|---|---|---|---|
-| GATE-001 | G1 Escrow integrity: ladder + ledger reconcile end-to-end | §6 G1; §3.2, §3.4 | Gate runner; Operator | DESK-001…005, ONB-003 | Wave 3 | G1; MI1, MI2 | Complete | G1 evidence pack: zero unexplained ledger deltas |
+| GATE-001 | G1 Milestone Protection integrity: ladder + ledger reconcile end-to-end | §6 G1; §3.2, §3.4 | Gate runner; Operator | DESK-001…005, ONB-003 | Wave 3 | G1; MI1, MI2 | Complete | G1 evidence pack: zero unexplained ledger deltas |
 | GATE-002 | G2 Matcher intake absence: B8 fields provably gone | §6 G2; §4; §5 | Gate runner | MATCH-001…015, CLEAN-007 | Wave 3 | G2; B8 | Complete | G2 evidence: intake snapshots show only permitted fields |
 | GATE-003 | G3 Portion-level women-only end-to-end | §6 G3; §3.1 | Gate runner | MATCH-003, MATCH-009, TALENT-004 | Wave 3 | G3/G4-supporting | Complete | G3 evidence: flagged portion refuses non-conforming assignment |
 | GATE-004 | G4 City floor coverage via association sets | §6 G4; §1 association sets | Gate runner | MATCH-007, MATCH-008, ONB-007; ONB-008 slot (partner list post hoc, R-15) | Wave 3 | G4/G5 | Complete | G4 evidence: routing to association-set slot proven; partner-list completeness verified when filled |

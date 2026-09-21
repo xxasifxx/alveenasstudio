@@ -26,7 +26,7 @@
 
 ## 2. Validation on the populated sample data (R-27)
 
-The nine sample-filled slots (escrow ref `HBL-0142-PKR-ALVS-ESCROW-01`; deputy `Hira Riaz`; fee matrix 5/8/12; referral PKR 5,000; deposit basis PEAK_MONTH @ 40%; 12-row rate card; TVC bars 80/85/75/70; 3 association sets; 4 city floors) were validated **as consumed**, not as constants:
+The nine sample-filled slots (milestone protection ref `HBL-0142-PKR-ALVS-COLLECT-01`; deputy `Hira Riaz`; fee matrix 5/8/12; referral PKR 5,000; deposit basis PEAK_MONTH @ 40%; 12-row rate card; TVC bars 80/85/75/70; 3 association sets; 4 city floors) were validated **as consumed**, not as constants:
 
 - **Settings:** every consumption point is slot-fed, zero hardcode — `bookingFeeDisplay`, `referralCreditDisplay`, `suggestedDepositTargetPercent`, `rateCardFloorFor`, `getCityFloor` all resolve from the filled config (verify:desk [10], verify:matcher [6][7], verify:wave2 R-27 rows).
 - **Integrations:** WhatsApp deep links live-verified in Chrome (both `/match` and `/join-guild` produce `https://wa.me/923275324081?text=…` with the compiled brief); static-server SPA fallback serves all registered routes; local-first persistence (R-21) — no cloud transport.
@@ -39,7 +39,7 @@ The nine sample-filled slots (escrow ref `HBL-0142-PKR-ALVS-ESCROW-01`; deputy `
 |---|---|---|
 | Customer | Home, curated + programmatic landings, `/match` two-stage (both stages + result), `/trust` copy law, WhatsApp handoff | E2E `ui:*` journeys, verify:matcher 32 |
 | Supplier | `/talent` directory + profile, `/join-guild` unified gateway → WhatsApp; headless orders/inventory/comms/report modules | E2E `ui:talent`, `ui:join-guild`, `module:supplier-operations`; verify:wave4-supplier 14 |
-| Operator (desk) | Operator journal laws, booking-trail completeness, escrow/payout/cancellation/SLA/continuity rails, config-fill slots | E2E `module:desk-journal`; verify:desk 33; verify:wave4-operator 16; exercise:desk 13 |
+| Operator (desk) | Operator journal laws, booking-trail completeness, milestone protection/payout/cancellation/SLA/continuity rails, config-fill slots | E2E `module:desk-journal`; verify:desk 33; verify:wave4-operator 16; exercise:desk 13 |
 | Post-event client | Support requests + SLA, §1.4 refunds (record-only), G7-gated feedback, escalation ladder | E2E `module:post-event-resolution`; verify:wave4-postevent 18 |
 
 ## 4. Spec pins verified untouched (constraint 1 of R-27)

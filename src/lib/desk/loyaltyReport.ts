@@ -10,7 +10,7 @@
  *   C. the §3.5 projected chain (familyChainLedgerFromLedger) reconciled
  *      against the view by reconcileChainWithLedger (units, edges, drift).
  *
- * Redemption applications ride recorded CLIENT_ESCROW_COLLECTION evidence
+ * Redemption applications ride recorded CLIENT_MILESTONE_COLLECTION evidence
  * anchors (loyaltyRedemption), so the outstanding balance per family is a
  * pure ledger fold: issued minus applied. Nothing is memory-dependent
  * (§3.2); nothing is estimated (R-15). A reconciled=false report is a desk

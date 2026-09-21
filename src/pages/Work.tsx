@@ -30,7 +30,7 @@ const Work: React.FC = () => {
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
         title="The Visual Archive | Wedding Photography & Films Pakistan"
-        description="Explore accredited wedding photography and cinematic films across Pakistan. Heirloom portraiture, vibrant sangeets, and family legacy backed by milestone escrow."
+        description="Explore accredited wedding photography and cinematic films across Pakistan. Heirloom portraiture, vibrant sangeets, and family legacy backed by protected milestone payments."
         canonical="/work"
         keywords="wedding photography archive Pakistan, luxury wedding cinema Lahore, bridal portraits Islamabad, Pakistani wedding heirloom photos, accredited wedding filmmakers"
         breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'The Visual Archive', path: '/work' }]}
@@ -58,7 +58,7 @@ const Work: React.FC = () => {
             milestone delivery.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
-            {['Accredited studios', 'Protected milestone escrow', 'Published only with written consent'].map(
+            {['Accredited studios', 'Protected Milestone Payments', 'Published only with written consent'].map(
               (badge) => (
                 <span
                   key={badge}
@@ -90,17 +90,17 @@ const Work: React.FC = () => {
           ))}
         </div>
 
-        {/* Discretion & Consent explainer (G7/R-11) */}
+        {/* Discretion & Consent explainer */}
         <div className="mt-8 rounded-lg border border-rose-200 bg-rose-50 p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rose-700">
             Our Non-Exhibition Guarantee
           </p>
           <h2 className="mt-2 font-playfair text-xl font-semibold text-stone-900">
-            Why you won't see our private purdah celebrations in this public archive.
+            Why you won't see our private privacy celebrations in this public archive.
           </h2>
           <p className="mt-3 max-w-3xl text-sm leading-relaxed text-stone-600">
             Many of our collective's most moving celebrations — ladies-only dholkis, segregated
-            mehndi halls, and intimate bridal preparations — are protected under strict purdah
+            mehndi halls, and intimate bridal preparations — are protected under strict privacy
             protocol. Under our two-step written consent standard, zero
             frames from these events are ever published online or exhibited in public. What you
             see in this archive represents exclusively client-authorized moments released with
@@ -110,7 +110,7 @@ const Work: React.FC = () => {
             to="/privacy"
             className="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-rose-800 underline underline-offset-4 hover:text-rose-900"
           >
-            Review Our Modesty &amp; Purdah Charter
+            Review Our Modesty &amp; Privacy Charter
             <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>
@@ -225,7 +225,7 @@ const Work: React.FC = () => {
         <p className="text-stone-600 mb-8">
           Share your dates, venue, and visual preferences with our senior production desk. We
           match verified lead filmmakers and dedicated female crews within 2 hours — with zero
-          booking fee to brief and complete milestone escrow protection.
+          booking fee to brief and complete protected milestone payments.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link to="/match">

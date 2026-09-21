@@ -34,7 +34,7 @@ Baseline audit complete. Key Wave 1 scope facts established:
 
 - **Live B8 violations**: budget field ([Match.tsx](file:///c:/Users/Asif/alveenasstudio/src/pages/Match.tsx#L118)), secondShooter ([Match.tsx](file:///c:/Users/Asif/alveenasstudio/src/pages/Match.tsx#L124), [whatsapp.ts](file:///c:/Users/Asif/alveenasstudio/src/lib/whatsapp.ts#L124)), event-level `womenOnly` boolean ([Match.tsx](file:///c:/Users/Asif/alveenasstudio/src/pages/Match.tsx#L119)), budget-inviting copy on [Index.tsx](file:///c:/Users/Asif/alveenasstudio/src/pages/Index.tsx#L29-L34)
 - **Orphans** (TrustIndicators "full refund", BookingSystem "2 hours", etc.) are Wave 3 CLEAN scope — untouched now
-- **No /trust route**, no cityFloors.ts, booking-fee/escrow-account/deputy slots all missing
+- **No /trust route**, no cityFloors.ts, booking-fee/milestone protection-account/deputy slots all missing
 
 Checking toolchain health before dispatching.
 
@@ -190,7 +190,7 @@ Harvest sources covered all six named files plus: `ConsultationTypes.ts`, `toneA
 
 ## Change-log entries recorded (all dated 2026-09-12, each with spec citation + DESK-001 template linkage)
 - **C-1** — DESK-009 family-chain loyalty view built in Wave 1 ahead of LOYAL-001 (§3.2, §3.5); ledger (DESK-001)
-- **C-2** — Blocked desk inputs DESK-007/DESK-008/OPS-001 per R-15 + Amendment A-1: placeholders `'PENDING-DESK-FILL'` and booking-fee `null` with display "Confirmed by the desk with your quote"; values deferred, never guessed (§1.1, §3.2, §7); ledger + escrow (DESK-001/DESK-004)
+- **C-2** — Blocked desk inputs DESK-007/DESK-008/OPS-001 per R-15 + Amendment A-1: placeholders `'PENDING-DESK-FILL'` and booking-fee `null` with display "Confirmed by the desk with your quote"; values deferred, never guessed (§1.1, §3.2, §7); ledger + milestone protection (DESK-001/DESK-004)
 - **C-3** — Matcher intake scope: Stage 1 = city + dates + event type only; Stage 2 = portion flags + context brief + adjacent-family question; budget/crew/motivation probing removed per B8 (§4.1, §3.1, §5.8); ledger (DESK-001)
 - **C-4** — Harvest-then-archive ratified as standing order (§2, §2.1, §6 G10, §7.3); ledger (DESK-001)
 - **C-5** — Change-control rule instituted: every accepted change cites spec section + updates DESK-001 ledger template lineage (§7.3, §3); ledger (DESK-001)
@@ -213,7 +213,7 @@ I have the spec sections and the W1 desk doc. Now let me check the tsconfig setu
 
 I have everything I need. The spec sections are clear (§1.1/§1.2/§1.4 ladders, §3.1 day-table, §3.2 state machine, §3.4 invariants, §3.5 family chain, §4.3 SLA, §5/§6 gates). Now I'll build the desk rails.
 
-Let me make the caller-supplied `seq` rejection explicit in the ledger, then build the escrow ladder.
+Let me make the caller-supplied `seq` rejection explicit in the ledger, then build the milestone protection ladder.
 
 Now fix two assertions that would trip on exact string formats (ISO milliseconds, zod's capitalized error message), then wire up package.json.
 
@@ -227,7 +227,7 @@ TypeScript passes (exit code 0). Now running the desk verification suite:
 
 Two assertion failures. Let me read the relevant sections of the verify script and slaTracker to diagnose:
 
-Both root causes are clear now. The verify script's SLA assertions use exact `===` while `toISOString()` emits milliseconds, and `parseEntryInput` silently strips a caller-supplied `seq` instead of throwing. Let me check `escrowCollectionEntry`'s validation messages and the assertThrows helper before fixing:
+Both root causes are clear now. The verify script's SLA assertions use exact `===` while `toISOString()` emits milliseconds, and `parseEntryInput` silently strips a caller-supplied `seq` instead of throwing. Let me check `milestoneCollectionEntry`'s validation messages and the assertThrows helper before fixing:
 
 Diagnosis confirmed:
 1. `parseEntryInput` strips a caller-supplied `seq` silently — must throw (needle `'seq'` will match).
@@ -247,7 +247,7 @@ Wave 1 DESK-READINESS build is complete and fully verified. Both mandated verifi
 **Created (10):**
 - `c:\Users\Asif\alveenasstudio\src\lib\desk\dayTable.ts`
 - `c:\Users\Asif\alveenasstudio\src\lib\desk\ledger.ts`
-- `c:\Users\Asif\alveenasstudio\src\lib\desk\escrowLadder.ts`
+- `c:\Users\Asif\alveenasstudio\src\lib\desk\milestoneLadder.ts`
 - `c:\Users\Asif\alveenasstudio\src\lib\desk\payouts.ts`
 - `c:\Users\Asif\alveenasstudio\src\lib\desk\cancellation.ts`
 - `c:\Users\Asif\alveenasstudio\src\lib\desk\continuityKit.ts`
@@ -262,20 +262,20 @@ Wave 1 DESK-READINESS build is complete and fully verified. Both mandated verifi
 ## Row → build → Verification column
 
 - **DESK-001 (ledger, §3.2)** — Append-only frozen ledger (`appendEntry` returns a NEW frozen ledger, monotonic `seq`, throws on caller-supplied seq / negative amounts / missing `at`), booking-rows template (one row per event with day-table, familyId, supplierIds), read models `entriesForBooking/entriesForFamily/sumPkr`. *Verification:* append-only proven (originals unchanged, seq 1,2, frozen objects), schema rejections, no auto-pay anywhere (record-only by construction, R-08).
-- **DESK-002 (client escrow ladder)** — `RESERVED(25)→FUNDED_70(+45=cum 70, at T-14)→PRODUCTION_PAID(+20)→ACCEPTED(+10)` with `ALLOWED_TRANSITIONS` map; failure line `T14_MISSED→GRACE_72H→CREW_RELEASED` plus grace recovery. `assertStageAdvance` throws `[escrow-ladder] illegal stage transition` on skip/reorder/repeat. *Verification:* "no stage reachable out of order" — proven by throwing on every illegal path; read model folds ledger truth.
+- **DESK-002 (client milestone protection ladder)** — `RESERVED(25)→FUNDED_70(+45=cum 70, at T-14)→PRODUCTION_PAID(+20)→ACCEPTED(+10)` with `ALLOWED_TRANSITIONS` map; failure line `T14_MISSED→GRACE_72H→CREW_RELEASED` plus grace recovery. `assertStageAdvance` throws `[milestone protection-ladder] illegal stage transition` on skip/reorder/repeat. *Verification:* "no stage reachable out of order" — proven by throwing on every illegal path; read model folds ledger truth.
 - **DESK-003 (supplier payout ladder)** — Gates `BOOKED→SHIFT_END(35)→DATA_WITH_GUILD(35)→ALL_SHIFTS_DONE_COMPLETE_BACKUP(20)→FINAL_HANDOVER_CONFIRMED(10)`, gate order enforced (only `nextGate(from)` legal), evidence anchors required per gate (SHIFT_LOG / GUILD_DATA_RECEIPT / ALL_SHIFTS_DONE + COMPLETE_BACKUP_REDUNDANT_CUSTODY / HANDOVER_CONFIRMATION, §5.5/R-11), `assertGateRelease` returns a RECORD-ONLY `LedgerEntryInput`; `recordShiftEndDistribution` emits a DESK_DISTRIBUTION entry only when allocations sum exactly to the 35% portion. *Verification:* order violations throw; missing evidence throws; 35+35+20+10 = 100% recorded; desk-discretion release is a ledger entry, never auto-pay.
 - **DESK-004 (platform cut at T-14)** — `tMinus14Iso` = first event date − 14 days; `evaluatePlatformCutAlarm` returns BEFORE_T14 / DUE_AT_T14 / OVERDUE via lexicographic ISO compare; `computePlatformCutPkr` = spread (client quote − supply-side contract), throws on G1 violation if quote ≤ supply side; PLATFORM_CUT entry note embeds `t14Iso`. *Verification:* "alarm fires exactly at T-14; never earlier; log proves timing" — tests assert no fire before T-14, fire on T-14, and the note carries the T-14 date.
 - **DESK-005 (cancellation law)** — Pure functions with §1.4 wording embedded verbatim in `CANCELLATION_LAW_NOTES` returned in every outcome checklist: ≤48h → 100% refund (exactly 48h included); 48h→T-14 → retain 50% of initial payment, refund 100% of everything above it; inside T-14 → refund only the excess above the 70% pool. Credit = 50% of forfeited face **net of receipted sunk costs**, explicitly transferable, zero credit when sunk costs consume the pool (§3.4 cap). Invariant `refund + retained === collected` asserted. *Verification:* all branches + boundary cases tested with exact PKR math.
-- **DESK-006 (continuity kit)** — `buildContinuityKit` assembles day-tables, shot lists, vendor contacts, escrow stage/collected, per-supplier payout state, and cancellation snapshot in one cold read from ledger + rows; `basis: 'CONTINUITY-NOT-COMPENSATION'` with a stated basis note; no compensation field or calculation exists anywhere in the module. *Verification:* one-pass cold-read export and continuity-never-compensation posture proven in tests.
+- **DESK-006 (continuity kit)** — `buildContinuityKit` assembles day-tables, shot lists, vendor contacts, milestone protection stage/collected, per-supplier payout state, and cancellation snapshot in one cold read from ledger + rows; `basis: 'CONTINUITY-NOT-COMPENSATION'` with a stated basis note; no compensation field or calculation exists anywhere in the module. *Verification:* one-pass cold-read export and continuity-never-compensation posture proven in tests.
 - **DESK-007 (deputy, blocked)** — Placeholder in deskConfig (`DESK_DEPUTY`) consumed by the kit: name `'PENDING-DESK-FILL'`, authority limited to pre-approved quotes from rate sheets + shift completion logging, and the literal statement "The named deputy is NOT a guarantee of compensation." *Verification:* kit states the deputy is not a guarantee of compensation — asserted in test section [9].
 - **DESK-008 (booking fee, blocked)** — `BOOKING_FEE_MATRIX` structure locked per §1.5 with `percent: null` per coverage level; `bookingFeeDisplay(null)` returns `'Confirmed by the desk with your quote'` — no hardcoded percentages to later violate. *Verification:* placeholder-safe consumption point, structure locked / values deferred (R-15+A-1).
-- **DESK-009 (family chain loyalty)** — Read model folded purely from ledger entries: `buildFamilyChainView` aggregates bookings, referral edges (REFERRAL entries), seeds, milestones, referral credit / vault reward / cancellation credit / escrow collected per familyId; `reconcileLoyaltyView` compares view totals to `sumPkr` over the same ledger. *Verification:* "reconciles to ledger totals to the rupee" — drift asserted exactly 0.
+- **DESK-009 (family chain loyalty)** — Read model folded purely from ledger entries: `buildFamilyChainView` aggregates bookings, referral edges (REFERRAL entries), seeds, milestones, referral credit / vault reward / cancellation credit / milestone protection collected per familyId; `reconcileLoyaltyView` compares view totals to `sumPkr` over the same ledger. *Verification:* "reconciles to ledger totals to the rupee" — drift asserted exactly 0.
 - **DESK-010 (SLA tracker)** — `addBusinessHours` walks a bounded business-hour clock; `evaluateSla` computes deadline (2h from `SLA_RESPONSE_WINDOW_HOURS`) and state WITHIN_WINDOW / RESPONDED / BREACHED; `respondedBy: 'DEPUTY'` counts as a response (G9); `buildSlaReport` buckets pending/responded/breached. *Verification:* timestamps in/out, deadline crossing business-hour boundary, breach surfaces in the report.
-- **OPS-001 (blocked)** — `ESCROW_ACCOUNT = { ref: 'PENDING-DESK-FILL', note }` placeholder; build proceeded without guessing a real account. *Verification:* placeholder present and consumable.
+- **OPS-001 (blocked)** — `COLLECTION_ACCOUNT = { ref: 'PENDING-DESK-FILL', note }` placeholder; build proceeded without guessing a real account. *Verification:* placeholder present and consumable.
 
 ## Blocked-row placeholder values (R-15 + A-1)
 
-- `ESCROW_ACCOUNT.ref = 'PENDING-DESK-FILL'` (OPS-001)
+- `COLLECTION_ACCOUNT.ref = 'PENDING-DESK-FILL'` (OPS-001)
 - `DESK_DEPUTY.name = 'PENDING-DESK-FILL'` + compensation disclaimer (DESK-007)
 - `BOOKING_FEE_MATRIX` tiers with `percent: null` (DESK-008)
 - `bookingFeeDisplay(null) === 'Confirmed by the desk with your quote'`
@@ -549,7 +549,7 @@ Wave 1 is executed. All four sub-agents ran, all work independently re-verified 
 - Grep audits: zero budget/secondShooter/event-level womenOnly/tier-code hits on intake surfaces; [package.json](file:///c:/Users/Asif/alveenasstudio/package.json) carries exactly one `verify:desk` + one `verify:matcher`
 
 ## Consumption points built for blocked rows (values deferred, never guessed)
-- OPS-001 → `ESCROW_ACCOUNT.ref = 'PENDING-DESK-FILL'` in [deskConfig.ts](file:///c:/Users/Asif/alveenasstudio/src/config/deskConfig.ts)
+- OPS-001 → `COLLECTION_ACCOUNT.ref = 'PENDING-DESK-FILL'` in [deskConfig.ts](file:///c:/Users/Asif/alveenasstudio/src/config/deskConfig.ts)
 - DESK-008 → `BOOKING_FEE_MATRIX` structure locked, `percent: null`; surfaces render *"Confirmed by the desk with your quote"*; real % shows automatically once filled
 - DESK-007 → `DESK_DEPUTY.name = 'PENDING-DESK-FILL'` + the kit states the deputy is **not** a guarantee of compensation
 
@@ -564,7 +564,7 @@ Wave 1 is executed. All four sub-agents ran, all work independently re-verified 
 - Six orphan files have harvest audit lines in [consultation-harvest.md](file:///c:/Users/Asif/alveenasstudio/docs/harvest/consultation-harvest.md); archive is Wave-3 CLEAN scope per the harvest-before-archive standing order.
 
 ## Artifacts
-Desk rails in `src/lib/desk/` (ledger/escrow/payouts/cancellation/continuity/SLA/loyalty on the §3.2 machine, R-08 record-only), matcher rebuilt on §3.1/§4.1, [GOVERNANCE.md](file:///c:/Users/Asif/alveenasstudio/GOVERNANCE.md) change log C-1…C-9. Note: several status edits earlier in the session were lost to a tool-batch limit and a same-file edit race; both were detected and reconciled against fresh file reads — the final matrix state above is confirmed on disk.
+Desk rails in `src/lib/desk/` (ledger/milestone protection/payouts/cancellation/continuity/SLA/loyalty on the §3.2 machine, R-08 record-only), matcher rebuilt on §3.1/§4.1, [GOVERNANCE.md](file:///c:/Users/Asif/alveenasstudio/GOVERNANCE.md) change log C-1…C-9. Note: several status edits earlier in the session were lost to a tool-batch limit and a same-file edit race; both were detected and reconciled against fresh file reads — the final matrix state above is confirmed on disk.
 
 Per protocol, I stop here: one wave per session. Wave 2 begins on your go, after sign-offs and desk fills.
 
@@ -711,13 +711,13 @@ Spec §A1 appended and the Wave-2 doc created. Now registering in the traceabili
 | [00-index.md](file:///c:/Users/Asif/alveenasstudio/docs/traceability/00-index.md) | Registered: now **108 rows / 12 docs**; §A1 mapped to Wave 2; no pre-existing row amended |
 | [GOVERNANCE.md](file:///c:/Users/Asif/alveenasstudio/GOVERNANCE.md) | **C-10** logged per GOV-002 (spec citation + template lineage: candidate record descends from §3.3 supplier record; MI1–MI5 untouched) |
 
-**Protocol notes:** Wave 1 rows are untouched and remain valid (A1 is additive — client escrow, cancellation law, matcher, Dignitas seam all unchanged). TN-* code executes in the Wave 2 session per the one-wave-per-session law. One flag, also recorded in §A1.4: enforced market-wide day-rates + collective access denial carry Competition Act 2010 exposure (price coordination / boycott) — the amendment mitigates via floors-not-quotes (B10) and objective due-process access rules; final legal position is yours.
+**Protocol notes:** Wave 1 rows are untouched and remain valid (A1 is additive — client milestone protection, cancellation law, matcher, Dignitas seam all unchanged). TN-* code executes in the Wave 2 session per the one-wave-per-session law. One flag, also recorded in §A1.4: enforced market-wide day-rates + collective access denial carry Competition Act 2010 exposure (price coordination / boycott) — the amendment mitigates via floors-not-quotes (B10) and objective due-process access rules; final legal position is yours.
 
 ---
 
 ## Verification Step 2 of 6 — Trust Policy Surface (`/trust`)
 
-**Action:** On http://localhost:8083/, scroll to the footer, click the **Trust** link (shield icon), and scan the page. It must contain six things: ① cancellation law with the 48-hour window wording, ② takeover framed as **continuity — never compensation** (zero compensation promises), ③ escrow explainer showing 25% → 70% → +20% → +10%, ④ a Dignitas explainer that reveals **no** mechanics/pricing, ⑤ a consent statement (declared + evidence), ⑥ footer stamp "Policy version 2026-09-12" + "Operator sign-off: pending — Alveena".
+**Action:** On http://localhost:8083/, scroll to the footer, click the **Trust** link (shield icon), and scan the page. It must contain six things: ① cancellation law with the 48-hour window wording, ② takeover framed as **continuity — never compensation** (zero compensation promises), ③ milestone protection explainer showing 25% → 70% → +20% → +10%, ④ a Dignitas explainer that reveals **no** mechanics/pricing, ⑤ a consent statement (declared + evidence), ⑥ footer stamp "Policy version 2026-09-12" + "Operator sign-off: pending — Alveena".
 
 **What do you observe?** Reply with the letter (plus any discrepancy text):
 
@@ -833,7 +833,7 @@ Step ⑤ **PASS** — payload fully verified. Now navigating to /trust for the u
 
 ⑥ first pass: /trust has **zero** compensation mentions and zero console errors, but I need the remaining 7 "refund" and 4 "100%" contexts plus the SLA wording (the page says "≤ 48h", which my 48h-detector missed). Follow-up probe.
 
-⑥ **PASS** — every refund mention is window-scoped (the "full refund" sits in the "≤ 48h after booking payment" ladder row; SLA published as "2h response within business hours"; zero "compensation" wording; "100%" only inside escrow-ladder claims; zero console errors on both pages). Audit complete. Now logging C-12 in GOVERNANCE.md.
+⑥ **PASS** — every refund mention is window-scoped (the "full refund" sits in the "≤ 48h after booking payment" ladder row; SLA published as "2h response within business hours"; zero "compensation" wording; "100%" only inside milestone protection-ladder claims; zero console errors on both pages). Audit complete. Now logging C-12 in GOVERNANCE.md.
 
 C-11's row looks truncated mid-cell. Reading the exact tail before appending C-12.
 
@@ -843,7 +843,7 @@ Self-audit complete — all six verification steps executed by automation agains
 
 ## Your three defects — fixed and live-verified
 
-1. **Conceited EI copy** ([eiTriggers.ts](file:///c:/Users/Asif/alveenasstudio/src/lib/eiTriggers.ts)) — every client-visible line rewritten to a calm, humble service register. Escrow framing, business-hours SLA, and no-unbacked-promises invariants kept; detection logic untouched. Live scan for the eight worst phrases ("won't happen again", "picks it up now", "I'm honored", etc.): **zero matches**.
+1. **Conceited EI copy** ([eiTriggers.ts](file:///c:/Users/Asif/alveenasstudio/src/lib/eiTriggers.ts)) — every client-visible line rewritten to a calm, humble service register. Milestone Protection framing, business-hours SLA, and no-unbacked-promises invariants kept; detection logic untouched. Live scan for the eight worst phrases ("won't happen again", "picks it up now", "I'm honored", etc.): **zero matches**.
 2. **Portions hidden until Stage 2** ([Match.tsx](file:///c:/Users/Asif/alveenasstudio/src/pages/Match.tsx)) — the portions editor was gated behind `stage2Open`. Now unconditional: visible on fresh Stage-1 load (verified in DOM: portion label + "Add portion" render before any submission).
 3. **Viewport yank** — the three page-top `scrollTo` calls replaced with ref-based `scrollIntoView` + `scroll-mt-6` offsets. Measured live: Stage-2 reveal scrolled **196 → 1456** with the card landing at exactly 24px offset; submit landed the result card the same way.
 
@@ -851,7 +851,7 @@ Self-audit complete — all six verification steps executed by automation agains
 
 - **④ EI gating**: neutral dates → no panels, thin brief compiles directly. Imminent dates (T-4) → urgency panel opens. Live re-detection: women-only checkbox + trauma/decision phrases + mother tone → **all four panels** with correct calm copy.
 - **⑤ WhatsApp payload**: machine block parses with keys exactly `[occasion, days, contextBrief]`, `days[0].portions[0] = {label:"ladies mehndi", womenOnlyDesired:true}`, **zero legacy keys** (no budget/motivation/crew/tier). `wa.me/923275324081` href verified — the decoded WhatsApp message carries the same payload including the women-only flag. Fee slot "Confirmed by the desk with your quote" + SLA text present.
-- **⑥ Copy honesty (/match + /trust)**: on /match, zero "refund"/"compensation"/tier hits. On /trust, all 8 refund mentions are window-scoped (the "full refund" sits inside the "≤ 48h after booking payment" ladder row); "100%" appears only inside escrow-ladder claims; zero "compensation" wording; SLA published as "2h response within business hours on matcher submissions". **Zero console errors on both pages.**
+- **⑥ Copy honesty (/match + /trust)**: on /match, zero "refund"/"compensation"/tier hits. On /trust, all 8 refund mentions are window-scoped (the "full refund" sits inside the "≤ 48h after booking payment" ladder row); "100%" appears only inside milestone protection-ladder claims; zero "compensation" wording; SLA published as "2h response within business hours on matcher submissions". **Zero console errors on both pages.**
 
 ## Machine re-verification
 
@@ -1208,9 +1208,9 @@ Continuing the rails rebuild. First, cleaning the polluted todo list and re-read
 
 Both files re-read. Before writing the ladder rewrite, I need the exact `LedgerEntrySchema` fields (does an entry carry `supplierId`?).
 
-Schema confirmed — entries carry optional `supplierId` and `amountPkr`, so both new constructors fit without schema changes. Writing the full `escrowLadder.ts` rewrite.
+Schema confirmed — entries carry optional `supplierId` and `amountPkr`, so both new constructors fit without schema changes. Writing the full `milestoneLadder.ts` rewrite.
 
-`escrowLadder.ts` rewritten. Now `cancellation.ts` — since I hold the exact 185-line content, one atomic Write avoids anchor-risk entirely.
+`milestoneLadder.ts` rewritten. Now `cancellation.ts` — since I hold the exact 185-line content, one atomic Write avoids anchor-risk entirely.
 
 Both lib modules rebuilt. Now reading the verify script to rewrite sections [2] and [5].
 

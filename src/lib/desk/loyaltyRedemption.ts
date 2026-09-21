@@ -5,7 +5,7 @@
  *
  * §1.7.5: referral rewards are TRANSFERABLE CREDIT. The network issues
  * credit and the network honors credit — the ONLY redemption path is
- * application against a FUTURE network booking's escrow obligation.
+ * application against a FUTURE network booking's protected milestone payments obligation.
  * `REDEMPTION_PATHS` is the exhaustive enumeration: there is no cash-out,
  * no payout, no conversion entry kind anywhere in the rails — credit can
  * reduce what a client owes, never move money out (G9).
@@ -20,12 +20,12 @@
  *      transmute into change handed back over the desk.
  *
  * R-08: this module plans and gates only. The desk records the redemption
- * by attaching `redemptionEvidenceAnchor` to the next CLIENT_ESCROW_COLLECTION
+ * by attaching `redemptionEvidenceAnchor` to the next CLIENT_MILESTONE_COLLECTION
  * entry and collecting only the cash remainder — the shortfall on the receipt
  * carries its own provenance (R-11).
  */
 import type { DeskLedger } from './ledger';
-import { escrowStateForBooking, updatedQuotePkr } from './escrowLadder';
+import { milestoneStateForBooking, updatedQuotePkr } from './milestoneLadder';
 
 /** The exhaustive redemption path enumeration — one path, by law. */
 export const REDEMPTION_PATHS = ['FUTURE_BOOKING_CREDIT'] as const;
@@ -64,7 +64,7 @@ export function appliedCreditForFamily(ledger: DeskLedger, familyId: string): nu
   const prefix = `CREDIT_REDEMPTION:${familyId}:`;
   let applied = 0;
   for (const e of ledger.entries) {
-    if (e.kind !== 'CLIENT_ESCROW_COLLECTION') continue;
+    if (e.kind !== 'CLIENT_MILESTONE_COLLECTION') continue;
     for (const ev of e.evidence ?? []) {
       if (ev.startsWith(prefix)) {
         const amount = Number(ev.split(':')[3]);
@@ -98,7 +98,7 @@ export function planCreditRedemption(params: RedemptionPlanParams): CreditRedemp
       `[loyalty] requestedPkr must be a positive integer, got ${params.requestedPkr}`,
     );
   }
-  const state = escrowStateForBooking(params.ledger, params.bookingId);
+  const state = milestoneStateForBooking(params.ledger, params.bookingId);
   if (state.stage === 'ACCEPTED') {
     throw new Error(
       `[loyalty] redemption refused for ${params.bookingId}: booking is ACCEPTED — credit applies to FUTURE bookings only (§1.7.5)`,

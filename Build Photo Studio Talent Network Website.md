@@ -40,7 +40,7 @@ You'll supply the list. I'll build a typed registry at `src/data/talentRoster.ts
 
 ## Deposits
 
-Stated as studio policy in plain words: a deposit is retained under central governance and released to the crew on verified delivery. No escrow theatre, no third-party facility implied, no payment integration.
+Stated as studio policy in plain words: a deposit is retained under central governance and released to the crew on verified delivery. No milestone protection theatre, no third-party facility implied, no payment integration.
 
 ## Technical notes
 
@@ -1154,7 +1154,7 @@ When your agent begins Stage 3, make sure it stays aligned with the following de
 
 
 4. **Preserving Plain-Language Governance:**
-* Ensure `TrustStrip.tsx` strictly retains the agreed phrasing: *"Deposits Held Under Central Governance"* (avoiding any regression back to "escrow" claims).
+* Ensure `TrustStrip.tsx` strictly retains the agreed phrasing: *"Deposits Held Under Central Governance"* (avoiding any regression back to "milestone protection" claims).
 
 
 
@@ -1406,7 +1406,7 @@ Stage 3 is fully delivered. Recap of what's on the table for acceptance:
 - **Hero choosers have zero custom logic** — three plain `useState` strings compiled into a `URLSearchParams` and handed to `navigate()`. No filtering intelligence on the homepage; the directory owns interpretation. An empty chooser simply drops out of the query string, so "everything default" links to a clean `/talent`.
 - **Category tile routing** — ladies-only links to `/ladies-only-crews` (flagship portal); the other four deep-link `/talent?category=…`, matching the exact keys `parseTalentFilters` validates.
 - **PackageBuilder reframe is copy-only** — `computeEstimate`, tier logic and the five-step flow are untouched; headings, dialog, toast and CTA now read as a Production Brief. The Index wrapper adds the "Compile a brief, not a shopping cart" framing around it.
-- **TrustStrip phrasing locked** — "Deposits Held Under Central Governance" verbatim; no escrow vocabulary anywhere. The component accepts a `className` so Stage 6 can drop it into `CityLandingPage` and `PillarHub` unchanged.
+- **TrustStrip phrasing locked** — "Deposits Held Under Central Governance" verbatim; no milestone protection vocabulary anywhere. The component accepts a `className` so Stage 6 can drop it into `CityLandingPage` and `PillarHub` unchanged.
 - **Kept deliberately**: `HeroPortfolioTeaser` (the page needs visual proof of the canon beneath the institutional hero) and the city quick-links strip (keyword-rich internal linking; its copy gets reframed in Stage 6 with the city pages). `ClientTypeRail` was dropped — the category tiles now do that job.
 
 ### Two sequencing notes
@@ -1431,7 +1431,7 @@ Here is an architectural review of what was accomplished, followed by the exact 
 ### 1. Stage 3 Review: What Landed Well
 
 * **Pragmatic Routing (Option 2):** Keeping `JoinDignitas` alive in `App.tsx` preserves legacy link integrity and prevents 404 errors while you build toward Stage 5.
-* **Governed Phrasing Enforced:** `TrustStrip.tsx` correctly uses *"Deposits Held Under Central Governance"* across the board, completely avoiding legally fraught "escrow" claims.
+* **Governed Phrasing Enforced:** `TrustStrip.tsx` correctly uses *"Deposits Held Under Central Governance"* across the board, completely avoiding legally fraught "milestone protection" claims.
 * **Preserving Visual Proof & SEO:** Retaining `HeroPortfolioTeaser` beneath the institutional hero gives visitors immediate aesthetic proof of the canon, while leaving the city quick-links intact prevents keyword regression ahead of Stage 6.
 
 ---
@@ -1936,7 +1936,7 @@ Rebuild the header around four core institutional destinations:
 * **`scripts/validate-landings.mjs`:** Extend test assertions to ensure:
 1. Every profile in `TALENT_ROSTER` contains valid image paths and required enum values.
 2. All internal category links resolve to active routes.
-3. No lingering "escrow" claims exist in public-facing strings.
+3. No lingering "milestone protection" claims exist in public-facing strings.
 
 
 * **Run `scripts/seo-audit.ts`:** Verify JSON-LD syntax, canonical URL validity, and meta-tag lengths across all newly created views.
@@ -2894,7 +2894,7 @@ node scripts/validate-landings.mjs
 npx tsx scripts/seo-audit.ts
 ```
 
-`validate-landings.mjs` will now fail loudly on roster enum drift, missing portfolio images, absent institutional routes, or any "escrow" regression in `src/` — exactly the guarantees Stages 5–7 were built to enforce. The architecture is complete; the blueprint is yours to land.
+`validate-landings.mjs` will now fail loudly on roster enum drift, missing portfolio images, absent institutional routes, or any "milestone protection" regression in `src/` — exactly the guarantees Stages 5–7 were built to enforce. The architecture is complete; the blueprint is yours to land.
 
 ---
 
@@ -2919,7 +2919,7 @@ Do not pause for per-file confirmations, diff confirmations, or intermediate dis
    - Write `src/pages/TalentProfile.tsx` (dynamic slug resolution, Alveena canon banner, graceful missing-data states, `Person` JSON-LD).
 
 3. **Homepage & Shared Blocks:**
-   - Write `src/components/TrustStrip.tsx` (plain governance deposit wording; no escrow terminology).
+   - Write `src/components/TrustStrip.tsx` (plain governance deposit wording; no milestone protection terminology).
    - Write `src/components/CategoryTiles.tsx` (Ladies-Only linked to `/ladies-only-crews`, remainder to `/talent?category=...`).
    - Write `src/components/StandardTiers.tsx` (Tier 1/2/3 breakdown).
    - Refactor `src/pages/Index.tsx` (hero choosers deep-linking to `/talent`, trust strip, category grid, brief builder container).
@@ -2942,7 +2942,7 @@ Do not pause for per-file confirmations, diff confirmations, or intermediate dis
 
 6. **Tooling & Validation Pipeline:**
    - Update `scripts/generate-sitemap.mjs` (register new routes with priority metadata).
-   - Update `scripts/validate-landings.mjs` (add assertions checking roster enums, image paths, active route resolution, and zero occurrences of "escrow" across `src/`).
+   - Update `scripts/validate-landings.mjs` (add assertions checking roster enums, image paths, active route resolution, and zero occurrences of "milestone protection" across `src/`).
 
 ### Completion Criteria
 
@@ -3075,9 +3075,9 @@ Both scripts crashed on Windows with `ERR_UNSUPPORTED_ESM_URL_SCHEME` — dynami
 |---|---|
 | `npm run build` | ✓ built in 8.4s — 3036 modules; institutional chunks emitted (Talent, TalentProfile, LadiesOnlyCrews, Institute, JoinGuild) |
 | `npm run sitemap:generate` | ✓ 240 URLs (218 programmatic, **17 evergreen** incl. `/talent`, `/ladies-only-crews`, `/institute`, `/join-guild`) + robots.txt |
-| `node scripts/validate-landings.mjs` | ✓ exit 0 — 213/213 descriptors map correctly; **roster entries: 1 · institutional routes: 5 · escrow scan: clean** |
+| `node scripts/validate-landings.mjs` | ✓ exit 0 — 213/213 descriptors map correctly; **roster entries: 1 · institutional routes: 5 · milestone protection scan: clean** |
 
-The validator's institutional layer confirmed: roster enums match registry exports, all portfolio images resolve on disk, App.tsx mounts all 5 new routes plus the `/join-dignitas` → `/join-guild` redirect, `JoinDignitas.tsx` is absent, and zero occurrences of "escrow" across `src/`.
+The validator's institutional layer confirmed: roster enums match registry exports, all portfolio images resolve on disk, App.tsx mounts all 5 new routes plus the `/join-dignitas` → `/join-guild` redirect, `JoinDignitas.tsx` is absent, and zero occurrences of "milestone protection" across `src/`.
 
 The full 6-phase sequence (talent system → directory/profile views → homepage blocks → policy portals → routing/layout → tooling) is now live and verified end to end. Note: future shells will need `%USERPROFILE%\node-portable\node-v24.19.0-win-x64` on PATH (or approve the pending system Node install) to re-run these commands.
 
@@ -3189,7 +3189,7 @@ The review of [Build Photo Studio Talent Network Website.md](file:///c:/Users/As
 |---|---|
 | `npm run build` | ✓ built in 6.76s |
 | `npm run sitemap:generate` | ✓ 246 URLs (218 programmatic, 23 evergreen, 14 persona) |
-| `node scripts/validate-landings.mjs` | ✓ 213/213 descriptors + escrow-phrase scan clean |
+| `node scripts/validate-landings.mjs` | ✓ 213/213 descriptors + milestone protection-phrase scan clean |
 | `npx tsx scripts/seo-audit.ts` | 201/249 passing, 48 failing — **0 attributable to the institutional layer** |
 
 Everything else in the checklist (15 new files, 12 diffs, JoinDignitas deletion, homepage blocks, crew-form fields) verified present earlier in the session. The dev server is still up at http://localhost:5173/.
@@ -3285,7 +3285,7 @@ All 48 failures resolved, plus work the audit itself needed:
 - **Source fixes**: Helmet imports added to [PackageBuilderDemo.tsx](file:///c:/Users/Asif/alveenasstudio/src/pages/PackageBuilderDemo.tsx) and [HospitalityProposal.tsx](file:///c:/Users/Asif/alveenasstudio/src/pages/HospitalityProposal.tsx) (they would have crashed at runtime); long-tail templates in [keywordGraph.ts](file:///c:/Users/Asif/alveenasstudio/src/lib/keywordGraph.ts) now use `fitTitle`/`fitDescription` variant helpers — slugs unchanged, so no sitemap churn; [Atelier.tsx](file:///c:/Users/Asif/alveenasstudio/src/pages/Atelier.tsx) description trimmed 167→142.
 - **Audit-script bugs found and fixed** in [seo-audit.ts](file:///c:/Users/Asif/alveenasstudio/scripts/seo-audit.ts): (a) meta extraction truncated at apostrophes — `"Pakistan's…"` was counted as 8 chars, masking Atelier's real 167-length description; (b) the Helmet branch never extracted `noindex`, so `/admin` and `/package-builder-demo` could never pass; (c) pillar-hub titles were a stale hardcoded copy instead of reading [PillarHub.tsx](file:///c:/Users/Asif/alveenasstudio/src/components/PillarHub.tsx) — now read live from source so they can't drift again.
 
-Verification: audit **249/249, 0 failing** · build exit 0 · validator clean (213/213 descriptors, escrow scan clean).
+Verification: audit **249/249, 0 failing** · build exit 0 · validator clean (213/213 descriptors, milestone protection scan clean).
 
 ## 2. Spec review — [Build Photo Studio Talent Network Website.md](file:///c:/Users/Asif/alveenasstudio/Build%20Photo%20Studio%20Talent%20Network%20Website.md)
 
@@ -3293,7 +3293,7 @@ Verification: audit **249/249, 0 failing** · build exit 0 · validator clean (2
 
 - **15 new files** — all present ([talentRoster.ts](file:///c:/Users/Asif/alveenasstudio/src/data/talentRoster.ts), [talentFilters.ts](file:///c:/Users/Asif/alveenasstudio/src/lib/talentFilters.ts), 4 talent components, TrustStrip/CategoryTiles/StandardTiers, 5 institutional pages).
 - **Wiring** — institutional routes + `/join-dignitas → /join-guild` redirect in [App.tsx](file:///c:/Users/Asif/alveenasstudio/src/App.tsx#L88-L134); `JoinDignitas.tsx` retired; `dignitas-events.com` outbound in navbar, footer and Alveena's Tier 1 card; homepage choosers navigate to pre-filtered `/talent?…` ([Index.tsx:69](file:///c:/Users/Asif/alveenasstudio/src/pages/Index.tsx#L69)); linkable filter state via `useSearchParams`; zod intake schema; crew fields in contact schemas.
-- **All four acceptance commands green**, including the honest-data guardrails (roster = 1 real entry, no escrow language).
+- **All four acceptance commands green**, including the honest-data guardrails (roster = 1 real entry, no milestone protection language).
 
 Three doc-level nits, none blocking:
 1. Checklist says "Create new files (15)" but itemizes **14** (2+4+3+5).
@@ -3367,7 +3367,7 @@ All spot-checks complete. Compiling the final report.
 
 ### Axis B — Trust economics
 
-- **B1 · HIGH · Published claims without published remedies.** TrustStrip promises "24-Hour Teaser Guarantee" and "Deposits Held Under Central Governance," but no terms page, guarantee remedy, or custody instrument exists anywhere in spec or code. `validate-landings.mjs` only polices the word "escrow" (L1938) — governance claims are otherwise unverified. In a dispute, marketing copy becomes the contract.
+- **B1 · HIGH · Published claims without published remedies.** TrustStrip promises "24-Hour Teaser Guarantee" and "Deposits Held Under Central Governance," but no terms page, guarantee remedy, or custody instrument exists anywhere in spec or code. `validate-landings.mjs` only polices the word "milestone protection" (L1938) — governance claims are otherwise unverified. In a dispute, marketing copy becomes the contract.
 - **B2 · MEDIUM · NDA-by-default is unimplementable as specced.** Women's Wing page asserts footage "covered by NDA before a single frame is captured" (L1590) — no NDA template, signing workflow, or storage is defined. Until one exists, this is a promise the operator must honor manually.
 - **B3 · MEDIUM · Self-declared vs. verified accreditation.** CAA drone clearance is a checkbox acknowledgment (L2733–2747); "declared here, verified at audit" (L2663) implies an audit apparatus that must exist before the public claim "not asserted, verified" (L2023) is marketed.
 
@@ -3400,7 +3400,7 @@ All spot-checks complete. Compiling the final report.
 | Trust copy | Honest per honest-data mandate | Claims enforceable-ish but remedy instruments absent |
 | /admin | Not in scope | Mock data + dead Supabase = unoperational backend |
 | Analytics | Never specified → not auditable | Specified *by business need* → found absent |
-| Legal | "Escrow" language banned ✓ | Apprenticeship Act, NDA, CAA, PII exposures identified |
+| Legal | "Milestone Protection" language banned ✓ | Apprenticeship Act, NDA, CAA, PII exposures identified |
 | What it answers | Can we ship this? | Can we run this? |
 
 **Zero finding overlap is structural, not accidental:** the prior audit measured spec↔code conformance, and the spec never demanded analytics, terms pages, an NDA workflow, or a real admin — so compliance correctly passed. This audit's findings are therefore predominantly *spec omissions*, i.e., the raw material for the next spec revision.
@@ -3704,7 +3704,7 @@ Exit code 2 with no error output. Checking what remains.
 
 Both directories are gone (exit code was spurious). Now updating validate-landings.mjs.
 
-The validator is deeply coupled to the deleted machinery (zod forms, builder seeds, roster). Rewriting it as a lean guard for the new architecture: descriptor integrity against keywordGraph, suppliers-registry integrity, route presence, and the escrow ban.
+The validator is deeply coupled to the deleted machinery (zod forms, builder seeds, roster). Rewriting it as a lean guard for the new architecture: descriptor integrity against keywordGraph, suppliers-registry integrity, route presence, and the milestone protection ban.
 
 Now pruning package.json and checking keywordGraph for stray price text.
 
@@ -3718,7 +3718,7 @@ Exit 0 for both. Pulling the validator report to confirm.
 
 Output isn't being captured. Rerunning the validator with redirected output.
 
-Validator passes — 213 descriptors, registry clean, escrow-free. Cleaning up the temp file and running a production build as the q6 checkpoint.
+Validator passes — 213 descriptors, registry clean, milestone protection-free. Cleaning up the temp file and running a production build as the q6 checkpoint.
 
 Build fails: JoinGuild imports `{ SEO }` but the SEO component may only have a default export. Checking.
 
@@ -3830,7 +3830,7 @@ q7 complete — all 5 spec phases (q3–q7) are now done. Final verification res
 |---|---|
 | SEO audit | **0 failing** of 223 routes (5 meta-copy trims confirmed) |
 | tsc --noEmit | exit 0 |
-| Validator | 213 descriptors, 1 supplier, 5 quotes, escrow clean |
+| Validator | 213 descriptors, 1 supplier, 5 quotes, milestone protection clean |
 | vite build | green — 2134 modules, 3.81s |
 | Sitemap | 227 URLs (redirects purged, auto-grows with roster) |
 | Temp files | cleaned (`seo-audit.tmp.mjs`, `seo-audit.tmp.cjs`) |

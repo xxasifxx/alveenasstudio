@@ -12,7 +12,7 @@
  * Alveena (§3.2 Deputy).
  *
  * Append-only: entries are frozen objects in a frozen array; appending
- * returns a NEW ledger. Sequence numbers are strictly monotonic. Escrow
+ * returns a NEW ledger. Sequence numbers are strictly monotonic. Protected Milestone Payments
  * state must never be memory-dependent (§3.2).
  */
 import { z } from 'zod';
@@ -21,11 +21,11 @@ import { EventDayTableSchema, type EventDayTable } from './dayTable';
 /**
  * Ledger entry kinds. `clientStage`/`supplierGate`/`chainEvent` are typed
  * loosely here (z.string()) and strictly at their construction sites — the
- * machine unions live in escrowLadder.ts (§3.2 client side) and payouts.ts
+ * machine unions live in milestoneLadder.ts (§3.2 client side) and payouts.ts
  * (§3.2 supplier side); the ledger is the recording instrument.
  */
 export const LEDGER_ENTRY_KINDS = [
-  'CLIENT_ESCROW_COLLECTION', // client money received against a ladder stage (received-side ladder, DESK-002)
+  'CLIENT_MILESTONE_COLLECTION', // client money received against a ladder stage (received-side ladder, DESK-002)
   'CLIENT_STAGE_CHANGE', // non-monetary client ladder transition (§3.2 failure line / recovery)
   'QUOTE_UPDATED', // updated quote issued after staff/equipment/transportation selection (operator law, C-16)
   'SUPPLIER_FEE_STIPULATED', // supplier-stipulated nonrefundable fee for a specific commitment (operator law, C-16)

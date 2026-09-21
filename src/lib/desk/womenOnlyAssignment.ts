@@ -119,7 +119,7 @@ export function womenOnlyDrillEvidence(record: SupplierRecord): readonly string[
   const attestation = record.attestations.womenOnlyAddendum;
   if (!attestation || attestation.signed !== true || attestation.evidence.trim().length === 0) {
     throw new Error(
-      `[women-only] ${record.slug}: no signed women-only addendum on file — drill evidence is recorded only through consent capture (G7/R-11)`,
+      `[women-only] ${record.slug}: no signed women-only addendum on file — drill evidence is recorded only through consent capture`,
     );
   }
   return [attestation.evidence];

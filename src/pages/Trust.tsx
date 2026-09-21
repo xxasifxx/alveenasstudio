@@ -26,7 +26,7 @@ import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
  * gates (funds held until raw cards are vaulted and finished edits are
  * delivered). The four network safety-net underwrites follow, then dignified
  * summary cards delegate the deep operational rules to their dedicated
- * routes: /cancellation (cancellation law) and /privacy (purdah & consent).
+ * routes: /cancellation (cancellation law) and /privacy (privacy & consent).
  * The anchored law sections below remain as on-page references.
  *
  * TRUST-002: cancellation law below remains §1.4 verbatim + operator fee law
@@ -71,7 +71,7 @@ const INCENTIVE_GATES = [
   {
     icon: BadgeCheck,
     title: "Gate 2: Post-Production Payout Requires Approved Delivery",
-    body: "The remaining editing allocation stays locked in network escrow until your cinematic teaser, full-length film, digital gallery, and heirloom albums are delivered to your complete satisfaction. The studio has a direct financial incentive to finish your edit with care and speed.",
+    body: "The remaining editing allocation stays protected until your cinematic teaser, full-length film, digital gallery, and heirloom albums are delivered to your complete satisfaction. The studio has a direct financial incentive to finish your edit with care and speed.",
   },
   {
     icon: RefreshCcw,
@@ -91,13 +91,13 @@ const SAFETY_NET = [
   {
     icon: Users,
     risk: "Lack of Day-Shift Crew",
-    headline: "Vetted Bench of Second Shooters & Purdah Operators",
+    headline: "Vetted Bench of Second Shooters & Privacy Operators",
     body: "If an assistant falls ill, transport stalls, or a family needs emergency female photographers for a ladies-only function, the lead studio doesn't scramble on WhatsApp. The network dispatches accredited female shooters from our active regional bench.",
   },
   {
     icon: HardDrive,
     risk: "Lack of Editing Timeliness",
-    headline: "Anti-Hostage Media Vault & Bench Takeover",
+    headline: "Secure Media Vault & Bench Takeover",
     body: "Peak winter season often buries studios under an editing backlog. Because raw camera cards are safely held in the central network vault, the client is never trapped. If a studio stalls, the network uses the held post-production funds to finish the film with an accredited backup editor.",
   },
   {
@@ -115,10 +115,10 @@ const PORTALS = [
     summary:
       "Clear, documented rules for date shifts and cancellations. Explains why costs begin at T-14, our 48-hour full grace window, and our 50% transferable platform credit.",
     cta: "View Cancellation Rules",
-    to: "/cancellation",
+    to: "/terms#cancellation",
   },
   {
-    title: "Purdah, Modesty & Evidenced Consent",
+    title: "Privacy, Modesty & Evidenced Consent",
     summary:
       "Strict privacy protocols for ladies-only functions. Dedicated female photographers, zero social media publication, and a two-step written consent model.",
     cta: "View Modesty Charter",
@@ -147,9 +147,9 @@ const Trust: React.FC = () => {
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
         title="Completion Guarantee & Client Charter | Photo Studio Network"
-        description="Published standards for wedding bookings in Pakistan: 3-step client settlement, milestone escrow, anti-hostage data vault, and network equipment underwriting."
+        description="Published standards for wedding bookings in Pakistan: 3-step client settlement, protected milestone payments, secure data vault, and network equipment underwriting."
         canonical="/trust"
-        keywords="wedding photography guarantee, milestone escrow shaadi, anti-hostage wedding video, photographer network trust Pakistan, wedding cancellation policy"
+        keywords="wedding photography guarantee, protected payments shaadi, secure wedding video custody, photographer network trust Pakistan, wedding cancellation policy"
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "The Completion Guarantee & Client Charter", path: "/trust" },
@@ -168,7 +168,7 @@ const Trust: React.FC = () => {
           <p className="text-white/75 text-lg max-w-3xl mb-4">
             A wedding cannot be repeated. These published standards govern how your
             dates are locked, how your investment is safeguarded in segregated
-            milestone escrow, and how our central network vault ensures your films
+            protected milestone payments, and how our central network vault ensures your films
             and heirloom albums are completed without delay.
           </p>
           <p className="text-white/60 text-sm max-w-3xl mb-8">
@@ -235,7 +235,7 @@ const Trust: React.FC = () => {
             </div>
             <p className="text-stone-500 text-sm mt-5 max-w-3xl">
               Suppliers spend zero out-of-pocket until this 14-day threshold. The
-              client is completely settled — the network holds the remaining escrow.
+              client is completely settled — the network holds the remaining balance until delivery.
             </p>
           </div>
           {/* Supplier incentive gates */}
@@ -441,7 +441,7 @@ const Trust: React.FC = () => {
       {/* Full law — privacy & consent (declared + evidenced, R-11/G7) */}
       <section id="privacy" className="max-w-6xl mx-auto px-6 py-20 scroll-mt-6">
         <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
-          Purdah, Modesty &amp; Evidenced Consent
+          Privacy, Modesty &amp; Evidenced Consent
         </p>
         <h2 className="font-playfair text-3xl md:text-4xl mb-4">
           Nothing publishes without declared consent and evidence.
@@ -458,7 +458,7 @@ const Trust: React.FC = () => {
             face the studio's front desk, and your films and albums are delivered
             directly to your nominated family contact — modesty safeguarded from
             call time to heirloom delivery. The
-            guild-held backups tied to the escrow gates are for delivery continuity
+            guild-held backups tied to the milestone gates are for delivery continuity
             — they do <strong>not</strong> confer any publication rights. Testimonials
             are collected only at the acceptance milestone, when a project has
             fully resolved.

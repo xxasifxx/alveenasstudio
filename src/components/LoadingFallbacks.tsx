@@ -33,7 +33,7 @@ export const PageLoader = () => (
     </p>
     <h2 className="mt-3 font-playfair text-xl text-stone-800">Loading Visual Archive&hellip;</h2>
     <p className="mt-2 font-mono text-[11px] tracking-wide text-stone-400">
-      Guaranteed lead locks &middot; Milestone escrow &middot; Anti-hostage custody
+      Guaranteed lead locks &middot; Protected milestone payments &middot; Your files held by the network
     </p>
   </div>
 );

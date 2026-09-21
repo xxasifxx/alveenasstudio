@@ -29,7 +29,7 @@ const LahoreWedding = () => (
       { name: "Walled City havelis", note: "Intimate authentic ceremonies in restored havelis" },
     ]}
     faqs={[
-      { q: "Do you cover ladies-only wedding events in Lahore?", a: "Yes. The network includes women-only crews for purdah-observing functions across Lahore. All ladies-only coverage is delivered exclusively to the bride's family with strict privacy controls." },
+      { q: "Do you cover ladies-only wedding events in Lahore?", a: "Yes. The network includes women-only crews for privacy-observing functions across Lahore. All ladies-only coverage is delivered exclusively to the bride's family with strict privacy controls." },
       { q: "How early should we book a Lahore wedding photographer?", a: "For peak season (October–March) we recommend 4–6 months ahead. Off-season weddings can often be accommodated on shorter notice — send your brief and the desk will confirm the same day." },
       { q: "Do you travel to suburban Lahore venues like Bedian Road or Raiwind?", a: "Absolutely. Travel within Lahore district is included. Members regularly cover farmhouses on Bedian Road, Raiwind Road and the Defence Raya farms." },
       { q: "Do you offer cinematic videography alongside photography?", a: "Yes. Members shoot both photography and film, and highlight reels or full-length cinematic films can be added to any booking — tell the desk what you want in your brief." },

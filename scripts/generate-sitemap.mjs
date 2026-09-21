@@ -43,7 +43,8 @@ const EVERGREEN = [
   // Institutional charters & governance
   { loc: '/about', priority: '0.8', changefreq: 'monthly' },
   { loc: '/trust', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/cancellation', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/terms', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/vendor-terms', priority: '0.5', changefreq: 'monthly' },
   { loc: '/privacy', priority: '0.7', changefreq: 'monthly' },
   // City landing pages (static routes in App.tsx — kept out of the keyword graph)
   { loc: '/lahore-wedding-photographer', priority: '0.9', changefreq: 'monthly' },

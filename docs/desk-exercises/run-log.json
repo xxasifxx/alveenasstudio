@@ -156,7 +156,7 @@
         }
       ],
       "milestoneEntries": 12,
-      "escrowGrandTotalPkr": 7281000,
+      "milestoneGrandTotalPkr": 7281000,
       "reconciliation": {
         "reconciled": true,
         "driftPkr": 0,

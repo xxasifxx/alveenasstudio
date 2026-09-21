@@ -89,7 +89,7 @@ function SupplierCard({ supplier }: { supplier: Supplier }) {
           )}
           {supplier.womenOnlyCrew && (
             <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs text-rose-700">
-              Female Camera Operators · Purdah Discretion
+              Female Camera Operators · Privacy Discretion
             </span>
           )}
         </div>
@@ -172,9 +172,9 @@ export default function Talent() {
     <div className="flex min-h-screen flex-col bg-[#faf9f7]">
       <SEO
         title="Accredited Photographers & Filmmakers | Photo Studio Network"
-        description="Browse accredited wedding studios, cinema filmmakers & female purdah photographers across Pakistan. Dates locked, deposits held in milestone escrow."
+        description="Browse accredited wedding studios, cinema filmmakers & female privacy photographers across Pakistan. Dates locked, deposits held in protected milestone payments."
         canonical="/talent"
-        keywords="wedding photographer directory Pakistan, Lahore shaadi photographers, purdah female wedding photographer, Sialkot wedding filmmakers, accredited photography studios Pakistan"
+        keywords="wedding photographer directory Pakistan, Lahore shaadi photographers, privacy female wedding photographer, Sialkot wedding filmmakers, accredited photography studios Pakistan"
         jsonLd={jsonLd}
         breadcrumbs={[
           { name: 'Home', path: '/' },
@@ -262,7 +262,7 @@ export default function Talent() {
 
               <div>
                 <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone-500">
-                  Modesty &amp; Purdah
+                  Modesty &amp; Privacy
                 </span>
                 <button
                   type="button"
@@ -274,7 +274,7 @@ export default function Talent() {
                       : 'border-stone-300 bg-white text-stone-700 hover:bg-stone-50'
                   }`}
                 >
-                  Female Floor Shooters (Purdah)
+                  Female Floor Shooters (Privacy)
                 </button>
               </div>
 
@@ -298,7 +298,7 @@ export default function Talent() {
             </div>
 
             <p className="mt-4 border-t border-stone-100 pt-3 text-xs leading-relaxed text-stone-500">
-              Purdah filter displays studios with accredited female camera operators for
+              Privacy filter displays studios with accredited female camera operators for
               ladies-only functions. Every booking follows strict Advance Stage Coordination
               (Adab) on the day, and nothing is published to social media without the family's
               written sign-off.

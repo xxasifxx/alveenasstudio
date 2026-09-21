@@ -115,7 +115,7 @@ export default function TalentProfile() {
     <div className="flex min-h-screen flex-col bg-[#faf9f7]">
       <SEO
         title={`${supplier.name} — ${supplier.headline} | Photo Studio Network`}
-        description={`Book ${supplier.name} in ${supplier.homeCity}. Verified calendar lock, anti-hostage data vault, and 3-step milestone escrow. Inquiries replied within 2 hours.`}
+        description={`Book ${supplier.name} in ${supplier.homeCity}. Verified calendar lock, secure data vault, and 3-step protected milestone payments. Inquiries replied within 2 hours.`}
         canonical={`/talent/${supplier.slug}`}
         keywords={`${supplier.name}, wedding photographer ${supplier.homeCity}, ${supplier.crafts.map((c) => CRAFT_LABELS[c]).join(', ')}, book ${supplier.name} shaadi, Photo Studio Network`}
         jsonLd={jsonLd}
@@ -159,7 +159,7 @@ export default function TalentProfile() {
                 <BadgeChip badge={supplier.badge} />
                 {supplier.womenOnlyCrew && (
                   <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs font-medium text-rose-700">
-                    Female Floor Shooters &amp; Purdah Protocol
+                    Female Floor Shooters &amp; Privacy Protocol
                   </span>
                 )}
               </div>
@@ -249,14 +249,14 @@ export default function TalentProfile() {
                   <li className="flex items-start gap-2 text-xs leading-relaxed text-stone-600">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
                     <span>
-                      <span className="font-medium text-stone-800">Anti-Hostage Vault:</span> raw
+                      <span className="font-medium text-stone-800">Secure Media Vault:</span> raw
                       files backed up centrally within 24–48h of wrap.
                     </span>
                   </li>
                   <li className="flex items-start gap-2 text-xs leading-relaxed text-stone-600">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
                     <span>
-                      <span className="font-medium text-stone-800">3-Step Milestone Escrow:</span>{' '}
+                      <span className="font-medium text-stone-800">3-Step Protected Milestone Payments:</span>{' '}
                       25% date lock, exact quote at T-14, settled at wrap.
                     </span>
                   </li>
@@ -271,7 +271,7 @@ export default function TalentProfile() {
 
                 <p className="mt-5 border-t border-stone-100 pt-4 text-xs leading-relaxed text-stone-500">
                   Photo Studio Network Underwrite: no booking fee to brief — funds are held in
-                  segregated escrow until delivery.{' '}
+                  segregated collection account until delivery.{' '}
                   <Link
                     to="/trust"
                     className="font-medium text-yellow-800 underline underline-offset-2 hover:text-yellow-900"

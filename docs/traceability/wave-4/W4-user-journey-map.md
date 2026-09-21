@@ -13,7 +13,7 @@ The journey map is *complete* only if all of the following hold (each is machine
 | # | Requirement | Acceptance criterion |
 |---|---|---|
 | J1 | Every user type has an entry point | Customer `/`, Supplier `/talent` + `/join-guild`, Operator/desk via the journaled desk rails (module layer) |
-| J2 | Every core workflow is traversable end-to-end | Customer: discover → two-stage match → WhatsApp handoff. Supplier: apply → application brief → (desk rails) orders/inventory/comms/report. Operator: brief → escrow → payout — every action journaled. Post-event: support → refund → feedback → escalation |
+| J2 | Every core workflow is traversable end-to-end | Customer: discover → two-stage match → WhatsApp handoff. Supplier: apply → application brief → (desk rails) orders/inventory/comms/report. Operator: brief → milestone protection → payout — every action journaled. Post-event: support → refund → feedback → escalation |
 | J3 | Every stage transition states its gate | No stage renders past its gate (Stage 2 only on the 4 §4 triggers; VETTED only through TVC; publish only with G7 consent evidence) |
 | J4 | Every failure path has an explicit resolution surface | 404 landings rejected by E2E; desk handoff for uncovered cities (DESK_HANDOFF); refund windows per §1.4; escalation ladder with PRINCIPAL ceiling |
 | J5 | No money moves in software | All money moments are ledger records (R-08); CTAs hand off to WhatsApp, never to a payment form |
@@ -27,7 +27,7 @@ The journey map is *complete* only if all of the following hold (each is machine
 |---|---|---|---|---|
 | C0 Discover | `/` (home) | Hero, curated story entry points | Route must render root + hero h1 | `e2e-home.png` |
 | C0a Discover (SEO) | `/lahore-wedding-photographer` + programmatic long-tail slugs | City × event × intent landing pages, one Route per registry slug | Unknown slug → 404 h1 (E2E rejects 404 h1s) | `e2e-longtail-lahore.png`, `e2e-longtail-programmatic.png` |
-| C1 Trust check | `/trust` | Cancellation law verbatim, takeover = continuity, escrow ladder explainer, private intake (no premium marks — B4) | TRUST-007 copy honesty gate | wave-1/3 gate evidence |
+| C1 Trust check | `/trust` | Cancellation law verbatim, takeover = continuity, milestone protection ladder explainer, private intake (no premium marks — B4) | TRUST-007 copy honesty gate | wave-1/3 gate evidence |
 | C2 Match Stage 1 | `/match` | City + dates + occasion ONLY (B8 fields absent); WEDDING_ARC seeds Mehndi/Baraat/Walima day-table; portions with per-portion women-only flag (G4) | Thin brief is valid; women-only checkbox exists at portion level ONLY | `e2e-match-stage1.png` |
 | C3 Match Stage 2 | `/match` (gated) | Opens ONLY on the 4 §4 EI triggers (imminent date, women-only portion, decision-maker tone, continuity-of-crew concern). Tone picker (6 profiles), context brief, adjacent family events | Neutral facts open nothing (machine-verified) | `e2e-match-stage2.png` |
 | C4 Handoff | result panel | "Your brief is ready." + WhatsApp deep link (`wa.me/923275324081`) carrying the human-readable compiled brief — city + women-only routing visible in text | No machine block in the message (C-14); no payment step anywhere (R-08) | `e2e-match-brief.png` |
@@ -52,7 +52,7 @@ Every desk decision lands in the append-only operator journal first (work-order 
 | Stage | Decision family | Journaled category | Hard law enforced by the machine |
 |---|---|---|---|
 | O1 Brief completion | Desk completes/advances a client brief | `BRIEF` | details never blank; trail must start here |
-| O2 Escrow advance | Ladder stage moves | `ESCROW` | no skip/reorder; post-70% no failure path (MI2/C-16) |
+| O2 Milestone Protection advance | Ladder stage moves | `MILESTONE` | no skip/reorder; post-70% no failure path (MI2/C-16) |
 | O3 Payout | Anchor evidence + release | `PAYOUT` | gate order fixed 35/35/20/10; release requires RECORDED anchor, never calendar dates (MI4) |
 | O4 Platform cut | T-14 spread cut | `PLATFORM_CUT` | fires exactly at T-14, never earlier/never after refund exposure closes (MI3) |
 | O5 Cancellation | Window decision | `CANCELLATION` | §1.4 verbatim + C-16 fee law; ≤48h full; 48h→T-14 50% initial + fees; inside T-14 excess above the 70% pool; credit net of receipted sunk costs (MI5) |
@@ -62,7 +62,7 @@ Every desk decision lands in the append-only operator journal first (work-order 
 | O9 Supplier actions | engagements/availability/comms | `SUPPLIER` | laws of §3 above |
 | O10 Post-event | support/refunds/feedback/issues | `POST_EVENT` | laws of C5 above |
 
-**Booking-trail invariant:** per booking the trail must contain BRIEF → ESCROW → PAYOUT **in order** — `assertBookingTrail` throws on a missing or out-of-order entry, naming positions (the machine-check of "every operator action is properly logged"). **Full journey traversal:** `e2e-desk-journey.png` (6/6 checks green).
+**Booking-trail invariant:** per booking the trail must contain BRIEF → MILESTONE → PAYOUT **in order** — `assertBookingTrail` throws on a missing or out-of-order entry, naming positions (the machine-check of "every operator action is properly logged"). **Full journey traversal:** `e2e-desk-journey.png` (6/6 checks green).
 
 ## 5. Journey completion statement
 

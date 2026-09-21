@@ -17,7 +17,7 @@ export type OperatorActor = (typeof OPERATOR_ACTORS)[number];
 
 export const OPERATOR_ACTION_CATEGORIES = Object.freeze([
   'BRIEF', // brief intake / desk completion
-  'ESCROW', // ladder advances, stage holds
+  'MILESTONE', // ladder advances, stage holds
   'PAYOUT', // supplier anchors, desk-discretion distribution, releases
   'PLATFORM_CUT', // T-14 spread cut
   'CANCELLATION', // cancellation law decisions
@@ -50,7 +50,7 @@ export const operatorActionSchema = z.strictObject({
   at: isoTimestamp,
   actor: z.enum(OPERATOR_ACTORS),
   category: z.enum(OPERATOR_ACTION_CATEGORIES),
-  /** Verb phrase naming the decision, e.g. 'advanced escrow to FUNDED_70'. */
+  /** Verb phrase naming the decision, e.g. 'advanced protected milestone payments to FUNDED_70'. */
   action: z.string().min(3),
   subjectType: z.enum(OPERATOR_SUBJECT_TYPES),
   subjectId: z.string().min(1),

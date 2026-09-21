@@ -44,8 +44,8 @@ export interface FamilyChainRow {
   vaultRewardPkr: number;
   /** Cancellation-law credit issued to this family (§1.4; transferable). */
   cancellationCreditPkr: number;
-  /** Client escrow collected across the family's bookings (ledger-folded). */
-  escrowCollectedPkr: number;
+  /** Client protected milestone payments collected across the family's bookings (ledger-folded). */
+  milestoneCollectedPkr: number;
 }
 
 export interface FamilyChainView {
@@ -78,13 +78,13 @@ export function buildFamilyChainView(ledger: DeskLedger): FamilyChainView {
     let referralCreditPkr = 0;
     let vaultRewardPkr = 0;
     let cancellationCreditPkr = 0;
-    let escrowCollectedPkr = 0;
+    let milestoneCollectedPkr = 0;
 
     for (const e of entries) {
-      if (e.bookingId && (e.kind === 'CLIENT_ESCROW_COLLECTION' || e.kind === 'FAMILY_CHAIN_EVENT' || e.kind === 'CREDIT_ISSUED')) {
+      if (e.bookingId && (e.kind === 'CLIENT_MILESTONE_COLLECTION' || e.kind === 'FAMILY_CHAIN_EVENT' || e.kind === 'CREDIT_ISSUED')) {
         bookings.add(e.bookingId);
       }
-      if (e.kind === 'CLIENT_ESCROW_COLLECTION') escrowCollectedPkr += e.amountPkr ?? 0;
+      if (e.kind === 'CLIENT_MILESTONE_COLLECTION') milestoneCollectedPkr += e.amountPkr ?? 0;
       if (e.kind === 'FAMILY_CHAIN_EVENT') {
         if (e.chainEvent === 'SEED' && e.note) seeds.push(e.note);
         if (e.chainEvent === 'MILESTONE') {
@@ -116,7 +116,7 @@ export function buildFamilyChainView(ledger: DeskLedger): FamilyChainView {
       referralCreditPkr,
       vaultRewardPkr,
       cancellationCreditPkr,
-      escrowCollectedPkr,
+      milestoneCollectedPkr,
     });
   }
 
@@ -155,7 +155,7 @@ export interface LoyaltyReconciliation {
 
 /**
  * Reconcile the view to the ledger TO THE RUPEE (W1 DESK-009 verification):
- * for each family, every credit rupee and escrow rupee in the view must equal
+ * for each family, every credit rupee and protected milestone payments rupee in the view must equal
  * the ledger sums.
  */
 export function reconcileLoyaltyView(view: FamilyChainView, ledger: DeskLedger): LoyaltyReconciliation {
@@ -170,11 +170,11 @@ export function reconcileLoyaltyView(view: FamilyChainView, ledger: DeskLedger):
     const cancellation = entries
       .filter((e) => e.kind === 'CREDIT_ISSUED' && e.chainEvent === undefined)
       .reduce((t, e) => t + (e.amountPkr ?? 0), 0);
-    const escrow = entries
-      .filter((e) => e.kind === 'CLIENT_ESCROW_COLLECTION')
+    const milestoneCollected = entries
+      .filter((e) => e.kind === 'CLIENT_MILESTONE_COLLECTION')
       .reduce((t, e) => t + (e.amountPkr ?? 0), 0);
-    const viewTotal = row.referralCreditPkr + row.vaultRewardPkr + row.cancellationCreditPkr + row.escrowCollectedPkr;
-    const ledgerTotal = referralCredit + vault + cancellation + escrow;
+    const viewTotal = row.referralCreditPkr + row.vaultRewardPkr + row.cancellationCreditPkr + row.milestoneCollectedPkr;
+    const ledgerTotal = referralCredit + vault + cancellation + milestoneCollected;
     return { familyId: row.familyId, driftPkr: viewTotal - ledgerTotal };
   });
   const driftPkr = perFamily.reduce((t, f) => t + f.driftPkr, 0);

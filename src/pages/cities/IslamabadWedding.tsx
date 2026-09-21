@@ -30,7 +30,7 @@ const IslamabadWedding = () => (
     ]}
     faqs={[
       { q: "Can you cover diplomatic or government family weddings with discretion?", a: "Yes. Members regularly sign NDAs and work with restricted-access venues across the diplomatic enclave. Only you control distribution of your photos." },
-      { q: "Do you provide ladies-only photography in Islamabad?", a: "Yes. The network includes women-only crews for purdah-observing functions across Islamabad, with full privacy and modesty protocols." },
+      { q: "Do you provide ladies-only photography in Islamabad?", a: "Yes. The network includes women-only crews for privacy-observing functions across Islamabad, with full privacy and modesty protocols." },
       { q: "How do you handle multi-venue Islamabad weddings (mehndi in F-sector, walima in Bahria Town)?", a: "One coordinated member team, one consistent visual style, and pre-event venue scouting at every location. Travel within Islamabad/Rawalpindi is included." },
       { q: "Do you offer same-day edited previews for social media?", a: "Yes — same-day Instagram-ready edits can be added to any booking. Tell the desk you want social previews when you send your brief." },
       { q: "How does booking and payment work?", a: "You send one brief, the desk matches you with a verified member, and your deposit is held by the network — released only on delivery. Rates are advised on enquiry, matched to your coverage and budget band." },

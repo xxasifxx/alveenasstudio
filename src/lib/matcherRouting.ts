@@ -11,7 +11,7 @@
  * Taxonomy (§1.6): T1 = multi-crew studio operators dispatching multiple field
  * teams ("Fields multiple crews"); T2 = freelance collectives, informal
  * studios ("Studio network"); T3 = solo talent + guild-fed apprentices
- * (seat-only; NEVER lead on escrowed events — §5 B1).
+ * (seat-only; NEVER lead on milestone-protected events — §5 B1).
  */
 // Relative imports only: this module is bundled by the Wave-1 verify script
 // (plain esbuild, no alias flags) — keep it alias-free.
