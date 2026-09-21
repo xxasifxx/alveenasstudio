@@ -90,7 +90,7 @@ const Work: React.FC = () => {
           ))}
         </div>
 
-        {/* Discretion & Consent explainer (G7/R-11) */}
+        {/* Discretion & Consent explainer */}
         <div className="mt-8 rounded-lg border border-rose-200 bg-rose-50 p-6">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rose-700">
             Our Non-Exhibition Guarantee
@@ -225,7 +225,7 @@ const Work: React.FC = () => {
         <p className="text-stone-600 mb-8">
           Share your dates, venue, and visual preferences with our senior production desk. We
           match verified lead filmmakers and dedicated female crews within 2 hours — with zero
-          booking fee to brief and complete milestone protection protection.
+          booking fee to brief and complete milestone protection.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link to="/match">

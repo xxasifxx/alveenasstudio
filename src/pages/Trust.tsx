@@ -97,7 +97,7 @@ const SAFETY_NET = [
   {
     icon: HardDrive,
     risk: "Lack of Editing Timeliness",
-    headline: "Anti-Hostage Media Vault & Bench Takeover",
+    headline: "Secure Media Vault & Bench Takeover",
     body: "Peak winter season often buries studios under an editing backlog. Because raw camera cards are safely held in the central network vault, the client is never trapped. If a studio stalls, the network uses the held post-production funds to finish the film with an accredited backup editor.",
   },
   {
@@ -147,9 +147,9 @@ const Trust: React.FC = () => {
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
         title="Completion Guarantee & Client Charter | Photo Studio Network"
-        description="Published standards for wedding bookings in Pakistan: 3-step client settlement, milestone protection, anti-hostage data vault, and network equipment underwriting."
+        description="Published standards for wedding bookings in Pakistan: 3-step client settlement, milestone protection, secure data vault, and network equipment underwriting."
         canonical="/trust"
-        keywords="wedding photography guarantee, protected payments shaadi, anti-hostage wedding video, photographer network trust Pakistan, wedding cancellation policy"
+        keywords="wedding photography guarantee, protected payments shaadi, secure wedding video custody, photographer network trust Pakistan, wedding cancellation policy"
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "The Completion Guarantee & Client Charter", path: "/trust" },

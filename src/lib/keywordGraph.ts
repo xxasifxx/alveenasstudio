@@ -301,7 +301,7 @@ export const INTENT_MODIFIERS: IntentModifier[] = [
     slugToken: 'ladies-only',
     phrasing: 'Purdah & Ladies-Only',
     reassurance:
-      'Female floor camera operators, advance stage warning coordination (adab), and default zero social media exhibition (G7/R-11).',
+      'Female floor camera operators, advance stage warning coordination (adab), and default zero social media exhibition.',
     womenOnly: true,
     keywords: ['ladies only', 'female photographer', 'purdah', 'pardah', 'parda', 'women only'],
   },
@@ -320,7 +320,7 @@ export const INTENT_MODIFIERS: IntentModifier[] = [
     slugToken: 'best',
     phrasing: 'Accredited Lead',
     reassurance:
-      'Vetted studio heads, lead calendar lock (no date swapping), and Anti-Hostage Vault ingest within 24–48h.',
+      'Vetted studio heads, lead calendar lock (no date swapping), and Secure Media Vault ingest within 24–48h.',
     keywords: ['best', 'top', 'top rated', 'verified', 'accredited', 'vetted'],
   },
   {

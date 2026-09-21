@@ -95,7 +95,7 @@ const GUARANTEES = [
     eyebrow: "Social Media & Portfolios",
     title: "Your Family's Izzat Is Not Our Marketing Material",
     body: "We operate on a strict zero-publication standard: no Instagram reels, no TikTok clips, and no studio sample albums without explicit written permission from the family.",
-    pin: "Strict compliance with G7/R-11 consent registry standards.",
+    pin: "Strict compliance with our written consent standards.",
   },
   {
     icon: Lock,
@@ -118,7 +118,7 @@ const FAQS = [
   {
     question: "Can our wedding photos or reels ever end up on Instagram without our permission?",
     answer:
-      "Never. Every member studio of our collective is bound by our strict G7/R-11 consent protocol. Unless the primary booking contact signs an explicit written consent release authorizing specific images, no supplier, shooter, or editor is permitted to post your footage on Instagram, TikTok, YouTube, or their personal portfolios. Violating this rule results in immediate de-verification and expulsion from the network.",
+      "Never. Every member studio of our collective is bound by our strict written consent protocol. Unless the primary booking contact signs an explicit written consent release authorizing specific images, no supplier, shooter, or editor is permitted to post your footage on Instagram, TikTok, YouTube, or their personal portfolios. Violating this rule results in immediate de-verification and expulsion from the network.",
   },
   {
     question: "What happens if our event is mixed during the baraat entrance, but ladies-only during the mehndi dances?",
@@ -147,7 +147,7 @@ const Privacy: React.FC = () => {
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
         title="Purdah, Modesty & Consent Charter | Photo Studio Network"
-        description="Purdah-conscious wedding privacy standards in Pakistan: female camera operators, zero social media publication, and two-step evidenced consent (G7/R-11)."
+        description="Purdah-conscious wedding privacy standards in Pakistan: female camera operators, zero social media publication, and two-step evidenced consent."
         canonical="/privacy"
         keywords="purdah wedding photographer Pakistan, ladies only photographer Lahore, female wedding videographer Islamabad, modesty wedding photography Sialkot, private wedding photo consent"
         breadcrumbs={[
@@ -369,7 +369,7 @@ const Privacy: React.FC = () => {
       <section className="border-t border-stone-200 bg-[#faf9f7]">
         <div className="max-w-6xl mx-auto px-6 py-6">
           <p className="text-xs text-stone-500">
-            {POLICY_VERSION} · Two-Step Evidenced Consent Standard (G7/R-11) ·
+            {POLICY_VERSION} · Two-Step Evidenced Consent Standard ·
             Operator sign-off: pending — Alveena
           </p>
         </div>

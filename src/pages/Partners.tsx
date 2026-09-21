@@ -582,7 +582,7 @@ export default function Partners() {
                 <ShieldCheck className="h-5 w-5 text-yellow-700" aria-hidden="true" />
                 <h3 className="mt-3 font-semibold text-stone-900">Reputational shield</h3>
                 <p className="mt-2 text-sm leading-relaxed text-stone-600">
-                  Because all bookings carry our Lead Calendar Lock, Anti-Hostage Vault, and
+                  Because all bookings carry our Lead Calendar Lock, Secure Media Vault, and
                   Milestone Protection, referring clients to the network never comes back to bite you.
                   If a lead artist falls ill, our active regional bench steps in automatically.
                 </p>

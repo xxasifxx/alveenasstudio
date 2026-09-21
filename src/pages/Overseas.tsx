@@ -640,7 +640,7 @@ const Overseas = () => {
               <div className="border border-stone-200 bg-white p-6 md:p-8">
                 <Cloud className="h-7 w-7 text-yellow-700" strokeWidth={1.5} aria-hidden="true" />
                 <h3 className="mt-4 font-playfair text-xl text-stone-900">
-                  2. The Anti-Hostage Media Vault &amp; Global Courier
+                  2. The Secure Media Vault &amp; Global Courier
                 </h3>
                 <ul className="mt-5 space-y-5">
                   <li>

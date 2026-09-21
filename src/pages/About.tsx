@@ -56,7 +56,7 @@ const ABOUT_JSON_LD = {
       "Wedding Photography Underwriting",
       "Milestone Protection Governance",
       "Purdah and Ladies-Only Event Media",
-      "Anti-Hostage Data Vaulting",
+      "Secure Data Vaulting",
     ],
   },
 };
@@ -166,7 +166,7 @@ const CHARTERS = [
     tag: "The Women's Floor Standard",
     principle: "A family's izzat and modesty are sacred trusts, never marketing collateral.",
     operation:
-      "We field dedicated female floor operators for segregated halls and intimate bridal prep. We coordinate clear verbal warnings before male relatives step onto the stage, and we enforce a strict non-exhibition default (G7/R-11): zero footage or stills are ever published on social media without explicit, written family consent.",
+      "We field dedicated female floor operators for segregated halls and intimate bridal prep. We coordinate clear verbal warnings before male relatives step onto the stage, and we enforce a strict non-exhibition default: zero footage or stills are ever published on social media without explicit, written family consent.",
   },
   {
     icon: HeartHandshake,
@@ -253,7 +253,7 @@ const ACCREDITATION = [
   },
   {
     icon: FileCheck,
-    standard: "Evidenced Consent (G7)",
+    standard: "Evidenced Consent",
     criteria: "Two-step written authorization required prior to public exhibition.",
     benefit: "Guaranteed privacy: zero unauthorized Instagram posts.",
   },
@@ -316,7 +316,7 @@ export default function About() {
             Photo Studio Network is not an anonymous directory or an automated tech middleman. We
             are an accredited production collective and risk underwriter founded in Sialkot by
             working wedding filmmakers and studio leads. We replace the unbacked handshake economy
-            with guaranteed lead locks, protected milestone payments, and centralized anti-hostage
+            with guaranteed lead locks, protected milestone payments, and centralised secure
             data custody.
           </p>
 
