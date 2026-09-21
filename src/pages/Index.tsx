@@ -13,7 +13,7 @@ import { featuredStudios } from "@/data/suppliers";
 const PROTECTIONS = [
   {
     title: "Someone always turns up",
-    claim: "If your photographer falls ill, another guild crew takes the date.",
+    claim: "If your photographer falls ill, another accredited crew takes the date.",
     detail:
       "Every accredited studio is part of the same roster. If a shooter cannot make your day, the desk sends a crew of the same standard at the agreed price. You are not left calling around the night before.",
     to: "/trust",
@@ -21,11 +21,11 @@ const PROTECTIONS = [
   },
   {
     title: "Spare cameras on hand",
-    claim: "The guild keeps backup bodies and lights ready for member crews.",
+    claim: "The network keeps backup bodies and lights ready for member crews.",
     detail:
       "Gear fails. Shared equipment is held centrally and can reach a hall the same day, so a dead camera or a blown light does not end your coverage.",
     to: "/trust",
-    linkLabel: "What the guild holds",
+    linkLabel: "What the network holds",
   },
   {
     title: "Your date for delivery, in writing",
@@ -86,7 +86,7 @@ const Index: React.FC = () => {
             Alveena Asif
           </Link>
           , President of the Women&rsquo;s Wing of the All Sialkot Photography and Movie
-          Association, where every studio listed here holds its accreditation.
+          Association. Every studio listed here is accredited by the network.
         </p>
       </section>
 

@@ -30,9 +30,9 @@ export interface AssociationSet {
 }
 
 /**
- * Partner association sets. SAMPLE per R-27 (Wave-4) — previously EMPTY
- * (R-15, owner ONB-008). Three realistic partner sets covering the launch
- * cities; the desk overwrites/extends with real partners, zero code change.
+ * Partner association sets. Only registered partner bodies belong here — one
+ * entry per real association. Cities without an entry route to DESK_HANDOFF.
+ * The desk extends this list as partners join; zero code change.
  */
 export const ASSOCIATION_SETS: readonly AssociationSet[] = Object.freeze([
   {
@@ -40,18 +40,6 @@ export const ASSOCIATION_SETS: readonly AssociationSet[] = Object.freeze([
     name: 'All Sialkot Photography and Movie Association',
     cities: ['Sialkot'],
     minimumFromPKR: 35000,
-  },
-  {
-    id: 'rcta-twin',
-    name: 'Twin-City Wedding Photographers Association (Islamabad–Rawalpindi)',
-    cities: ['Islamabad', 'Rawalpindi'],
-    minimumFromPKR: 45000,
-  },
-  {
-    id: 'lwpg-lahore',
-    name: 'Lahore Wedding Photographers Guild',
-    cities: ['Lahore'],
-    minimumFromPKR: 50000,
   },
 ]);
 

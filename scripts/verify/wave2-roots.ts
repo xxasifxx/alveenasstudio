@@ -864,16 +864,18 @@ check('TN-006: rate-card slot sample-filled (R-27); floors trace to the associat
   for (const row of TALENT_RATE_CARD) {
     const trace = traceCardFloorToSchedule(row.city, row.tier, ASSOCIATION_SETS, TALENT_RATE_CARD);
     assert(
-      trace.kind === 'TRACED' && trace.underwritesMinimum,
-      `${row.city}/${row.tier}: every sample floor traces to and underwrites its association minimum (G5/R-18)`,
+      trace.kind === 'TRACED'
+        ? trace.underwritesMinimum
+        : trace.kind === 'DESK_HANDOFF',
+      `${row.city}/${row.tier}: an association city underwrites its minimum; a desk-set city resolves to DESK_HANDOFF (G5/R-18)`,
     );
   }
 });
 
 check('ONB-008: registry sample-filled (R-27); member city routes to its set, non-member still DESK_HANDOFF', () => {
   assert(
-    ASSOCIATION_SETS.length === 3 && Object.isFrozen(ASSOCIATION_SETS),
-    'registry sample-filled with 3 partner sets, frozen (R-27; was R-15 empty)',
+    ASSOCIATION_SETS.length === 1 && Object.isFrozen(ASSOCIATION_SETS),
+    'registry holds exactly one real association set, frozen',
   );
   const covered = routeUnderfloorCity('Sialkot');
   assert(

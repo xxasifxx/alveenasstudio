@@ -450,7 +450,7 @@ drill('OPS-009', 'Women-only staffing — flagged portion staffed correctly end-
 // ---------------------------------------------------------------------------
 
 drill('OPS-010', 'Association-set floor — under-floor city filled via its set', () => {
-  assert(ASSOCIATION_SETS.length === 0, 'registry ships frozen-empty (R-15: partner data is an operator fill)');
+  assert(ASSOCIATION_SETS.length === 1, 'registry holds exactly one real association set (asva-sialkot)');
   const bare = routeUnderfloorCity('Sialkot');
   assert(bare.kind === 'DESK_HANDOFF', 'no set yet → explicit desk handoff, never fake coverage');
   step('with the registry empty: Sialkot under-floor → DESK_HANDOFF (honest, no invented floor)');

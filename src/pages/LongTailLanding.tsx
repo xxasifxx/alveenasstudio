@@ -42,7 +42,7 @@ const STRUCTURAL_GUARANTEES = [
   {
     icon: ShieldCheck,
     title: 'Protected Milestone Payments',
-    body: 'Simple, predictable 3-step billing: 25% date lock on estimate, 70% preparation lock at T-14, settled at wrap. Funds release to the studio only as milestones pass.',
+    body: 'Simple, predictable billing: 25% date lock on estimate, top up to 70% at T-14, the remaining 30% on the first day of shooting. Funds release to the studio only as milestones pass.',
   },
 ];
 

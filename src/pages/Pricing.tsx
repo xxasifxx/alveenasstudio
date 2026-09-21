@@ -501,13 +501,13 @@ const MilestoneStepper = () => (
             icon: Lock,
             step: "Step 2",
             title: `${DEPOSIT_TARGET_CEILING_PERCENT}% Prep Lock (At T-14)`,
-            body: "Exact quote locked 14 days out. Funds second cameras, cinema syndicate gear leases, and transport logistics.",
+            body: "Exact quote locked 14 days out. Funds second cameras, cinema gear leases, and transport logistics.",
           },
           {
             icon: FileCheck,
             step: "Step 3",
-            title: "100% Wrap Settlement",
-            body: "Collected at shooting wrap. Clients are fully paid with zero awkward post-event invoices. The remaining balance stays protected until album approval.",
+            title: "Final 30% on the First Shooting Day",
+            body: "Collected before the crew's first call time. You are fully paid up before the event, with no post-event invoices. The studio's balance stays protected until album approval.",
           },
         ].map((s) => (
           <div key={s.step} className="relative text-center">

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Camera, MapPin, ShieldCheck } from 'lucide-react';
-import { BADGE_LABELS, CRAFT_LABELS, type Supplier } from '@/data/suppliers';
+import { Camera, MapPin, ShieldCheck, Users } from 'lucide-react';
+import { BADGE_LABELS, CRAFT_LABELS, affiliationSummary, type Supplier } from '@/data/suppliers';
 
 function BadgeChip({ supplier }: { supplier: Supplier }) {
   const isVerified = supplier.badge === 'network-verified';
@@ -57,6 +57,13 @@ export default function TalentCard({ supplier }: { supplier: Supplier }) {
           <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-yellow-700" aria-hidden="true" />
           Hub: {supplier.homeCity} · Mobilizes to {supplier.citiesServed.join(', ')}
         </p>
+
+        {affiliationSummary(supplier) && (
+          <p className="mt-1.5 flex items-start gap-1.5 text-xs text-stone-500">
+            <Users className="mt-0.5 h-3.5 w-3.5 shrink-0 text-yellow-700" aria-hidden="true" />
+            {affiliationSummary(supplier)}
+          </p>
+        )}
 
         <div className="mt-3 flex flex-wrap gap-1.5">
           {supplier.crafts.slice(0, 3).map((craft) => (

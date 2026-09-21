@@ -497,9 +497,9 @@ const Match: React.FC = () => {
                     Billing Structure
                   </dt>
                   <dd className="text-stone-700">
-                    Simple 3-step billing — {bookingFeeDisplay(feePercent)} to lock the
-                    date, exact quote locked at T-14, balance settled at wrap. Zero
-                    surprise invoices.
+                    Simple billing — {bookingFeeDisplay(feePercent)} to lock the date,
+                    top up to 70% at T-14, remaining balance on the first day of
+                    shooting. Zero surprise invoices.
                   </dd>
                 </div>
                 <div className="rounded-md border border-stone-200 p-3">

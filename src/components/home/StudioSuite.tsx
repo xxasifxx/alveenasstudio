@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BadgeCheck, MessageCircle } from 'lucide-react';
 import type { Supplier } from '@/data/suppliers';
-import { BADGE_LABELS } from '@/data/suppliers';
+import { BADGE_LABELS, affiliationSummary } from '@/data/suppliers';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import AlbumViewer from './AlbumViewer';
 
@@ -113,9 +113,9 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 {BADGE_LABELS[studio.badge]}
               </p>
 
-              {studio.associationRole && (
+              {affiliationSummary(studio) && (
                 <p className="mt-2 text-[12px] leading-snug text-muted-foreground">
-                  {studio.associationRole}
+                  {affiliationSummary(studio)}
                 </p>
               )}
 

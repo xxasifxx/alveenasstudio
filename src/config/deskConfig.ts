@@ -164,11 +164,11 @@ export const TALENT_RATE_CARD: readonly TalentRateCardEntry[] = Object.freeze([
   { city: 'Sialkot', tier: 'CORE', floorDayRatePkr: 35000 },
   { city: 'Sialkot', tier: 'SENIOR', floorDayRatePkr: 50000 },
   { city: 'Sialkot', tier: 'PRINCIPAL', floorDayRatePkr: 75000 },
-  // Lahore — association minimum 50,000 (sample set lwpg-lahore)
+  // Lahore — desk-set floor 50,000
   { city: 'Lahore', tier: 'CORE', floorDayRatePkr: 50000 },
   { city: 'Lahore', tier: 'SENIOR', floorDayRatePkr: 65000 },
   { city: 'Lahore', tier: 'PRINCIPAL', floorDayRatePkr: 90000 },
-  // Islamabad / Rawalpindi — association minimum 45,000 (sample set rcta-twin)
+  // Islamabad / Rawalpindi — desk-set floor 45,000
   { city: 'Islamabad', tier: 'CORE', floorDayRatePkr: 45000 },
   { city: 'Islamabad', tier: 'SENIOR', floorDayRatePkr: 60000 },
   { city: 'Islamabad', tier: 'PRINCIPAL', floorDayRatePkr: 85000 },

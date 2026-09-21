@@ -22,7 +22,7 @@ import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 /**
  * §8 — The Completion Guarantee & Client Charter. The monolithic legal memo
  * is dismantled into the dual-ledger charter: client billing (3 cash-clean
- * steps, 100% settled at wrap) is visually separated from supplier incentive
+ * steps, settled in full on the first shooting day) is visually separated from supplier incentive
  * gates (funds held until raw cards are vaulted and finished edits are
  * delivered). The four network safety-net underwrites follow, then dignified
  * summary cards delegate the deep operational rules to their dedicated
@@ -39,7 +39,7 @@ import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 const POLICY_VERSION = "Policy version 2026-09-12";
 
-// §2.3 — the client billing journey (cash-clean, settled at wrap).
+// §2.3 — the client billing journey (cash-clean, settled on the first shooting day).
 const BILLING_STEPS = [
   {
     step: "Step 1",
@@ -51,13 +51,13 @@ const BILLING_STEPS = [
     step: "Step 2",
     headline: "Top up to 70% Preparation Lock",
     timing: "T-14 (Two Weeks Before First Event — Exact Quote Locked)",
-    body: "Why T-14? Because suppliers spend zero out-of-pocket expenses until two weeks before your event. At T-14, shift workers (second shooters, lighting techs, assistants) are booked, equipment syndicate leases are confirmed, and production logistics are funded. Any early stipulated fees sit inside this 70% pool, not on top of it.",
+    body: "Why T-14? Because suppliers spend zero out-of-pocket expenses until two weeks before your event. At T-14, shift workers (second shooters, lighting techs, assistants) are booked, shared equipment leases are confirmed, and production logistics are funded. Any early stipulated fees sit inside this 70% pool, not on top of it.",
   },
   {
     step: "Step 3",
-    headline: "100% Final Wrap Settlement",
-    timing: "By End of Shooting Days",
-    body: "Collected before post-production begins. Your financial obligation is completely fulfilled once the cameras stop rolling — no awkward payment conversations or invoice chasing during the months your films and albums are being edited.",
+    headline: "Remaining 30% Settlement",
+    timing: "First Day of Shooting, Before Call Time",
+    body: "The booking is paid in full before the first camera is raised. Nothing is collected once the event is under way, and nothing is chased during the months your films and albums are being edited.",
   },
 ];
 
@@ -86,7 +86,7 @@ const SAFETY_NET = [
     icon: Camera,
     risk: "Lack of Equipment",
     headline: "Local Syndicate Equipment Pool & Hot-Swapping",
-    body: "Independent creators shouldn't be limited by personal gear budgets. The network provides access to top-tier cinema bodies, prime lenses, wireless audio, and lighting setups through our local equipment syndicate. If a lens drops or a sensor fails on set, replacement gear is hot-swapped immediately from the local pool.",
+    body: "Independent creators shouldn't be limited by personal gear budgets. The network provides access to top-tier cinema bodies, prime lenses, wireless audio, and lighting setups through our local shared equipment pool. If a lens drops or a sensor fails on set, replacement gear is hot-swapped immediately from the local pool.",
   },
   {
     icon: Users,
@@ -199,8 +199,8 @@ const Trust: React.FC = () => {
           Aligned incentives. Zero post-event friction.
         </h2>
         <p className="text-stone-600 max-w-3xl mb-10">
-          Families need simple, predictable billing that wraps when the event
-          wraps. Studios need verified protection for committed dates, equipment
+          Families need simple, predictable billing that is finished before the
+          event begins. Studios need verified protection for committed dates, equipment
           leases, and editing hours. We align both through two synchronized
           ledgers.
         </p>
@@ -209,7 +209,7 @@ const Trust: React.FC = () => {
           {/* Client billing journey */}
           <div className="p-8 border-b border-stone-200 bg-[#faf9f7]">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500 mb-6">
-              Client Billing Journey — 3 Simple Steps, Paid by Wrap
+              Client Billing Journey — 3 Simple Steps, Paid Before the First Frame
             </p>
             <div className="flex flex-col md:flex-row md:items-stretch gap-3">
               <div className="flex-1 bg-white border border-stone-200 rounded-xl p-5">
@@ -227,9 +227,9 @@ const Trust: React.FC = () => {
               <ArrowRight className="hidden md:block self-center h-5 w-5 text-yellow-700 shrink-0" />
               <ArrowDown className="md:hidden self-center h-5 w-5 text-yellow-700 mx-auto" />
               <div className="flex-1 bg-white border border-stone-200 rounded-xl p-5">
-                <p className="font-playfair text-lg text-stone-900 mb-1">3. Wrap Settlement: 100%</p>
+                <p className="font-playfair text-lg text-stone-900 mb-1">3. Final 30%</p>
                 <p className="text-stone-600 text-sm">
-                  At shooting wrap. Fully paid. No awkward post-event invoices.
+                  First day of shooting, before call time. No post-event invoices.
                 </p>
               </div>
             </div>

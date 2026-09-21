@@ -65,7 +65,7 @@ const Terms: React.FC = () => (
       </Section>
 
       <Section id="payments" title="How payment works">
-        <p>Every booking follows the same three steps.</p>
+        <p>Every booking follows the same steps.</p>
         <ol className="space-y-4">
           <li>
             <span className="font-medium text-ink">1. 25% at booking.</span> This is a Reservation
@@ -74,12 +74,16 @@ const Terms: React.FC = () => (
             is platform operating revenue and is not money held in financial trust on your behalf.
           </li>
           <li>
-            <span className="font-medium text-ink">2. 70% balance 14 days before the first event.</span>{" "}
-            Your quote is fixed at this point. Collecting the balance before the event means no
-            invoices are chased on the day and no crew arrives unpaid.
+            <span className="font-medium text-ink">2. Top up to 70% fourteen days before the first event.</span>{" "}
+            Your quote is fixed at this point. Collecting most of the balance before the event means
+            crew, gear leases and transport are funded before anyone is called to work.
           </li>
           <li>
-            <span className="font-medium text-ink">3. Studio payout on delivery.</span> Payouts to
+            <span className="font-medium text-ink">3. The remaining 30% on the first day of shooting.</span>{" "}
+            It is due before the crew&rsquo;s first call time. Nothing is collected after the event.
+          </li>
+          <li>
+            <span className="font-medium text-ink">4. Studio payout on delivery.</span> Payouts to
             the studio are held centrally until the raw media has been handed into our vault and you
             have approved the final edit. This is what we call Protected Milestone Payments.
           </li>

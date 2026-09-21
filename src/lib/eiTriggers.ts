@@ -327,7 +327,7 @@ export const TRIGGER_PANELS: Record<EiTriggerId, TriggerPanel> = {
     title: 'Short-Notice Date? Our Active Bench Is Mobilized.',
     body:
       'Peak season or tight timelines are no barrier. Even when individual studio heads are booked, our regional bench and ' +
-      'equipment syndicate assemble accredited lead artists, second shooters, and cinema packages straight away. ' +
+      'shared equipment pool assemble accredited lead artists, second shooters, and cinema packages straight away. ' +
       `Your brief receives priority desk evaluation, with a first reply ${slaLine}.`,
   },
 };
