@@ -2,35 +2,61 @@ import React from "react";
 import SEO from "@/components/SEO";
 import SiteFooter from "@/components/SiteFooter";
 import HeroShowroom from "@/components/home/HeroShowroom";
+import DirectoryStrip from "@/components/home/DirectoryStrip";
 import StudioSuite from "@/components/home/StudioSuite";
 import LedgerItem from "@/components/home/LedgerItem";
 import IntakeBar from "@/components/home/IntakeBar";
 import { featuredStudios } from "@/data/suppliers";
 
-const LEDGER = [
+/** Plain-language reasons to book through the desk rather than a cheap ad. */
+const PROTECTIONS = [
   {
-    title: "Equipment stability and reliable crews",
-    claim: "Published rate floors keep gear maintained and teams skilled.",
+    title: "Someone always turns up",
+    claim: "If your photographer falls ill, another guild crew takes the date.",
     detail:
-      "Every accredited studio works above a published floor for its city and craft. That floor funds camera maintenance, backup bodies, lighting and paid crew, so the team that arrives is the team that was quoted.",
+      "Every accredited studio is part of the same roster. If a shooter cannot make your day, the desk sends a crew of the same standard at the agreed price. You are not left calling around the night before.",
+    to: "/trust",
+    linkLabel: "How cover works",
+  },
+  {
+    title: "Spare cameras on hand",
+    claim: "The guild keeps backup bodies and lights ready for member crews.",
+    detail:
+      "Gear fails. Shared equipment is held centrally and can reach a hall the same day, so a dead camera or a blown light does not end your coverage.",
+    to: "/trust",
+    linkLabel: "What the guild holds",
+  },
+  {
+    title: "Your date for delivery, in writing",
+    claim: "Photos and film land when promised, and we chase the edit.",
+    detail:
+      "Delivery dates go on the booking, not in a chat. If editing runs slow, the desk follows it up for you and the shared editing bench can take the work on.",
+    to: "/trust",
+    linkLabel: "Delivery terms",
+  },
+  {
+    title: "The price you agreed",
+    claim: "No new charges on the day, and no fee to get your own files.",
+    detail:
+      "Coverage, crew and deliverables are written down before you pay. Studios cannot add charges mid-event, and your raw files are yours without an extra invoice.",
     to: "/pricing",
     linkLabel: "See the rate card",
   },
   {
-    title: "Two-stage deposit ladder",
-    claim: "Lock the date early, settle the detail up to T-14.",
+    title: "Female crews, strict privacy",
+    claim: "Women-only teams for segregated halls, and nothing posted online.",
     detail:
-      "An initial retainer holds the date. Coverage, crew size and upgrades stay adjustable until fourteen days before the event, when the final balance and schedule are confirmed.",
-    to: "/trust",
-    linkLabel: "Read the deposit terms",
+      "Ask for a female crew and you get one. Nothing from your event is published anywhere unless your family asks us to.",
+    to: "/ladies-only-crews",
+    linkLabel: "Female crews",
   },
   {
-    title: "Central escrow and master vault",
-    claim: "Deposits sit with the desk; camera files are backed up within 24–48 hours.",
+    title: "Your deposit sits with us",
+    claim: "Money moves to the studio as the work is delivered.",
     detail:
-      "Money is released to the studio against delivery milestones rather than handed over upfront. Raw cards are ingested to the central vault after wrap, so your footage is never stranded on one hard drive.",
+      "You pay the desk, not a stranger's account. Funds are released against delivery, which is why booking through us is safer than paying a studio up front.",
     to: "/trust",
-    linkLabel: "Read the completion guarantee",
+    linkLabel: "Deposit terms",
   },
 ];
 
@@ -41,50 +67,50 @@ const Index: React.FC = () => {
     <div className="min-h-screen bg-background text-ink font-barlow">
       <SEO
         title="Photo Studio Network | Accredited Wedding Studios Across Pakistan"
-        description="Browse accredited Pakistani wedding studios, open their signature print albums, and book dates through a desk that holds deposits until delivery."
+        description="Browse accredited Pakistani wedding studios, open their albums, and book dates through a desk that holds your deposit until delivery."
         canonical="/"
-        keywords="wedding photographer Pakistan, accredited wedding studios, ladies only photographer Lahore, purdah wedding photography, photo studio network Sialkot, book wedding studio Islamabad"
+        keywords="wedding photographer Pakistan, accredited wedding studios, ladies only photographer Lahore, women only wedding photography, photo studio network Sialkot, book wedding studio Islamabad"
         breadcrumbs={[{ name: "Home", path: "/" }]}
       />
 
-      {/* 1 — Hero showroom entry */}
       <HeroShowroom />
 
-      {/* 2 — Featured studio suites */}
-      <section id="studios" className="pt-20">
-        <div className="max-w-6xl mx-auto px-6">
+      <DirectoryStrip />
+
+      {/* Featured studios — an earned spotlight from the directory */}
+      <section id="studios" className="pt-16">
+        <div className="mx-auto max-w-6xl px-6">
           <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-            The showroom
+            Featured this month
           </p>
-          <h2 className="mt-3 font-newsreader text-3xl md:text-5xl max-w-2xl">
-            Three studios. Their own terms, their own albums.
+          <h2 className="mt-3 max-w-2xl font-newsreader text-3xl md:text-5xl">
+            Studios the desk is putting forward right now.
           </h2>
+          <p className="mt-3 max-w-xl text-muted-foreground">
+            Chosen from the directory on delivery record and client feedback.
+          </p>
         </div>
-        <div className="mt-10">
-          {studios.map((s) => (
-            <StudioSuite key={s.slug} studio={s} />
+        <div className="mt-8">
+          {studios.map((s, i) => (
+            <StudioSuite key={s.slug} studio={s} position={i + 1} />
           ))}
         </div>
       </section>
 
-      {/* 3 — The commercial ledger */}
-      <section className="bg-sand/40 border-y border-sand mt-16">
-        <div className="max-w-6xl mx-auto px-6 py-20">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-            The commercial ledger
-          </p>
-          <h2 className="mt-3 font-newsreader text-3xl md:text-5xl max-w-2xl">
-            What the desk holds steady on your behalf.
+      {/* Why book through the desk */}
+      <section className="border-y border-sand bg-sand/40">
+        <div className="mx-auto max-w-6xl px-6 py-20">
+          <h2 className="max-w-2xl font-newsreader text-3xl md:text-5xl">
+            What you get that a cheap advert cannot give you.
           </h2>
           <div className="mt-10">
-            {LEDGER.map((l, i) => (
-              <LedgerItem key={l.title} index={i + 1} {...l} />
+            {PROTECTIONS.map((p, i) => (
+              <LedgerItem key={p.title} index={i + 1} {...p} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 4 — Intake and directory search */}
       <IntakeBar />
 
       <SiteFooter />
