@@ -268,7 +268,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           <div className="flex flex-wrap items-center gap-1">
             {spreads.map((s, i) => (
               <button
-                key={s.ceremony}
+                key={`${s.ceremony}-${i}`}
                 onClick={() => setIndex(i)}
                 aria-current={i === index}
                 className={`px-3 py-1.5 text-xs tracking-wide transition-colors ${
@@ -277,9 +277,12 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                     : 'text-[#C8A45C]/70 hover:text-[#C8A45C]'
                 }`}
               >
-                {s.ceremony}
+                {spreads.filter((x) => x.ceremony === s.ceremony).length > 1
+                  ? `${s.ceremony} ${spreads.slice(0, i + 1).filter((x) => x.ceremony === s.ceremony).length}`
+                  : s.ceremony}
               </button>
             ))}
+
           </div>
           <button
             onClick={next}
