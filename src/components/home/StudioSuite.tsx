@@ -6,138 +6,199 @@ import { BADGE_LABELS } from '@/data/suppliers';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import AlbumViewer from './AlbumViewer';
 
-/** One featured studio, owning a full-width row: identity · terms · album. */
-const StudioSuite: React.FC<{ studio: Supplier }> = ({ studio }) => {
+/**
+ * One featured studio, owning a full-width band.
+ * Wide screens: facts · terms · album. Opening the album collapses the first
+ * two columns and runs the album across the whole band.
+ */
+const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
+  studio,
+  position,
+}) => {
   const [albumOpen, setAlbumOpen] = useState(false);
   const show = studio.showroom!;
   const portrait = show.directorPortrait ?? studio.gallery[0];
-  const shelfImage = show.album?.cover ?? studio.gallery[0];
+  const hasAlbum = Boolean(show.album);
 
   return (
-    <article className="border-t border-sand py-12 md:py-16">
+    <article className="relative isolate">
+      {/* Layered ground: ink band, paper panel, bronze rule */}
       <div
-        className={`mx-auto px-6 grid gap-10 md:grid-cols-12 transition-all duration-500 ${
-          albumOpen ? 'max-w-none md:px-10' : 'max-w-6xl'
-        }`}
-      >
-        {/* Identity */}
-        <div className={`md:col-span-4 ${albumOpen ? 'md:hidden' : ''}`}>
-          <h3 className="font-newsreader text-3xl text-ink">{studio.name}</h3>
-          <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-primary">
-            <BadgeCheck className="h-3.5 w-3.5" />
-            {BADGE_LABELS[studio.badge]}
-          </p>
-          <div className="mt-5 flex items-center gap-4">
-            {portrait && (
-              <img
-                src={portrait}
-                alt={`${studio.name}, lead director`}
-                loading="lazy"
-                className="h-16 w-16 object-cover rounded-full"
-              />
-            )}
-            <div>
-              <p className="text-sm text-ink">Lead director</p>
-              <p className="text-sm text-muted-foreground">{studio.homeCity}</p>
-            </div>
-          </div>
-          <p className="mt-5 text-ink/80 leading-relaxed">{show.styleNote}</p>
-          <Link
-            to={`/talent/${studio.slug}`}
-            className="mt-5 inline-flex items-center gap-1 text-sm text-primary hover:underline"
-          >
-            View studio profile <ArrowUpRight className="h-4 w-4" />
-          </Link>
-        </div>
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-ink"
+        style={{
+          backgroundImage:
+            'radial-gradient(120% 90% at 12% 0%, hsl(var(--bronze-accent) / 0.30), transparent 60%), radial-gradient(90% 80% at 100% 100%, hsl(var(--bronze-accent) / 0.16), transparent 65%)',
+        }}
+      />
 
-        {/* Terms set by the studio */}
-        <div className={`md:col-span-4 ${albumOpen ? 'md:hidden' : ''}`}>
-          <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-            Set by the studio
-          </p>
-          <ul className="mt-4 space-y-2">
-            {show.usps.map((u) => (
-              <li key={u} className="text-sm text-ink/85 leading-relaxed">
-                {u}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-            Booking terms
-          </p>
-          <ul className="mt-4 space-y-2">
-            {show.terms.map((t) => (
-              <li key={t} className="text-sm text-muted-foreground leading-relaxed">
-                {t}
-              </li>
-            ))}
-          </ul>
-          <p className="mt-6 text-sm text-ink">
-            {studio.fromRatePKR
-              ? `From PKR ${studio.fromRatePKR.toLocaleString()} · deposit held by the desk`
-              : 'Rate advised on enquiry · deposit held by the desk'}
-          </p>
-          <a
-            href={buildWhatsAppHref(
-              `Hello — I'd like to check ${studio.name}'s availability for my event.`,
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-4 inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3 text-sm"
-          >
-            <MessageCircle className="h-4 w-4" /> Check dates on WhatsApp
-          </a>
-        </div>
+      <div className="mx-auto w-full max-w-[1400px] px-4 sm:px-6 py-10 md:py-14">
+        <div className="relative bg-background shadow-[0_30px_70px_-40px_rgba(0,0,0,0.65)]">
+          {/* Position marker */}
+          <span className="absolute -top-3 left-6 bg-bronze px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-background">
+            Featured · {String(position).padStart(2, '0')}
+          </span>
 
-        {/* Album shelf */}
-        <div className={albumOpen ? 'md:col-span-12' : 'md:col-span-4'}>
-          {albumOpen && show.album ? (
-            <AlbumViewer
-              studioName={studio.name}
-              coverSrc={show.album.cover}
-              coverNote={show.album.coverNote}
-              spreads={show.album.spreads}
-              onClose={() => setAlbumOpen(false)}
-              inline
-            />
-          ) : show.album ? (
-            <button
-              onClick={() => setAlbumOpen(true)}
-              className="group block w-full text-left"
+          <div className="grid gap-0 lg:grid-cols-12">
+            {/* Left — identity and key facts */}
+            <div
+              className={`p-7 lg:p-9 border-b lg:border-b-0 lg:border-r border-sand ${
+                albumOpen ? 'lg:hidden' : 'lg:col-span-4'
+              }`}
             >
-              <div className="overflow-hidden bg-sand">
-                <img
-                  src={show.album.cover}
-                  alt={`${studio.name} album cover`}
-                  loading="lazy"
-                  className="w-full aspect-[3/4] object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
+              <div className="flex items-center gap-4">
+                {portrait ? (
+                  <img
+                    src={portrait}
+                    alt={`${studio.name}, lead director`}
+                    loading="lazy"
+                    className="h-14 w-14 rounded-full object-cover ring-1 ring-bronze/40"
+                  />
+                ) : (
+                  <span className="grid h-14 w-14 place-items-center rounded-full bg-ink font-newsreader text-xl text-background">
+                    {studio.name.charAt(0)}
+                  </span>
+                )}
+                <div>
+                  <h3 className="font-newsreader text-2xl leading-tight text-ink">
+                    {studio.name}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">{studio.homeCity}</p>
+                </div>
               </div>
-              <p className="mt-3 text-sm text-primary">
-                Tap to open sample album <ArrowUpRight className="inline h-4 w-4" />
+
+              <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-bronze">
+                <BadgeCheck className="h-3.5 w-3.5" />
+                {BADGE_LABELS[studio.badge]}
               </p>
-              <p className="text-xs text-muted-foreground">{show.album.coverNote}</p>
-            </button>
-          ) : (
-            <div>
-              {shelfImage ? (
-                <img
-                  src={shelfImage}
-                  alt={`Work by ${studio.name}`}
-                  loading="lazy"
-                  className="w-full aspect-[3/4] object-cover"
-                />
-              ) : (
-                <div className="w-full aspect-[3/4] bg-sand" />
-              )}
-              <p className="mt-3 text-xs text-muted-foreground">
-                Album not photographed yet. Ask the desk to send spreads on WhatsApp.
+
+              <p className="mt-5 font-newsreader text-lg leading-snug text-ink/90">
+                {show.styleNote}
               </p>
+
+              <dl className="mt-6 divide-y divide-sand border-y border-sand text-sm">
+                <div className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-muted-foreground">Covers</dt>
+                  <dd className="text-right text-ink">
+                    {studio.citiesServed.join(' · ')}
+                  </dd>
+                </div>
+                <div className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-muted-foreground">Female crew</dt>
+                  <dd className="text-ink">{studio.womenOnlyCrew ? 'Yes' : 'On request'}</dd>
+                </div>
+                <div className="flex justify-between gap-4 py-2.5">
+                  <dt className="text-muted-foreground">Languages</dt>
+                  <dd className="text-right text-ink">{studio.languages.join(', ')}</dd>
+                </div>
+              </dl>
+
+              <Link
+                to={`/talent/${studio.slug}`}
+                className="mt-5 inline-flex items-center gap-1 text-sm text-bronze hover:underline"
+              >
+                Full profile <ArrowUpRight className="h-4 w-4" />
+              </Link>
             </div>
-          )}
+
+            {/* Middle — USPs, requirements, rate */}
+            <div
+              className={`p-7 lg:p-9 border-b lg:border-b-0 lg:border-r border-sand ${
+                albumOpen ? 'lg:hidden' : 'lg:col-span-4'
+              }`}
+            >
+              {show.badges && show.badges.length > 0 && (
+                <div className="-mt-1 mb-5 flex flex-wrap gap-2">
+                  {show.badges.map((b) => (
+                    <span
+                      key={b}
+                      className="border border-bronze/45 bg-bronze/10 px-2.5 py-1 text-[11px] uppercase tracking-[0.12em] text-bronze"
+                    >
+                      {b}
+                    </span>
+                  ))}
+                </div>
+              )}
+
+              <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+                Set by the studio
+              </p>
+              <ul className="mt-3 space-y-1.5">
+                {show.usps.map((u) => (
+                  <li key={u} className="text-sm leading-relaxed text-ink/85">
+                    {u}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-6 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+                Booking terms
+              </p>
+              <ul className="mt-3 space-y-1.5">
+                {show.terms.map((t) => (
+                  <li key={t} className="text-sm leading-relaxed text-muted-foreground">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+
+              <p className="mt-6 font-newsreader text-xl text-ink">
+                {studio.fromRatePKR
+                  ? `From PKR ${studio.fromRatePKR.toLocaleString()}`
+                  : 'Rate advised on enquiry'}
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Deposit held by the desk until delivery.
+              </p>
+
+              <a
+                href={buildWhatsAppHref(
+                  `Hello — I'd like to check ${studio.name}'s availability for my event.`,
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-5 inline-flex items-center gap-2 bg-ink px-6 py-3 text-sm text-background hover:bg-bronze transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" /> Check dates
+              </a>
+            </div>
+
+            {/* Right — the album */}
+            {hasAlbum && (
+              <div className={albumOpen ? 'lg:col-span-12' : 'lg:col-span-4'}>
+                {albumOpen ? (
+                  <AlbumViewer
+                    studioName={studio.name}
+                    coverSrc={show.album!.cover}
+                    coverNote={show.album!.coverNote}
+                    spreads={show.album!.spreads}
+                    onClose={() => setAlbumOpen(false)}
+                    inline
+                  />
+                ) : (
+                  <button
+                    onClick={() => setAlbumOpen(true)}
+                    className="group relative block h-full w-full overflow-hidden bg-ink p-7 text-left lg:p-9"
+                  >
+                    <img
+                      src={show.album!.cover}
+                      alt={`${studio.name} album cover`}
+                      loading="lazy"
+                      className="mx-auto w-full max-w-[280px] object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
+                    />
+                    <p className="mt-5 text-center font-newsreader text-lg text-background">
+                      Open the album
+                    </p>
+                    <p className="mt-1 text-center text-xs text-background/60">
+                      {show.album!.spreads.map((s) => s.ceremony).join(' · ')}
+                    </p>
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </div>
-
     </article>
   );
 };
