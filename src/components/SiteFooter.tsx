@@ -9,7 +9,6 @@ import {
 
 const NETWORK_LINKS = [
   { to: '/talent', label: 'Accredited studios' },
-  { to: '/work', label: 'Visual archive' },
   { to: '/match', label: 'Brief the desk' },
   { to: '/pricing', label: 'Pricing guide' },
   { to: '/join-guild', label: 'Join the guild' },

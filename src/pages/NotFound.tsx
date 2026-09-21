@@ -46,10 +46,10 @@ const NotFound = () => {
             Accredited Studios
           </Link>
           <Link
-            to="/work"
+            to="/match"
             className="inline-flex items-center text-stone-600 underline underline-offset-4 hover:text-stone-900"
           >
-            Explore Visual Archive
+            Brief the desk
           </Link>
         </div>
 
