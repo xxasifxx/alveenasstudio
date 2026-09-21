@@ -226,7 +226,9 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   if (!leaf) return null;
   const atStart = index === 0;
   const atEnd = index === leaves.length - 1;
-  const slots = leaf.kind === 'frames' ? COMPOSITIONS[Math.min(leaf.images.length, 4)] : null;
+  const slots =
+    leaf.kind === 'frames' ? sheetLayout(studioSlug, index, leaf.images.length).slots : null;
+
 
   return (
     <div
