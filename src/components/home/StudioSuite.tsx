@@ -90,8 +90,17 @@ const StudioSuite: React.FC<{ studio: Supplier }> = ({ studio }) => {
         </div>
 
         {/* Album shelf */}
-        <div className="md:col-span-4">
-          {show.album ? (
+        <div className={albumOpen ? 'md:col-span-12' : 'md:col-span-4'}>
+          {albumOpen && show.album ? (
+            <AlbumViewer
+              studioName={studio.name}
+              coverSrc={show.album.cover}
+              coverNote={show.album.coverNote}
+              spreads={show.album.spreads}
+              onClose={() => setAlbumOpen(false)}
+              inline
+            />
+          ) : show.album ? (
             <button
               onClick={() => setAlbumOpen(true)}
               className="group block w-full text-left"
