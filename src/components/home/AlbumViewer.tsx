@@ -17,7 +17,35 @@ interface AlbumViewerProps {
 const SpreadCollage: React.FC<{ spread: AlbumSpread }> = ({ spread }) => {
   const n = spread.images.length;
 
+  if (n === 1) {
+    return (
+      <img
+        src={spread.images[0]}
+        alt={spread.ceremony}
+        loading="lazy"
+        className="h-full w-full object-contain"
+      />
+    );
+  }
+
+  if (n === 2) {
+    return (
+      <div className="grid h-full grid-cols-2 gap-[3px]">
+        {spread.images.map((src, i) => (
+          <img
+            key={src}
+            src={src}
+            alt={`${spread.ceremony} — page ${i + 1}`}
+            loading="lazy"
+            className="h-full w-full object-contain"
+          />
+        ))}
+      </div>
+    );
+  }
+
   if (n <= 3) {
+
     return (
       <div className="grid h-full grid-cols-2 gap-[3px]">
         <img
