@@ -15,7 +15,7 @@ const NETWORK_LINKS = [
 ];
 
 const POLICY_LINKS = [
-  { to: '/trust', label: 'Completion guarantee & milestone protection' },
+  { to: '/trust', label: 'Completion guarantee' },
   { to: '/cancellation', label: 'Cancellation & refunds' },
   { to: '/privacy', label: 'Privacy & modesty charter' },
   { to: '/about', label: 'The collective' },

@@ -534,7 +534,7 @@ check('kit exports briefs/schedules/shot lists/vendor contacts + ledger state in
   assert(snap.dayTable.days[0].portions[0].womenOnlyDesired === true, 'portion-level flag carried into kit');
   assert(snap.shotLists.length === 2, 'shot lists present');
   assert(snap.vendorContacts[0].displayName === 'Sialkot Still & Motion', 'vendor contacts present');
-  assert(snap.milestone protection.stage === 'RESERVED' && snap.milestone protection.collectedPkr === 50000, 'milestone protection state folded');
+  assert(snap.milestoneState.stage === 'RESERVED' && snap.milestoneState.collectedPkr === 50000, 'milestone protection state folded');
   assert(snap.payouts[0].gate === 'SHIFT_END' && snap.payouts[0].releasedPkr === 52500, 'payout state folded');
   assert(kit.basis === 'CONTINUITY-NOT-COMPENSATION', 'B3: takeover is continuity-never-compensation');
   assert(!('compensationPkr' in snap) && !('compensation' in snap), 'no compensation calculation anywhere');

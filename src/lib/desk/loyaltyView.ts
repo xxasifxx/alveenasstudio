@@ -170,11 +170,11 @@ export function reconcileLoyaltyView(view: FamilyChainView, ledger: DeskLedger):
     const cancellation = entries
       .filter((e) => e.kind === 'CREDIT_ISSUED' && e.chainEvent === undefined)
       .reduce((t, e) => t + (e.amountPkr ?? 0), 0);
-    const milestone protection = entries
+    const milestoneCollected = entries
       .filter((e) => e.kind === 'CLIENT_MILESTONE_COLLECTION')
       .reduce((t, e) => t + (e.amountPkr ?? 0), 0);
     const viewTotal = row.referralCreditPkr + row.vaultRewardPkr + row.cancellationCreditPkr + row.milestoneCollectedPkr;
-    const ledgerTotal = referralCredit + vault + cancellation + milestone protection;
+    const ledgerTotal = referralCredit + vault + cancellation + milestoneCollected;
     return { familyId: row.familyId, driftPkr: viewTotal - ledgerTotal };
   });
   const driftPkr = perFamily.reduce((t, f) => t + f.driftPkr, 0);

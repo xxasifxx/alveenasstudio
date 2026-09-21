@@ -390,7 +390,7 @@ drill('OPS-008', 'Continuity takeover — a kit-holder completes a booking actio
   });
   const snap = kit.bookings[0];
   // The kit-holder reads everything needed from the snapshot alone…
-  assert(snap.bookingId === 'OPS8-001' && snap.milestone protection.stage === 'RESERVED' && snap.milestone protection.collectedPkr === 50000, 'kit shows booking + milestone protection state');
+  assert(snap.bookingId === 'OPS8-001' && snap.milestoneState.stage === 'RESERVED' && snap.milestoneState.collectedPkr === 50000, 'kit shows booking + milestone protection state');
   assert(snap.dayTable.days.length === 2 && snap.shotLists.length === 1 && snap.vendorContacts.length === 1, 'schedules, shot lists, vendor contacts present');
   assert(snap.dayTable.days[0].portions[0].womenOnlyDesired === true, 'portion-level flag carried into the kit');
   assert(kit.deputy.name === 'PENDING-DESK-FILL' && kit.deputy.compensationNote.includes('NOT a guarantee of compensation'), 'R-15 deputy placeholder + required statement');
