@@ -191,7 +191,7 @@ All six Wave-2 matrices read and internally consistent. Now the two root documen
 
 Spec v3 read — two critical discoveries already: **§A1.4 already contains the competition-law annotation** (recorded, mitigations adopted, "no code depends on it") — the flag I carried was stale fiction. And **§A3 does not yet exist** (spec ends at A2.3, though G1 already renders the client ladder cumulatively as 25→70→90→100). Now GOVERNANCE.md for the exact C-16 law.
 
-GOVERNANCE.md read — the change log rewrites several of my beliefs outright. Critical: **C-16/C-17 already rebuilt the escrow runtime on the received-side ladder** (`cumulativeTargetPkr`, SECURED stage, fee-inside-pool cancellation math, verify:desk 33/33) — my mandate's "stale runtime" trap was itself stale; what's actually stale is the *spec* (§1.1/§3.2 percentages, "until spec re-issued" — that re-issue is the §A3 deliverable). And the tally I've been carrying (23/10/3) doesn't match the C-16→C-17→C-18 chain, which recounts to 21 Verified / 12 Held / 3 Blocked. Verifying against the Wave-1 doc cells now, plus sweeps for any existing warranty/Guarantor/MoR language.
+GOVERNANCE.md read — the change log rewrites several of my beliefs outright. Critical: **C-16/C-17 already rebuilt the milestone protection runtime on the received-side ladder** (`cumulativeTargetPkr`, SECURED stage, fee-inside-pool cancellation math, verify:desk 33/33) — my mandate's "stale runtime" trap was itself stale; what's actually stale is the *spec* (§1.1/§3.2 percentages, "until spec re-issued" — that re-issue is the §A3 deliverable). And the tally I've been carrying (23/10/3) doesn't match the C-16→C-17→C-18 chain, which recounts to 21 Verified / 12 Held / 3 Blocked. Verifying against the Wave-1 doc cells now, plus sweeps for any existing warranty/Guarantor/MoR language.
 
 Continuing p11 — reading the two remaining Wave-1 docs to finalize the tally.
 
@@ -259,7 +259,7 @@ The four file reads timed out on the IDE transport — retrying now.
 Disk truth confirmed on all three files. One open item to verify before harvesting: the mandate's §3 drift list names **DIGN-004** as still citing the stale 25/70/20/10 shorthand, but C-19's reconciliation scope didn't include it. Checking that, plus verifying the 00-index protocol rule 8 actually landed.
 
 Both checks clean:
-- **DIGN-004** carries no percentage shorthand — its text ("ride the same escrow ladder") tracks §A3.1 automatically. No edit needed; I'll record that finding in the harvest so the mandate's drift-list claim is closed with evidence.
+- **DIGN-004** carries no percentage shorthand — its text ("ride the same milestone protection ladder") tracks §A3.1 automatically. No edit needed; I'll record that finding in the harvest so the mandate's drift-list claim is closed with evidence.
 - **Protocol rule 8** confirmed at [00-index.md#L22](file:///c:/Users/Asif/alveenasstudio/docs/traceability/00-index.md#L22).
 
 Executing batch A in parallel (three different files): harvest doc write, TN-005/TN-006 amendment, PW-003 amendment.
@@ -403,7 +403,7 @@ What closed this session:
 
 2. **Harvest fully migrated** — the last harvest-only items moved into the substrate: TN-011's competition-law flag ([W2-talent-network.md](file:///c:/Users/Asif/alveenasstudio/docs/traceability/wave-2/W2-talent-network.md), §A1.4, unadjudicated, non-blocking, surfaces at Wave-2 sign-off via TN-012), and 00-index §6a Wave-1 exit-state (verification baseline, zod `strict:false` trap, code-asset list, real-world desk anchor, GOVERNANCE append discipline). Protocol rule 1 now names GOVERNANCE.md in the orchestrator's reading list. Nothing load-bearing remains harvest-only; the harvest docs are droppable buffers awaiting your call (GOV-001 keeps them until you drop them).
 
-3. **The impasse is closed** — you ruled all 11 held rows Verified, row-by-row per C-15(4), zero Holds. Wave 1 final state: **33/33 sign-off-eligible rows Verified**; the only open rows are the 3 R-15 non-blocking desk fills (DESK-007 deputy, DESK-008 fee %, OPS-001 escrow account) — placeholder-safe, fill post hoc.
+3. **The impasse is closed** — you ruled all 11 held rows Verified, row-by-row per C-15(4), zero Holds. Wave 1 final state: **33/33 sign-off-eligible rows Verified**; the only open rows are the 3 R-15 non-blocking desk fills (DESK-007 deputy, DESK-008 fee %, OPS-001 milestone protection account) — placeholder-safe, fill post hoc.
 
 4. **Recorded** — [GOVERNANCE.md](file:///c:/Users/Asif/alveenasstudio/GOVERNANCE.md) C-20 captures all of the above, append-only.
 
@@ -449,13 +449,13 @@ Resuming per R-24 — finishing wave2-roots.ts (LOYAL-001 section), then the ful
 
 Both files re-read. Found: a stray `};` at the end of familyChainLedger.ts (line 249) — must fix. Before appending the LOYAL-001 section and fixing, I need exact signatures from the dependency files rather than memory (R-15).
 
-paymentWindow.ts and loyaltyView.ts confirmed. Two bugs found in familyChainLedger.ts: stray `};` on line 249, and `row.bookingIds` on line 232 — the view field is `row.bookings`. Also confirmed the view's `bookings` set includes any bookingId on escrow/credit entries, so the LOYAL test ledger must tag every bookingId. Now re-reading the remaining dependencies to confirm exact field names.
+paymentWindow.ts and loyaltyView.ts confirmed. Two bugs found in familyChainLedger.ts: stray `};` on line 249, and `row.bookingIds` on line 232 — the view field is `row.bookings`. Also confirmed the view's `bookings` set includes any bookingId on milestone protection/credit entries, so the LOYAL test ledger must tag every bookingId. Now re-reading the remaining dependencies to confirm exact field names.
 
-Ledger contract confirmed. Now the rest of suppliers.ts (need `fromRatePKR` values for the ONB test), plus supplierRecord.ts and escrowLadder.ts signatures.
+Ledger contract confirmed. Now the rest of suppliers.ts (need `fromRatePKR` values for the ONB test), plus supplierRecord.ts and milestoneLadder.ts signatures.
 
-All dependencies confirmed. Notably: none of the three suppliers carry `fromRatePKR`, so the ONB test's `fromRatePkrOf(seeded[0]) === null` assertion holds. Two fixes needed in familyChainLedger.ts (`row.bookingIds` → `row.bookings`; stray `};`). Checking the escrow builder signature and tsconfig strictness before writing the LOYAL section.
+All dependencies confirmed. Notably: none of the three suppliers carry `fromRatePKR`, so the ONB test's `fromRatePkrOf(seeded[0]) === null` assertion holds. Two fixes needed in familyChainLedger.ts (`row.bookingIds` → `row.bookings`; stray `};`). Checking the milestone protection builder signature and tsconfig strictness before writing the LOYAL section.
 
-All signatures confirmed (`escrowCollectionEntry` with stage `'RESERVED'`, CLIENT_ESCROW_STAGES valid; tsconfig won't flag unused imports but I'll keep them clean). Now the two fixes to familyChainLedger.ts — sequentially per D-11.
+All signatures confirmed (`milestoneCollectionEntry` with stage `'RESERVED'`, CLIENT_ESCROW_STAGES valid; tsconfig won't flag unused imports but I'll keep them clean). Now the two fixes to familyChainLedger.ts — sequentially per D-11.
 
 Now the tail fix.
 
@@ -889,9 +889,9 @@ Two more recon greps (which suppliers are women-only capable; matcher files prem
 
 Recon complete. One last signature check, then I write the six w8/w9 modules.
 
-Recon complete — starting w8 implementation. First, confirming the exact signatures I'll build against (imports, rails, runner location, ledger/loyalty/escrow shapes, and whether the desk suite pins the ledger kind list).
+Recon complete — starting w8 implementation. First, confirming the exact signatures I'll build against (imports, rails, runner location, ledger/loyalty/milestone protection shapes, and whether the desk suite pins the ledger kind list).
 
-Signatures confirmed for ledger/loyalty/view. Now reading the remaining exact APIs I'll build against (anchors, payouts, escrow ladder, cancellation, consent, matcher schema, desk config).
+Signatures confirmed for ledger/loyalty/view. Now reading the remaining exact APIs I'll build against (anchors, payouts, milestone protection ladder, cancellation, consent, matcher schema, desk config).
 
 All ledger/ladder/cancellation/consent/matcher/config APIs confirmed. Now the last three signatures (day-table builders, chain-ledger report shapes, rails for the copy scans), then I write the modules.
 
@@ -903,7 +903,7 @@ Cleaning that up — the local anchor-map duplication was unnecessary; `SUPPLIER
 
 TALENT-002 module done. Now TALENT-004 — the women-only assignment gate.
 
-Continuing w8/w9 module chain. Rebuilding context from disk first (R-22): verifying the two modules already written and the escrow APIs needed for LOYAL-002/PW-003.
+Continuing w8/w9 module chain. Rebuilding context from disk first (R-22): verifying the two modules already written and the milestone protection APIs needed for LOYAL-002/PW-003.
 
 Both w8 modules confirmed on disk. Now pulling exact signatures needed for the loyalty modules (LOYAL-002/003/005).
 
@@ -947,7 +947,7 @@ tsc exit 0. Now building the section-10 check block. Reading the import block an
 
 Context rebuild per R-22 — reading the verify harness anchors and all nine new modules before writing the section-10 check block.
 
-All nine modules confirmed verbatim on disk. Now I need the harness fixtures, source-scan helpers, and the escrow/cancellation/dayTable/view APIs to write correct checks.
+All nine modules confirmed verbatim on disk. Now I need the harness fixtures, source-scan helpers, and the milestone protection/cancellation/dayTable/view APIs to write correct checks.
 
 Fixture and API confirmation. Now I need the entry-builder signatures, the §1.4 cancellation API, the day-table builders, and the existing LOYAL-001/TALENT-001 check patterns to mirror.
 
@@ -989,7 +989,7 @@ Third (final) edit on familyChainLedger, then re-run tsc.
 
 tsc green on app config. Now rebuilding exact signatures for the check block (R-22) — reading the w8/w9 modules in full, plus the pages layout for the DIGN sweeps, and running root tsc.
 
-Root tsc green too. Now pulling exact signatures for escrowLadder/cancellation/dayTable/sweeps, plus existing harness patterns to mirror.
+Root tsc green too. Now pulling exact signatures for milestoneLadder/cancellation/dayTable/sweeps, plus existing harness patterns to mirror.
 
 Signatures locked for most. Now: the rest of cancellation.ts, the harness's existing ladder-walk/anchor patterns, and the seeded supplier women-only state.
 
@@ -1015,7 +1015,7 @@ Continuing Wave-2 execution. Per R-22 I'll re-anchor the harness insertion point
 
 Anchors confirmed (imports end at 213; tail divider at 1387, summary at 1389). Now re-confirming all module signatures I'll call in the new block.
 
-Now the remaining modules: payout visibility, Dignitas sweep trio, loyalty report, cancellation math, escrow ladder exports, day-table builders.
+Now the remaining modules: payout visibility, Dignitas sweep trio, loyalty report, cancellation math, milestone protection ladder exports, day-table builders.
 
 All module signatures confirmed. Now the full harness import list (to avoid duplicates) and the LOYAL-001 tamper pattern to mirror.
 
@@ -1029,9 +1029,9 @@ Schema confirmed — slug is free-form `min(1)`, so I can synthesize booking-mat
 
 Continuing Wave-2 execution: writing the two harness edits. First, a quick R-22 anchor rebuild on the exact insertion points and import paths.
 
-Tail anchor confirmed: `});` at 1386, divider at 1388. Now let me read the existing import blocks I need to extend (escrow ladder, payout anchors, supplierConsent).
+Tail anchor confirmed: `});` at 1386, divider at 1388. Now let me read the existing import blocks I need to extend (milestone protection ladder, payout anchors, supplierConsent).
 
-Import anchors confirmed (line 79 escrowLadder, line 89 dayTable, 123–141 already cover payout rails). Now verifying exact export names of the w8/w9 modules before writing edit #1.
+Import anchors confirmed (line 79 milestoneLadder, line 89 dayTable, 123–141 already cover payout rails). Now verifying exact export names of the w8/w9 modules before writing edit #1.
 
 Narrowing to the target module directories.
 
@@ -1039,7 +1039,7 @@ All export names confirmed. Now reading the exact parameter shapes needed for th
 
 All module shapes confirmed. Now reading the harness fixtures and ONB-003 anchor/release call patterns.
 
-Now confirming the remaining shapes: loyaltyAccrual params, escrowLadder transitions, pricingIsolation/premiumCopyAudit/brandingSweep result fields, makeDayTable signature, and harness usage of assertPremiumChannel.
+Now confirming the remaining shapes: loyaltyAccrual params, milestoneLadder transitions, pricingIsolation/premiumCopyAudit/brandingSweep result fields, makeDayTable signature, and harness usage of assertPremiumChannel.
 
 Nearly there. Final verification round: brandingSweep marks, payoutAnchors gate map, LOYAL-001 tamper pattern, and fromLegacySupplier usage in the harness.
 
@@ -1115,7 +1115,7 @@ Good prompt for an audit. Here is the full inventory of what I currently count a
 - `DEPOSIT_SLIDING_FACTORS` per-basis defaults null (PW-002 targets)
 - TN-006 production rate card (empty → PENDING refusals)
 - ONB-007 association registry / ONB-008 city registry (frozen-empty)
-- DESK-008 booking-fee percent null · OPS-001 escrow account slot · DESK-007 deputy config
+- DESK-008 booking-fee percent null · OPS-001 milestone protection account slot · DESK-007 deputy config
 
 **Category C — R-03 itself**: stakeholders are role labels; individual assignment "pending and not invented."
 
@@ -1139,7 +1139,7 @@ Server live at `http://localhost:8081`. Rendering `/talent` first (TALENT-005 su
 
 Profile surface renders clean — desk-quoted rate language, women-only + verified badges, no tier codes. Now the DIGN-006 vibe pass over the standard surfaces, starting with home and match.
 
-Home is clean — SLA with mechanism, escrow language, zero premium leakage. Next: `/match`.
+Home is clean — SLA with mechanism, milestone protection language, zero premium leakage. Next: `/match`.
 
 Match intake renders with portion-level days — and no budget dropdown, no tier checkout (superseded laws stay dead). Verifying the occasion dropdown exposes exactly the six network-safe codes.
 

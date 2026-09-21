@@ -5,13 +5,13 @@
 
 **Amendment A1 (2026-09-12):** operator-directed addition — §A1 Talent Network & Franchise Architecture (centralized talent pool, unified gateway, technical verification checkpoint, studio MSAs, franchise playbook). Client-facing money mechanics, matcher contract, Dignitas seam, and cancellation/takeover law are unchanged.
 
-**Amendment A2 (2026-09-12):** operator-declared clarification — §A2 Payment Window & Supplier-Securing Deposits (a conditional interim deposit mechanism inside the escrow timeline; §1.4 cancellation matrix and MI gates unchanged).
+**Amendment A2 (2026-09-12):** operator-declared clarification — §A2 Payment Window & Supplier-Securing Deposits (a conditional interim deposit mechanism inside the milestone protection timeline; §1.4 cancellation matrix and MI gates unchanged).
 
 ---
 
 ## 1. CORE COMMERCIAL REALITY
 
-**The entity:** One photo studio network. Many supplier channels. One commission-taking desk. **Alveena IS the desk** — one person running quoting, escrow, verification, payouts, arbitration, and acceptance.
+**The entity:** One photo studio network. Many supplier channels. One commission-taking desk. **Alveena IS the desk** — one person running quoting, milestone protection, verification, payouts, arbitration, and acceptance.
 
 **The founding cohort:** 6–15 deliverable suppliers (Sialkot-core, some Lahore), all association members, rates roughly known, agreements currently verbal. Full national city list is open (Sialkot, Lahore, Islamabad, Rawalpindi, Gujranwala, + long tail).
 
@@ -21,7 +21,7 @@
 
 **Launch posture:** Imminent/live. Guild intake, WhatsApp desk, and matcher intake must be field-ready in the 90-day window.
 
-### 1.1 The Client Escrow Ladder (25 / 70 / 20 / 10)
+### 1.1 The Client Milestone Protection Ladder (25 / 70 / 20 / 10)
 
 | Milestone | Collection | Basis |
 |---|---|---|
@@ -77,7 +77,7 @@ This is why the 20% gate (data with guild) and redundant custody exist. The benc
 |---|---|---|
 | T1 | Multi-crew studio operators dispatching multiple field teams | "Fields multiple crews" |
 | T2 | Freelance collectives, informal studios | "Studio network" |
-| T3 | Solo talent + guild-fed apprentices (seat-only; never lead on escrowed events) | "Solo practitioner" |
+| T3 | Solo talent + guild-fed apprentices (seat-only; never lead on milestone-protected events) | "Solo practitioner" |
 
 Self-declared at intake; desk verifies/corrects. **Raw codes never render publicly.**
 
@@ -114,7 +114,7 @@ The unit of account is the **family**, not the client.
 
 ### 2.1 Dead consultation flow — harvest then quarantine
 - `ConsultationTypes.ts` (40+ fields, 5 phases): **harvest** tone profiles, trauma taxonomy, privacy vocabulary, EI triggers → **then archive**. Tier scoring, budget fields, dignitas qualification machinery: dead, do not port.
-- `toneAdapter.ts` / `narrativeBuilder.ts`: harvest the 6 decision-maker tones and 8 trauma→resolution mappings (rewritten against escrow mechanics) → archive. Known holes not to replicate: `elder-led` had no narrative; `getMessagingForTone` covered 2 of 6 profiles per context.
+- `toneAdapter.ts` / `narrativeBuilder.ts`: harvest the 6 decision-maker tones and 8 trauma→resolution mappings (rewritten against milestone protection mechanics) → archive. Known holes not to replicate: `elder-led` had no narrative; `getMessagingForTone` covered 2 of 6 profiles per context.
 - `HesitationDisambiguation.tsx` / `DynamicResolutionSection.tsx`: content-free shells — safe to delete after trigger copy is harvested.
 - 9 orphaned components (zero imports): `PersonaDashboard`, `ClientAcquisition`, `CompetitorIntelligence`, `BookingSystem`, `StandardTiers`, `ClientTypeRail`, `HesitationDisambiguation`, `LastChanceComponent`, `PersonalizedJourneyMessage` — delete after harvest audit.
 - Docs (`docs/*`, WBS variants, legacy specs): move to `/archive` — preserve, never delete.
@@ -157,7 +157,7 @@ Event
 
 **All detail fields optional** — a thin 2-minute brief and a forensic brief are both valid submissions. Destination events carry destination/travel/duration fields (the dead `adventure-*` intent).
 
-### 3.2 Escrow State Machine (manual desk — no admin console in the 90-day window)
+### 3.2 Milestone Protection State Machine (manual desk — no admin console in the 90-day window)
 
 ```
 Client side:   RESERVED(25%) → FUNDED_70(T-14) → PRODUCTION_PAID(+20%) → ACCEPTED(+10%)
@@ -167,7 +167,7 @@ Failure:       T14_MISSED → GRACE_72H → CREW_RELEASED + LIQUIDATION per canc
 Takeover:      SLA_BREACH → BACKUP_EXECUTES (paid from forfeited 10%, on guild-held data)
 ```
 
-**Desk tooling:** WhatsApp + spreadsheet/manual. Escrow state must never be memory-dependent. Core manual artifacts:
+**Desk tooling:** WhatsApp + spreadsheet/manual. Milestone Protection state must never be memory-dependent. Core manual artifacts:
 1. **Bookings ledger template** — one row per event: ladder state, supplier allocations, manual payout logs, family chains.
 2. **Manual venue operational playbook** — recurring venue quirks, power realities, lighting restrictions, contact points. Internal desk document; deferred from public web surfaces.
 3. **Association quality / vendor register** — internal notes linking client feedback and prior-vendor notes to partner association registries.
@@ -224,7 +224,7 @@ Family unit as primary key; bookings + referral chains as edges; upcoming-events
 
 **Never asked:** budget (field deleted), motivation (fully inferred from dates + brief language), crew composition ("second shooter" concepts — most full-day events already have 2 shooters).
 
-**Auto-detected:** event this week → fast path ("desk picks up now"). 4 EI triggers fire in Stage 2 only: vendor-trauma callback (escrow framing: suppliers never enjoy profit until acceptance), women-only reassurance (attestation + desk coordination), decision-maker tone (6 tone profiles, harvested), imminent-date calm urgency.
+**Auto-detected:** event this week → fast path ("desk picks up now"). 4 EI triggers fire in Stage 2 only: vendor-trauma callback (milestone protection framing: suppliers never enjoy profit until acceptance), women-only reassurance (attestation + desk coordination), decision-maker tone (6 tone profiles, harvested), imminent-date calm urgency.
 
 ### 4.2 Pricing Surface
 
@@ -232,7 +232,7 @@ From-rates appear as the **absolute city floor** with explicit framing: bare min
 
 ### 4.3 Trust & Policy Surfaces
 
-- **Dedicated trust page / policy route:** the 4 guarantees — (1) no-show replacement, (2) milestone refund governance, (3) desk-mediated acceptance, (4) delivery-SLA takeover (continuity, never compensation) — plus the escrow ladder visual and cancellation law. Payment of the 25% deposit constitutes acceptance of published terms (versioned by date).
+- **Dedicated trust page / policy route:** the 4 guarantees — (1) no-show replacement, (2) milestone refund governance, (3) desk-mediated acceptance, (4) delivery-SLA takeover (continuity, never compensation) — plus the milestone protection ladder visual and cancellation law. Payment of the 25% deposit constitutes acceptance of published terms (versioned by date).
 - **Published SLA:** 2h response within business hours on matcher submissions; deputy keeps it alive when Alveena is unreachable.
 - **Supplier profiles:** descriptive operational language, never tier codes; verification badge from the extensible registry.
 - **Testimonials:** real and consented (verified against operator: 5 family quotes, trust numbers, all 45 images, all current supplier entries are real). New testimonials collected at the 10% milestone.
@@ -246,7 +246,7 @@ Site (live/imminent) → WhatsApp deep-link → desk-gathered day-table → besp
 
 ## 5. BOUNDARIES & FORBIDDEN STATES
 
-1. No supplier may lead an escrowed event as T3/apprentice — seat-only.
+1. No supplier may lead an milestone-protected event as T3/apprentice — seat-only.
 2. No public surface renders internal tier codes.
 3. No guarantee extends to off-platform money or add-ons unreported within 24h.
 4. No Dignitas client sees network/supplier branding; no Dignitas machinery in the network matcher.
@@ -308,7 +308,7 @@ The implementation honors this spec **only if** all pass — no compiler check s
 - Senior studios do not onboard talent as individual employers. They sign **Master Service Agreements (MSAs)** with the centralized network to access the vetted pool.
 - MSA terms enforce: **standardized deployment day-rates** (extending the §1.5 association-minimum structure; minimums remain floors and actual rates remain quotes — B10, G5), workflow standards, and **strict digital asset-handling compliance** (dual-slot capture, backup obligations — feeding the §1.2 20% gate and G2 takeover readiness).
 - **Access enforcement:** studios that violate network standards lose pool access. Revocation follows a due-process chain: violation evidence → notice → review → suspension/revocation, recorded on the studio record. The desk (Alveena) is the enforcing authority; the ledger records, never auto-executes (R-08).
-- Deployments ride the existing escrow ladder (§1.1), payout anchors (§1.2/MI4), and platform-cut timing (MI3) — no new money mechanics.
+- Deployments ride the existing milestone protection ladder (§1.1), payout anchors (§1.2/MI4), and platform-cut timing (MI3) — no new money mechanics.
 
 ### A1.3 Workforce Deployment Playbook (Franchise Engine)
 
@@ -328,7 +328,7 @@ Enforced cross-market day-rate standardization plus collective access denial can
 
 ## A2. AMENDMENT A2 — PAYMENT WINDOW & SUPPLIER-SECURING DEPOSITS (operator directive, 2026-09-12)
 
-**Provenance:** Declared by the operator (Alveena) on 2026-09-12 during Wave-1 verification. Adds a conditional interim mechanism inside the §1.1/§3.2 escrow timeline. The §1.4 cancellation matrix, all MI gates (MI1–MI5), MI3 platform-cut timing, and R-08 record-only law are unchanged.
+**Provenance:** Declared by the operator (Alveena) on 2026-09-12 during Wave-1 verification. Adds a conditional interim mechanism inside the §1.1/§3.2 milestone protection timeline. The §1.4 cancellation matrix, all MI gates (MI1–MI5), MI3 platform-cut timing, and R-08 record-only law are unchanged.
 
 ### A2.1 Payment window
 
@@ -340,7 +340,7 @@ A supplier's final binding participation may be contingent on the client submitt
 
 ### A2.3 Ladder interaction (the only §1.1-consistent reading)
 
-- Interim deposits are an **early partial application of the FUNDED_70 tranche**: cumulative collected escrow may progress from 25% toward — never beyond — 70% before PRODUCTION_PAID.
+- Interim deposits are an **early partial application of the FUNDED_70 tranche**: cumulative collected milestone protection may progress from 25% toward — never beyond — 70% before PRODUCTION_PAID.
 - The **70% remains due in full by T-14 for all bookings** (existing law); interim payments count toward it. No payout gate is triggered, reordered, or skipped; the platform cut still executes only at T-14 (MI3); the ledger records, never auto-pays (R-08).
 - **"Non-refundable"** in this amendment means *not withdrawable at will*. On cancellation, disposition of all collected amounts — including any interim deposit — is governed **exclusively by the §1.4 matrix** (48h / 48h→T-14 / inside T-14 / credit), preserving the invariant `refund + retained === collected`. A2 adds no refund right and removes none; it supersedes any reading of §1.1 that forbids pre-T-14 top-ups.
 
@@ -350,7 +350,7 @@ A supplier's final binding participation may be contingent on the client submitt
 
 **Provenance:** Declared by the operator (Alveena) — law first spoken during Wave-1 interrogation (GOVERNANCE C-16), completed in session Q&A on 2026-09-16, registered as rulings R-16…R-21 in `docs/traceability/99-assumptions.md`. This amendment exists so the ladder, the warranty posture, and the MSA party model live in spec text instead of chat-log memory.
 
-### A3.1 Received-side escrow ladder (restates §1.1; supersedes conflicting percentage text)
+### A3.1 Received-side milestone protection ladder (restates §1.1; supersedes conflicting percentage text)
 
 | Stage | Client pays | Basis |
 |---|---|---|
@@ -378,7 +378,7 @@ Where §1.1/§3.2 percentage text (including the §6 G1 shorthand) conflicts wit
 
 - MSAs are **tripartite: Network (Guarantor/MoR) ↔ Studio (supplier) ↔ Client (purchaser)**; TN-005 templates are instantiated **per engagement**.
 - **The supplier's talent is paid directly by the network** (restates §1.2 "the desk pays every crew member directly"); the ledger records, never auto-executes (R-08).
-- Escrow ladder, payout anchors, and platform-cut timing are unchanged.
+- Milestone Protection ladder, payout anchors, and platform-cut timing are unchanged.
 
 ---
 

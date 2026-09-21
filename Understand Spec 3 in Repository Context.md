@@ -40,13 +40,13 @@ I've read the full spec and traced it against the codebase. Here's the complete 
 
 ## The Business Model in One Paragraph
 
-One photo-studio network, many suppliers, **one commission desk = Alveena herself** (quoting, escrow, verification, payouts, arbitration — all one person, plus a "deputy" who can only send pre-approved quotes and log shifts). Clients pay through a 25/70/20/10 escrow ladder; suppliers get paid 35/35/20/10 by the desk; the platform margin lives in the spread between the two. **WhatsApp (`923275324081`) is the operational spine** — no admin console for 90 days, desk runs on WhatsApp + spreadsheet.
+One photo-studio network, many suppliers, **one commission desk = Alveena herself** (quoting, milestone protection, verification, payouts, arbitration — all one person, plus a "deputy" who can only send pre-approved quotes and log shifts). Clients pay through a 25/70/20/10 milestone protection ladder; suppliers get paid 35/35/20/10 by the desk; the platform margin lives in the spread between the two. **WhatsApp (`923275324081`) is the operational spine** — no admin console for 90 days, desk runs on WhatsApp + spreadsheet.
 
 ## The Core Laws (Sections 1–5)
 
 | Law | Essence |
 |---|---|
-| **Escrow ladder (§1.1)** | Client: 25% reservation → 70% at T-14 → +20% after last shoot day → +10% on acceptance. T-14 is when commitments become non-refundable. |
+| **Milestone Protection ladder (§1.1)** | Client: 25% reservation → 70% at T-14 → +20% after last shoot day → +10% on acceptance. T-14 is when commitments become non-refundable. |
 | **Supplier payout (§1.2)** | 70% (35% shift-end + 35% when guild holds data), 20% gated on **complete backups with the guild**, 10% on final handover. |
 | **Takeover guarantee (§1.3)** | The 4th guarantee: if delivery SLA breaches, a backup supplier executes using **guild-held data**, funded by the **forfeited 10%**. Continuity, *never* compensation. |
 | **Cancellation law (§1.4)** | ≤48h: full refund. 48h→T-14: 50% of deposit retained. Inside T-14: only excess above 70% refunded. Forfeits → transferable credit at 50% face, net of sunk costs. |
@@ -93,7 +93,7 @@ Section 2 is a **deprecation manifest** (harvest then archive the dead consultat
 
 # The One-Sentence Reading
 
-**Spec v3 converts this repo from a "photography studio website" into the public face of a one-person escrow desk**: the matcher's only job is to compress a family's event into a structured day-table and hand it to Alveena's WhatsApp; every pricing, refund, and guarantee claim on the site must be mechanically backed by the escrow ladder; and everything from the old consultation-flow era is declared harvest-then-archive.
+**Spec v3 converts this repo from a "photography studio website" into the public face of a one-person milestone protection desk**: the matcher's only job is to compress a family's event into a structured day-table and hand it to Alveena's WhatsApp; every pricing, refund, and guarantee claim on the site must be mechanically backed by the milestone protection ladder; and everything from the old consultation-flow era is declared harvest-then-archive.
 
 ⚠️ One doc defect worth noting: the paragraph at spec §1.2 beginning *"Dssk Discretioneon Shifn Allooan Shsift TonsTofhwersfdoes…"* is garbled/corrupted text. The readable tail makes the intent clear — *the system records ledger entries; the desk (Alveena) dictates how the first 35% is distributed across multi-day crews for labor/transport* — but you may want to clean that up in the spec itself.
 
@@ -258,7 +258,7 @@ const TONE_PATTERNS: Array<[ToneKey, RegExp]> = [
 ];
 
 // Harvested from the retired consultation flow (toneAdapter.ts) and rewritten
-// against the desk's escrow mechanics — Spec v3 §2.1, §4.1.
+// against the desk's milestone protection mechanics — Spec v3 §2.1, §4.1.
 const TONE_LINES: Record<ToneKey, string> = {
   mother: 'Family honor comes first: respectful, dignified coverage your elders will be proud of.',
   grandmother: 'Heritage deserves care — tradition documented with elder-wisdom respect, nothing rushed.',
@@ -377,7 +377,7 @@ const Trust: React.FC = () => (
   <div className="min-h-screen bg-[#faf9f7] text-stone-900">
     <SEO
       title="Guarantees & Policies — Photo Studio Network"
-      description="The four guarantees, the escrow ladder, the cancellation law and the response SLA — published in full before you pay anything."
+      description="The four guarantees, the milestone protection ladder, the cancellation law and the response SLA — published in full before you pay anything."
       canonical="/trust"
       breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'Guarantees & policies', path: '/trust' }]}
     />
@@ -404,7 +404,7 @@ const Trust: React.FC = () => (
     </section>
 
     <section className="max-w-5xl mx-auto px-6 pb-14">
-      <h2 className="font-playfair text-3xl mb-2">The escrow ladder</h2>
+      <h2 className="font-playfair text-3xl mb-2">The milestone protection ladder</h2>
       <p className="text-stone-600 mb-8">
         Your money is held by the network — never by the supplier — and released at gates
         you can verify.
