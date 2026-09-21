@@ -78,19 +78,19 @@ const Index: React.FC = () => {
       <DirectoryStrip />
 
       {/* Featured studios — an earned spotlight from the directory */}
-      <section id="studios" className="pt-16">
+      <section id="studios" className="pt-20">
         <div className="mx-auto max-w-6xl px-6">
           <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
             Featured this month
           </p>
-          <h2 className="mt-3 max-w-2xl font-newsreader text-3xl md:text-5xl">
+          <h2 className="mt-3 max-w-2xl font-newsreader text-[1.9rem] leading-[1.1] md:text-4xl">
             Studios the desk is putting forward right now.
           </h2>
-          <p className="mt-3 max-w-xl text-muted-foreground">
+          <p className="mt-3 max-w-xl text-[15px] text-muted-foreground">
             Chosen from the directory on delivery record and client feedback.
           </p>
         </div>
-        <div className="mt-8">
+        <div className="mt-10">
           {studios.map((s, i) => (
             <StudioSuite key={s.slug} studio={s} position={i + 1} />
           ))}
@@ -99,17 +99,18 @@ const Index: React.FC = () => {
 
       {/* Why book through the desk */}
       <section className="border-y border-sand bg-sand/40">
-        <div className="mx-auto max-w-6xl px-6 py-20">
-          <h2 className="max-w-2xl font-newsreader text-3xl md:text-5xl">
+        <div className="mx-auto max-w-6xl px-6 py-24">
+          <h2 className="max-w-2xl font-newsreader text-[1.9rem] leading-[1.1] md:text-4xl">
             What you get that a cheap advert cannot give you.
           </h2>
-          <div className="mt-10">
+          <div className="mt-12">
             {PROTECTIONS.map((p, i) => (
-              <LedgerItem key={p.title} index={i + 1} {...p} />
+              <LedgerItem key={p.title} index={i + 1} lead={i === 0} {...p} />
             ))}
           </div>
         </div>
       </section>
+
 
       <IntakeBar />
 
