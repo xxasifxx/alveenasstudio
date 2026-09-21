@@ -15,9 +15,13 @@ const StudioSuite: React.FC<{ studio: Supplier }> = ({ studio }) => {
 
   return (
     <article className="border-t border-sand py-12 md:py-16">
-      <div className="max-w-6xl mx-auto px-6 grid gap-10 md:grid-cols-12">
+      <div
+        className={`mx-auto px-6 grid gap-10 md:grid-cols-12 transition-all duration-500 ${
+          albumOpen ? 'max-w-none md:px-10' : 'max-w-6xl'
+        }`}
+      >
         {/* Identity */}
-        <div className="md:col-span-4">
+        <div className={`md:col-span-4 ${albumOpen ? 'md:hidden' : ''}`}>
           <h3 className="font-newsreader text-3xl text-ink">{studio.name}</h3>
           <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-primary">
             <BadgeCheck className="h-3.5 w-3.5" />
@@ -47,7 +51,7 @@ const StudioSuite: React.FC<{ studio: Supplier }> = ({ studio }) => {
         </div>
 
         {/* Terms set by the studio */}
-        <div className="md:col-span-4">
+        <div className={`md:col-span-4 ${albumOpen ? 'md:hidden' : ''}`}>
           <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
             Set by the studio
           </p>
@@ -86,8 +90,17 @@ const StudioSuite: React.FC<{ studio: Supplier }> = ({ studio }) => {
         </div>
 
         {/* Album shelf */}
-        <div className="md:col-span-4">
-          {show.album ? (
+        <div className={albumOpen ? 'md:col-span-12' : 'md:col-span-4'}>
+          {albumOpen && show.album ? (
+            <AlbumViewer
+              studioName={studio.name}
+              coverSrc={show.album.cover}
+              coverNote={show.album.coverNote}
+              spreads={show.album.spreads}
+              onClose={() => setAlbumOpen(false)}
+              inline
+            />
+          ) : show.album ? (
             <button
               onClick={() => setAlbumOpen(true)}
               className="group block w-full text-left"
@@ -125,15 +138,6 @@ const StudioSuite: React.FC<{ studio: Supplier }> = ({ studio }) => {
         </div>
       </div>
 
-      {albumOpen && show.album && (
-        <AlbumViewer
-          studioName={studio.name}
-          coverSrc={show.album.cover}
-          coverNote={show.album.coverNote}
-          spreads={show.album.spreads}
-          onClose={() => setAlbumOpen(false)}
-        />
-      )}
     </article>
   );
 };
