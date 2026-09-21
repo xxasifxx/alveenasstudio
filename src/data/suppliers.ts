@@ -210,8 +210,12 @@ export const SUPPLIERS: Supplier[] = [
       '/lovable-uploads/ed03a55a-ad43-49c7-bc34-958f47a75848.png',
     ],
 
-    associationRole:
-      "President, Women's Wing — All Sialkot Photography and Movie Association",
+    memberships: [
+      {
+        organization: 'All Sialkot Photography and Movie Association',
+        role: "President, Women's Wing",
+      },
+    ],
     quoteIds: ['khan-nikah-2024', 'malik-mehndi-2024', 'syed-wedding-2023'],
     featured: true,
     showroom: {
@@ -362,7 +366,14 @@ export const SUPPLIERS: Supplier[] = [
     slug: 'sobia-mughal',
     name: 'Sobia Mughal',
     badge: 'association-verified',
-    tier: 'guild-apprentice',
+    tier: 'solo-practitioner',
+    alsoShootsFor: [
+      {
+        studio: 'Alveena Asif',
+        slug: 'alveena',
+        credit: 'female floor coverage',
+      },
+    ],
     homeCity: 'Gujranwala',
     citiesServed: ['Gujranwala', 'Sialkot'],
     crafts: ['wedding-photography', 'portrait-family'],
