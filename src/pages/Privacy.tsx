@@ -279,15 +279,15 @@ const Privacy: React.FC = () => {
           The Founding Charter
         </p>
         <h2 className="font-playfair text-3xl md:text-4xl leading-snug mb-6 max-w-4xl">
-          Founded with the Women&rsquo;s Wing of the All Sialkot Movie &amp;
-          Photographer Association
+          Founded with the Women&rsquo;s Wing of the All Sialkot Photography and
+          Movie Association
         </h2>
         <div className="max-w-3xl space-y-4 text-stone-600 leading-relaxed mb-8">
           <p>
             Professional modesty standards cannot be enforced by software
             algorithms alone. Our collective was established in close
-            collaboration with the Women&rsquo;s Wing of the All Sialkot Photography and Movie
-            &amp; Photographer Association, creating a formal code of
+            collaboration with the Women&rsquo;s Wing of the All Sialkot
+            Photography and Movie Association, creating a formal code of
             professional ethics, set conduct, and female leadership.
           </p>
           <p>
