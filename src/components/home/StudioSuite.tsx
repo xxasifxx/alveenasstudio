@@ -215,7 +215,9 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
 
             {/* Right — the album */}
             {hasAlbum && (
-              <div className={albumOpen ? 'lg:col-span-12' : 'lg:col-span-4'}>
+              <div
+                className={`min-w-0 overflow-hidden ${albumOpen ? 'lg:col-span-12' : 'lg:col-span-4'}`}
+              >
                 {albumOpen ? (
                   <AlbumViewer
                     studioName={studio.name}
