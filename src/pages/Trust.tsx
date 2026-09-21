@@ -22,7 +22,7 @@ import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 /**
  * §8 — The Completion Guarantee & Client Charter. The monolithic legal memo
  * is dismantled into the dual-ledger charter: client billing (3 cash-clean
- * steps, 100% settled at wrap) is visually separated from supplier incentive
+ * steps, settled in full on the first shooting day) is visually separated from supplier incentive
  * gates (funds held until raw cards are vaulted and finished edits are
  * delivered). The four network safety-net underwrites follow, then dignified
  * summary cards delegate the deep operational rules to their dedicated
@@ -39,7 +39,7 @@ import { buildWhatsAppHref, WHATSAPP_DISPLAY } from "@/lib/whatsapp";
 
 const POLICY_VERSION = "Policy version 2026-09-12";
 
-// §2.3 — the client billing journey (cash-clean, settled at wrap).
+// §2.3 — the client billing journey (cash-clean, settled on the first shooting day).
 const BILLING_STEPS = [
   {
     step: "Step 1",
@@ -51,13 +51,13 @@ const BILLING_STEPS = [
     step: "Step 2",
     headline: "Top up to 70% Preparation Lock",
     timing: "T-14 (Two Weeks Before First Event — Exact Quote Locked)",
-    body: "Why T-14? Because suppliers spend zero out-of-pocket expenses until two weeks before your event. At T-14, shift workers (second shooters, lighting techs, assistants) are booked, equipment syndicate leases are confirmed, and production logistics are funded. Any early stipulated fees sit inside this 70% pool, not on top of it.",
+    body: "Why T-14? Because suppliers spend zero out-of-pocket expenses until two weeks before your event. At T-14, shift workers (second shooters, lighting techs, assistants) are booked, shared equipment leases are confirmed, and production logistics are funded. Any early stipulated fees sit inside this 70% pool, not on top of it.",
   },
   {
     step: "Step 3",
-    headline: "100% Final Wrap Settlement",
-    timing: "By End of Shooting Days",
-    body: "Collected before post-production begins. Your financial obligation is completely fulfilled once the cameras stop rolling — no awkward payment conversations or invoice chasing during the months your films and albums are being edited.",
+    headline: "Remaining 30% Settlement",
+    timing: "First Day of Shooting, Before Call Time",
+    body: "The booking is paid in full before the first camera is raised. Nothing is collected once the event is under way, and nothing is chased during the months your films and albums are being edited.",
   },
 ];
 
