@@ -23,6 +23,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   coverNote,
   spreads,
   onClose,
+  inline = false,
 }) => {
   const [opened, setOpened] = useState(false);
   const [index, setIndex] = useState(0);
@@ -45,18 +46,22 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
       if (e.key === 'ArrowLeft') prev();
     };
     window.addEventListener('keydown', onKey);
-    document.body.style.overflow = 'hidden';
+    if (!inline) document.body.style.overflow = 'hidden';
     return () => {
       window.removeEventListener('keydown', onKey);
       document.body.style.overflow = '';
     };
-  }, [next, prev, onClose]);
+  }, [next, prev, onClose, inline]);
 
   return (
     <div
-      className="fixed inset-0 z-[60] bg-ink/95 flex flex-col motion-safe:animate-fade-in"
+      className={
+        inline
+          ? 'fixed inset-0 z-[60] bg-ink/95 flex flex-col motion-safe:animate-fade-in md:relative md:inset-auto md:z-auto md:min-h-[78vh] md:w-full'
+          : 'fixed inset-0 z-[60] bg-ink/95 flex flex-col motion-safe:animate-fade-in'
+      }
       role="dialog"
-      aria-modal="true"
+      aria-modal={!inline}
       aria-label={`${studioName} sample album`}
     >
       <div className="flex items-center justify-between px-5 sm:px-8 py-4 text-background/80">
