@@ -207,54 +207,40 @@ export const SUPPLIERS: Supplier[] = [
         spreads: [
           {
             ceremony: 'Mehndi',
-            note: 'Sialkot, family home',
+            note: 'Garden evening, flower jewellery',
             images: [
-              '/lovable-uploads/mehndi-bride-hands.jpg',
-              '/lovable-uploads/mehndi-hand-detail.jpg',
-              '/lovable-uploads/bride-mehndi-closeup.jpg',
-              '/lovable-uploads/wedding-celebration-dance.jpg',
+              '/lovable-uploads/7f94f308-0cae-4c12-8ee3-caa1e239f796.png',
+              '/lovable-uploads/751de498-a06f-411c-abfd-6bf45d3607a7.png',
             ],
           },
           {
             ceremony: 'Nikah',
-            note: 'Islamabad',
+            note: 'Cream and gold, indoor hall',
             images: [
-              '/lovable-uploads/nikah-ceremony-prayer.jpg',
-              '/lovable-uploads/bride-white-outfit-red-door.jpg',
-              '/lovable-uploads/family-intimate-moment.jpg',
+              '/lovable-uploads/b4eeb7cd-0564-427e-a74b-c8931625ff7d.png',
+              '/lovable-uploads/35efef7e-ce55-45a5-9c8d-396f5358e171.png',
             ],
           },
           {
             ceremony: 'Baraat',
-            note: 'Lahore',
+            note: 'Entrance, rituals and rukhsati',
             images: [
-              '/lovable-uploads/baraat-family-entrance.jpg',
-              '/lovable-uploads/groom-sherwani-turban.jpg',
-              '/lovable-uploads/couple-sparklers-entry.jpg',
-              '/lovable-uploads/wedding-celebration-joy.jpg',
+              '/lovable-uploads/a79e5d2b-89af-43f7-b4c7-92279bca7fd4.png',
+              '/lovable-uploads/480dcb34-4771-4507-bb69-a2b9767745cc.png',
+              '/lovable-uploads/bc0f3efa-2236-48ab-a4cc-6954b6644a76.png',
             ],
           },
           {
             ceremony: 'Walima',
-            note: 'Rawalpindi',
+            note: 'Floral arches, reception',
             images: [
-              '/lovable-uploads/couple-chandeliers-backdrop.jpg',
-              '/lovable-uploads/wedding-couple-portrait.jpg',
-              '/lovable-uploads/bride-traditional-jewelry.jpg',
-              '/lovable-uploads/three-generations-women.jpg',
-            ],
-          },
-          {
-            ceremony: 'Portraits',
-            note: 'Bridal and family',
-            images: [
-              '/lovable-uploads/bride-red-bridal-closeup.jpg',
-              '/lovable-uploads/bride-elegant-pose.jpg',
-              '/lovable-uploads/family-group-portrait.jpg',
+              '/lovable-uploads/831c6006-f4df-47cc-a6ad-ce4822fe4c3e.png',
+              '/lovable-uploads/ed03a55a-ad43-49c7-bc34-958f47a75848.png',
             ],
           },
         ],
       },
+
     },
   },
   {
