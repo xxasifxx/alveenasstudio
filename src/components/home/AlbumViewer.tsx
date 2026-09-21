@@ -39,21 +39,25 @@ const SpreadCollage: React.FC<{ spread: AlbumSpread }> = ({ spread }) => {
     );
   }
 
+  const rest = spread.images.slice(1, 4);
+
   return (
-    <div className="grid h-full grid-cols-3 grid-rows-2 gap-[3px]">
+    <div className="grid h-full grid-cols-3 grid-rows-3 gap-[3px]">
       <img
         src={spread.images[0]}
         alt={`${spread.ceremony} — frame 1`}
         loading="lazy"
-        className="col-span-2 row-span-2 h-full w-full object-cover"
+        className="col-span-2 row-span-3 h-full w-full object-cover"
       />
-      {spread.images.slice(1, 3).map((src, i) => (
+      {rest.map((src, i) => (
         <img
           key={src}
           src={src}
           alt={`${spread.ceremony} — frame ${i + 2}`}
           loading="lazy"
-          className="h-full w-full object-cover"
+          className={`h-full w-full object-cover ${
+            rest.length === 2 ? 'row-span-1 last:row-span-2' : ''
+          }`}
         />
       ))}
     </div>
