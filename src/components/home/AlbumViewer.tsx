@@ -354,8 +354,6 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
               // A finished sheet keeps its own proportions; a designed page takes
               // the proportion of its layout so the frames fill the paper.
               aspectRatio: pageRatio,
-              // Fit the whole page in the screen height by narrowing it.
-              maxWidth: `calc(${pageRatio} * ${narrow ? '56vh' : '68vh'})`,
             }}
           >
             {leaf.kind === 'sheet' ? (
