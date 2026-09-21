@@ -9,6 +9,8 @@ interface AlbumViewerProps {
   coverNote: string;
   spreads: AlbumSpread[];
   onClose: () => void;
+  /** On wide screens, sit inside the studio row instead of covering the page. */
+  inline?: boolean;
 }
 
 /**
