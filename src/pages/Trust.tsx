@@ -120,7 +120,7 @@ const PORTALS = [
   {
     title: "Purdah, Modesty & Evidenced Consent",
     summary:
-      "Strict privacy protocols for ladies-only functions. Dedicated female photographers, zero social media publication, and our two-step evidenced consent model (G7/R-11).",
+      "Strict privacy protocols for ladies-only functions. Dedicated female photographers, zero social media publication, and a two-step written consent model.",
     cta: "View Modesty Charter",
     to: "/privacy",
   },
