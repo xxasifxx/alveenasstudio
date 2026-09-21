@@ -255,7 +255,7 @@ const JoinGuild = () => {
               {
                 icon: TrendingUp,
                 title: 'Lead volume, matched to your city',
-                body: 'Families arrive through city and ceremony pages — mehndi photographers in Lahore, ladies-only nikah coverage in Islamabad, walima film crews in Karachi. The desk qualifies the date, the budget and the ceremony list before it reaches you, and routes it to the studios that cover that city.',
+                body: 'Families arrive through city and ceremony pages — mehndi photographers in Lahore, ladies-only nikah coverage in Islamabad, walima film crews in Karachi. The desk confirms the dates and the ceremony list before the enquiry reaches you, and routes it to the studios that cover that city.',
               },
               {
                 icon: Wallet,
