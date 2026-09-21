@@ -138,15 +138,6 @@ const StudioSuite: React.FC<{ studio: Supplier }> = ({ studio }) => {
         </div>
       </div>
 
-      {albumOpen && show.album && (
-        <AlbumViewer
-          studioName={studio.name}
-          coverSrc={show.album.cover}
-          coverNote={show.album.coverNote}
-          spreads={show.album.spreads}
-          onClose={() => setAlbumOpen(false)}
-        />
-      )}
     </article>
   );
 };
