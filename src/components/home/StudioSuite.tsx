@@ -192,8 +192,9 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
                       src={show.album!.cover}
                       alt={`${studio.name} album cover`}
                       loading="lazy"
-                      className="mx-auto w-full max-w-[280px] object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
+                      className="mx-auto aspect-[3/4] w-full max-w-[300px] object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
                     />
+
                     <p className="mt-5 text-center font-newsreader text-lg text-background">
                       Open the album
                     </p>
