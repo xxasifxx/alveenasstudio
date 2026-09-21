@@ -412,10 +412,10 @@ check('MATCH-013: TalentTier → §1.6 taxonomy class mapping is exact', () => {
 check('B1: a T3 solo practitioner never leads, even as the only women-only crew in the city', () => {
   const r = routeBooking({ city: 'Gujranwala' });
   assert(
-    r.lead?.slug === 'rana-azaz',
+    r.lead?.slug === 'qamar-studio',
     `expected the T2 professional to lead Gujranwala, got ${r.lead?.slug ?? 'none'}`,
   );
-  assert(r.support.some((s) => s.slug === 'sobia-mughal'), 'T3 solo practitioner missing from seats');
+  assert(r.support.some((s) => s.slug === 'saraab-pictures'), 'T3 solo practitioner missing from seats');
   assert(r.lead?.tier !== 'solo-practitioner', 'a T3 solo practitioner led a milestone-protected event');
 });
 

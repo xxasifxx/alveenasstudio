@@ -1028,7 +1028,7 @@ check('ONB-003: release is blocked without RECORDED moments; moments are per boo
   // A moment recorded for ANOTHER booking/supplier does not unblock this one.
   const other = appendEntry(
     createLedger(),
-    anchorMomentEntry({ bookingId: 'BK-OTHER', supplierId: 'rana-azaz', anchor: 'SHIFT_LOG', at: '2026-04-20T18:00:00.000Z' }),
+    anchorMomentEntry({ bookingId: 'BK-OTHER', supplierId: 'qamar-studio', anchor: 'SHIFT_LOG', at: '2026-04-20T18:00:00.000Z' }),
   );
   assertThrows(
     () =>
@@ -1054,13 +1054,13 @@ check('ONB-003: full machine closure through the ledger — 35+35+20+10, order e
     for (const anchor of REQUIRED_GATE_EVIDENCE[gate]) {
       ledger = appendEntry(
         ledger,
-        anchorMomentEntry({ bookingId: 'BK-ONB3B', supplierId: 'sobia-mughal', anchor, at: '2026-05-01T09:00:00.000Z' }),
+        anchorMomentEntry({ bookingId: 'BK-ONB3B', supplierId: 'silwat-studio', anchor, at: '2026-05-01T09:00:00.000Z' }),
       );
     }
     const rel = assertGateReleaseFromLedger({
       ledger,
       bookingId: 'BK-ONB3B',
-      supplierId: 'sobia-mughal',
+      supplierId: 'silwat-studio',
       fromGate,
       toGate: gate,
       supplierContractPkr: contract,
@@ -1072,7 +1072,7 @@ check('ONB-003: full machine closure through the ledger — 35+35+20+10, order e
   }
   assert(fromGate === 'FINAL_HANDOVER_CONFIRMED', 'machine reached the final gate');
   assert(released === contract, `G1 closure: 35+35+20+10 = 100% through the machine, got ${released}`);
-  const state = supplierPayoutStateForBooking(ledger, 'BK-ONB3B', 'sobia-mughal');
+  const state = supplierPayoutStateForBooking(ledger, 'BK-ONB3B', 'silwat-studio');
   assert(state.gate === 'FINAL_HANDOVER_CONFIRMED' && state.releasedPkr === contract, 'read model folds ledger truth');
   // MI1: skipping a gate throws even with the far gate's anchors recorded.
   assertThrows(
@@ -1082,7 +1082,7 @@ check('ONB-003: full machine closure through the ledger — 35+35+20+10, order e
         toGate: 'DATA_WITH_GUILD',
         evidence: REQUIRED_GATE_EVIDENCE.DATA_WITH_GUILD,
         bookingId: 'BK-ONB3B',
-        supplierId: 'sobia-mughal',
+        supplierId: 'silwat-studio',
         supplierContractPkr: contract,
         at: '2026-05-02T09:00:00.000Z',
       }),
@@ -1149,7 +1149,7 @@ check('ONB-004: applying consent flips the staged §3.3 state; tamper/duplicate/
     'dignitas consent does not flip the women-only flag',
   );
   assertThrows(() => applyConsentToRecord(signed, consent), 'double-signing refused (append-only consent)');
-  assertThrows(() => applyConsentToRecord(base, { ...consent, slug: 'rana-azaz' }), 'consent for another supplier refused');
+  assertThrows(() => applyConsentToRecord(base, { ...consent, slug: 'qamar-studio' }), 'consent for another supplier refused');
   assertThrows(() => applyConsentToRecord(base, { ...consent, declaration: 'I agree to whatever' }), 'tampered declaration refused — signed text is fixed (G7)');
 });
 
@@ -1159,7 +1159,7 @@ check('ONB-006: routing consumes the §3.3 portion flag — behavior parity on t
   assert(plain.lead?.slug === 'alveena' && plain.womenOnlyCapableLead === true, 'T1 rank leads plain routing; capability honest');
   assert(women.lead?.slug === 'alveena' && women.womenOnlyCapableLead === true, 'capable crew leads women-only routing (MATCH-009)');
   const guj = routeBooking({ city: 'Gujranwala' });
-  assert(guj.lead?.slug === 'rana-azaz' && guj.womenOnlyCapableLead === false, 'non-capable lead reported honestly (G4)');
+  assert(guj.lead?.slug === 'qamar-studio' && guj.womenOnlyCapableLead === false, 'non-capable lead reported honestly (G4)');
 });
 
 check('ONB-006: the legacy event-level flag is never consumed for routing (source scan)', () => {
@@ -1349,9 +1349,9 @@ check('TN-004: TVC registry — derived attempts, retest chain rules, budget 3, 
   assert(eq(resultsForCandidate(reg, cand).map((r) => r.attempt), [1, 2, 3]), 'retest chain recorded in order, failures included as evidence');
   assertThrows(() => recordTvcResult(reg, { candidateId: cand, at: TN_T2, outcome: passOutcome, artifacts: ['desk:tvc-run:alveena:4'], retestOf: 'tvc:alveena:3' }), 'retest budget exhausted at 3 — further attempts are a desk decision outside the registry');
   assert(eq(vettingRefsFor(reg, cand), ['tvc:alveena:3']), 'vetting refs = PASSED outcomes only, each carrying the tvc: prefix the machine gates on');
-  assert(vettingRefsFor(reg, 'candidate:rana-azaz').length === 0, 'no refs for a candidate with no registry history');
-  const reg2 = recordTvcResult(EMPTY_TVC_REGISTRY, { candidateId: 'candidate:sobia-mughal', at: TN_T2, outcome: passOutcome, artifacts: ['desk:tvc-run:sobia-mughal:1'] });
-  assertThrows(() => recordTvcResult(reg2, { candidateId: 'candidate:sobia-mughal', at: TN_T2, outcome: passOutcome, artifacts: ['desk:tvc-run:sobia-mughal:2'], retestOf: 'tvc:sobia-mughal:1' }), 'a passed TVC is never retested');
+  assert(vettingRefsFor(reg, 'candidate:qamar-studio').length === 0, 'no refs for a candidate with no registry history');
+  const reg2 = recordTvcResult(EMPTY_TVC_REGISTRY, { candidateId: 'candidate:silwat-studio', at: TN_T2, outcome: passOutcome, artifacts: ['desk:tvc-run:silwat-studio:1'] });
+  assertThrows(() => recordTvcResult(reg2, { candidateId: 'candidate:silwat-studio', at: TN_T2, outcome: passOutcome, artifacts: ['desk:tvc-run:silwat-studio:2'], retestOf: 'tvc:silwat-studio:1' }), 'a passed TVC is never retested');
 });
 
 check('TN-005: MSA — tripartite registry, signing refusals, gate rejections, contract-layer deployment gate', () => {
@@ -1369,7 +1369,7 @@ check('TN-005: MSA — tripartite registry, signing refusals, gate rejections, c
   const expiring = signStudioMsa({ studioSlug: 'alveena', templateVersion: 'MSA-v1', signedAt: TN_T0, evidence: ['desk:msa-scan:alveena'], expiresAt: '2026-09-18T00:00:00.000Z' });
   assert(msaGateFor(expiring, '2026-09-17T00:00:00.000Z').ok, 'unexpired term gates ok');
   assert(msaGateFor(expiring, '2026-09-18T00:00:00.000Z').rejection === 'EXPIRED', 'gate rejection: EXPIRED at the boundary (expiresAt ≤ at)');
-  assertThrows(() => assertDeploymentMsaGate({ studioSlug: 'rana-azaz', msa: undefined, at: TN_T0 }), 'deployment request without an MSA rejected at the contract layer (§A1.2)');
+  assertThrows(() => assertDeploymentMsaGate({ studioSlug: 'qamar-studio', msa: undefined, at: TN_T0 }), 'deployment request without an MSA rejected at the contract layer (§A1.2)');
   assert(eq(assertDeploymentMsaGate({ studioSlug: 'alveena', msa, at: TN_LATER }), msa), 'gated deployment passes the MSA through');
 });
 
@@ -1408,22 +1408,22 @@ check('TN-007: asset-handling standard — single source of truth with the §1.2
 
 check('TN-008: due-process chain — no skipped steps, decision applied through the §A1.1 machine', () => {
   const rec = tnRecord(1);
-  let c = tnWalkToPool(rec, 'gateway:rana-azaz:0001');
-  let chain = recordViolation({ studioSlug: rec.slug, ref: 'dueprocess:rana-azaz:violation:1', at: TN_T3, evidence: ['desk:violation-log:rana-azaz:1'] });
+  let c = tnWalkToPool(rec, 'gateway:qamar-studio:0001');
+  let chain = recordViolation({ studioSlug: rec.slug, ref: 'dueprocess:qamar-studio:violation:1', at: TN_T3, evidence: ['desk:violation-log:qamar-studio:1'] });
   assert(chain.stage === 'VIOLATION_RECORDED' && chain.artifacts.length === 1, 'step 1: violation evidence recorded');
-  assertThrows(() => holdReview({ chain, ref: 'dueprocess:rana-azaz:review:1', noticeRef: 'dueprocess:rana-azaz:notice:1', at: TN_T4, evidence: ['desk:x'] }), 'review before notice refused — due process cannot skip steps');
-  assertThrows(() => issueNotice({ chain, ref: 'dueprocess:rana-azaz:notice:1', violationRef: 'dueprocess:rana-azaz:violation:99', at: TN_T4, evidence: ['desk:x'] }), 'notice must cite a recorded violation artifact');
-  chain = issueNotice({ chain, ref: 'dueprocess:rana-azaz:notice:1', violationRef: 'dueprocess:rana-azaz:violation:1', at: TN_T4, evidence: ['desk:notice-sent'] });
-  assertThrows(() => decideDueProcessOutcome({ chain, reviewRef: 'dueprocess:rana-azaz:review:1', decision: 'SUSPENDED', at: TN_T5, evidence: ['desk:x'] }), 'decision before a held review refused');
-  chain = holdReview({ chain, ref: 'dueprocess:rana-azaz:review:1', noticeRef: 'dueprocess:rana-azaz:notice:1', at: TN_T4, evidence: ['desk:review-minutes'] });
-  chain = decideDueProcessOutcome({ chain, reviewRef: 'dueprocess:rana-azaz:review:1', decision: 'SUSPENDED', at: TN_T5, evidence: ['desk:decision-memo'] });
-  assert(chain.decision === 'SUSPENDED' && chain.decisionRef === 'dueprocess:rana-azaz:decision:4', 'decision ref derived from the chain (4th artifact)');
+  assertThrows(() => holdReview({ chain, ref: 'dueprocess:qamar-studio:review:1', noticeRef: 'dueprocess:qamar-studio:notice:1', at: TN_T4, evidence: ['desk:x'] }), 'review before notice refused — due process cannot skip steps');
+  assertThrows(() => issueNotice({ chain, ref: 'dueprocess:qamar-studio:notice:1', violationRef: 'dueprocess:qamar-studio:violation:99', at: TN_T4, evidence: ['desk:x'] }), 'notice must cite a recorded violation artifact');
+  chain = issueNotice({ chain, ref: 'dueprocess:qamar-studio:notice:1', violationRef: 'dueprocess:qamar-studio:violation:1', at: TN_T4, evidence: ['desk:notice-sent'] });
+  assertThrows(() => decideDueProcessOutcome({ chain, reviewRef: 'dueprocess:qamar-studio:review:1', decision: 'SUSPENDED', at: TN_T5, evidence: ['desk:x'] }), 'decision before a held review refused');
+  chain = holdReview({ chain, ref: 'dueprocess:qamar-studio:review:1', noticeRef: 'dueprocess:qamar-studio:notice:1', at: TN_T4, evidence: ['desk:review-minutes'] });
+  chain = decideDueProcessOutcome({ chain, reviewRef: 'dueprocess:qamar-studio:review:1', decision: 'SUSPENDED', at: TN_T5, evidence: ['desk:decision-memo'] });
+  assert(chain.decision === 'SUSPENDED' && chain.decisionRef === 'dueprocess:qamar-studio:decision:4', 'decision ref derived from the chain (4th artifact)');
   assertThrows(() => applyDueProcessDecision({ ...chain, decision: undefined, decisionRef: undefined }, c, TN_T5), 'nothing to apply without a decided outcome');
   c = applyDueProcessDecision(chain, c, TN_T5);
   const applied = c.statusHistory[c.statusHistory.length - 1];
   assert(applied.from === 'POOL_ACTIVE' && applied.to === 'SUSPENDED' && c.status === 'SUSPENDED', 'SUSPENDED applied THROUGH the machine — a legal edge only');
-  assert(applied.evidence.includes('dueprocess:rana-azaz:decision:4'), 'application cites the decision artifact (R-11)');
-  const revokedC = transitionCandidate(c, 'REVOKED', { at: TN_T5, evidence: ['desk:escalation:rana-azaz'] });
+  assert(applied.evidence.includes('dueprocess:qamar-studio:decision:4'), 'application cites the decision artifact (R-11)');
+  const revokedC = transitionCandidate(c, 'REVOKED', { at: TN_T5, evidence: ['desk:escalation:qamar-studio'] });
   assert(revokedC.status === 'REVOKED', 'SUSPENDED → REVOKED escalation stays machine-gated');
 });
 
@@ -1431,15 +1431,15 @@ check('TN-009: deployment-ready roster — status ∩ record-active ∩ MSA gate
   const msa = signStudioMsa({ studioSlug: 'alveena', templateVersion: 'MSA-v1', signedAt: TN_T0, evidence: ['desk:msa-scan:alveena'] });
   const msaFor = (slug: string) => (slug === 'alveena' ? msa : undefined);
   const pooledA = tnWalkToPool(tnRecord(0), 'gateway:alveena:0002');
-  const pooledB = tnWalkToPool(tnRecord(1), 'gateway:rana-azaz:0002'); // POOL_ACTIVE, no MSA on file
-  const applied = openCandidate({ record: tnRecord(2), gatewayRef: 'gateway:sobia-mughal:0002', at: TN_T0 }); // APPLIED
-  const inactive = tnWalkToPool({ ...tnRecord(2), status: { active: false } }, 'gateway:sobia-mughal:0003'); // record inactive
+  const pooledB = tnWalkToPool(tnRecord(1), 'gateway:qamar-studio:0002'); // POOL_ACTIVE, no MSA on file
+  const applied = openCandidate({ record: tnRecord(2), gatewayRef: 'gateway:silwat-studio:0002', at: TN_T0 }); // APPLIED
+  const inactive = tnWalkToPool({ ...tnRecord(2), status: { active: false } }, 'gateway:silwat-studio:0003'); // record inactive
   const view = deploymentReadyRoster([pooledA, pooledB, applied, inactive], msaFor, TN_LATER);
   assert(eq(view.entries.map((e) => e.candidateId), ['candidate:alveena']), 'roster = status ∧ record-active ∧ MSA-ok, nothing else');
   assert(
     eq(
       view.excluded.map((x) => `${x.candidateId}:${x.reason}`).sort(),
-      ['candidate:rana-azaz:MSA_GATE', 'candidate:sobia-mughal:NOT_POOL_ACTIVE', 'candidate:sobia-mughal:RECORD_INACTIVE'],
+      ['candidate:qamar-studio:MSA_GATE', 'candidate:silwat-studio:NOT_POOL_ACTIVE', 'candidate:silwat-studio:RECORD_INACTIVE'],
     ),
     'every exclusion is explicit and typed — an under-filled roster is a desk-visible fact',
   );
@@ -1570,7 +1570,7 @@ check('TALENT-004: women-only gate refuses per supplier; consent capture clears;
   const row = weddingLedgerRow();
   // Booking-matched records synthesized from registry seeds (slug re-keyed).
   const studioNur = parseSupplierRecord({ ...fromLegacySupplier(seedOf('alveena')), slug: CREW }); // capable, unsigned
-  const lensCollective = parseSupplierRecord({ ...fromLegacySupplier(seedOf('rana-azaz')), slug: OTHER_CREW }); // not capable
+  const lensCollective = parseSupplierRecord({ ...fromLegacySupplier(seedOf('qamar-studio')), slug: OTHER_CREW }); // not capable
   assert(flaggedWomenOnlyPortions(row).length === 2, 'two portion-level flags engage the gate (G4)');
   const gate = womenOnlyGateFor(row, [studioNur, lensCollective]);
   assert(!gate.ok, 'gate engaged');
@@ -1601,7 +1601,7 @@ check('TALENT-004: women-only gate refuses per supplier; consent capture clears;
   assert(!gate2.ok && eq(gate2.refusals, [{ supplierId: OTHER_CREW, reason: 'NOT_CAPABLE' }]), 'capability refusal survives signing');
   // Fully cleared set passes the hard gate.
   const second = applyConsentToRecord(
-    parseSupplierRecord({ ...fromLegacySupplier(seedOf('sobia-mughal')), slug: OTHER_CREW }),
+    parseSupplierRecord({ ...fromLegacySupplier(seedOf('silwat-studio')), slug: OTHER_CREW }),
     captureSupplierConsent({
       slug: OTHER_CREW,
       addendum: 'womenOnlyAddendum',
