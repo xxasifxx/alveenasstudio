@@ -1,41 +1,62 @@
-# Finish the album experience
+# Complete the studio album interaction
 
-Opening an album today drops you into a small panel that is not brought into view, with a row of ceremony buttons stacked under it. This fixes the whole open-album experience on phone and desktop.
+## Required studio row
 
-## 1. Opening an album takes over the screen properly
+Keep the structure already specified:
 
-- Phone: the album opens as a full-screen reader, page locked behind it, opening from the cover you tapped. A single close control sits top right, always visible.
-- Desktop: the album expands across the full studio row as intended, and the page moves so the album sits at the top of your screen the moment it opens. No hunting for it.
-- Closing returns you to the exact spot in the page you came from, with the album cover back in place.
+```text
+| logo + key studio facts | USPs, special requirements + base rates | album cover |
+```
 
-## 2. The page is the hero, not the chrome
+The cover belongs to that studio row. The album must not become a detached modal, a generic viewer, or a separate box elsewhere on the page.
 
-- The spread fills the available height instead of sitting in a fixed short box, so photographs are the largest thing on screen.
-- Header shrinks to the studio name and a close button. The long "Mehndi · Nikah · Baraat · Walima" button row is removed.
-- Navigation becomes: large left/right page-turn areas on the image itself, arrow keys, swipe on phone, and a slim progress line with the current ceremony name. No wrapping list of links.
+## Opening the album
 
-## 3. Turning pages feels like paper
+- Clicking the cover expands that same studio row in place.
+- The left and middle columns collapse completely.
+- The album takes the full available row width.
+- As soon as expansion starts, move the viewport to the top of the expanded row so the viewer is immediately visible.
+- Do not leave the user at the old scroll position below the album.
+- Do not render an extra ceremony-link strip below the visible area.
 
-- Left/right turn with a short paper-lift motion rather than a hard swap; reduced-motion users get a cross-fade.
-- The ceremony name and short note sit quietly under the page, not competing with it.
-- First and last pages make it obvious you are at the start or end instead of silently doing nothing.
+## Album layout
 
-## 4. One clear exit
+- Start with the physical Indian album cover, then open into a large two-page spread.
+- Show one ceremony per spread, using its collage pages without cropping the pre-composed sheets.
+- Put previous and next controls on the left and right edges of the spread.
+- Show only the current ceremony name, page position, and close control around the album.
+- Keep the spread and essential controls within the current viewport height; no navigation should require scrolling.
+- Use a restrained page-turn transition, with a reduced-motion fallback.
 
-- A single action at the end of the album: check dates for that studio on WhatsApp.
-- Escape, the close button, swipe-down on phone, and clicking outside the page on desktop all close the album.
+## Closing and changing studios
 
-## Technical notes
+- Closing collapses the album back into its original three-column studio row.
+- Restore the viewport to that studio's album cover, not to an arbitrary page position.
+- Only one studio album may be open at a time.
+- Opening another studio closes the current album before expanding the new row.
 
-- Files: `src/components/home/AlbumViewer.tsx` (layout, navigation, gestures, motion), `src/components/home/StudioSuite.tsx` (open/close handling, scroll-into-view and scroll restore, mobile portal/body lock).
-- Inline mode keeps the current `lg:col-span-12` collapse; the fix is scroll positioning via a ref on the row plus `scrollIntoView({ block: 'start' })` on open, and restoring the prior scroll offset on close.
-- Mobile path renders through a portal at the document root so no ancestor stacking context can clip it or let the sticky header bleed through.
-- Stage height becomes viewport-driven (`min-h-[100svh]` mobile, `min-h-[80vh]` inline desktop) instead of `h-[46vh]`; the thumbnail button row is replaced by a progress indicator.
-- Swipe via pointer events, no new dependencies. No data or routing changes.
+## Phone behavior
 
-## Order of work
+- Preserve the same in-place relationship to the studio row: opening the cover expands the row and directs the viewport to it.
+- Use the full screen width and available screen height, but do not create a disconnected overlay.
+- Keep close and page-turn controls fixed within the visible album area.
+- Support swipe between spreads as an additional control, not as the only control.
 
-1. Viewer layout and navigation rewrite.
-2. Scroll-into-view, scroll restore, and mobile portal.
-3. Page-turn motion and gestures.
-4. Screenshot pass at 390px and desktop, cover → open → last page → close.
+## Verification
+
+Test the complete interaction at 390×600 and desktop:
+
+1. Scroll to a studio and open its cover.
+2. Confirm the viewport lands at the expanded row.
+3. Confirm facts and terms are gone and the spread owns the full row.
+4. Confirm all navigation is visible without scrolling.
+5. Turn through every ceremony.
+6. Close and confirm the cover returns in the same row and the viewport remains correctly positioned.
+7. Repeat with another studio and confirm no previous album remains open.
+
+## Technical scope
+
+- `src/components/home/StudioSuite.tsx`: row-owned expansion, refs, viewport movement, collapse/restore behavior.
+- `src/components/home/AlbumViewer.tsx`: full-row spread, edge controls, compact status, page turns, swipe.
+- `src/pages/Index.tsx`: coordinate the single open studio state so two albums cannot remain open.
+- No modal portal, no detached full-screen overlay, no ceremony button list, no backend or data changes.
