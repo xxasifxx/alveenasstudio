@@ -192,6 +192,37 @@ export default function TalentProfile() {
                   </dt>
                   <dd className="mt-0.5 pl-[26px] text-sm text-stone-700">{supplier.languages.join(' · ')}</dd>
                 </div>
+                {(supplier.memberships?.length || supplier.alsoShootsFor?.length) ? (
+                  <div>
+                    <dt className="flex items-start gap-2.5 text-xs uppercase tracking-wider text-stone-600">
+                      <Users className="mt-0.5 h-4 w-4 shrink-0 text-yellow-700" aria-hidden="true" />
+                      Affiliations
+                    </dt>
+                    <dd className="mt-0.5 space-y-0.5 pl-[26px] text-sm text-stone-700">
+                      {supplier.memberships?.map((m) => (
+                        <p key={m.organization}>{membershipLine(m)}</p>
+                      ))}
+                      {supplier.alsoShootsFor?.map((c) => (
+                        <p key={c.studio}>
+                          {c.slug ? (
+                            <>
+                              Also shoots for{' '}
+                              <Link
+                                to={`/talent/${c.slug}`}
+                                className="text-yellow-800 underline underline-offset-2 hover:text-yellow-900"
+                              >
+                                {c.studio}
+                              </Link>
+                            </>
+                          ) : (
+                            namedCreditLine(c)
+                          )}
+                          {c.credit ? ` — ${c.credit}` : ''}
+                        </p>
+                      ))}
+                    </dd>
+                  </div>
+                ) : null}
               </dl>
             </div>
 
@@ -258,8 +289,8 @@ export default function TalentProfile() {
                   <li className="flex items-start gap-2 text-xs leading-relaxed text-stone-600">
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
                     <span>
-                      <span className="font-medium text-stone-800">3-Step Protected Milestone Payments:</span>{' '}
-                      25% date lock, exact quote at T-14, settled at wrap.
+                      <span className="font-medium text-stone-800">Protected Milestone Payments:</span>{' '}
+                      25% date lock, 70% by T-14, balance on the first day of shooting.
                     </span>
                   </li>
                   <li className="flex items-start gap-2 text-xs leading-relaxed text-stone-600">
@@ -272,8 +303,8 @@ export default function TalentProfile() {
                 </ul>
 
                 <p className="mt-5 border-t border-stone-100 pt-4 text-xs leading-relaxed text-stone-500">
-                  Photo Studio Network Underwrite: no booking fee to brief — funds are held in
-                  segregated collection account until delivery.{' '}
+                  Briefing the desk costs nothing. Studio payouts are released only after the raw
+                  media reaches the vault and you approve the final edit.{' '}
                   <Link
                     to="/trust"
                     className="font-medium text-yellow-800 underline underline-offset-2 hover:text-yellow-900"
