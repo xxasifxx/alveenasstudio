@@ -50,7 +50,15 @@
  * touches money movement.
  */
 import { z } from 'zod';
-import type { CraftId, Supplier, SupplierReel, TalentTier, VerificationBadge } from '../../data/suppliers';
+import type {
+  CraftId,
+  NamedCreativeCredit,
+  Supplier,
+  SupplierMembership,
+  SupplierReel,
+  TalentTier,
+  VerificationBadge,
+} from '../../data/suppliers';
 import { CRAFT_OPTIONS } from '../../data/suppliers';
 
 // ---------------------------------------------------------------------------
@@ -58,7 +66,7 @@ import { CRAFT_OPTIONS } from '../../data/suppliers';
 // ---------------------------------------------------------------------------
 
 /** Internal-only desk grading — identical union to the Wave-1 registry. */
-export const DESK_TIERS = ['lead-auteur', 'certified-professional', 'guild-apprentice'] as const;
+export const DESK_TIERS = ['lead-auteur', 'certified-professional', 'solo-practitioner'] as const;
 export type DeskTier = (typeof DESK_TIERS)[number];
 
 const DeskTierSchema = z.enum(DESK_TIERS);
@@ -181,7 +189,8 @@ export interface LegacyProfile {
   headline: string;
   bio: string;
   fromRatePKR?: number;
-  associationRole?: string;
+  memberships?: SupplierMembership[];
+  alsoShootsFor?: NamedCreativeCredit[];
   quoteIds?: string[];
   active?: boolean;
   instagramHandle?: string;
@@ -270,7 +279,23 @@ export const SupplierRecordSchema = z
         headline: z.string().min(1),
         bio: z.string().min(1),
         fromRatePKR: PkrNonNegative.optional(),
-        associationRole: z.string().min(1).optional(),
+        memberships: z
+          .array(
+            z.object({
+              organization: z.string().min(1),
+              role: z.string().min(1).optional(),
+            }),
+          )
+          .optional(),
+        alsoShootsFor: z
+          .array(
+            z.object({
+              studio: z.string().min(1),
+              slug: z.string().min(1).optional(),
+              credit: z.string().min(1).optional(),
+            }),
+          )
+          .optional(),
         quoteIds: z.array(z.string().min(1)).optional(),
         active: z.boolean().optional(),
         instagramHandle: z.string().min(1).optional(),
@@ -361,7 +386,8 @@ export function fromLegacySupplier(s: Supplier): SupplierRecord {
       headline: s.headline,
       bio: s.bio,
       fromRatePKR: s.fromRatePKR,
-      associationRole: s.associationRole,
+      memberships: s.memberships ? s.memberships.map((m) => ({ ...m })) : undefined,
+      alsoShootsFor: s.alsoShootsFor ? s.alsoShootsFor.map((c) => ({ ...c })) : undefined,
       quoteIds: s.quoteIds ? [...s.quoteIds] : undefined,
       active: s.active,
       instagramHandle: s.instagramHandle,
@@ -388,7 +414,8 @@ export function toLegacySupplier(record: SupplierRecord): Supplier {
     gallery: [...record.gallery],
   };
   if (lp.fromRatePKR !== undefined) out.fromRatePKR = lp.fromRatePKR;
-  if (lp.associationRole !== undefined) out.associationRole = lp.associationRole;
+  if (lp.memberships !== undefined) out.memberships = lp.memberships.map((m) => ({ ...m }));
+  if (lp.alsoShootsFor !== undefined) out.alsoShootsFor = lp.alsoShootsFor.map((c) => ({ ...c }));
   if (lp.quoteIds !== undefined) out.quoteIds = [...lp.quoteIds];
   if (lp.active !== undefined) out.active = lp.active;
   if (lp.instagramHandle !== undefined) out.instagramHandle = lp.instagramHandle;

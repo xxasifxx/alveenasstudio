@@ -10,7 +10,7 @@
  *
  * Taxonomy (§1.6): T1 = multi-crew studio operators dispatching multiple field
  * teams ("Fields multiple crews"); T2 = freelance collectives, informal
- * studios ("Studio network"); T3 = solo talent + guild-fed apprentices
+ * studios ("Studio network"); T3 = solo practitioners
  * (seat-only; NEVER lead on milestone-protected events — §5 B1).
  */
 // Relative imports only: this module is bundled by the Wave-1 verify script
@@ -28,7 +28,7 @@ export type TierClass = 'T1' | 'T2' | 'T3';
 const TIER_CLASS: Record<TalentTier, TierClass> = {
   'lead-auteur': 'T1',
   'certified-professional': 'T2',
-  'guild-apprentice': 'T3',
+  'solo-practitioner': 'T3',
 };
 
 /** Desk-side classification of a supplier onto the §1.6 taxonomy. */
@@ -43,7 +43,7 @@ const LEAD_RANK: Partial<Record<TierClass, number>> = { T1: 3, T2: 2 };
 export const TIER_PUBLIC_DESCRIPTOR: Record<TalentTier, string> = {
   'lead-auteur': 'Fields multiple crews',
   'certified-professional': 'Studio network',
-  'guild-apprentice': 'Solo practitioner',
+  'solo-practitioner': 'Solo practitioner',
 };
 
 export interface RoutingInput {
@@ -65,7 +65,7 @@ export interface RoutingOutcome {
 
 /**
  * Route a booking internally: rank eligible suppliers in the city, never let a
- * T3/apprentice lead (B1), prefer women-only-capable crews when a portion is
+ * T3 solo practitioner lead (B1), prefer women-only-capable crews when a portion is
  * flagged (G4 — decided by the §3.3 record's portionWomenOnly.capable, wired
  * by ONB-006; MATCH-009), and hand un-covered cities explicitly to the desk
  * via the association-set route (MATCH-008 — never under-fill silently).
