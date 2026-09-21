@@ -307,9 +307,11 @@ export const SUPPLIERS: Supplier[] = [
     bio: 'Sobia Mughal is a rising visual storyteller based in Gujranwala, accredited through the network\u2019s professional mentorship program under Alveena Asif. Specializing in natural light portraits, candid ceremony moments, and dedicated female floor coverage for family functions, Sobia brings a calm, observant presence to fast-moving wedding days. Backed by the network\u2019s equipment syndicate and central raw data vault, her bookings carry complete deposit protection and delivery guarantees.',
     gallery: [],
     instagramHandle: 'sobi.photographer',
+    featured: true,
     showroom: {
       order: 3,
       styleNote: 'Calm, observant, candid — built for intimate nikahs.',
+      badges: ['Female floor shooter', 'Natural light', 'Mentored'],
       usps: [
         'Female floor shooter for family and ladies-only functions',
         'Natural-light portraits, no imposed setups',
