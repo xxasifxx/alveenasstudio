@@ -337,12 +337,22 @@ export const SUPPLIERS: Supplier[] = [
     languages: ['Urdu', 'Punjabi'],
     headline: 'Agile wedding photographer and female floor shooter specializing in intimate nikahs and candid family moments.',
     bio: 'Sobia Mughal is a rising visual storyteller based in Gujranwala, accredited through the network\u2019s professional mentorship program under Alveena Asif. Specializing in natural light portraits, candid ceremony moments, and dedicated female floor coverage for family functions, Sobia brings a calm, observant presence to fast-moving wedding days. Backed by the network\u2019s equipment syndicate and central raw data vault, her bookings carry complete deposit protection and delivery guarantees.',
-    gallery: [],
+    gallery: [
+      '/lovable-uploads/bride-mehndi-closeup.jpg',
+      '/lovable-uploads/mehndi-bride-hands.jpg',
+      '/lovable-uploads/mehndi-hand-detail.jpg',
+      '/lovable-uploads/nikah-ceremony-prayer.jpg',
+      '/lovable-uploads/three-generations-women.jpg',
+      '/lovable-uploads/family-group-portrait.jpg',
+      '/lovable-uploads/couple-outdoor-portrait.jpg',
+      '/lovable-uploads/bride-white-outfit-red-door.jpg',
+    ],
     instagramHandle: 'sobi.photographer',
     featured: true,
     showroom: {
       order: 3,
       styleNote: 'Calm, observant, candid — built for intimate nikahs.',
+      directorPortrait: '/lovable-uploads/three-generations-women.jpg',
       badges: ['Female floor shooter', 'Natural light', 'Mentored'],
       usps: [
         'Female floor shooter for family and ladies-only functions',
@@ -354,7 +364,42 @@ export const SUPPLIERS: Supplier[] = [
         'Hours and second shooter adjustable until T-14',
         'Mentored and reviewed under network accreditation',
       ],
+      album: {
+        cover: '/lovable-uploads/bride-mehndi-closeup.jpg',
+        coverNote: 'Linen bound · 10×10 inch, matte pages',
+        spreads: [
+          {
+            ceremony: 'Mehndi',
+            note: 'Hands, henna and the close detail',
+            images: [
+              '/lovable-uploads/mehndi-bride-hands.jpg',
+              '/lovable-uploads/mehndi-hand-detail.jpg',
+              '/lovable-uploads/bride-mehndi-closeup.jpg',
+            ],
+          },
+          {
+            ceremony: 'Nikah',
+            note: 'Quiet room, family only',
+            images: [
+              '/lovable-uploads/nikah-ceremony-prayer.jpg',
+              '/lovable-uploads/bride-white-outfit-red-door.jpg',
+              '/lovable-uploads/family-intimate-moment.jpg',
+            ],
+          },
+          {
+            ceremony: 'Family',
+            note: 'Groups and generations',
+            images: [
+              '/lovable-uploads/three-generations-women.jpg',
+              '/lovable-uploads/family-group-portrait.jpg',
+              '/lovable-uploads/family-group-venue.jpg',
+              '/lovable-uploads/couple-outdoor-portrait.jpg',
+            ],
+          },
+        ],
+      },
     },
+
     reels: [
       {
         permalink: 'https://www.instagram.com/reel/DcLwLQRKJJa/',
