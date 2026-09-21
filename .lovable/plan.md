@@ -36,6 +36,18 @@ Consequence: Lahore, Islamabad and Rawalpindi lose their association-backed pric
 
 The internal grading code `guild-apprentice` is never shown to a visitor, but the word should not be in the project. Rename it to `solo-practitioner`, which matches the label it already renders internally.
 
+## 5. Payment lands on the first day of shooting
+
+The balance is currently collected 14 days before the event. Change it so the booking is settled in full on the first day of shooting — not at the end of it, and not two weeks out.
+
+- 25% at booking stays exactly as it is: the earned Reservation & Management Service Fee.
+- The 14-day mark stays as the point where the exact quote is fixed, but no money moves then.
+- The remaining balance is collected on the first day of shooting, before the crew's first call time.
+- Studio payouts are still held until raw media reaches the vault and the client approves the final edit.
+- Cancellation windows are unchanged, including the inside-14-days rule.
+
+This wording has to change everywhere it appears: client terms, the trust page, pricing, the matcher, studio profiles, the overseas page, the long-tail landing template, and the studio booking terms on the roster.
+
 ## Technical notes
 
 - `src/data/suppliers.ts`: add `memberships?: { organization: string; role?: string }[]` and `alsoShootsFor?: { studio: string; slug?: string; credit?: string }[]`; fill Alveena, Rana, Sobia; rename the `TalentTier` member `guild-apprentice` → `solo-practitioner`; edit the two bios.
