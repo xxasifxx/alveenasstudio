@@ -618,7 +618,7 @@ const Overseas = () => {
                     <Lock className="mt-0.5 h-4 w-4 shrink-0 text-yellow-700" aria-hidden="true" />
                     <span>
                       <span className="font-semibold text-stone-800">{DEPOSIT_TARGET_CEILING_PERCENT}% at T-14:</span>{" "}
-                      Locks your exact crew, equipment syndicate glass, and travel logistics 14
+                      Locks your exact crew, shared equipment, and travel logistics 14
                       days before your first event.
                     </span>
                   </li>
@@ -628,8 +628,8 @@ const Overseas = () => {
                       aria-hidden="true"
                     />
                     <span>
-                      <span className="font-semibold text-stone-800">Wrap Settlement:</span>{" "}
-                      Collected at shooting wrap. Post-production funds remain locked under the Secured Milestone Protocol
+                      <span className="font-semibold text-stone-800">Final 30%:</span>{" "}
+                      Collected on the first day of shooting, before call time. Post-production funds remain locked under the Secured Milestone Protocol
                       until you approve your films online.
                     </span>
                   </li>
