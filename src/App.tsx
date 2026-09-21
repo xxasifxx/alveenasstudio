@@ -85,8 +85,11 @@ const App = () => (
 
               {/* Policy & trust */}
               <Route path="/trust" element={<Trust />} />
-              <Route path="/cancellation" element={<Cancellation />} />
-              <Route path="/trust/cancellation" element={<Navigate to="/cancellation" replace />} />
+              <Route path="/terms" element={<Terms />} />
+              <Route path="/vendor-terms" element={<VendorTerms />} />
+              <Route path="/supplier-terms" element={<Navigate to="/vendor-terms" replace />} />
+              <Route path="/cancellation" element={<Navigate to="/terms#cancellation" replace />} />
+              <Route path="/trust/cancellation" element={<Navigate to="/terms#cancellation" replace />} />
               <Route path="/privacy" element={<Privacy />} />
               <Route path="/trust/privacy" element={<Navigate to="/privacy" replace />} />
 
