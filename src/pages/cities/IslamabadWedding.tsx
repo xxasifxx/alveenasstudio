@@ -9,7 +9,7 @@ const IslamabadWedding = () => (
     city="Islamabad"
     service="Wedding"
     h1="Wedding Photography in Islamabad"
-    heroImage="/lovable-uploads/wedding-couple-portrait.jpg"
+    heroImage="/generated/bandar-light-couple-outdoor.jpg"
     intro="Islamabad weddings deserve photography as refined as the city itself. From the Margalla-framed terraces of Serena Hotel to the diplomatic enclave's most discreet residences, verified members of the Photo Studio Network deliver editorial-grade coverage with the privacy, professionalism and cultural fluency expected by Islamabad's most particular families. Every shoot is planned with venue logistics, prayer timings and family hierarchy in mind."
     quoteIds={["khan-nikah-2024", "syed-wedding-2023", "qureshi-bridal-2024"]}
     benefits={[

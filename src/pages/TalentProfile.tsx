@@ -417,10 +417,10 @@ export default function TalentProfile() {
         <section className="border-t border-stone-200 bg-[#faf9f7]">
           <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
             <p className="text-center text-xs font-semibold uppercase tracking-[0.25em] text-yellow-700">
-              Client Evidence
+              Client words
             </p>
             <h2 className="mt-1 text-center font-playfair text-2xl font-bold text-stone-900">
-              Documented Family Experiences
+              What families say
             </h2>
             <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
               {quotes.map((q) => (
@@ -434,7 +434,13 @@ export default function TalentProfile() {
                   </blockquote>
                   <figcaption className="mt-4 border-t border-stone-100 pt-3 text-xs text-stone-500">
                     <span className="font-medium text-stone-700">{q.attribution}</span> · {q.occasion}
+                    {q.illustrative && (
+                      <span className="mt-2 block text-[11px] uppercase tracking-[0.18em] text-stone-400">
+                        Illustrative example
+                      </span>
+                    )}
                   </figcaption>
+
                 </figure>
               ))}
             </div>

@@ -9,7 +9,7 @@ const SialkotWedding = () => (
     city="Sialkot"
     service="Wedding"
     h1="Wedding Photography in Sialkot"
-    heroImage="/lovable-uploads/nikah-ceremony-prayer.jpg"
+    heroImage="/generated/alveena-nikah-prayer.jpg"
     intro="Sialkot is where the Photo Studio Network began — and where its standards are set. From the lawns of Chenab Club to the marriage halls of Paris Road and the farmhouses of Kotli Loharan, the network documents Sialkoti weddings with the dignity, modesty and craft this city's families deserve. The network works hand-in-hand with the All Sialkot Photography and Movie Association, so every member listed here is known by name and reputation — not just a profile on a page."
     quoteIds={["khan-nikah-2024", "malik-mehndi-2024", "ahmed-heritage-2023", "syed-wedding-2023"]}
     benefits={[

@@ -1,10 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, MessageCircle, X } from 'lucide-react';
 import type { AlbumSpread } from '@/data/suppliers';
+import { sheetLayout, sheetSignature } from '@/lib/albumLayouts';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 
 interface AlbumViewerProps {
   studioName: string;
+  /** Drives this studio's layout mix and printing signature. */
+  studioSlug: string;
   coverSrc: string;
   coverNote: string;
   spreads: AlbumSpread[];
@@ -29,13 +32,6 @@ type Leaf =
       parts: number;
     };
 
-/** Slot placement on a six-column, two-row page grid — deliberately off-centre. */
-const COMPOSITIONS: Record<number, string[]> = {
-  1: ['col-span-6 row-span-2'],
-  2: ['col-span-4 row-span-2', 'col-span-2 row-span-2 self-center max-h-[78%]'],
-  3: ['col-span-3 row-span-2', 'col-span-3', 'col-span-2 col-start-4'],
-  4: ['col-span-3 row-span-2', 'col-span-3', 'col-start-4 col-span-1', 'col-span-2'],
-};
 
 /** Measure images once so tall frames take the anchor slot and wide frames the stepped ones. */
 const useRatios = (srcs: string[]) => {
@@ -67,6 +63,7 @@ const useRatios = (srcs: string[]) => {
  */
 const AlbumViewer: React.FC<AlbumViewerProps> = ({
   studioName,
+  studioSlug,
   coverSrc,
   coverNote,
   spreads: rawSpreads,
@@ -74,6 +71,9 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 }) => {
   const allImages = useMemo(() => rawSpreads.flatMap((s) => s.images), [rawSpreads]);
   const ratios = useRatios(allImages);
+  /** Paper, gutter and binding character — this studio's own print house. */
+  const sig = sheetSignature(studioSlug);
+
 
   /** Build the book: finished sheets stay whole, loose frames become one spread per ceremony. */
   const leaves = useMemo<Leaf[]>(() => {
@@ -226,7 +226,9 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   if (!leaf) return null;
   const atStart = index === 0;
   const atEnd = index === leaves.length - 1;
-  const slots = leaf.kind === 'frames' ? COMPOSITIONS[Math.min(leaf.images.length, 4)] : null;
+  const slots =
+    leaf.kind === 'frames' ? sheetLayout(studioSlug, index, leaf.images.length).slots : null;
+
 
   return (
     <div
@@ -309,7 +311,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
           <div
             key={index}
-            className={`relative mx-auto max-h-[72vh] w-full bg-[#f7f3ec] p-3 shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] sm:p-5 ${
+            className={`relative mx-auto max-h-[72vh] w-full ${sig.margin} shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] ${
               turning === 'next'
                 ? 'motion-safe:animate-[page-next_500ms_ease-out]'
                 : turning === 'prev'
@@ -317,6 +319,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                   : ''
             } motion-reduce:animate-fade-in`}
             style={{
+              backgroundColor: sig.paper,
               // A finished sheet is the spread, so the paper takes its shape.
               // Loose frames are printed on a standard open 12×16 book: 3:2.
               aspectRatio:
@@ -331,9 +334,12 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                 className="mx-auto h-full w-full object-contain"
               />
             ) : (
-              <div className="grid h-full w-full grid-cols-6 grid-rows-2 gap-3 sm:gap-5">
+              <div className={`grid h-full w-full grid-cols-6 grid-rows-4 ${sig.gutter}`}>
                 {leaf.images.map((src, i) => (
-                  <div key={src} className={`${slots?.[i] ?? 'col-span-2'} overflow-hidden`}>
+                  <div
+                    key={src}
+                    className={`${slots?.[i] ?? 'col-span-3 row-span-2'} overflow-hidden ${sig.edge}`}
+                  >
                     <img
                       src={src}
                       alt={`${leaf.ceremony} — frame ${i + 1}`}
@@ -346,6 +352,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
               </div>
             )}
 
+
             {/* centre fold */}
             <div
               aria-hidden
@@ -354,9 +361,10 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           </div>
 
           <figcaption className="pointer-events-none mt-3 text-center">
-            <span className="font-newsreader text-sm italic text-[#C8A45C]/70">
+            <span className={`${sig.caption} text-[#C8A45C]/70`}>
               {leaf.ceremony}
               {leaf.note ? ` — ${leaf.note}` : ''}
+
             </span>
           </figcaption>
         </figure>

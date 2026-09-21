@@ -176,7 +176,7 @@ const JoinGuild = () => {
       <section className="relative min-h-[70vh] flex items-center">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/lovable-uploads/three-generations-women.jpg')" }}
+          style={{ backgroundImage: "url('/generated/alveena-three-generations.jpg')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
@@ -201,49 +201,76 @@ const JoinGuild = () => {
               href="#apply"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-7 py-3.5 rounded-full font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all"
             >
-              Apply to the Bench <ArrowRight className="h-4 w-4" />
+              Apply to join <ArrowRight className="h-4 w-4" />
             </a>
             <a
               href="#why"
               className="text-white/90 hover:text-yellow-400 underline underline-offset-4 transition-colors"
             >
-              How the Collective Works
+              Why studios join
             </a>
           </div>
         </div>
       </section>
 
-      {/* The four unlocks */}
+      {/* What the founding operation ran, in its own numbers */}
+      <section className="border-b border-stone-200 bg-stone-950 py-14">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <p className="text-center text-xs uppercase tracking-[0.3em] text-yellow-500">
+            The founding studio&rsquo;s own book, 2021&ndash;2023
+          </p>
+          <div className="mt-8 grid grid-cols-2 gap-8 text-center md:grid-cols-4">
+            {[
+              { figure: '44', label: 'weddings and functions booked' },
+              { figure: 'PKR 7.28m', label: 'invoiced across those dates' },
+              { figure: 'PKR 165,000', label: 'average booking value' },
+              { figure: '3 days', label: 'average length of each wedding booking' },
+            ].map((stat) => (
+              <div key={stat.label}>
+                <p className="font-playfair text-3xl text-white sm:text-4xl">{stat.figure}</p>
+                <p className="mt-2 text-xs leading-relaxed text-stone-400">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-stone-400">
+            Bronze, Silver, Gold and Platinum tiers, three to four day weddings, crews of
+            three to nine. That desk workload is what the network now runs for every
+            member studio.
+          </p>
+        </div>
+      </section>
+
+      {/* The four reasons studios join */}
       <section id="why" className="py-20 sm:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            The Four Unlocks for Independent Studios
+            Four reasons a studio joins
           </h2>
           <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">
-            The desk handles contracts, cash-flow, and equipment scale so you can
-            focus entirely on craft on set.
+            Leads, money, crew and a shopfront. The desk carries the administration so
+            your team stays on set.
           </p>
           <div className="mt-12 grid sm:grid-cols-2 gap-6">
             {[
               {
-                icon: Aperture,
-                title: 'Craft Over Capital: Shoot Top-Tier Glass Without Debt',
-                body: "You don't need 20 lakh in cinema bodies, prime lenses, and Profoto lighting to shoot premier weddings. Through our local equipment leasing network, verified members access production kits for active assignments. Your work is judged on your eye and set etiquette, not the gear you own.",
+                icon: TrendingUp,
+                title: 'Lead volume, matched to your city',
+                body: 'Families arrive through city and ceremony pages — mehndi photographers in Lahore, ladies-only nikah teams in Islamabad, walima film crews in Karachi. The desk confirms the dates and the ceremony list before the enquiry reaches you, and routes it to the studios that cover that city.',
               },
               {
                 icon: Wallet,
-                title: 'Immediate Shoot Payouts on Vault Data Ingest',
-                body: 'Traditional clients hold final balances for months while albums are designed. In our network, all client funds are locked under the Secured Milestone Protocol before call time. Hand off your raw camera cards to the studio vault after wrap, and your shoot payout is released immediately. Your post-production fee is safely locked and waiting for delivery.',
+                title: 'Payment certainty on every date',
+                body: 'Clients pay 25% at booking, top up to 70% fourteen days before the first event, and settle the last 30% on the first shooting day before call time. The money is collected and held centrally. You hand raw cards to the vault, the family approves final edits, and your payout is released. No chasing balances at the stage.',
               },
               {
                 icon: Users,
-                title: 'Production Scale on Demand: Never Turn Down a Large Date',
-                body: 'Studio heads can tap into our vetted bench for secondary camera operators, lighting technicians, drone pilots, and female crew during peak winter weekends. Solo operators can take dedicated gigs under their own profile or work high-rate day shifts on luxury multi-camera productions.',
+                title: 'Crew and kit when the date is bigger than your team',
+                body: 'Take the four-day wedding with nine crew. Pull second camera operators, lighting technicians, drone pilots and female floor shooters from the network bench, and lease cinema bodies and lighting for the assignment. You stay the lead studio on the booking.',
               },
               {
-                icon: Scale,
-                title: 'Zero Stage Haggling & Protected Rate Floors',
-                body: 'Never argue with an uncle over extra hours at midnight or discount your work under pressure. The desk enforces verified rate floors, secures calendar locks, and logs event-day schedule extensions objectively — keeping you respected as an artist on the floor.',
+                icon: Camera,
+                title: 'A profile that works as your shopfront',
+                body: 'Your own page carries your name, your rates, your packages, your album and your client words — indexed for the cities and ceremonies you cover. Clients open the album, read your terms and enquire against your calendar. No commission on the work you bring in yourself.',
               },
             ].map((item) => (
               <Card
@@ -260,8 +287,23 @@ const JoinGuild = () => {
               </Card>
             ))}
           </div>
+          <div className="mt-10 rounded-xl border border-stone-200 bg-white p-7 text-center">
+            <p className="font-playfair text-xl text-stone-900">
+              See a member profile as a client sees it.
+            </p>
+            <p className="mx-auto mt-3 max-w-xl text-stone-600">
+              Rates, packages, crew, album and enquiry button — the page your studio gets.
+            </p>
+            <a
+              href="/talent/alveena"
+              className="mt-5 inline-flex items-center gap-2 border border-stone-900 px-6 py-3 text-sm font-medium text-stone-900 transition-colors hover:bg-stone-900 hover:text-white"
+            >
+              Open a live profile <ArrowRight className="h-4 w-4" />
+            </a>
+          </div>
         </div>
       </section>
+
 
       {/* Production profiles */}
       <section className="py-20 sm:py-24 bg-white border-y border-stone-200">

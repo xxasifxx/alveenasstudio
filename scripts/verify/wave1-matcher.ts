@@ -412,10 +412,10 @@ check('MATCH-013: TalentTier → §1.6 taxonomy class mapping is exact', () => {
 check('B1: a T3 solo practitioner never leads, even as the only women-only crew in the city', () => {
   const r = routeBooking({ city: 'Gujranwala' });
   assert(
-    r.lead?.slug === 'rana-azaz',
+    r.lead?.slug === 'qamar-studio',
     `expected the T2 professional to lead Gujranwala, got ${r.lead?.slug ?? 'none'}`,
   );
-  assert(r.support.some((s) => s.slug === 'sobia-mughal'), 'T3 solo practitioner missing from seats');
+  assert(r.support.some((s) => s.slug === 'saraab-pictures'), 'T3 solo practitioner missing from seats');
   assert(r.lead?.tier !== 'solo-practitioner', 'a T3 solo practitioner led a milestone-protected event');
 });
 
@@ -431,10 +431,10 @@ check('G4-supporting: a women-only request prefers a women-only-capable lead', (
 });
 
 check('MATCH-008: an un-covered city hands off to the desk explicitly', () => {
-  const r = routeBooking({ city: 'Karachi' });
-  assert(r.lead === undefined, 'Karachi produced a lead without roster coverage');
+  const r = routeBooking({ city: 'Quetta' });
+  assert(r.lead === undefined, 'Quetta produced a lead without roster coverage');
   assert(r.underfloor.kind === 'DESK_HANDOFF', `expected DESK_HANDOFF, got ${r.underfloor.kind}`);
-  assert(r.underfloor.city === 'Karachi', 'handoff lost the city');
+  assert(r.underfloor.city === 'Quetta', 'handoff lost the city');
 });
 
 check('B2: no tier codes on any client-visible surface', () => {

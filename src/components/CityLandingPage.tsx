@@ -27,7 +27,7 @@ export interface CityLandingPageProps {
   /** Heading on the page */
   h1: string;
   intro: string;
-  /** Hero photo path under /lovable-uploads/ */
+  /** Hero photo path under /generated/ */
   heroImage?: string;
   /** "Why families choose the network" bullets */
   benefits: { title: string; body: string }[];
@@ -120,7 +120,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
         {/* Photo hero */}
         <section className="relative flex min-h-[62vh] items-end">
           <img
-            src={heroImage ?? "/lovable-uploads/wedding-venue-chandeliers.jpg"}
+            src={heroImage ?? "/generated/meraas-film-house-walima-hall.jpg"}
             alt={`${service} photography in ${city}, Photo Studio Network`}
             className="absolute inset-0 h-full w-full object-cover"
           />
@@ -288,7 +288,13 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
                     </blockquote>
                     <figcaption className="mt-4 border-t border-stone-100 pt-3 text-xs text-stone-500">
                       <span className="font-medium text-stone-700">{q.attribution}</span> · {q.occasion}
+                      {q.illustrative && (
+                        <span className="mt-2 block text-[11px] uppercase tracking-[0.18em] text-stone-400">
+                          Illustrative example
+                        </span>
+                      )}
                     </figcaption>
+
                   </figure>
                 ))}
               </div>

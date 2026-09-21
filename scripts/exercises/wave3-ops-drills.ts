@@ -421,7 +421,7 @@ drill('OPS-009', 'Women-only staffing — flagged portion staffed correctly end-
   })[0];
   assert(flaggedWomenOnlyPortions(row).length === 2, 'two portion-level flags engage the gate');
   const nur = parseSupplierRecord({ ...fromLegacySupplier(seedOf('alveena')), slug: 'studio-nur' }); // capable, unsigned
-  const lens = parseSupplierRecord({ ...fromLegacySupplier(seedOf('rana-azaz')), slug: 'lens-collective' }); // not capable
+  const lens = parseSupplierRecord({ ...fromLegacySupplier(seedOf('qamar-studio')), slug: 'lens-collective' }); // not capable
   const gate = womenOnlyGateFor(row, [nur, lens]);
   assert(!gate.ok, 'gate engaged on the flagged portions');
   assert(
@@ -436,7 +436,7 @@ drill('OPS-009', 'Women-only staffing — flagged portion staffed correctly end-
   assert(womenOnlyDrillEvidence(signedNur).length === 1, 'drill evidence = the recorded consent anchor');
   assertThrows(() => womenOnlyDrillEvidence(nur), 'no signed women-only addendum on file');
   const second = applyConsentToRecord(
-    parseSupplierRecord({ ...fromLegacySupplier(seedOf('sobia-mughal')), slug: 'lens-collective' }),
+    parseSupplierRecord({ ...fromLegacySupplier(seedOf('silwat-studio')), slug: 'lens-collective' }),
     captureSupplierConsent({ slug: 'lens-collective', addendum: 'womenOnlyAddendum', evidence: ['signed-pdf:wo-lens-collective'], signedAt: '2026-04-15T09:05:00.000Z' }),
   );
   const gate2 = womenOnlyGateFor(row, [signedNur, second]);

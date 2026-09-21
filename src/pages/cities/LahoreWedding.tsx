@@ -9,7 +9,7 @@ const LahoreWedding = () => (
     city="Lahore"
     service="Wedding"
     h1="Wedding Photography in Lahore"
-    heroImage="/lovable-uploads/couple-chandeliers-backdrop.jpg"
+    heroImage="/generated/meraas-film-house-couple-stage.jpg"
     intro="From the gilded halls of Pearl Continental to the moonlit courtyards of Lahore Fort, the Photo Studio Network documents Lahori weddings with the cultural depth and editorial eye families remember for generations. Whether your celebration spans DHA, Bahria Town, Gulberg or the Walled City, every nikah, mehndi, baraat and walima is handled by a verified member of the network — with the discretion, modesty and reverence Lahori families expect."
     quoteIds={["khan-nikah-2024", "malik-mehndi-2024", "syed-wedding-2023"]}
     benefits={[

@@ -3,12 +3,12 @@ import { Button } from '@/components/ui/button';
 import { Heart } from '@/lib/icons';
 
 const TEASER_IMAGES: { src: string; alt: string }[] = [
-  { src: '/lovable-uploads/bride-red-bridal-closeup.jpg', alt: 'Pakistani bride in red bridal attire — wedding photography Lahore' },
-  { src: '/lovable-uploads/mehndi-hand-detail.jpg', alt: 'Bridal mehndi henna detail — Mehndi ceremony photography' },
-  { src: '/lovable-uploads/baraat-family-entrance.jpg', alt: 'Baraat family entrance — Pakistani wedding photographer' },
-  { src: '/lovable-uploads/couple-outdoor-portrait.jpg', alt: 'Couple outdoor portrait — wedding photography Islamabad' },
-  { src: '/lovable-uploads/nikah-ceremony-prayer.jpg', alt: 'Nikah ceremony prayer moment — Islamic wedding photography' },
-  { src: '/lovable-uploads/three-generations-women.jpg', alt: 'Three generations of women — family portrait photography' },
+  { src: '/generated/mahtaab-studio-bride-portrait.jpg', alt: 'Pakistani bride in red bridal attire — wedding photography Lahore' },
+  { src: '/generated/silwat-studio-mehndi-hands.jpg', alt: 'Bridal mehndi henna detail — Mehndi ceremony photography' },
+  { src: '/generated/anjuman-cinema-baraat-entry.jpg', alt: 'Baraat family entrance — Pakistani wedding photographer' },
+  { src: '/generated/chinar-light-couple-outdoor.jpg', alt: 'Couple outdoor portrait — wedding photography Islamabad' },
+  { src: '/generated/alveena-nikah-prayer.jpg', alt: 'Nikah ceremony prayer moment — Islamic wedding photography' },
+  { src: '/generated/alveena-three-generations.jpg', alt: 'Three generations of women — family portrait photography' },
 ];
 
 const handleContactClick = () => {
