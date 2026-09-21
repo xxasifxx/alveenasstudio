@@ -66,38 +66,39 @@ const StudioSuite: React.FC<{ studio: Supplier; position: number }> = ({
                   </span>
                 )}
                 <div>
-                  <h3 className="font-newsreader text-2xl leading-tight text-ink">
+                  <h3 className="font-newsreader text-3xl leading-[1.05] text-ink lg:text-4xl">
                     {studio.name}
                   </h3>
-                  <p className="text-sm text-muted-foreground">{studio.homeCity}</p>
+                  <p className="text-[13px] text-muted-foreground">{studio.homeCity}</p>
                 </div>
               </div>
 
-              <p className="mt-4 inline-flex items-center gap-1.5 text-xs text-bronze">
+              <p className="mt-4 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-bronze">
                 <BadgeCheck className="h-3.5 w-3.5" />
                 {BADGE_LABELS[studio.badge]}
               </p>
 
-              <p className="mt-5 font-newsreader text-lg leading-snug text-ink/90">
+              <p className="mt-5 font-newsreader text-lg leading-snug text-ink/80">
                 {show.styleNote}
               </p>
 
-              <dl className="mt-6 divide-y divide-sand border-y border-sand text-sm">
-                <div className="flex justify-between gap-4 py-2.5">
+              <dl className="mt-7 divide-y divide-sand border-y border-sand text-[13px]">
+                <div className="flex justify-between gap-4 py-2">
                   <dt className="text-muted-foreground">Covers</dt>
-                  <dd className="text-right text-ink">
+                  <dd className="text-right text-ink/70">
                     {studio.citiesServed.join(' · ')}
                   </dd>
                 </div>
-                <div className="flex justify-between gap-4 py-2.5">
+                <div className="flex justify-between gap-4 py-2">
                   <dt className="text-muted-foreground">Female crew</dt>
-                  <dd className="text-ink">{studio.womenOnlyCrew ? 'Yes' : 'On request'}</dd>
+                  <dd className="text-ink/70">{studio.womenOnlyCrew ? 'Yes' : 'On request'}</dd>
                 </div>
-                <div className="flex justify-between gap-4 py-2.5">
+                <div className="flex justify-between gap-4 py-2">
                   <dt className="text-muted-foreground">Languages</dt>
-                  <dd className="text-right text-ink">{studio.languages.join(', ')}</dd>
+                  <dd className="text-right text-ink/70">{studio.languages.join(', ')}</dd>
                 </div>
               </dl>
+
 
               <Link
                 to={`/talent/${studio.slug}`}
