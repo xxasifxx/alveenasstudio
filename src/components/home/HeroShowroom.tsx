@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 /** Beat 1 — one line, one action. Everything else lives further down. */
 const HeroShowroom: React.FC = () => (
-  <section className="relative min-h-[82vh] flex items-end">
+  <section className="relative min-h-[72vh] md:min-h-[80vh] flex items-end">
     <img
       src="/lovable-uploads/bride-red-bridal-closeup.jpg"
       alt="Bride photographed by an accredited studio"
@@ -14,19 +14,16 @@ const HeroShowroom: React.FC = () => (
     <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/75 to-ink/10" />
     <div className="absolute inset-x-0 bottom-0 h-1/2 bg-ink/45 md:h-2/5" />
 
-    <div className="relative w-full max-w-6xl mx-auto px-6 pb-14 pt-28">
+    <div className="relative w-full max-w-6xl mx-auto px-6 pb-10 pt-24 md:pb-14">
       <p className="text-[10px] uppercase tracking-[0.35em] text-bronze">
         Accredited studios
       </p>
 
-      <h1 className="mt-3 font-newsreader text-[2.35rem] leading-[1.06] text-background sm:text-5xl lg:text-6xl max-w-3xl">
+      <h1 className="mt-2 max-w-2xl font-newsreader text-[1.85rem] leading-[1.08] text-background sm:text-4xl lg:text-6xl">
         Book a wedding studio the guild stands behind.
       </h1>
-      <p className="mt-3 max-w-xl text-background/85">
-        Tell us the date and the desk comes back with studios who are free.
-      </p>
 
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+      <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
         <Link
           to="/match"
           className="inline-flex items-center gap-2 bg-bronze px-7 py-3.5 text-sm text-background hover:bg-background hover:text-ink transition-colors"
