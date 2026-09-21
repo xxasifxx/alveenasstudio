@@ -41,7 +41,7 @@ const STRUCTURAL_GUARANTEES = [
   },
   {
     icon: ShieldCheck,
-    title: 'Protected Milestone Escrow',
+    title: 'Protected Milestone Protection',
     body: 'Simple, predictable 3-step billing: 25% date lock on estimate, 70% preparation lock at T-14, settled at wrap. Funds release to the studio only as milestones pass.',
   },
 ];
@@ -162,7 +162,7 @@ const LongTailLanding: React.FC = () => {
           '@type': 'Offer',
           itemOffered: { '@type': 'Service', name: 'Anti-Hostage Raw Media Vault Custody' },
         },
-        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Protected Milestone Escrow' } },
+        { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Protected Milestone Protection' } },
       ],
     },
   };
@@ -193,7 +193,7 @@ const LongTailLanding: React.FC = () => {
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-stone-600">
             Book accredited lead filmmakers and photography studios across{' '}
             {city ? city.label : 'Pakistan'}. Guaranteed lead calendar locks, centralized
-            anti-hostage data custody, and milestone escrow protection on every date.
+            anti-hostage data custody, and milestone protection protection on every date.
           </p>
           {modifier && (
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-stone-500">

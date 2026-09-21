@@ -430,11 +430,11 @@ function runSectionB(): { summary: Record<string, unknown> } {
   // Independent fold: straight from the parsed CSV, not through the ledger.
   const csvFold = new Map<string, number>();
   for (const r of records) csvFold.set(r.familyId, (csvFold.get(r.familyId) ?? 0) + r.pricePkr);
-  const viewFold = new Map(view.families.map((f) => [f.familyId, f.escrowCollectedPkr]));
+  const viewFold = new Map(view.families.map((f) => [f.familyId, f.milestoneCollectedPkr]));
   let tieOutOk = 0;
   for (const [familyId, pkr] of csvFold) if (viewFold.get(familyId) === pkr) tieOutOk++;
   const grandCsv = records.reduce((t, r) => t + r.pricePkr, 0);
-  const grandView = view.families.reduce((t, f) => t + f.escrowCollectedPkr, 0);
+  const grandView = view.families.reduce((t, f) => t + f.milestoneCollectedPkr, 0);
   const multiEvent = view.families
     .map((f) => ({ familyId: f.familyId, events: f.bookings.length, milestonesFired: f.milestonesFired, nextMilestone: f.nextMilestone }))
     .filter((f) => f.events >= 2)
@@ -490,7 +490,7 @@ function runSectionB(): { summary: Record<string, unknown> } {
       families: view.families.length,
       multiEventChains: multiEvent,
       milestoneEntries,
-      escrowGrandTotalPkr: grandView,
+      milestoneGrandTotalPkr: grandView,
       reconciliation: { reconciled: reconciliation.reconciled, driftPkr: reconciliation.driftPkr, perFamilyTieOut: `${tieOutOk}/${csvFold.size} exact` },
     },
   };

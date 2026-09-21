@@ -154,9 +154,9 @@ const PARITY_ROWS = [
     note: "Exact same published rates local families pay",
   },
   {
-    label: "Segregated Milestone Escrow",
+    label: "Segregated Milestone Protection",
     value: "GUARANTEED",
-    note: "Funds secured in formal escrow; released only upon vault ingest and client sign-off",
+    note: "Funds secured in formal milestone protection; released only upon vault ingest and client sign-off",
   },
   {
     label: "Dual-Liaison Coordination",
@@ -242,7 +242,7 @@ const SERVICE_JSON_LD = {
     { "@type": "Country", name: "Pakistan" },
   ],
   description:
-    "Remote wedding media planning for overseas Pakistani diaspora. Published domestic rate parity, digital milestone escrow, local relative coordination, and insured worldwide delivery.",
+    "Remote wedding media planning for overseas Pakistani diaspora. Published domestic rate parity, digital milestone protection, local relative coordination, and insured worldwide delivery.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -312,9 +312,9 @@ const Overseas = () => {
     <>
       <SEO
         title="Overseas Pakistani Wedding Photography Desk | Photo Studio Network"
-        description="Plan your Pakistan wedding from the UK, US, Canada, or Gulf with complete peace of mind. Published domestic rate parity, zero overseas markups, remote escrow, and DHL album delivery."
+        description="Plan your Pakistan wedding from the UK, US, Canada, or Gulf with complete peace of mind. Published domestic rate parity, zero overseas markups, remote milestone protection, and DHL album delivery."
         canonical="/overseas"
-        keywords="overseas pakistani wedding photography, book wedding photographer pakistan from uk, wedding videography lahore from abroad, british pakistani shaadi photographer, diaspora wedding photography pakistan, wedding photo escrow pakistan"
+        keywords="overseas pakistani wedding photography, book wedding photographer pakistan from uk, wedding videography lahore from abroad, british pakistani shaadi photographer, diaspora wedding photography pakistan, wedding photo milestone protection pakistan"
         jsonLd={SERVICE_JSON_LD}
       />
 
@@ -330,14 +330,14 @@ const Overseas = () => {
           <p className="mx-auto mt-5 max-w-2xl leading-relaxed text-stone-600">
             The moment most Pakistani studios see a +44, +1, or +971 number, rates double and
             coordination turns into chaotic voice notes. We offer direct parity with our published
-            domestic rate floors, contract terms in plain English, remote milestone escrow, and
+            domestic rate floors, contract terms in plain English, remote milestone protection, and
             dedicated coordinators aligned to GMT, EST, and GST.
           </p>
 
           <ul className="mt-7 flex flex-wrap items-center justify-center gap-2.5">
             {[
               "Published Domestic Rate Parity",
-              "Wise / International Wire Escrow",
+              "Wise / International Wire Milestone Protection",
               "Dedicated Ground Liaison Protocol",
               "Insured Worldwide Album Courier",
             ].map((p) => (
@@ -483,7 +483,7 @@ const Overseas = () => {
                     "Controls master brief & dates",
                     "Selects visual aesthetic",
                     "Holds digital contract & veto",
-                    "Releases milestone escrow",
+                    "Releases milestone protection",
                   ].map((b) => (
                     <li key={b} className="flex items-start gap-2 text-sm text-stone-600">
                       <Check className="mt-0.5 h-4 w-4 shrink-0 text-yellow-700" aria-hidden="true" />
@@ -572,22 +572,22 @@ const Overseas = () => {
           </div>
         </section>
 
-        {/* ── 5. Remote escrow & courier ──────────────────────────── */}
+        {/* ── 5. Remote milestone protection & courier ──────────────────────────── */}
         <section className="px-6 py-16">
           <div className="mx-auto max-w-6xl">
             <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-              Remote Escrow &amp; Courier
+              Remote Milestone Protection &amp; Courier
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
               Pay safely from abroad. Receive everything at home.
             </h2>
 
             <div className="mt-10 grid gap-6 lg:grid-cols-2">
-              {/* Escrow */}
+              {/* Milestone Protection */}
               <div className="border border-stone-200 bg-white p-6 md:p-8">
                 <Banknote className="h-7 w-7 text-yellow-700" strokeWidth={1.5} aria-hidden="true" />
                 <h3 className="mt-4 font-playfair text-xl text-stone-900">
-                  1. Frictionless Remote Escrow
+                  1. Frictionless Remote Milestone Protection
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-stone-600">
                   <span className="font-semibold text-stone-800">
@@ -595,7 +595,7 @@ const Overseas = () => {
                   </span>{" "}
                   Never wire money to an unverified individual's personal account. Payments clear
                   safely through international wire (SWIFT), Wise, or foreign debit/credit rails
-                  into verified corporate escrow.
+                  into verified corporate milestone protection.
                 </p>
 
                 <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.25em] text-stone-400">
@@ -629,7 +629,7 @@ const Overseas = () => {
                     />
                     <span>
                       <span className="font-semibold text-stone-800">Wrap Settlement:</span>{" "}
-                      Collected at shooting wrap. Post-production funds remain locked in escrow
+                      Collected at shooting wrap. Post-production funds remain locked under milestone protection
                       until you approve your films online.
                     </span>
                   </li>

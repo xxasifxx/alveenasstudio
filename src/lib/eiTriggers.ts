@@ -9,7 +9,7 @@
  * ported EI heuristics").
  *
  * Harvest provenance (consultation-harvest.md):
- *  - vendor_trauma_callback  ← B1/B2 (empathy wrapper + escrow framing;
+ *  - vendor_trauma_callback  ← B1/B2 (empathy wrapper + milestone protection framing;
  *    continuity, never compensation — the compensation promise is DROP).
  *  - women_only_reassurance  ← C2/C4 (strongest reassurance pattern +
  *    privacy-detection vocabulary), re-anchored to portion level (G4).
@@ -37,7 +37,7 @@
  * Production revision (2026-09-19, The Production Desk Brief): panel and
  * tone-profile copy re-anchored to the /match directive (§4.1/§4.2) —
  * reassurance panels gain an eyebrow plus grounded operational copy
- * (female-floor operations, vault + milestone escrow, bench mobilization);
+ * (female-floor operations, vault + milestone protection, bench mobilization);
  * tone profiles collapse to one in-app line plus the desk note. Detection
  * logic remains unchanged.
  */
@@ -228,7 +228,7 @@ export const TONE_PROFILES: readonly ToneProfile[] = Object.freeze([
     emphasis: 'professional-competency',
     vocabulary: ['professional standards', 'technical excellence', 'clarity of process'],
     deskNote:
-      'Lead Decision-Maker: Abbu. Emphasize milestone escrow, locked T-14 pricing, calendar locks, and formal contract terms.',
+      'Lead Decision-Maker: Abbu. Emphasize milestone protection, locked T-14 pricing, calendar locks, and formal contract terms.',
     stage2Line:
       'Crystal-clear commercial clarity. The desk provides exact milestone terms, verified rate floors, and a plain-English contract before any deposit is paid.',
   },
@@ -282,7 +282,7 @@ export const TONE_PROFILE_BY_ID: Record<DecisionMakerId, ToneProfile> = TONE_PRO
 /* ------------------------------------------------------------------ */
 /* Stage-2 trigger panel copy (client-visible; §4.1)                   */
 /* Plain-voice rule — operator-revised 2026-09-12, C-13: name the      */
-/* mechanism, never the sentiment. Invariants kept: escrow framing in  */
+/* mechanism, never the sentiment. Invariants kept: milestone protection framing in  */
 /* the trauma panel; the spec-pinned business-hours-qualified SLA in   */
 /* the urgency panel; no unbacked refund/compensation promises.        */
 /* ------------------------------------------------------------------ */
@@ -302,7 +302,7 @@ export const TRIGGER_PANELS: Record<EiTriggerId, TriggerPanel> = {
     title: 'Protected Against Ghosting, Lateness & Data Loss',
     body:
       'If an unverified photographer has let your family down before, our structural guarantees eliminate that risk. ' +
-      "Your date is locked on the lead artist's calendar, your deposit is held by the network under milestone escrow, " +
+      "Your date is locked on the lead artist's calendar, your deposit is held by the network under milestone protection, " +
       'and master raw files are secured in our central vault within 24–48 hours of wrap — released only when finished films and albums are in your hands.',
   },
   women_only_reassurance: {

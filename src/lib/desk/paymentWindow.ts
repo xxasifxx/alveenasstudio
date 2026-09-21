@@ -18,7 +18,7 @@
  */
 import type { DeskLedger, LedgerEntryInput } from './ledger';
 import { entriesForBooking } from './ledger';
-import { tMinus14Iso } from './escrowLadder';
+import { tMinus14Iso } from './milestoneLadder';
 
 export const PAYMENT_WINDOW_STATES = ['CLOSED', 'OPEN', 'EXPIRED'] as const;
 export type PaymentWindowState = (typeof PAYMENT_WINDOW_STATES)[number];
@@ -86,7 +86,7 @@ export function paymentWindowState(params: {
 /**
  * PAYMENT_WINDOW_EVENT ledger entry — RECORD ONLY (R-08). Non-monetary:
  * amountPkr is deliberately absent (deposits themselves are recorded via
- * the §3.2 ladder in escrowLadder.ts, per §A2.3).
+ * the §3.2 ladder in milestoneLadder.ts, per §A2.3).
  */
 export function paymentWindowEventEntry(params: {
   bookingId: string;

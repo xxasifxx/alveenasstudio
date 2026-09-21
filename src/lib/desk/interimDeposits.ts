@@ -29,10 +29,10 @@
 import type { DeskLedger, LedgerEntryInput } from './ledger';
 import {
   cumulativeTargetPkr,
-  escrowCollectionEntry,
-  escrowStateForBooking,
+  milestoneCollectionEntry,
+  milestoneStateForBooking,
   updatedQuotePkr,
-} from './escrowLadder';
+} from './milestoneLadder';
 
 const INTERIM_STAGES = ['RESERVED', 'SECURED', 'FUNDED_70'] as const;
 
@@ -59,7 +59,7 @@ export function guardInterimDeposit(
   if (!Number.isInteger(additionalPkr) || additionalPkr <= 0) {
     throw new Error(`[interim-deposit] additionalPkr must be a positive integer, got ${additionalPkr}`);
   }
-  const state = escrowStateForBooking(ledger, bookingId);
+  const state = milestoneStateForBooking(ledger, bookingId);
   if (!(INTERIM_STAGES as readonly string[]).includes(state.stage)) {
     throw new Error(
       `[interim-deposit] ${bookingId}: ladder stage is ${state.stage} — interim top-ups apply between RESERVED and FUNDED_70 only (§A2.3)`,
@@ -97,7 +97,7 @@ export function interimDepositEntry(
   guard: InterimDepositGuard,
   params: { familyId?: string; evidence?: string[]; note?: string; at: string },
 ): LedgerEntryInput {
-  return escrowCollectionEntry({
+  return milestoneCollectionEntry({
     bookingId: guard.bookingId,
     familyId: params.familyId,
     stage: guard.stageBefore,

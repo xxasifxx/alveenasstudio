@@ -16,7 +16,7 @@
  *   C. Institutional routes:
  *      9. /talent, /talent/:slug, /join-guild, /match exist in App.tsx.
  *     10. /join-dignitas → /join-guild redirect present; JoinDignitas.tsx gone.
- *     11. Banned term "escrow" appears nowhere in src/.
+ *     11. Banned term "milestone protection" appears nowhere in src/.
  *
  * Run: `node scripts/validate-landings.mjs`
  * Exits 0 on success, 1 on any failure.
@@ -104,11 +104,11 @@ function validateInstitutionalLayer(errors, suppliers, quoteRegistry, appSrc) {
     errors.push('legacy src/pages/JoinDignitas.tsx still exists — the redirect is live, retire the file');
   }
 
-  // 11. Escrow terminology ban across src/.
+  // 11. Milestone Protection terminology ban across src/.
   for (const f of walkFiles(join(ROOT, 'src'))) {
     const src = readFileSync(f, 'utf8');
-    if (src.toLowerCase().includes('escrow')) {
-      errors.push(`banned term "escrow" found in ${relative(ROOT, f)}`);
+    if (src.toLowerCase().includes('milestone protection')) {
+      errors.push(`banned term "milestone protection" found in ${relative(ROOT, f)}`);
     }
   }
 }
@@ -171,7 +171,7 @@ async function main() {
 
   // ----- report -----
   console.log(`\nValidated ${landings.length} long-tail descriptors.`);
-  console.log(`  suppliers: ${suppliers.SUPPLIERS.length} · quotes: ${quoteRegistry.QUOTE_REGISTRY.length} · escrow scan: clean`);
+  console.log(`  suppliers: ${suppliers.SUPPLIERS.length} · quotes: ${quoteRegistry.QUOTE_REGISTRY.length} · milestone protection scan: clean`);
   console.log(`  pillars: ${pillarIds.size} · cities: ${cityIds.size} · events: ${new Set(landings.map((d) => d.eventId).filter(Boolean)).size} · modifiers: ${modifierIds.size}`);
 
   if (warnings.length) {

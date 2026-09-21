@@ -67,10 +67,10 @@ const good = {
   at: '2026-03-05T10:00:00Z',
   actor: 'ALVEENA',
   category: 'ESCROW',
-  action: 'advanced escrow to FUNDED_70',
+  action: 'advanced milestone protection to FUNDED_70',
   subjectType: 'BOOKING',
   subjectId: 'BK-W4-01',
-  details: 'Third client tranche confirmed against HBL escrow statement.',
+  details: 'Third client tranche confirmed against HBL milestone protection statement.',
 } as const;
 
 check('valid action parses and appends (happy path)', () => {
@@ -218,7 +218,7 @@ check('full decision trail passes in order', () => {
     at: '2026-03-05T10:20:00Z',
     actor: 'ALVEENA',
     category: 'ESCROW',
-    action: 'advanced escrow to RESERVED',
+    action: 'advanced milestone protection to RESERVED',
     subjectType: 'BOOKING',
     subjectId: 'BK-W4-01',
     details: '25% reservation payment received.',
@@ -260,7 +260,7 @@ check('out-of-order trail throws naming the positions', () => {
     at: '2026-03-05T10:00:00Z',
     actor: 'ALVEENA',
     category: 'ESCROW',
-    action: 'advanced escrow to RESERVED',
+    action: 'advanced milestone protection to RESERVED',
     subjectType: 'BOOKING',
     subjectId: 'BK-W4-04',
     details: 'Reservation received.',

@@ -30,7 +30,7 @@
  *
  * All amounts are integer PKR. All clock comparisons use the desk clock
  * frame consistently (ISO datetimes parse with Date.parse; T-14 is the
- * YYYY-MM-DD date from escrowLadder.tMinus14Iso).
+ * YYYY-MM-DD date from milestoneLadder.tMinus14Iso).
  */
 
 export type CancellationWindow = 'WITHIN_48H' | 'AFTER_48H_BEFORE_T14' | 'INSIDE_T14';
@@ -78,7 +78,7 @@ export function classifyCancellationWindow(params: {
 }
 
 export interface CancellationInput {
-  /** Total client escrow collected so far (integer PKR). */
+  /** Total client milestone protection collected so far (integer PKR). */
   collectedPkr: number;
   /** The initial 25% reservation payment (received-side ladder, C-16). */
   initialDepositPkr: number;

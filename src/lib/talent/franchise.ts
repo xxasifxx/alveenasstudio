@@ -11,7 +11,7 @@
  *
  * Client-facing surfaces stay brand-neutral and shared (§A1.3): the boot
  * touches only the four config seams; it never forks a surface or a money
- * mechanic (escrow ladder, payout anchors, platform-cut timing remain the
+ * mechanic (milestone protection ladder, payout anchors, platform-cut timing remain the
  * wave-1 rails).
  *
  * §A1.4 COMPETITION-LAW ANNOTATION — recorded, unadjudicated, non-blocking

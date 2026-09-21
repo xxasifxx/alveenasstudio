@@ -71,7 +71,7 @@ const INCENTIVE_GATES = [
   {
     icon: BadgeCheck,
     title: "Gate 2: Post-Production Payout Requires Approved Delivery",
-    body: "The remaining editing allocation stays locked in network escrow until your cinematic teaser, full-length film, digital gallery, and heirloom albums are delivered to your complete satisfaction. The studio has a direct financial incentive to finish your edit with care and speed.",
+    body: "The remaining editing allocation stays locked in network milestone protection until your cinematic teaser, full-length film, digital gallery, and heirloom albums are delivered to your complete satisfaction. The studio has a direct financial incentive to finish your edit with care and speed.",
   },
   {
     icon: RefreshCcw,
@@ -147,9 +147,9 @@ const Trust: React.FC = () => {
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
         title="Completion Guarantee & Client Charter | Photo Studio Network"
-        description="Published standards for wedding bookings in Pakistan: 3-step client settlement, milestone escrow, anti-hostage data vault, and network equipment underwriting."
+        description="Published standards for wedding bookings in Pakistan: 3-step client settlement, milestone protection, anti-hostage data vault, and network equipment underwriting."
         canonical="/trust"
-        keywords="wedding photography guarantee, milestone escrow shaadi, anti-hostage wedding video, photographer network trust Pakistan, wedding cancellation policy"
+        keywords="wedding photography guarantee, milestone protection shaadi, anti-hostage wedding video, photographer network trust Pakistan, wedding cancellation policy"
         breadcrumbs={[
           { name: "Home", path: "/" },
           { name: "The Completion Guarantee & Client Charter", path: "/trust" },
@@ -168,7 +168,7 @@ const Trust: React.FC = () => {
           <p className="text-white/75 text-lg max-w-3xl mb-4">
             A wedding cannot be repeated. These published standards govern how your
             dates are locked, how your investment is safeguarded in segregated
-            milestone escrow, and how our central network vault ensures your films
+            milestone protection, and how our central network vault ensures your films
             and heirloom albums are completed without delay.
           </p>
           <p className="text-white/60 text-sm max-w-3xl mb-8">
@@ -235,7 +235,7 @@ const Trust: React.FC = () => {
             </div>
             <p className="text-stone-500 text-sm mt-5 max-w-3xl">
               Suppliers spend zero out-of-pocket until this 14-day threshold. The
-              client is completely settled — the network holds the remaining escrow.
+              client is completely settled — the network holds the remaining milestone protection.
             </p>
           </div>
           {/* Supplier incentive gates */}
@@ -458,7 +458,7 @@ const Trust: React.FC = () => {
             face the studio's front desk, and your films and albums are delivered
             directly to your nominated family contact — modesty safeguarded from
             call time to heirloom delivery. The
-            guild-held backups tied to the escrow gates are for delivery continuity
+            guild-held backups tied to the milestone protection gates are for delivery continuity
             — they do <strong>not</strong> confer any publication rights. Testimonials
             are collected only at the acceptance milestone, when a project has
             fully resolved.

@@ -76,7 +76,7 @@ import {
   reconcileChainWithLedger,
   type FamilyChainLedger,
 } from '../../src/lib/desk/familyChainLedger';
-import { escrowCollectionEntry } from '../../src/lib/desk/escrowLadder';
+import { milestoneCollectionEntry } from '../../src/lib/desk/milestoneLadder';
 import { buildFamilyChainView, referralEntry, type MilestoneHorizon } from '../../src/lib/desk/loyaltyView';
 import { NETWORK_SAFE_OCCASIONS } from '../../src/lib/matcherSchema';
 import {
@@ -214,14 +214,14 @@ import { TVC_ASSOCIATION_CONFIG } from '../../src/config/deskConfig';
 import {
   CLIENT_ESCROW_STAGES,
   cumulativeTargetPkr,
-  escrowStateForBooking,
+  milestoneStateForBooking,
   quoteUpdateEntry,
   stageChangeEntry,
   stipulatedFeesPkr,
   supplierFeeStipulationEntry,
   tMinus14Iso,
   updatedQuotePkr,
-} from '../../src/lib/desk/escrowLadder';
+} from '../../src/lib/desk/milestoneLadder';
 import {
   assertBookingCompleted,
   referralCreditIssuance,
@@ -451,7 +451,7 @@ function buildLoyaltyLedger(): DeskLedger {
   });
   let ledger: DeskLedger = createLedger();
   ledger = appendEntry(ledger, chainEntry({ at: '2026-02-01T09:00:00.000Z', familyId: 'family-khan', chainEvent: 'BOOKING_TAGGED', bookingId: 'BK-1' }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-1', familyId: 'family-khan', stage: 'RESERVED', amountPkr: 250000, at: '2026-02-01T09:30:00.000Z' }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-1', familyId: 'family-khan', stage: 'RESERVED', amountPkr: 250000, at: '2026-02-01T09:30:00.000Z' }));
   ledger = appendEntry(ledger, chainEntry({ at: '2026-02-02T10:00:00.000Z', familyId: 'family-khan', chainEvent: 'SEED', note: "sister's mehndi — March" }));
   ledger = appendEntry(ledger, chainEntry({ at: '2026-02-02T10:05:00.000Z', familyId: 'family-khan', chainEvent: 'SEED', note: "parents' anniversary dinner" }));
   ledger = appendEntry(ledger, referralEntry({ familyId: 'family-khan', toFamilyId: 'family-malik', at: '2026-02-03T12:00:00.000Z' }));
@@ -502,7 +502,7 @@ check('LOYAL-001: units/edges project from ledger truth (entry-seq order)', () =
   const vault = chain.edges.filter((e) => e.edgeKind === 'VAULT_REWARD');
   assert(credit.length === 1 && credit[0].amountPkr === 5000 && credit[0].bookingId === 'BK-1', 'referral credit edge');
   assert(vault.length === 1 && vault[0].amountPkr === 15000, 'vault reward edge');
-  // The escrow entry and the payment-window entry produced neither unit nor edge.
+  // The milestone protection entry and the payment-window entry produced neither unit nor edge.
   assert(chain.units.length === 2 && chain.edges.length === 8, 'non-chain entries ignored by the projection');
 });
 
@@ -1647,10 +1647,10 @@ check('LOYAL-002: credit accrual fires on ACCEPTED only; gated issuance records 
   for (const step of walk) {
     ledger = appendEntry(
       ledger,
-      escrowCollectionEntry({ bookingId: 'BK-LY2', familyId: 'family-khan', stage: step.stage, amountPkr: step.amountPkr, at: step.at }),
+      milestoneCollectionEntry({ bookingId: 'BK-LY2', familyId: 'family-khan', stage: step.stage, amountPkr: step.amountPkr, at: step.at }),
     );
   }
-  const state = escrowStateForBooking(ledger, 'BK-LY2');
+  const state = milestoneStateForBooking(ledger, 'BK-LY2');
   assert(state.stage === 'ACCEPTED' && state.collectedPkr === 400000, `walk ends ACCEPTED/400000, got ${state.stage}/${state.collectedPkr}`);
   assert(state.stipulatedFeesPkr === 15000 && state.updatedQuotePkr === 400000, 'read model carries fees + quote');
   assert(cumulativeTargetPkr('SECURED', 400000, 15000) === 115000, 'SECURED rung = 25% of quote + stipulated fees');
@@ -1676,24 +1676,24 @@ check('LOYAL-003: one redemption path; every refusal branch; the anchor round-tr
   let ledger = buildLoyaltyLedger(); // family-khan holds 5000 issued; family-malik 15000
   const t = '2026-03-03T10:00:00.000Z';
   ledger = appendEntry(ledger, quoteUpdateEntry({ bookingId: 'BK-LY3', updatedQuotePkr: 400000, at: t }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-LY3', stage: 'RESERVED', amountPkr: 100000, at: t }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-LY3', stage: 'RESERVED', amountPkr: 100000, at: t }));
   for (const step of [
     { stage: 'SECURED' as const, amountPkr: 15000 },
     { stage: 'FUNDED_70' as const, amountPkr: 180000 },
     { stage: 'PRODUCTION_PAID' as const, amountPkr: 60000 },
     { stage: 'ACCEPTED' as const, amountPkr: 45000 },
   ]) {
-    ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-LY3', stage: step.stage, amountPkr: step.amountPkr, at: t }));
+    ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-LY3', stage: step.stage, amountPkr: step.amountPkr, at: t }));
   }
   ledger = appendEntry(ledger, quoteUpdateEntry({ bookingId: 'BK-LY4', updatedQuotePkr: 400000, at: t }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-LY4', stage: 'RESERVED', amountPkr: 100000, at: t }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-LY4', stage: 'RESERVED', amountPkr: 100000, at: t }));
   ledger = appendEntry(ledger, stageChangeEntry({ bookingId: 'BK-LY4', from: 'RESERVED', to: 'T14_MISSED', at: '2026-04-07T09:00:00.000Z' }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-LY5', stage: 'RESERVED', amountPkr: 100000, at: t }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-LY5', stage: 'RESERVED', amountPkr: 100000, at: t }));
   ledger = appendEntry(ledger, quoteUpdateEntry({ bookingId: 'BK-LY6', updatedQuotePkr: 400000, at: t }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-LY6', stage: 'RESERVED', amountPkr: 500000, at: t }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-LY6', stage: 'RESERVED', amountPkr: 500000, at: t }));
   ledger = appendEntry(ledger, quoteUpdateEntry({ bookingId: 'BK-LY7', updatedQuotePkr: 400000, at: t }));
   ledger = appendEntry(ledger, quoteUpdateEntry({ bookingId: 'BK-LY8', updatedQuotePkr: 400000, at: t }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-LY8', stage: 'RESERVED', amountPkr: 399000, at: t }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-LY8', stage: 'RESERVED', amountPkr: 399000, at: t }));
   assert(eq([...REDEMPTION_PATHS], ['FUTURE_BOOKING_CREDIT']), 'the path enumeration is exhaustive — one path');
   assertThrows(() => planCreditRedemption({ ledger, familyId: 'family-khan', bookingId: 'BK-LY7', requestedPkr: 0 }), 'non-positive request refused');
   assertThrows(() => planCreditRedemption({ ledger, familyId: 'family-khan', bookingId: 'BK-LY7', requestedPkr: 2500.5 }), 'non-integer request refused');
@@ -1713,7 +1713,7 @@ check('LOYAL-003: one redemption path; every refusal branch; the anchor round-tr
   assert(availableCreditForFamily(ledger, 'family-khan') === 5000, 'backed balance pre-application');
   ledger = appendEntry(
     ledger,
-    escrowCollectionEntry({
+    milestoneCollectionEntry({
       bookingId: 'BK-LY7',
       familyId: 'family-khan',
       stage: 'RESERVED',
@@ -1757,7 +1757,7 @@ check('PW-003: interim top-ups cap at the 70% pool; the §1.4 invariant holds on
   let ledger = createLedger();
   const t = '2026-03-03T10:00:00.000Z';
   assertThrows(() => guardInterimDeposit(ledger, 'BK-PW3', 0), 'non-positive top-up refused');
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-PW3', stage: 'RESERVED', amountPkr: 100000, at: t }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-PW3', stage: 'RESERVED', amountPkr: 100000, at: t }));
   assertThrows(() => guardInterimDeposit(ledger, 'BK-PW3', 50000), 'no quote in force → refused');
   ledger = appendEntry(ledger, quoteUpdateEntry({ bookingId: 'BK-PW3', updatedQuotePkr: 400000, at: t }));
   assertThrows(() => guardInterimDeposit(ledger, 'BK-PW3', 200000), 'top-up past the 70% pool cap refused');
@@ -1772,9 +1772,9 @@ check('PW-003: interim top-ups cap at the 70% pool; the §1.4 invariant holds on
   );
   assert(cumulativeTargetPkr('FUNDED_70', 400000) === 280000, 'cap is the machine target — fees NOT re-added');
   ledger = appendEntry(ledger, interimDepositEntry(guard, { familyId: 'family-khan', evidence: ['bank:ibft:topup-1'], at: '2026-03-10T10:00:00.000Z' }));
-  const state = escrowStateForBooking(ledger, 'BK-PW3');
+  const state = milestoneStateForBooking(ledger, 'BK-PW3');
   assert(state.stage === 'RESERVED' && state.collectedPkr === 180000, 'top-up rides the current stage; the stage itself is unchanged');
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-PW3', stage: 'PRODUCTION_PAID', amountPkr: 0, at: '2026-03-12T10:00:00.000Z' }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-PW3', stage: 'PRODUCTION_PAID', amountPkr: 0, at: '2026-03-12T10:00:00.000Z' }));
   assertThrows(() => guardInterimDeposit(ledger, 'BK-PW3', 10000), 'post-70% ladder refuses interim top-ups');
   // §1.4 replay over the SAME collected state, all three windows.
   const t14 = tMinus14Iso(EVENT_DATE);
@@ -1819,7 +1819,7 @@ check('DIGN-003: the matcher channel contains zero premium-pricing references', 
   assert(sweep.clean && sweep.hits.length === 0, `zero premium-pricing references: ${JSON.stringify(sweep.hits)}`);
 });
 
-check('DIGN-004: premium intake is desk-side; the escrow machine is channel-blind', () => {
+check('DIGN-004: premium intake is desk-side; the milestone protection machine is channel-blind', () => {
   const table = makeDayTable('ATELIER_STUDIO' as OccasionCode, [makeDayRow('2026-05-01', { portions: [makePortion('solo sitting')] })]);
   assert(isPremiumOccasion(table.occasion), 'the §1.8 occasion code lives in the desk enum only');
   assertPremiumChannel({ occasion: table.occasion });
@@ -1836,9 +1836,9 @@ check('DIGN-004: premium intake is desk-side; the escrow machine is channel-blin
     { stage: 'PRODUCTION_PAID' as const, amountPkr: 80000 },
     { stage: 'ACCEPTED' as const, amountPkr: 40000 },
   ]) {
-    ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'BK-DGN4', stage: step.stage, amountPkr: step.amountPkr, at: t }));
+    ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'BK-DGN4', stage: step.stage, amountPkr: step.amountPkr, at: t }));
   }
-  const state = escrowStateForBooking(ledger, 'BK-DGN4');
+  const state = milestoneStateForBooking(ledger, 'BK-DGN4');
   assert(state.stage === 'ACCEPTED' && state.collectedPkr === 400000, 'booking-scoped math identical across the seam');
 });
 

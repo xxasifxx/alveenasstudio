@@ -127,7 +127,7 @@ const Cancellation: React.FC = () => {
       <section className="bg-stone-900 text-white">
         <div className="max-w-6xl mx-auto px-6 py-20">
           <p className="text-xs uppercase tracking-[0.25em] text-yellow-400 mb-5">
-            Policy &amp; Escrow Standards
+            Policy &amp; Milestone Protection Standards
           </p>
           <h1 className="font-playfair text-4xl md:text-5xl leading-tight mb-6">
             Cancellation &amp; Fair Refund Policy

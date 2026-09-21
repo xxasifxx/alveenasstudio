@@ -607,9 +607,9 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
               `${evDisplay} — ${city.label}`,
             ]),
             description: fitDescription([
-              `Book accredited ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
-              `Book accredited ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
-              `Book accredited ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone escrow.`,
+              `Book accredited ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone protection.`,
+              `Book accredited ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone protection.`,
+              `Book accredited ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone protection.`,
             ]),
             h1: `${evHeadline} in ${city.label}`,
             keywords: [
@@ -642,9 +642,9 @@ export const buildLongTailLandings = (): LandingPageDescriptor[] => {
               `${evHeadline} in ${city.label}`,
             ]),
             description: fitDescription([
-              `Book accredited ${mod.phrasing} ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
-              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone escrow.`,
-              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone escrow.`,
+              `Book accredited ${mod.phrasing} ${evDisplay} photographers and cinematic filmmakers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone protection.`,
+              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Verified lead calendar lock, raw data vault custody, and protected milestone protection.`,
+              `Book accredited ${mod.phrasing} ${evDisplay} photographers in ${city.label}. Lead calendar lock, raw data vault custody & protected milestone protection.`,
             ]),
             h1: `${mod.phrasing} ${evHeadline} in ${city.label}`,
             keywords: [

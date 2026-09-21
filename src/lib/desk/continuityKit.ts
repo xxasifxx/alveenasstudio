@@ -22,7 +22,7 @@
 import type { BookingLedgerRow, DeskLedger } from './ledger';
 import { entriesForBooking, sumPkr } from './ledger';
 import type { EventDayTable } from './dayTable';
-import { escrowStateForBooking } from './escrowLadder';
+import { milestoneStateForBooking } from './milestoneLadder';
 import { supplierPayoutStateForBooking } from './payouts';
 import { DESK_DEPUTY } from '../../config/deskConfig';
 
@@ -45,7 +45,7 @@ export interface BookingContinuitySnapshot {
   shotLists: readonly string[];
   vendorContacts: readonly VendorContact[];
   /** Current client ladder stage + collected total, folded from ledger (DESK-002). */
-  escrow: { stage: string; collectedPkr: number };
+  milestone protection: { stage: string; collectedPkr: number };
   /** Current supplier gates + released totals, folded from ledger (DESK-003). */
   payouts: ReadonlyArray<{ supplierId: string; gate: string; releasedPkr: number }>;
   /** Cancellation money events, if any, folded from ledger (§1.4). */
@@ -92,7 +92,7 @@ export function buildContinuityKit(params: {
 
   const bookings = params.bookings.map((row) => {
     const shotLists = params.shotListsByBooking?.[row.bookingId] ?? [];
-    const escrow = escrowStateForBooking(params.ledger, row.bookingId);
+    const milestone protection = milestoneStateForBooking(params.ledger, row.bookingId);
     const payouts = row.supplierIds.map((supplierId) => {
       const state = supplierPayoutStateForBooking(params.ledger, row.bookingId, supplierId);
       return { supplierId, gate: state.gate, releasedPkr: state.releasedPkr };
@@ -106,7 +106,7 @@ export function buildContinuityKit(params: {
       vendorContacts: row.supplierIds
         .map((id) => contactsBySupplier.get(id))
         .filter((c): c is VendorContact => c !== undefined),
-      escrow: { stage: escrow.stage, collectedPkr: escrow.collectedPkr },
+      milestone protection: { stage: milestone protection.stage, collectedPkr: milestone protection.collectedPkr },
       payouts,
       cancellation: cancellationTotals(params.ledger, row.bookingId),
     };

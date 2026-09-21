@@ -10,8 +10,8 @@ evidence (R-11 discipline applies to incidents too).
 
 | Trigger | Example surface |
 |---|---|
-| Escrow reconciliation non-zero | `escrowStateForBooking` disagrees with the rupee folds (§3.2) |
-| Ladder/gate refusal observed in production flow | `[escrow-ladder] illegal stage transition…`, `[payouts] gate … missing required evidence anchor(s)` |
+| Milestone Protection reconciliation non-zero | `milestoneStateForBooking` disagrees with the rupee folds (§3.2) |
+| Ladder/gate refusal observed in production flow | `[milestone protection-ladder] illegal stage transition…`, `[payouts] gate … missing required evidence anchor(s)` |
 | Women-only gate engaged | `[women-only] assignment refused: …` — flagged portion cannot deploy (§3.1/G4) |
 | Seam breach attempt | `[dignitas-seam] B4 breach / §4.4 breach` (G6) |
 | Loyalty accrual refusal or drift | `[loyalty] accrual refused…`, report `reconciled: false` (LOYAL-005) |

@@ -15,15 +15,15 @@
  */
 
 /**
- * OPS-001: segregated escrow account reference. Spec §1 ("Banking"): 100% of
+ * OPS-001: segregated collection account account reference. Spec §1 ("Banking"): 100% of
  * client payment flows through the network into a dedicated segregated
  * account. SAMPLE per R-27 — desk overwrites with the real account ref, zero
  * code change.
  */
-export const ESCROW_ACCOUNT = {
+export const COLLECTION_ACCOUNT = {
   /** SAMPLE (R-27) — real segregated account reference is desk-filled post hoc. */
   ref: 'HBL-0142-PKR-ALVS-ESCROW-01',
-  note: 'Segregated escrow account (Spec §1 Banking). SAMPLE per R-27 (Wave-4); not desk-confirmed.',
+  note: 'Segregated milestone protection account (Spec §1 Banking). SAMPLE per R-27 (Wave-4); not desk-confirmed.',
 } as const;
 
 /**

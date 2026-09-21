@@ -30,7 +30,7 @@ const Work: React.FC = () => {
     <div className="min-h-screen bg-[#faf9f7] text-stone-900">
       <SEO
         title="The Visual Archive | Wedding Photography & Films Pakistan"
-        description="Explore accredited wedding photography and cinematic films across Pakistan. Heirloom portraiture, vibrant sangeets, and family legacy backed by milestone escrow."
+        description="Explore accredited wedding photography and cinematic films across Pakistan. Heirloom portraiture, vibrant sangeets, and family legacy backed by milestone protection."
         canonical="/work"
         keywords="wedding photography archive Pakistan, luxury wedding cinema Lahore, bridal portraits Islamabad, Pakistani wedding heirloom photos, accredited wedding filmmakers"
         breadcrumbs={[{ name: 'Home', path: '/' }, { name: 'The Visual Archive', path: '/work' }]}
@@ -58,7 +58,7 @@ const Work: React.FC = () => {
             milestone delivery.
           </p>
           <div className="mt-6 flex flex-wrap gap-2">
-            {['Accredited studios', 'Protected milestone escrow', 'Published only with written consent'].map(
+            {['Accredited studios', 'Protected milestone protection', 'Published only with written consent'].map(
               (badge) => (
                 <span
                   key={badge}
@@ -225,7 +225,7 @@ const Work: React.FC = () => {
         <p className="text-stone-600 mb-8">
           Share your dates, venue, and visual preferences with our senior production desk. We
           match verified lead filmmakers and dedicated female crews within 2 hours — with zero
-          booking fee to brief and complete milestone escrow protection.
+          booking fee to brief and complete milestone protection protection.
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link to="/match">

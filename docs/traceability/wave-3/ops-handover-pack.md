@@ -41,7 +41,7 @@ over the real engines. Full log: [evidence/ops-drill.log](evidence/ops-drill.log
 |---|---|---|
 | Deputy name | `PENDING-DESK-FILL` | continuity kit `deputy.name`; confirmed post hoc per OPS-008 |
 | Association partner registry | frozen-empty `ASSOCIATION_SETS = []` | operator fills partner list; routing picks it up with zero code change (OPS-010) |
-| Segregated escrow account ref | pending bank input (Wave-1 OPS-001 blocked input) | first RESERVED collection records it (G1) |
+| Segregated milestone protection account ref | pending bank input (Wave-1 OPS-001 blocked input) | first RESERVED collection records it (G1) |
 | Incident-log Operations Owner | **Alveena (studio principal)** — named 2026-09-18 | [ops-incident-log.md](ops-incident-log.md) §3 |
 
 ## D. Standing desk instruments handed over
@@ -55,7 +55,7 @@ over the real engines. Full log: [evidence/ops-drill.log](evidence/ops-drill.log
 
 Walkthrough of the nine gate surfaces, in plain order:
 
-1. **G1 Escrow integrity** — ladder + ledger reconcile to the rupee end-to-end (19 checks; OPS-003/005/012 drills).
+1. **G1 Milestone Protection integrity** — ladder + ledger reconcile to the rupee end-to-end (19 checks; OPS-003/005/012 drills).
 2. **G2 Matcher intake absence** — B8 fields provably gone; archive sentinel clean (6 checks + CLEAN-007).
 3. **G3 Portion-level women-only** — flagged portions deploy only on capability + signed addendum (12 checks; OPS-009 drill).
 4. **G4 City floor coverage** — under-floor cities route via association sets or hand off honestly (11 checks; OPS-010 drill).

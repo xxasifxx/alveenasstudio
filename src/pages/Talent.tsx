@@ -172,7 +172,7 @@ export default function Talent() {
     <div className="flex min-h-screen flex-col bg-[#faf9f7]">
       <SEO
         title="Accredited Photographers & Filmmakers | Photo Studio Network"
-        description="Browse accredited wedding studios, cinema filmmakers & female purdah photographers across Pakistan. Dates locked, deposits held in milestone escrow."
+        description="Browse accredited wedding studios, cinema filmmakers & female purdah photographers across Pakistan. Dates locked, deposits held in milestone protection."
         canonical="/talent"
         keywords="wedding photographer directory Pakistan, Lahore shaadi photographers, purdah female wedding photographer, Sialkot wedding filmmakers, accredited photography studios Pakistan"
         jsonLd={jsonLd}

@@ -416,7 +416,7 @@ check('B1: a T3 apprentice never leads, even as the only women-only crew in the 
     `expected the T2 professional to lead Gujranwala, got ${r.lead?.slug ?? 'none'}`,
   );
   assert(r.support.some((s) => s.slug === 'sobia-mughal'), 'T3 apprentice missing from seats');
-  assert(r.lead?.tier !== 'guild-apprentice', 'a T3 apprentice led an escrowed event');
+  assert(r.lead?.tier !== 'guild-apprentice', 'a T3 apprentice led an milestone-protected event');
 });
 
 check('G4-supporting: a women-only request prefers a women-only-capable lead', () => {
@@ -632,7 +632,7 @@ check('UX: occasion skeletons seed the day-table per §4.1 (wedding → mehndi/b
 
 check('UX: trigger panels stay calm and continuity-framed — never a compensation promise', () => {
   const trauma = TRIGGER_PANELS.vendor_trauma_callback;
-  assert(trauma.body.includes('deposit is held by the network'), 'escrow framing missing');
+  assert(trauma.body.includes('deposit is held by the network'), 'milestone protection framing missing');
   assert(
     !/refund|compensation|money back/i.test(trauma.body),
     'unbacked refund/compensation promise in the trauma panel',

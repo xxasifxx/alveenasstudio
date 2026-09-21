@@ -2,7 +2,7 @@
 
 **Provenance:** Compiled 2026-09-11 from `Spec v3 - Photo Studio Network.md` (single source of execution truth, repo root), the repo-context review log, and fourteen operator rulings (R-01…R-14, see [99-assumptions.md](99-assumptions.md)). No code was written during matrix development.
 
-**Version:** v1.0 (amended R-15, 2026-09-11) — frozen after post-development validation (coverage confirmed; dependency/gate/MI mappings confirmed; OPS-001 pulled forward to Wave 1; blocked desk inputs reclassified as non-blocking post-hoc fills). Handoff entry point for the executing agent. **A1 (2026-09-12):** operator-directed scope addition — `wave-2/W2-talent-network.md` (TN-001…012) implementing Spec §A1 (Talent Network & Franchise Architecture); no pre-existing row amended. **A2 (2026-09-12):** operator-declared clarification — `wave-2/W2-payment-window.md` (PW-001…004) implementing Spec §A2 (Payment Window & Supplier-Securing Deposits); no pre-existing row amended. **A3 (2026-09-16):** operator-declared restatement — received-side escrow ladder + T14_MISSED chase, Managed Warranty Posture, tripartite MSA — Spec §A3; rulings R-16…R-22 registered in [99-assumptions.md](99-assumptions.md); stale 25/70/20/10 received-side shorthand reconciled (§2 MI2, §4 DESK-002/TRUST-004, §5 coverage) and TRUST-004/TN-005/TN-006 description text aligned — no Action IDs changed, no statuses altered (GOVERNANCE C-19). **A4 (2026-09-18/19):** operator work order executed as Wave 4 — operator action journal (`src/lib/desk/operatorActions.ts`), supplier operations modules (`src/lib/supplier/{engagements,availability,comms,report}.ts`), post-event resolution modules (`src/lib/postEvent/{support,refunds,feedback,escalation}.ts`), R-27-authorized sample fills (register: [wave-4/sample-fills.md](wave-4/sample-fills.md)), wave-4 verify suites + CI workflow, live Puppeteer E2E (VERDICT PASS 31/0/0, 2026-09-19). W4-001…018 registered in [wave-4/W4-wave-matrix.md](wave-4/W4-wave-matrix.md); ruling R-27 registered in [99-assumptions.md](99-assumptions.md); no pre-existing row amended.
+**Version:** v1.0 (amended R-15, 2026-09-11) — frozen after post-development validation (coverage confirmed; dependency/gate/MI mappings confirmed; OPS-001 pulled forward to Wave 1; blocked desk inputs reclassified as non-blocking post-hoc fills). Handoff entry point for the executing agent. **A1 (2026-09-12):** operator-directed scope addition — `wave-2/W2-talent-network.md` (TN-001…012) implementing Spec §A1 (Talent Network & Franchise Architecture); no pre-existing row amended. **A2 (2026-09-12):** operator-declared clarification — `wave-2/W2-payment-window.md` (PW-001…004) implementing Spec §A2 (Payment Window & Supplier-Securing Deposits); no pre-existing row amended. **A3 (2026-09-16):** operator-declared restatement — received-side milestone protection ladder + T14_MISSED chase, Managed Warranty Posture, tripartite MSA — Spec §A3; rulings R-16…R-22 registered in [99-assumptions.md](99-assumptions.md); stale 25/70/20/10 received-side shorthand reconciled (§2 MI2, §4 DESK-002/TRUST-004, §5 coverage) and TRUST-004/TN-005/TN-006 description text aligned — no Action IDs changed, no statuses altered (GOVERNANCE C-19). **A4 (2026-09-18/19):** operator work order executed as Wave 4 — operator action journal (`src/lib/desk/operatorActions.ts`), supplier operations modules (`src/lib/supplier/{engagements,availability,comms,report}.ts`), post-event resolution modules (`src/lib/postEvent/{support,refunds,feedback,escalation}.ts`), R-27-authorized sample fills (register: [wave-4/sample-fills.md](wave-4/sample-fills.md)), wave-4 verify suites + CI workflow, live Puppeteer E2E (VERDICT PASS 31/0/0, 2026-09-19). W4-001…018 registered in [wave-4/W4-wave-matrix.md](wave-4/W4-wave-matrix.md); ruling R-27 registered in [99-assumptions.md](99-assumptions.md); no pre-existing row amended.
 
 **Structure:** Wave folders = execution sessions. One tagged doc per sub-agent responsibility. Every row is greppable by Action ID across all docs.
 
@@ -35,7 +35,7 @@
 | Completion Status | Not Started / In Progress / Blocked – desk input / Complete / Verified |
 | Outcome Verification Criteria | Objective, checkable evidence of completion |
 
-**Shorthand:** `G#` = §6 verification gate. `B#` = §5 boundary in listed order (1: no T3/apprentice lead on escrowed events; 2: no public tier codes; 3: no guarantee on off-platform money or unreported add-ons; 4: no Dignitas branding cross-leakage; 5: no payout without gate evidence; 6: no refund inside T-14 beyond documented commitments; 7: no publish without verified consent/grant; 8: no budget/motivation/crew-composition intake fields; 9: no admin console in the 90-day window; 10: minimums are floors, supplier rates are quotes).
+**Shorthand:** `G#` = §6 verification gate. `B#` = §5 boundary in listed order (1: no T3/apprentice lead on milestone-protected events; 2: no public tier codes; 3: no guarantee on off-platform money or unreported add-ons; 4: no Dignitas branding cross-leakage; 5: no payout without gate evidence; 6: no refund inside T-14 beyond documented commitments; 7: no publish without verified consent/grant; 8: no budget/motivation/crew-composition intake fields; 9: no admin console in the 90-day window; 10: minimums are floors, supplier rates are quotes).
 `MI#` = §3.4 money invariants:
 - MI1: 70% supplier pool never disbursed as desk profit; ledger must reconcile.
 - MI2: Received-side ladder 25 / 25 + stipulated fee / 70 by T-14 / 90 / 100 (Spec §A3.1) — each stage gated by the prior stage; no compression.
@@ -60,7 +60,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 | ID | Row |
 |---|---|
 | DESK-001 | Bookings ledger template (day-table: days[]/portions[]) |
-| DESK-002 | Escrow ladder state machine vantage (five-rung tracking, §A3.1) |
+| DESK-002 | Milestone Protection ladder state machine vantage (five-rung tracking, §A3.1) |
 | DESK-003 | Supplier payout schedule tracker (35/35/20/10 evidence anchors) |
 | DESK-004 | Platform-cut T-14 alarm |
 | DESK-005 | Cancellation law desk checklist (48h / T-14 / credit math) |
@@ -95,7 +95,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 | TRUST-001 | /trust page route exists (absent at baseline) |
 | TRUST-002 | Cancellation law published verbatim (48h / T-14 windows) |
 | TRUST-003 | Takeover guarantee published (continuity, never compensation) |
-| TRUST-004 | Escrow ladder explainer for clients (five rungs, §A3.1) |
+| TRUST-004 | Milestone Protection ladder explainer for clients (five rungs, §A3.1) |
 | TRUST-005 | Dignitas premium channel explainer (no matcher exposure) |
 | TRUST-006 | Privacy/consent statement (G7 groundwork) |
 | TRUST-007 | No unbacked claims: copy audit vs §1 commercial reality |
@@ -135,7 +135,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 | DIGN-001 | Client-blind seam implemented (§1 Dignitas) |
 | DIGN-002 | No branding cross-leakage standard↔premium (B4) |
 | DIGN-003 | Premium pricing mechanics isolated from matcher |
-| DIGN-004 | Dignitas escrow rides same ladder (MI2) |
+| DIGN-004 | Dignitas milestone protection rides same ladder (MI2) |
 | DIGN-005 | Dignitas copy review (no tier-code leakage) |
 | DIGN-006 | Dignitas channel acceptance checklist |
 
@@ -190,7 +190,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 ### GATE (wave-3/W3-verification-gates.md)
 | ID | Row |
 |---|---|
-| GATE-001 | G1 Escrow integrity run |
+| GATE-001 | G1 Milestone Protection integrity run |
 | GATE-002 | G2 Matcher intake absence run (B8 fields gone) |
 | GATE-003 | G3 Portion-level women-only run (G4-supporting) |
 | GATE-004 | G4 City floor coverage run (association-set G5) |
@@ -204,7 +204,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 ### OPS (OPS-001 → wave-1/W1-desk-readiness.md · OPS-002…015 → wave-3/W3-desk-operations.md; relocation by operator validation, IDs unchanged)
 | ID | Row |
 |---|---|
-| OPS-001 | Segregated escrow account setup — BLOCKED, desk action |
+| OPS-001 | Segregated milestone protection account setup — BLOCKED, desk action |
 | OPS-002 | Day-1 booking rehearsal on ledger template (DESK-001) |
 | OPS-003 | Ladder stage transition drill (MI2, all 4 stages) |
 | OPS-004 | Payout anchor drill with evidence capture (MI4) |
@@ -246,7 +246,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 
 | Spec section | Requirement | Rows |
 |---|---|---|
-| §1 escrow ladder / §A3.1 | Received-side client ladder (five rungs) | DESK-002, TRUST-004, GATE-001 |
+| §1 milestone protection ladder / §A3.1 | Received-side client ladder (five rungs) | DESK-002, TRUST-004, GATE-001 |
 | §1 payout machine | Supplier 35/35/20/10 anchors | DESK-003, ONB-003, TALENT-002, OPS-004 |
 | §1 platform cut | Cut at T-14 only | DESK-004, OPS-005 |
 | §1 takeover | Continuity guarantee, never compensation | DESK-006, DESK-007, TRUST-003, OPS-008 |
@@ -256,7 +256,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 | §1 Dignitas | Client-blind premium seam | DIGN-001…006, TRUST-005, OPS-011 |
 | §2 deprecation manifest | Harvest-then-archive | GOV-001, CLEAN-001…010, GATE-008 |
 | §3.1 day-table | days[]/portions[]/womenOnlyDesired | DESK-001, MATCH-003, MATCH-009, TALENT-001, TALENT-004 |
-| §3.2 escrow state machine | Stage-gated transitions | DESK-002, OPS-003, GATE-001 |
+| §3.2 milestone protection state machine | Stage-gated transitions | DESK-002, OPS-003, GATE-001 |
 | §3.3 supplier record | Fields incl. fromRatePKR | ONB-001, ONB-002, ONB-009 |
 | §3.4 money invariants | MI1–MI5 | Gates + OPS drills (per MI# shorthand) |
 | §3.5 family ledger | Loyalty ledger contract | LOYAL-001, LOYAL-005 |
@@ -298,7 +298,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 |---|---|
 | Verification baseline at Wave-1 close | `tsc` exit 0 · `verify:desk` 33/33 · `verify:matcher` 32/32 · `exercise:desk` 13/13 |
 | Known code trap | `tsconfig.app.json` sets `strict:false` → zod `z.infer` marks every property optional; re-map explicitly at submit boundaries (Wave-1 precedent: `Match.tsx` `submitBrief` days re-mapping) |
-| Wave-1 code assets consumed by Wave 2 (verified stable 2026-09-15) | `src/lib/desk/{dayTable,ledger,escrowLadder,payouts,cancellation,continuityKit,slaTracker,loyaltyView}.ts` · `src/config/deskConfig.ts` · `src/lib/{cityFloors,associationSets,matcherSchema,eiTriggers,matcherRouting,whatsapp}.ts` · `src/data/quoteRegistry.ts` (consentOnFile + evidenceRef gate) · `src/pages/{Trust,Match,Index,JoinGuild,TalentProfile}.tsx` · `scripts/verify/{wave1-desk,wave1-matcher}.ts` · `scripts/exercises/wave1-desk-exercises.ts` |
+| Wave-1 code assets consumed by Wave 2 (verified stable 2026-09-15) | `src/lib/desk/{dayTable,ledger,milestoneLadder,payouts,cancellation,continuityKit,slaTracker,loyaltyView}.ts` · `src/config/deskConfig.ts` · `src/lib/{cityFloors,associationSets,matcherSchema,eiTriggers,matcherRouting,whatsapp}.ts` · `src/data/quoteRegistry.ts` (consentOnFile + evidenceRef gate) · `src/pages/{Trust,Match,Index,JoinGuild,TalentProfile}.tsx` · `scripts/verify/{wave1-desk,wave1-matcher}.ts` · `scripts/exercises/wave1-desk-exercises.ts` |
 | Real-world desk anchor | 44 real events · PKR 7,281,000 · 34 families · drift 0 (`docs/BUSINESS_ACTIVITY_STORY.md`, `business_analysis.csv`) — R-11 evidence source; consumed by LOYAL rails |
 | GOVERNANCE append discipline | Appends are surgical and verified immediately after write (mid-write truncations recorded at C-11, C-15) |
 
@@ -333,7 +333,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 | Verification baseline at Wave-4 close | `tsc -p tsconfig.app.json --noEmit` exit 0 · `verify:desk` 33/33 · `verify:matcher` 32/32 · `verify:wave2` 66/66 · `verify:wave4-operator` 16/16 · `verify:wave4-supplier` 14/14 · `verify:wave4-postevent` 18/18 · `exercise:desk` 13/13 · `exercise:ops` 12/12 · `npm run build` exit 0 · **live Puppeteer E2E: VERDICT PASS — 31 passed / 0 failed / 0 page errors (2026-09-19)** |
 | Evidence set | `wave-4/evidence/wave4-final-green.log` (full verify chain) · `wave-4/evidence/wave4-*.log` (per-suite) · `wave-4/evidence/e2e-results.json` (31 checks) · 13 journey PNGs (`e2e-home`, `e2e-longtail-*`, `e2e-talent-*`, `e2e-match-*`, `e2e-join-guild-*`, `e2e-desk-journey`, `e2e-supplier-journey`, `e2e-postevent-journey`) |
 | New code modules (headless by design — journey-map J6) | `src/lib/desk/operatorActions.ts` · `src/lib/supplier/{engagements,availability,comms,report}.ts` · `src/lib/postEvent/{support,refunds,feedback,escalation}.ts` — imported only by `scripts/verify/wave4-*.ts` and `scripts/e2e/harness.ts`; no client UI wired this wave (deliberate non-goal, disclosed per R-26) |
-| R-27 sample fills | 9 slots filled (escrow ref `HBL-0142-PKR-ALVS-ESCROW-01`, deputy `Hira Riaz`, fee matrix 5/8/12, referral 5000, deposit PEAK_MONTH@40, 12-row rate card, TVC bars 80/85/75/70, 3 association sets, 4 city floors); register [wave-4/sample-fills.md](wave-4/sample-fills.md); spec pins untouched ([25,70] band, 2h SLA, §1.4 ladder, ONB-002 nulls); refusal paths re-proven via injected empties |
+| R-27 sample fills | 9 slots filled (milestone protection ref `HBL-0142-PKR-ALVS-ESCROW-01`, deputy `Hira Riaz`, fee matrix 5/8/12, referral 5000, deposit PEAK_MONTH@40, 12-row rate card, TVC bars 80/85/75/70, 3 association sets, 4 city floors); register [wave-4/sample-fills.md](wave-4/sample-fills.md); spec pins untouched ([25,70] band, 2h SLA, §1.4 ladder, ONB-002 nulls); refusal paths re-proven via injected empties |
 | Defects caught and fixed by the wave | E2E harness contract drift (journal report field `total` not `totalEntries`; LIMITED at-capacity boundary now pinned as its own assertion) · runner double-slash long-tail 404 masking (registry slugs carry a leading slash; slug normalized + `/^404\b/` h1 rejection) — [W4-e2e-scenarios.md](wave-4/W4-e2e-scenarios.md) §3 |
 | Operator sign-off | **W4-018 Not Started** (R-12, sole channel); GATE-010 attestation remains HELD (§6c); R-25 wave-2 flips stay pending until that attestation lands |
 | Status provisionality (R-26, standing) | All wave-4 `Complete` cells are machine-tier provisional bookkeeping; world reconciliation remains permanently outside the machine's claim |
@@ -347,7 +347,7 @@ Total: 130 action rows in 14 tagged docs (112 across the original waves + A1 + A
 | ONB-008 | Association partner list | Alveena (desk) |
 | ONB-002 | Per-supplier from-rates (productFields) | Alveena (desk) |
 | LOYAL-004 | Referral amount | Alveena (desk) |
-| OPS-001 | Segregated escrow account | Alveena (desk) — row now in Wave 1 |
+| OPS-001 | Segregated milestone protection account | Alveena (desk) — row now in Wave 1 |
 | TN-006 | Deployment day-rates | Alveena (desk) |
 | PW-002 | Sliding-scale deposit factors | Alveena (desk) |
 | (flag) 4 orphan files outside every CLEAN mandate — CLEAN-007 discovery, deprecation-report §8; archive-or-keep arbitration (R-26: registry flag, not an interrogation) | `src/content/PropertyMarketingContent.ts` · `src/components/PlaceholderWrapper.tsx` · `src/core/ContentReplacer.tsx` · `src/placeholders/StaticContent.ts` — zero importers, no B8 residue; NOT archived (no row authorizes it) | Alveena (desk) |

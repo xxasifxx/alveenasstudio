@@ -8,7 +8,7 @@ Line numbers below are the `check(` sites in the verify scripts as of this run.
 
 ---
 
-## GATE-001 — G1 Escrow integrity: ladder + ledger reconcile end-to-end
+## GATE-001 — G1 Milestone Protection integrity: ladder + ledger reconcile end-to-end
 **Criterion:** zero unexplained ledger deltas. **Disposition: PASS (machine closure).**
 
 | Proving checks |
@@ -33,7 +33,7 @@ Line numbers below are the `check(` sites in the verify scripts as of this run.
 | [wave2-roots.ts:1055](../../../scripts/verify/wave2-roots.ts#L1055) payout release never derives from calendar dates (MI4) |
 | [wave2-roots.ts:555](../../../scripts/verify/wave2-roots.ts#L555) LOYAL-001 reconciliation vs Wave-1 view drifts 0; tampering detected |
 
-Every PKR movement is a ledger entry with provenance; both reconciliations (escrow view, loyalty view) report drift 0. No unexplained deltas.
+Every PKR movement is a ledger entry with provenance; both reconciliations (milestone protection view, loyalty view) report drift 0. No unexplained deltas.
 
 ## GATE-002 — G2 Matcher intake absence: B8 fields provably gone
 **Criterion:** intake snapshots show only permitted fields. **Disposition: PASS.**
@@ -97,7 +97,7 @@ The ONB-008 partner-list slot is injectable and proven with zero code change (R-
 | [wave2-roots.ts:611](../../../scripts/verify/wave2-roots.ts#L611) toDayTable refuses premium machinery at the compile point |
 | [wave2-roots.ts:1744](../../../scripts/verify/wave2-roots.ts#L1744) DIGN-002 nine rendered page surfaces carry zero premium marks |
 | [wave2-roots.ts:1751](../../../scripts/verify/wave2-roots.ts#L1751) DIGN-003 matcher channel zero premium-pricing references |
-| [wave2-roots.ts:1759](../../../scripts/verify/wave2-roots.ts#L1759) DIGN-004 premium intake desk-side; escrow machine channel-blind |
+| [wave2-roots.ts:1759](../../../scripts/verify/wave2-roots.ts#L1759) DIGN-004 premium intake desk-side; milestone protection machine channel-blind |
 | [wave2-roots.ts:1782](../../../scripts/verify/wave2-roots.ts#L1782) DIGN-005 premium surfaces audit — no pages, redirect-only, quarantine unreferenced |
 
 DIGN-005's quarantine list (the only live source reference to archived content names — [premiumCopyAudit.ts:31-35](../../../src/lib/dignitas/premiumCopyAudit.ts#L31-L35)) asserts non-reference and held true through the Wave-3 archive.

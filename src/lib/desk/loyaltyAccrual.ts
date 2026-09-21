@@ -6,7 +6,7 @@
  * §1.7.5: referral rewards are transferable credit with desk-discretionary
  * issuance — "amount set after full project resolution" — and Vault-class
  * rewards are funded by the higher Dignitas margin. Neither may accrue one
- * rupee before the booking has actually RESOLVED: the §3.2 escrow ladder
+ * rupee before the booking has actually RESOLVED: the §3.2 milestone protection ladder
  * must stand at ACCEPTED. Incomplete ladders (NONE…PRODUCTION_PAID) and
  * failed ladders (T14_MISSED / GRACE_72H / CREW_RELEASED) never pass this
  * gate, so no accrual can fire on incomplete or cancelled bookings.
@@ -16,17 +16,17 @@
  * The ledger stays the single recording instrument.
  */
 import type { DeskLedger, LedgerEntryInput } from './ledger';
-import { escrowStateForBooking } from './escrowLadder';
+import { milestoneStateForBooking } from './milestoneLadder';
 
 /**
  * Hard completion gate: throws unless the booking's ladder is at ACCEPTED.
  * Every credit accrual in the network passes through here (MI1).
  */
 export function assertBookingCompleted(ledger: DeskLedger, bookingId: string): void {
-  const state = escrowStateForBooking(ledger, bookingId);
+  const state = milestoneStateForBooking(ledger, bookingId);
   if (state.stage !== 'ACCEPTED') {
     throw new Error(
-      `[loyalty] accrual refused for ${bookingId}: escrow stage is ${state.stage} — accrual fires on ACCEPTED only (LOYAL-002/§1.7.5: amount set after full project resolution)`,
+      `[loyalty] accrual refused for ${bookingId}: milestone protection stage is ${state.stage} — accrual fires on ACCEPTED only (LOYAL-002/§1.7.5: amount set after full project resolution)`,
     );
   }
 }
@@ -81,7 +81,7 @@ function gatedIssuance(
 /**
  * Referral credit issuance (§1.7.5: transferable, desk-discretionary,
  * amount set after full project resolution). Refused outright unless the
- * booking's escrow ladder stands at ACCEPTED.
+ * booking's milestone protection ladder stands at ACCEPTED.
  */
 export function referralCreditIssuance(params: CreditIssuanceParams): LedgerEntryInput {
   return gatedIssuance(params, 'REFERRAL_CREDIT');

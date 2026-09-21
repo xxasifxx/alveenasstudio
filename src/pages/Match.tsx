@@ -386,7 +386,7 @@ const Match: React.FC = () => {
         title="The Production Desk Brief | Photo Studio Network"
         description="Plan your wedding or family celebration with the Photo Studio Network. Tell the desk your dates, city, and privacy preferences. Verified matches in 2 hours."
         canonical="/match"
-        keywords="wedding photography matcher Pakistan, book wedding photographer Lahore, ladies only photographer booking, Sialkot wedding filmmakers, wedding escrow photography Islamabad"
+        keywords="wedding photography matcher Pakistan, book wedding photographer Lahore, ladies only photographer booking, Sialkot wedding filmmakers, wedding milestone protection photography Islamabad"
         breadcrumbs={[{ name: 'The Production Desk Brief', path: '/match' }]}
       />
 
@@ -519,7 +519,7 @@ const Match: React.FC = () => {
                   </dt>
                   <dd className="text-stone-700">
                     Raw media ingested into the network vault within 24–48 hours of
-                    wrap. Balance held in escrow until finished films are delivered.
+                    wrap. Balance held under milestone protection until finished films are delivered.
                   </dd>
                 </div>
               </dl>

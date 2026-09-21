@@ -8,7 +8,7 @@
  * (as amended by operator law C-16):
  *  1. DESK-001 — day-table schema round-trip; portions survive; G4
  *     (women-only exists ONLY at portion level).
- *  2. DESK-002 — escrow ladder, RECEIVED-SIDE machine (operator law C-16):
+ *  2. DESK-002 — milestone protection ladder, RECEIVED-SIDE machine (operator law C-16):
  *     25/(25+fees)/70/90/100; no stage reachable out of order; failure path
  *     reachable only pre-T-14 (RESERVED/SECURED); quote + fee recording.
  *  3. DESK-004 (MI3) — platform cut fires exactly at T-14, never earlier;
@@ -49,15 +49,15 @@ import {
   assertStageAdvance,
   computePlatformCutPkr,
   cumulativeTargetPkr,
-  escrowCollectionEntry,
-  escrowStateForBooking,
+  milestoneCollectionEntry,
+  milestoneStateForBooking,
   evaluatePlatformCutAlarm,
   platformCutEntry,
   quoteUpdateEntry,
   stageChangeEntry,
   supplierFeeStipulationEntry,
   tMinus14Iso,
-} from '../../src/lib/desk/escrowLadder';
+} from '../../src/lib/desk/milestoneLadder';
 import {
   SUPPLIER_GATE_TRANCHES,
   assertGateAdvance,
@@ -84,7 +84,7 @@ import { buildContinuityKit } from '../../src/lib/desk/continuityKit';
 import {
   BOOKING_FEE_MATRIX,
   DESK_DEPUTY,
-  ESCROW_ACCOUNT,
+  COLLECTION_ACCOUNT,
   bookingFeeDisplay,
 } from '../../src/config/deskConfig';
 
@@ -163,7 +163,7 @@ check('G4: no event-level or day-level women-only toggle anywhere', () => {
   );
 });
 
-console.log('\n[2] DESK-002 — client escrow ladder (received-side machine, operator law C-16)');
+console.log('\n[2] DESK-002 — client milestone protection ladder (received-side machine, operator law C-16)');
 
 check('stage constants: RESERVED → SECURED → FUNDED_70 → PRODUCTION_PAID → ACCEPTED', () => {
   assert(
@@ -206,9 +206,9 @@ check('C-16 recording: updated quote + stipulated fees fold into the read model'
   ledger = appendEntry(ledger, quoteUpdateEntry({ bookingId: 'B-C16', updatedQuotePkr: 200000, at: '2026-03-05T09:00:00Z' }));
   ledger = appendEntry(ledger, supplierFeeStipulationEntry({ bookingId: 'B-C16', supplierId: 'SUP-A', feePkr: 10000, at: '2026-03-05T09:05:00Z' }));
   ledger = appendEntry(ledger, supplierFeeStipulationEntry({ bookingId: 'B-C16', supplierId: 'SUP-B', feePkr: 5000, at: '2026-03-05T09:06:00Z' }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'B-C16', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'B-C16', stage: 'SECURED', amountPkr: 65000, at: '2026-03-06T10:00:00Z' }));
-  const state = escrowStateForBooking(ledger, 'B-C16');
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'B-C16', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'B-C16', stage: 'SECURED', amountPkr: 65000, at: '2026-03-06T10:00:00Z' }));
+  const state = milestoneStateForBooking(ledger, 'B-C16');
   assert(state.stage === 'SECURED', `stage ${state.stage}`);
   assert(state.collectedPkr === 115000, `collected 50k + 65k = 115k, got ${state.collectedPkr}`);
   assert(state.stipulatedFeesPkr === 15000, `fees 10k + 5k = 15k, got ${state.stipulatedFeesPkr}`);
@@ -399,9 +399,9 @@ console.log('\n[6] DESK-001 — ledger append-only (R-08: system records, desk d
 
 check('append returns a NEW frozen ledger; seq strictly monotonic; originals untouched', () => {
   let ledger = createLedger();
-  const first = escrowCollectionEntry({ bookingId: 'B-L', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' });
+  const first = milestoneCollectionEntry({ bookingId: 'B-L', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' });
   const withFirst = appendEntry(ledger, first);
-  const withSecond = appendEntry(withFirst, escrowCollectionEntry({ bookingId: 'B-L', stage: 'FUNDED_70', amountPkr: 90000, at: '2026-03-06T10:00:00Z' }));
+  const withSecond = appendEntry(withFirst, milestoneCollectionEntry({ bookingId: 'B-L', stage: 'FUNDED_70', amountPkr: 90000, at: '2026-03-06T10:00:00Z' }));
   assert(withFirst.entries.length === 1 && withSecond.entries.length === 2, 'append must not mutate prior ledger');
   assert(ledger.entries.length === 0, 'root ledger stays empty');
   assert(withSecond.entries[0].seq === 1 && withSecond.entries[1].seq === 2, 'monotonic seq');
@@ -418,11 +418,11 @@ check('append returns a NEW frozen ledger; seq strictly monotonic; originals unt
 check('ledger rejects bad entries: caller-supplied seq, negative amounts, missing at', () => {
   const ledger = createLedger();
   assertThrows(
-    () => appendEntry(ledger, { ...escrowCollectionEntry({ bookingId: 'B-L', stage: 'RESERVED', amountPkr: 1, at: '2026-03-01T10:00:00Z' }), seq: 9 } as never),
+    () => appendEntry(ledger, { ...milestoneCollectionEntry({ bookingId: 'B-L', stage: 'RESERVED', amountPkr: 1, at: '2026-03-01T10:00:00Z' }), seq: 9 } as never),
     'seq',
   );
   assertThrows(
-    () => appendEntry(ledger, escrowCollectionEntry({ bookingId: 'B-L', stage: 'RESERVED', amountPkr: -5, at: '2026-03-01T10:00:00Z' })),
+    () => appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'B-L', stage: 'RESERVED', amountPkr: -5, at: '2026-03-01T10:00:00Z' })),
     'non-negative',
   );
   assertThrows(
@@ -431,11 +431,11 @@ check('ledger rejects bad entries: caller-supplied seq, negative amounts, missin
   );
 });
 
-check('stage read model folds ledger truth (escrow state is never memory-dependent, §3.2)', () => {
+check('stage read model folds ledger truth (milestone protection state is never memory-dependent, §3.2)', () => {
   let ledger = createLedger();
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'B-L', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'B-L', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' }));
   ledger = appendEntry(ledger, stageChangeEntry({ bookingId: 'B-L', from: 'RESERVED', to: 'T14_MISSED', at: '2026-03-07T00:00:00Z' }));
-  const state = escrowStateForBooking(ledger, 'B-L');
+  const state = milestoneStateForBooking(ledger, 'B-L');
   assert(state.stage === 'T14_MISSED' && state.collectedPkr === 50000, `read model ${state.stage}/${state.collectedPkr}`);
 });
 
@@ -479,8 +479,8 @@ console.log('\n[8] DESK-009 (MI1) — family-chain loyalty view reconciles to th
 
 check('view folds §3.5 chains from ledger; reconciliation drift = 0', () => {
   let ledger = createLedger();
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'B1', familyId: 'FAM-1', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' }));
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'B2', familyId: 'FAM-2', stage: 'RESERVED', amountPkr: 80000, at: '2026-03-02T10:00:00Z' }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'B1', familyId: 'FAM-1', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'B2', familyId: 'FAM-2', stage: 'RESERVED', amountPkr: 80000, at: '2026-03-02T10:00:00Z' }));
   ledger = appendEntry(ledger, {
     at: '2026-03-02T10:05:00Z', kind: 'FAMILY_CHAIN_EVENT', familyId: 'FAM-1', bookingId: 'B1', chainEvent: 'BOOKING_TAGGED', note: 'B1 tagged to FAM-1', recordedBy: 'DESK',
   });
@@ -495,7 +495,7 @@ check('view folds §3.5 chains from ledger; reconciliation drift = 0', () => {
   const fam1 = view.families.find((f) => f.familyId === 'FAM-1');
   const fam2 = view.families.find((f) => f.familyId === 'FAM-2');
   assert(!!fam1 && !!fam2, 'both families present');
-  assert(fam1!.escrowCollectedPkr === 50000 && fam2!.escrowCollectedPkr === 80000, 'escrow folded per family');
+  assert(fam1!.milestoneCollectedPkr === 50000 && fam2!.milestoneCollectedPkr === 80000, 'milestone protection folded per family');
   assert(fam1!.referralCreditPkr === 5000 && fam1!.vaultRewardPkr === 2000, 'chain-position rewards');
   assert(fam1!.referralEdgesOut.length === 1 && fam1!.referralEdgesOut[0].toFamilyId === 'FAM-2', 'referral edge (§3.5)');
   assert(fam1!.seeds.length === 1, 'seed folded');
@@ -509,7 +509,7 @@ console.log('\n[9] DESK-006 (B3) — continuity kit: cold read, continuity-never
 
 check('kit exports briefs/schedules/shot lists/vendor contacts + ledger state in one pass', () => {
   let ledger = createLedger();
-  ledger = appendEntry(ledger, escrowCollectionEntry({ bookingId: 'B1', familyId: 'FAM-1', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' }));
+  ledger = appendEntry(ledger, milestoneCollectionEntry({ bookingId: 'B1', familyId: 'FAM-1', stage: 'RESERVED', amountPkr: 50000, at: '2026-03-01T10:00:00Z' }));
   ledger = appendEntry(
     ledger,
     assertGateRelease({ fromGate: 'BOOKED', toGate: 'SHIFT_END', evidence: ['SHIFT_LOG'], bookingId: 'B1', supplierId: 'SUP-A', supplierContractPkr: 150000, at: '2026-03-21T21:00:00Z' }).entry,
@@ -534,7 +534,7 @@ check('kit exports briefs/schedules/shot lists/vendor contacts + ledger state in
   assert(snap.dayTable.days[0].portions[0].womenOnlyDesired === true, 'portion-level flag carried into kit');
   assert(snap.shotLists.length === 2, 'shot lists present');
   assert(snap.vendorContacts[0].displayName === 'Sialkot Still & Motion', 'vendor contacts present');
-  assert(snap.escrow.stage === 'RESERVED' && snap.escrow.collectedPkr === 50000, 'escrow state folded');
+  assert(snap.milestone protection.stage === 'RESERVED' && snap.milestone protection.collectedPkr === 50000, 'milestone protection state folded');
   assert(snap.payouts[0].gate === 'SHIFT_END' && snap.payouts[0].releasedPkr === 52500, 'payout state folded');
   assert(kit.basis === 'CONTINUITY-NOT-COMPENSATION', 'B3: takeover is continuity-never-compensation');
   assert(!('compensationPkr' in snap) && !('compensation' in snap), 'no compensation calculation anywhere');
@@ -550,10 +550,10 @@ check('DESK-007: deputy present + NOT-a-guarantee-of-compensation statement', ()
 
 console.log('\n[10] DESK-007 / DESK-008 / OPS-001 — sample-filled consumption points (R-27; was R-15 placeholder)');
 
-check('OPS-001: ledger-visible escrow account slot sample-filled (R-27)', () => {
-  assert(ESCROW_ACCOUNT.ref !== 'PENDING-DESK-FILL', 'escrow account ref no longer placeholder');
-  assert(ESCROW_ACCOUNT.ref.length > 0, 'escrow ref sample-filled per R-27');
-  assert(/R-27/.test(ESCROW_ACCOUNT.note), 'note marks the fill as SAMPLE, not desk-confirmed (R-27 c4)');
+check('OPS-001: ledger-visible milestone protection account slot sample-filled (R-27)', () => {
+  assert(COLLECTION_ACCOUNT.ref !== 'PENDING-DESK-FILL', 'milestone protection account ref no longer placeholder');
+  assert(COLLECTION_ACCOUNT.ref.length > 0, 'milestone protection ref sample-filled per R-27');
+  assert(/R-27/.test(COLLECTION_ACCOUNT.note), 'note marks the fill as SAMPLE, not desk-confirmed (R-27 c4)');
 });
 
 check('DESK-008: booking-fee matrix structure locked, sample percent filled (R-27)', () => {

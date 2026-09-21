@@ -7,7 +7,7 @@
 - **Position** = route → on-page section → element role (eyebrow / H1 / sub / label / button / caption / table cell / placeholder / error / aria). Order follows visual top-to-bottom page order.
 - **`{{…}}`** marks dynamic interpolation (names, numbers, cities). The appendix maps each to its source module.
 - **[condition]** rows render only when the condition holds (hidden states, errors, gated panels). These matter: real users hit them.
-- **🔒 pinned** = operationally or legally pinned wording. Improve rhythm/grammar only if meaning survives verbatim — these carry money, SLA, and consent commitments (2-hour first-reply SLA, deposit-held-until-delivery, 25%/70% escrow pins, §1.4 cancellation ladder, consent-gated publishing).
+- **🔒 pinned** = operationally or legally pinned wording. Improve rhythm/grammar only if meaning survives verbatim — these carry money, SLA, and consent commitments (2-hour first-reply SLA, deposit-held-until-delivery, 25%/70% milestone protection pins, §1.4 cancellation ladder, consent-gated publishing).
 
 **Guardrails for any rewrite:**
 
@@ -486,7 +486,7 @@ Two-stage form. Stage 2 opens ONLY when an emotional-intelligence trigger fires;
 |---|---|---|---|
 | Section | H2 | Why working photographers join | |
 | Card 1 | H3 + body | The bookings come to you / Clients brief the desk; the desk matches the work to verified members. You never chase a lead, quote blind, or haggle alone — the desk handles the client side. | |
-| Card 2 | H3 + body | Your deposit is held, so you get paid / Clients pay through the network and the money is held until delivery — released on delivery. Clients book strangers confidently because of that escrow, and members are paid from funds the desk already holds. | 🔒 record-only framing |
+| Card 2 | H3 + body | Your deposit is held, so you get paid / Clients pay through the network and the money is held until delivery — released on delivery. Clients book strangers confidently because of that milestone protection, and members are paid from funds the desk already holds. | 🔒 record-only framing |
 | Card 3 | H3 + body | A badge that means something / Network-verified is earned through assessment, not bought. Because everyone applies and nobody is seeded, clients can actually trust what the badge says. | |
 | Card 4 | H3 + body | Bigger productions, shared crew / Multi-day weddings, corporate volume, real-estate runs — the network assembles crews from members. The work scales because the bench is real. | |
 
@@ -582,7 +582,7 @@ Two-stage form. Stage 2 opens ONLY when an emotional-intelligence trigger fires;
 |---|---|---|---|
 | Section | eyebrow + H2 | The guarantees / The four guarantees. | |
 | Card 1 | H3 + body | No-show replacement / If a confirmed crew member fails to appear, the desk replaces them so the event proceeds. | 🔒 |
-| Card 2 | H3 + body | Milestone refund governance / Refunds follow the published cancellation windows below — the same law for every booking, governed at each escrow milestone. | 🔒 |
+| Card 2 | H3 + body | Milestone refund governance / Refunds follow the published cancellation windows below — the same law for every booking, governed at each milestone protection milestone. | 🔒 |
 | Card 3 | H3 + body | Desk-mediated acceptance / Acceptance is mediated by the desk: objective defects and subjective taste are differentiated, revision rounds are capped, and payout releases are binding. | 🔒 |
 | Card 4 | H3 + body | Delivery-SLA takeover / If delivery exceeds the SLA, backup suppliers take over the work so it still completes. Continuity is guaranteed — see the takeover guarantee below. | 🔒 |
 
@@ -604,16 +604,16 @@ Two-stage form. Stage 2 opens ONLY when an emotional-intelligence trigger fires;
 |---|---|---|---|
 | Section | eyebrow + H2 | The delivery-SLA takeover guarantee / If a supplier stalls, the work still completes. | |
 | Paragraph 1 | body | If delivery exceeds the SLA, backup suppliers take over the work — billed to the slow supplier, paid from the held final 10%, and executing against the guild-held data backup. Continuity is guaranteed: the work completes even if the original supplier stalls. | 🔒 |
-| Paragraph 2 | body | The mechanism already exists inside the escrow: the guild holds redundant backups of your data — a physical drive delivered to the studio plus a cloud copy of criticals and selects, verified before any final milestone releases — and the held final 10% funds the bench. Guild-held data plus the held final 10% *is* the takeover mechanism. | 🔒 |
+| Paragraph 2 | body | The mechanism already exists inside the milestone protection: the guild holds redundant backups of your data — a physical drive delivered to the studio plus a cloud copy of criticals and selects, verified before any final milestone releases — and the held final 10% funds the bench. Guild-held data plus the held final 10% *is* the takeover mechanism. | 🔒 |
 
-### Client escrow ladder (table)
+### Client milestone protection ladder (table)
 
 | Position | Element | Copy | Notes |
 |---|---|---|---|
-| Section | eyebrow + H2 | The client escrow ladder / Your money climbs five rungs — never a lump sum. | 🔒 |
+| Section | eyebrow + H2 | The client milestone protection ladder / Your money climbs five rungs — never a lump sum. | 🔒 |
 | Paragraph 1 | body | 100% of your payment flows through the network into a dedicated segregated account — never mixed with personal or studio operating capital. The ladder releases against evidence at each gate, and the desk's own fee is taken once, at T-14 of the first scheduled event, within the spread between your quote and the supply-side booking. | 🔒 |
 | Paragraph 2 | body | When a supplier stipulates a fee to lock their commitment, that fee is part of your invoice — it counts inside the 70% pool, not on top of it. It is nonrefundable once stipulated, because it secures the supplier's own costs. | 🔒 |
-| Table header | th ×4 | Escrow state / Milestone / Collected / Gate | |
+| Table header | th ×4 | Milestone Protection state / Milestone / Collected / Gate | |
 | Row 1 | cells | RESERVED / Reservation / 25% / The estimate confirms a specific crew for a specific date. | 🔒 |
 | Row 2 | cells | SECURED / After staff, equipment & transportation selection / 25% + nonrefundable fee / An updated quote is issued; a supplier may stipulate a nonrefundable fee to lock their commitment. | 🔒 |
 | Row 3 | cells | FUNDED_70 / T-14 before first event / Top-up to 70% cumulative / 70% of the updated quote is due by T-14. Stipulated fees count inside this pool. | 🔒 |
@@ -636,7 +636,7 @@ Two-stage form. Stage 2 opens ONLY when an emotional-intelligence trigger fires;
 | Section | eyebrow + H2 | Privacy & consent / Nothing publishes without declared consent and evidence. | 🔒 G7/R-11 |
 | Paragraph 1 | body | Consent here is a two-step model. First, consent is **declared** — a family or supplier says yes. Second, the declaration is **evidenced** — the desk checks it against the record before anything goes public. A verbal nod alone never publishes. | 🔒 |
 | Paragraph 2 | body | In practice: every published testimonial, image, and supplier entry maps to a consent record, and every gallery image traces to a per-event grant. Suppliers retain rights to their own work; the network curates solely from granted sets. | |
-| Paragraph 3 | body | The guild-held backups tied to the escrow gates are for delivery continuity — they do **not** confer any publication rights. Testimonials are collected only at the acceptance milestone, when a project has fully resolved. | 🔒 |
+| Paragraph 3 | body | The guild-held backups tied to the milestone protection gates are for delivery continuity — they do **not** confer any publication rights. Testimonials are collected only at the acceptance milestone, when a project has fully resolved. | 🔒 |
 
 ### Closing CTA + sign-off strip
 
@@ -649,8 +649,8 @@ Two-stage form. Stage 2 opens ONLY when an emotional-intelligence trigger fires;
 ### SEO (head)
 
 - **Title:** `Trust & Guarantees | Photo Studio Network`
-- **Description:** "The published terms of the Photo Studio Network: cancellation law, the client escrow ladder, the delivery-SLA takeover guarantee and our consent policy. Policy version 2026-09-12."
-- **Keywords:** "photo studio network trust, cancellation policy, escrow deposit photography Pakistan, booking guarantees"
+- **Description:** "The published terms of the Photo Studio Network: cancellation law, the client milestone protection ladder, the delivery-SLA takeover guarantee and our consent policy. Policy version 2026-09-12."
+- **Keywords:** "photo studio network trust, cancellation policy, milestone protection deposit photography Pakistan, booking guarantees"
 
 ---
 
@@ -1013,7 +1013,7 @@ Status note: per R-27 (Wave-4), desk-input slots are SAMPLE-FILLED for validatio
 | `DEPOSIT_SLIDING_FACTORS` | `PEAK_MONTH → 40%` (SAMPLE) | — |
 | `TALENT_RATE_CARD` | per-city/tier day-rate floors (Sialkot 35k/50k/75k; Lahore 50k/65k/90k; Islamabad+Rawalpindi 45k/60k/85k CORE/SENIOR/PRINCIPAL — SAMPLE) | floors, not quotes; no direct client copy |
 | `TVC_ASSOCIATION_CONFIG` | pass scores 80/85/75/70 across FILE_METADATA / DUAL_SLOT_REDUNDANCY / RAW_TURNAROUND / PROXY_SPEED (SAMPLE) | desk-side vetting |
-| `ESCROW_ACCOUNT.ref` | `HBL-0142-PKR-ALVS-ESCROW-01` (SAMPLE) | never client-facing |
+| `COLLECTION_ACCOUNT.ref` | `HBL-0142-PKR-ALVS-ESCROW-01` (SAMPLE) | never client-facing |
 | `DESK_DEPUTY.name` | `Hira Riaz` (SAMPLE) | Trust page deputy chip |
 
 ### 12.2 `whatsapp.ts` — number + every message template

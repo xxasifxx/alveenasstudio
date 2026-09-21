@@ -32,7 +32,7 @@ Ten categories (`OPERATOR_ACTION_CATEGORIES`), six subject types (`BOOKING, SUPP
 | 5 | `CANCELLATION` | Apply the §1.4 branch: ≤48h full refund; 48h→T-14 retain 50% initial + stipulated fees; inside T-14 refund excess above the 70% pool; credit net of receipted sunk costs | §1.4 verbatim + C-16 fee law; sunk costs consuming the pool → NO credit (MI5) |
 | 6 | `SLA` | Respond to an inbound; handle a breach | 2 business hours (§4.3); deputy response counts (G9) |
 | 7 | `CONTINUITY` | Compile the takeover kit; hand over to the deputy | Continuity, never compensation (B3); deputy identity is a config slot |
-| 8 | `CONFIG_FILL` | Fill/overwrite a desk slot (fee %, referral credit, deposit basis, rate card, escrow ref, deputy name) | Sample values (R-27) are overwritable with zero code change; spec pins never filled |
+| 8 | `CONFIG_FILL` | Fill/overwrite a desk slot (fee %, referral credit, deposit basis, rate card, milestone protection ref, deputy name) | Sample values (R-27) are overwritable with zero code change; spec pins never filled |
 | 9 | `SUPPLIER` | Engagement checklist actions; availability day calls (OPEN/LIMITED/BLOCKED); comms threads | Laws in [W4-user-journey-map.md](W4-user-journey-map.md) §3 (dup refused; LIMITED needs capacity; opening message mandatory) |
 | 10 | `POST_EVENT` | Support transitions; refund requests; feedback consent; escalations | Laws in §3 below |
 
