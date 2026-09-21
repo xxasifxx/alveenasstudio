@@ -338,7 +338,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
           <div
             key={index}
-            className={`relative mx-auto flex w-full max-h-[64vh] flex-col sm:max-h-[76vh] ${sig.margin} shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] ${
+            className={`relative mx-auto flex w-full flex-col ${sig.margin} shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] ${
               turning === 'next'
                 ? 'motion-safe:animate-[page-next_500ms_ease-out]'
                 : turning === 'prev'
@@ -349,8 +349,9 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
               backgroundColor: sig.paper,
               // A finished sheet keeps its own proportions; a designed page takes
               // the proportion of its layout so the frames fill the paper.
-              aspectRatio:
-                leaf.kind === 'sheet' ? (ratios[leaf.src] ?? 1.5) : (layout?.ratio ?? 1.5),
+              aspectRatio: pageRatio,
+              // Fit the whole page in the screen height by narrowing it.
+              maxWidth: `calc(${pageRatio} * ${narrow ? '56vh' : '68vh'})`,
             }}
           >
             {leaf.kind === 'sheet' ? (
