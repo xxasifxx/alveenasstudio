@@ -437,6 +437,29 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         </span>
       </div>
 
+      {/* Phone page turns, clear of the paper */}
+      <div className="flex items-center justify-between gap-3 border-t border-[#8A6A2F]/30 px-3 py-2 sm:hidden">
+        <button
+          onClick={() => go('prev')}
+          disabled={atStart || zoom > 1}
+          aria-label="Previous spread"
+          className="grid h-10 w-12 place-items-center rounded-full border border-[#8A6A2F]/50 text-[#C8A45C] disabled:opacity-25"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <span className="text-[10px] uppercase tracking-[0.28em] text-[#C8A45C]/60">
+          {atEnd ? 'End of album' : `${index + 1} / ${leaves.length}`}
+        </span>
+        <button
+          onClick={() => go('next')}
+          disabled={atEnd || zoom > 1}
+          aria-label="Next spread"
+          className="grid h-10 w-12 place-items-center rounded-full border border-[#8A6A2F]/50 text-[#C8A45C] disabled:opacity-25"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+      </div>
+
       {/* Binding note, one line */}
       <div className="flex items-center justify-between gap-3 border-t border-[#8A6A2F]/30 px-3 py-2.5 sm:px-6">
         <p className="truncate text-[11px] text-[#C8A45C]/55">{coverNote}</p>
