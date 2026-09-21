@@ -453,6 +453,23 @@ export const SUPPLIERS: Supplier[] = [
   },
 ];
 
+/** "President, Women's Wing — All Sialkot Photography and Movie Association" */
+export const membershipLine = (m: SupplierMembership): string =>
+  m.role ? `${m.role} — ${m.organization}` : m.organization;
+
+/** "Also shoots for Alveena Asif" */
+export const namedCreditLine = (c: NamedCreativeCredit): string =>
+  `Also shoots for ${c.studio}`;
+
+/** One line summarising a member's affiliations, or null when they have none. */
+export const affiliationSummary = (s: Supplier): string | null => {
+  const parts = [
+    ...(s.memberships ?? []).map(membershipLine),
+    ...(s.alsoShootsFor ?? []).map(namedCreditLine),
+  ];
+  return parts.length ? parts.join(' · ') : null;
+};
+
 export const getSupplierBySlug = (slug: string): Supplier | undefined =>
   SUPPLIERS.find((s) => s.slug === slug && s.active !== false);
 
