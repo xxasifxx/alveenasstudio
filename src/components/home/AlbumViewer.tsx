@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, MessageCircle, X } from 'lucide-react';
 import type { AlbumSpread } from '@/data/suppliers';
-import { sheetLayout, sheetSignature } from '@/lib/albumLayouts';
+import { ROW_CLASS, framesPerSpread, sheetLayout, sheetSignature } from '@/lib/albumLayouts';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
+import { useIsMobile } from '@/hooks/use-mobile';
 
 interface AlbumViewerProps {
   studioName: string;
@@ -32,7 +33,6 @@ type Leaf =
       parts: number;
     };
 
-
 /** Measure images once so tall frames take the anchor slot and wide frames the stepped ones. */
 const useRatios = (srcs: string[]) => {
   const [ratios, setRatios] = useState<Record<string, number>>({});
@@ -58,8 +58,8 @@ const useRatios = (srcs: string[]) => {
 };
 
 /**
- * The studio album. Opens inside the studio row as a landscape book:
- * warm paper, a centre fold, page turns and pinch / double-tap zoom.
+ * The studio album. Opens inside the studio row as a book: warm paper, a soft
+ * centre crease, page turns and pinch / double-tap zoom.
  */
 const AlbumViewer: React.FC<AlbumViewerProps> = ({
   studioName,
@@ -69,13 +69,14 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   spreads: rawSpreads,
   onClose,
 }) => {
+  const narrow = useIsMobile();
   const allImages = useMemo(() => rawSpreads.flatMap((s) => s.images), [rawSpreads]);
   const ratios = useRatios(allImages);
   /** Paper, gutter and binding character — this studio's own print house. */
   const sig = sheetSignature(studioSlug);
+  const perSpread = framesPerSpread(narrow);
 
-
-  /** Build the book: finished sheets stay whole, loose frames become one spread per ceremony. */
+  /** Build the book: finished sheets stay whole, loose frames fill a designed page. */
   const leaves = useMemo<Leaf[]>(() => {
     const out: Leaf[] = [];
     rawSpreads.forEach((s) => {
@@ -92,13 +93,13 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         );
         return;
       }
-      // Loose photographs: up to four to a spread, tallest frame anchoring it.
       const chunks: string[][] = [];
-      for (let i = 0; i < s.images.length; i += 4) chunks.push(s.images.slice(i, i + 4));
+      for (let i = 0; i < s.images.length; i += perSpread) {
+        chunks.push(s.images.slice(i, i + perSpread));
+      }
       chunks.forEach((chunk, i) => {
-        const ordered = [...chunk].sort(
-          (a, b) => (ratios[a] ?? 1.5) - (ratios[b] ?? 1.5),
-        );
+        // Tallest frame first so it takes the anchor slot of each template.
+        const ordered = [...chunk].sort((a, b) => (ratios[a] ?? 1.5) - (ratios[b] ?? 1.5));
         out.push({
           kind: 'frames',
           ceremony: s.ceremony,
@@ -110,11 +111,12 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
       });
     });
     return out;
-  }, [rawSpreads, ratios]);
+  }, [rawSpreads, ratios, perSpread]);
 
   const [opened, setOpened] = useState(false);
   const [index, setIndex] = useState(0);
   const [turning, setTurning] = useState<'next' | 'prev' | null>(null);
+  const [hint, setHint] = useState(true);
 
   // zoom / pan
   const [zoom, setZoom] = useState(1);
@@ -145,8 +147,17 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
   useEffect(() => {
     const t = window.setTimeout(() => setOpened(true), 140);
-    return () => window.clearTimeout(t);
+    const h = window.setTimeout(() => setHint(false), 4200);
+    return () => {
+      window.clearTimeout(t);
+      window.clearTimeout(h);
+    };
   }, []);
+
+  // Keep the page in range if the frames-per-spread changes with the viewport.
+  useEffect(() => {
+    setIndex((i) => Math.min(i, Math.max(leaves.length - 1, 0)));
+  }, [leaves.length]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -226,9 +237,16 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   if (!leaf) return null;
   const atStart = index === 0;
   const atEnd = index === leaves.length - 1;
-  const slots =
-    leaf.kind === 'frames' ? sheetLayout(studioSlug, index, leaf.images.length).slots : null;
+  const layout =
+    leaf.kind === 'frames'
+      ? sheetLayout(studioSlug, index, leaf.images.length, narrow)
+      : null;
+  /** Full-bleed plates are meant to cross the crease; other pages must not. */
+  const creaseOverImage =
+    leaf.kind === 'sheet' || (layout?.slots.some((s) => s.includes('col-span-6')) ?? false);
 
+  const edgeBtn =
+    'absolute top-1/2 z-20 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#8A6A2F]/50 bg-[#18110d]/80 text-[#C8A45C] backdrop-blur transition-colors hover:bg-[#8A6A2F] hover:text-background disabled:pointer-events-none disabled:opacity-0';
 
   return (
     <div
@@ -236,16 +254,25 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
       role="group"
       aria-label={`${studioName} album`}
     >
-      {/* Compact bar */}
-      <div className="flex items-center justify-between gap-4 border-b border-[#8A6A2F]/30 px-4 py-2.5 sm:px-6">
-        <p className="truncate text-[11px] uppercase tracking-[0.28em] text-[#C8A45C]">
+      {/* One bar: where you are, and the one action */}
+      <div className="flex items-center justify-between gap-3 border-b border-[#8A6A2F]/30 px-3 py-2.5 sm:px-6">
+        <p className="min-w-0 truncate text-[11px] uppercase tracking-[0.24em] text-[#C8A45C]">
           {studioName} · {leaf.ceremony}
-          {leaf.parts > 1 ? ` ${leaf.part}/${leaf.parts}` : ''}
           <span className="ml-3 text-[#C8A45C]/50">
             {index + 1} / {leaves.length}
           </span>
         </p>
-        <div className="flex items-center gap-1">
+        <div className="flex shrink-0 items-center gap-1">
+          <a
+            href={buildWhatsAppHref(
+              `Hello — I've just looked through ${studioName}'s album. Could you check their dates for me?`,
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mr-1 hidden items-center gap-2 border border-[#8A6A2F] px-4 py-2 text-xs text-[#C8A45C] transition-colors hover:bg-[#8A6A2F] hover:text-background sm:inline-flex"
+          >
+            <MessageCircle className="h-3.5 w-3.5" /> Check dates
+          </a>
           {zoom > 1 && (
             <button
               onClick={resetZoom}
@@ -274,7 +301,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         onPointerCancel={onPointerUp}
         onDoubleClick={onDoubleClick}
         onWheel={onWheel}
-        className="relative flex touch-none select-none items-center justify-center overflow-hidden px-8 py-6 sm:px-16 sm:py-10"
+        className="relative flex touch-none select-none items-center justify-center overflow-hidden px-3 py-4 sm:px-16 sm:py-10"
         style={{ perspective: '2200px' }}
       >
         {/* Cover, opening into the first spread */}
@@ -311,7 +338,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
           <div
             key={index}
-            className={`relative mx-auto max-h-[72vh] w-full ${sig.margin} shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] ${
+            className={`relative mx-auto flex w-full max-h-[64vh] flex-col sm:max-h-[76vh] ${sig.margin} shadow-[0_50px_100px_-35px_rgba(0,0,0,0.95)] ${
               turning === 'next'
                 ? 'motion-safe:animate-[page-next_500ms_ease-out]'
                 : turning === 'prev'
@@ -320,10 +347,10 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
             } motion-reduce:animate-fade-in`}
             style={{
               backgroundColor: sig.paper,
-              // A finished sheet is the spread, so the paper takes its shape.
-              // Loose frames are printed on a standard open 12×16 book: 3:2.
+              // A finished sheet keeps its own proportions; a designed page takes
+              // the proportion of its layout so the frames fill the paper.
               aspectRatio:
-                leaf.kind === 'sheet' ? (ratios[leaf.src] ?? 3) : 1.5,
+                leaf.kind === 'sheet' ? (ratios[leaf.src] ?? 1.5) : (layout?.ratio ?? 1.5),
             }}
           >
             {leaf.kind === 'sheet' ? (
@@ -331,14 +358,16 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                 src={leaf.src}
                 alt={`${leaf.ceremony} — album spread`}
                 draggable={false}
-                className="mx-auto h-full w-full object-contain"
+                className="mx-auto min-h-0 w-full flex-1 object-contain"
               />
             ) : (
-              <div className={`grid h-full w-full grid-cols-6 grid-rows-4 ${sig.gutter}`}>
+              <div
+                className={`grid min-h-0 w-full flex-1 grid-cols-6 ${ROW_CLASS[layout?.rows ?? 2]} ${sig.gutter}`}
+              >
                 {leaf.images.map((src, i) => (
                   <div
                     key={src}
-                    className={`${slots?.[i] ?? 'col-span-3 row-span-2'} overflow-hidden ${sig.edge}`}
+                    className={`${layout?.slots[i] ?? 'col-span-3 row-span-1'} overflow-hidden ${sig.edge}`}
                   >
                     <img
                       src={src}
@@ -352,54 +381,74 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
               </div>
             )}
 
+            {/* Printed caption, on the paper */}
+            <figcaption className="pointer-events-none shrink-0 pt-2 text-center sm:pt-3">
+              <span className={sig.caption} style={{ color: sig.ink }}>
+                {leaf.ceremony}
+                {leaf.parts > 1 ? ` · ${leaf.part} of ${leaf.parts}` : ''}
+                {leaf.note ? ` — ${leaf.note}` : ''}
+              </span>
+            </figcaption>
 
-            {/* centre fold */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-y-0 left-1/2 w-10 -translate-x-1/2 bg-[linear-gradient(to_right,transparent,rgba(28,25,23,0.16),rgba(28,25,23,0.05),rgba(28,25,23,0.16),transparent)]"
-            />
+            {/* centre crease — a fold in the paper, never a line through a face */}
+            {!narrow && (
+              <div
+                aria-hidden
+                className={`pointer-events-none absolute inset-y-0 left-1/2 w-12 -translate-x-1/2 bg-[linear-gradient(to_right,transparent,rgba(28,25,23,0.09),rgba(28,25,23,0.03),rgba(28,25,23,0.09),transparent)] ${
+                  creaseOverImage ? 'opacity-40' : 'opacity-100'
+                }`}
+              />
+            )}
           </div>
-
-          <figcaption className="pointer-events-none mt-3 text-center">
-            <span className={`${sig.caption} text-[#C8A45C]/70`}>
-              {leaf.ceremony}
-              {leaf.note ? ` — ${leaf.note}` : ''}
-
-            </span>
-          </figcaption>
         </figure>
 
-        {/* Edge page turns */}
+        {/* Page turns */}
         <button
           onClick={() => go('prev')}
           disabled={atStart || zoom > 1}
           aria-label="Previous spread"
-          className="absolute inset-y-0 left-0 z-10 grid w-8 place-items-center text-[#C8A45C] transition-colors hover:bg-black/30 disabled:opacity-25 sm:w-14"
+          className={`${edgeBtn} left-1.5 sm:left-5`}
         >
-          <ChevronLeft className="h-6 w-6" />
+          <ChevronLeft className="h-5 w-5" />
         </button>
         <button
           onClick={() => go('next')}
           disabled={atEnd || zoom > 1}
           aria-label="Next spread"
-          className="absolute inset-y-0 right-0 z-10 grid w-8 place-items-center text-[#C8A45C] transition-colors hover:bg-black/30 disabled:opacity-25 sm:w-14"
+          className={`${edgeBtn} right-1.5 sm:right-5`}
         >
-          <ChevronRight className="h-6 w-6" />
+          <ChevronRight className="h-5 w-5" />
         </button>
+
+        {/* End of album, in place of a dead arrow */}
+        {atEnd && zoom === 1 && (
+          <span className="pointer-events-none absolute bottom-3 right-3 text-[10px] uppercase tracking-[0.28em] text-[#C8A45C]/55 sm:bottom-5 sm:right-6">
+            End of album
+          </span>
+        )}
+
+        {/* Zoom affordance, briefly */}
+        <span
+          className={`pointer-events-none absolute bottom-3 left-3 text-[10px] uppercase tracking-[0.24em] text-[#C8A45C]/55 transition-opacity duration-700 sm:bottom-5 sm:left-6 ${
+            hint && zoom === 1 ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          Double-tap to zoom
+        </span>
       </div>
 
-      {/* Foot — one action */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#8A6A2F]/30 px-4 py-3 sm:px-6">
-        <p className="text-xs text-[#C8A45C]/60">{coverNote}</p>
+      {/* Binding note, one line */}
+      <div className="flex items-center justify-between gap-3 border-t border-[#8A6A2F]/30 px-3 py-2.5 sm:px-6">
+        <p className="truncate text-[11px] text-[#C8A45C]/55">{coverNote}</p>
         <a
           href={buildWhatsAppHref(
             `Hello — I've just looked through ${studioName}'s album. Could you check their dates for me?`,
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 border border-[#8A6A2F] px-5 py-2.5 text-sm text-[#C8A45C] transition-colors hover:bg-[#8A6A2F] hover:text-background"
+          className="inline-flex shrink-0 items-center gap-2 border border-[#8A6A2F] px-4 py-2 text-xs text-[#C8A45C] transition-colors hover:bg-[#8A6A2F] hover:text-background sm:hidden"
         >
-          <MessageCircle className="h-4 w-4" /> Check dates on WhatsApp
+          <MessageCircle className="h-3.5 w-3.5" /> Check dates
         </a>
       </div>
     </div>
