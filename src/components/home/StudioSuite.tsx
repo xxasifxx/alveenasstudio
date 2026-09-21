@@ -74,7 +74,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
       >
         <div className="relative bg-background shadow-[0_30px_70px_-40px_rgba(0,0,0,0.65)]">
           {/* Position marker */}
-          <span className="absolute -top-3 left-6 bg-bronze px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-background">
+          <span className="absolute -top-3 left-6 z-30 bg-bronze px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-background">
             Featured · {String(position).padStart(2, '0')}
           </span>
 
