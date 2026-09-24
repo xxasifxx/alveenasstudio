@@ -307,17 +307,14 @@ export default function About() {
         {/* ── 1. Hero: institutional mission (§2.1) ───────────────── */}
         <section className="px-6 pb-14 pt-16 text-center sm:pt-20">
           <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
-            Institutional Trade Pedigree &amp; Governance
+            About the network
           </p>
           <h1 className="mx-auto mt-4 max-w-3xl font-playfair text-4xl leading-tight text-stone-900 sm:text-5xl">
             Built by working studios. Governed by production discipline.
           </h1>
           <p className="mx-auto mt-6 max-w-3xl text-base leading-relaxed text-stone-600">
-            Photo Studio Network is not an anonymous directory or an automated tech middleman. We
-            are an accredited production collective and risk underwriter founded in Sialkot by
-            working wedding filmmakers and studio leads. We replace the unbacked handshake economy
-            with guaranteed lead locks, protected milestone payments, and centralised secure
-            data custody.
+            Founded in Sialkot by working wedding studios. The network accredits studios, contracts
+            with the family, holds payments until each milestone and keeps a backup of every card.
           </p>
 
           <div className="mx-auto mt-8 flex max-w-4xl flex-wrap items-center justify-center gap-3">
@@ -360,7 +357,7 @@ export default function About() {
               The Production Guarantor
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
-              The Photo Studio Network as Merchant of Record.
+              What the network does on every booking.
             </h2>
 
             <div className="mt-10 border border-stone-200 bg-white">
