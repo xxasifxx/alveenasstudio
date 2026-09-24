@@ -39,6 +39,23 @@ export const LEDGER_ENTRY_KINDS = [
   'PAYMENT_WINDOW_EVENT', // §A2.1 payment window lifecycle (PW-001) — record-only (R-08)
   'DEPOSIT_NOTICE', // §A2.2 conditional deposit notice issued to a client (PW-002) — record-only (R-08)
   'SUPPLIER_ANCHOR_RECORDED', // §3.4 MI4 evidence moment for a supplier payout-gate anchor (ONB-003) — record-only (R-08)
+  // Clearing desk model (2026-09-24) — all record-only
+  'BOOKING_CUSTODY', // 25% held in custody, nothing earned
+  'FEE_EARNED_AT_T14', // platform fee locks and is earned at T-14
+  'MOBILIZATION_ADVANCE', // T-14 studio advance
+  'CARD_BACKUP_RECORDED', // liaison backed up cards on site
+  'QC_FLAG', // quality check flag on a shooter; blocks day-shift pay while open
+  'CREW_WAGE_RINGFENCE',
+  'CREW_WAGE_RELEASE',
+  'CASH_AT_WRAP_COMMITMENT', // family committed to settle in cash at wrap
+  'CASH_RECEIVED_BY_LIAISON',
+  'SUNK_COST_ASSERTION',
+  'SLA_BREACH_FORFEIT',
+  'STUDIO_STRIKE',
+  'TRACK_RESTRICTED',
+  'BOND_RECEIVED',
+  'BOND_CREDITED',
+  'MEMBERSHIP_CREDIT',
 ] as const;
 
 export type LedgerEntryKind = (typeof LEDGER_ENTRY_KINDS)[number];

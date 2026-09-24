@@ -221,3 +221,51 @@ export function tvcConfigFor(domain: TvcDomainId): TvcAssociationConfig {
   if (!hit) throw new Error(`[desk-config] no TVC config for domain: ${domain}`);
   return hit;
 }
+
+// ---------------------------------------------------------------------------
+// Clearing desk model (approved 2026-09-24)
+// Client payment schedule and studio funds transfer are separate flows.
+// ---------------------------------------------------------------------------
+
+export type CommercialTrackId = 'FULL_SERVICE' | 'PRODUCTION_ONLY';
+
+export interface CommercialTrack {
+  readonly id: CommercialTrackId;
+  readonly label: string;
+  /** Studio share of gross contract value, percent. */
+  readonly studioPercent: number;
+  /** Desk share of gross contract value, percent. */
+  readonly deskPercent: number;
+  /** Studio releases as percent of gross: [T-14 advance, day-shift, final sign-off]. */
+  readonly releases: readonly [number, number, number];
+}
+
+export const COMMERCIAL_TRACKS: Readonly<Record<CommercialTrackId, CommercialTrack>> = Object.freeze({
+  FULL_SERVICE: { id: 'FULL_SERVICE', label: 'Full-Service', studioPercent: 75, deskPercent: 25, releases: [45, 20, 10] },
+  PRODUCTION_ONLY: { id: 'PRODUCTION_ONLY', label: 'Production-Only', studioPercent: 60, deskPercent: 40, releases: [40, 20, 0] },
+});
+
+/** Client-side schedule. */
+export const BOOKING_PERCENT = 25;
+export const COOLING_OFF_HOURS = 48;
+export const PRE_T14_FEE_REFUND_SHARE = 0.5;
+/** Cleared at T-14: decides whether the studio keeps the date. */
+export const CALENDAR_BAR_PERCENT = 70;
+/** Cleared share that releases raw files to the client. */
+export const RAW_RELEASE_PERCENT = 90;
+/** Cleared share that starts post-production. */
+export const POST_PRODUCTION_PERCENT = 100;
+
+/** Studio-side timings. */
+export const DAY_SHIFT_RELEASE_HOURS = 48;
+export const SUBSTITUTE_NOTICE_HOURS = 72;
+export const FAMILY_CREDIT_MONTHS = 24;
+
+/** Membership. SAMPLE values — desk overwrites. */
+export const VERIFICATION_BOND_PKR = 25000;
+export const MEMBERSHIP_FEE_PKR = 36000;
+/** Share of the annual fee credited back per completed booking. SAMPLE. */
+export const MEMBERSHIP_CREDIT_PER_BOOKING_PKR = 6000;
+
+/** A studio's maximum loss on a missed Full-Service delivery: the final release. */
+export const EDITOR_PENALTY_CAP_PERCENT = COMMERCIAL_TRACKS.FULL_SERVICE.releases[2];
