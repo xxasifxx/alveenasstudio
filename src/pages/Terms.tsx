@@ -50,9 +50,10 @@ const Terms: React.FC = () => (
       <Section title="Who you are contracting with">
         <p>
           Photo Studio Network operates as a Managed Marketplace Administrator and Authorized
-          Collection Agent. We accredit the studios listed here, coordinate your booking, collect
-          all payments for the engagement, and control the release of studio payouts against
-          delivery. We are not a passive directory or a listings board.
+          Collection Agent, and as the clearinghouse for every booking. The desk stands between you
+          and the studio as the counterparty to each: it takes your payment, owes the studio its
+          fee, and guarantees performance and settlement on both sides. We accredit the studios
+          listed here and are not a listings board.
         </p>
         <p>
           The accredited studio performs the photography and film work as an independent business
@@ -65,37 +66,44 @@ const Terms: React.FC = () => (
       </Section>
 
       <Section id="payments" title="How payment works">
-        <p>Every booking follows the same steps.</p>
         <ol className="space-y-4">
           <li>
-            <span className="font-medium text-ink">1. 25% at booking.</span> This is a Reservation
-            &amp; Management Service Fee. It is earned by the platform when your date is locked, and
-            it funds coordination, desk administration, accreditation checks and equipment cover. It
-            is platform operating revenue and is not money held in financial trust on your behalf.
+            <span className="font-medium text-ink">1. 25% at booking.</span> This is the
+            Reservation &amp; Management Service Fee. The desk holds it in custody until the
+            fourteen-day mark, when it becomes earned.
           </li>
           <li>
             <span className="font-medium text-ink">2. Top up to 70% fourteen days before the first event.</span>{" "}
-            Your quote is fixed at this point. Collecting most of the balance before the event means
-            crew, gear leases and transport are funded before anyone is called to work.
+            Your quote is fixed at this point. Reaching 70% is what keeps the date on the studio&rsquo;s
+            calendar. Below 70%, the studio releases the date.
           </li>
           <li>
-            <span className="font-medium text-ink">3. The remaining 30% on the first day of shooting.</span>{" "}
-            It is due before the crew&rsquo;s first call time. Nothing is collected after the event.
+            <span className="font-medium text-ink">3. The remaining 30% before the first day of shooting.</span>{" "}
+            We ask every family to clear 100% before the first shooting day. Where it suits a family,
+            the desk can agree in advance that the balance is paid in cash at wrap, handed to our
+            on-site liaison against an instant receipt.
           </li>
           <li>
-            <span className="font-medium text-ink">4. Studio payout on delivery.</span> Payouts to
-            the studio are held centrally until the raw media has been handed into our vault and you
-            have approved the final edit. This is what we call Protected Milestone Payments.
+            <span className="font-medium text-ink">4. Deliverables follow payment.</span> Raw files
+            are released to you once 90% has cleared. Editing starts once 100% has cleared.
           </li>
         </ol>
+      </Section>
+
+      <Section id="liaison" title="On the day">
+        <p>
+          Every booking has an on-site liaison from the desk. The liaison runs the timeline,
+          directs arrivals, takes family requests and handles overtime and schedule changes, so
+          you never manage the crew yourself. Camera cards are backed up on site by the liaison
+          before the crew leaves.
+        </p>
       </Section>
 
       <Section id="cancellation" title="Cancellation and refunds">
         <ul className="space-y-4">
           <li>
             <span className="font-medium text-ink">Within 48 hours of booking.</span> Cancel for any
-            reason and the booking fee is refunded in full, by the method you paid with, with no
-            deductions.
+            reason and the booking fee is refunded in full, by the method you paid with.
           </li>
           <li>
             <span className="font-medium text-ink">
@@ -107,29 +115,30 @@ const Terms: React.FC = () => (
           <li>
             <span className="font-medium text-ink">Studio components.</span> An individual studio may
             hold its own non-refundable components above that baseline where these were agreed in
-            writing. In every case, the total retained by the platform and the studio combined can
-            never exceed 70% of the total invoice value before the 14-day mark.
+            writing. The total retained by the platform and the studio combined can never exceed 70%
+            of the invoice before the 14-day mark.
           </li>
           <li>
-            <span className="font-medium text-ink">Inside 14 days of the event.</span> Balances are
-            non-refundable, because crew, equipment and supplier commitments are already paid for.
-            Where the studio has availability, the amount may instead be moved to credit against a
-            new date.
+            <span className="font-medium text-ink">Inside 14 days of the event.</span> The studio
+            claims its itemised committed costs, such as crew deposits and equipment rental, and is
+            paid for them. The rest of your balance becomes Family Credit, valid for 24 months and
+            transferable to immediate family for another wedding or event.
           </li>
         </ul>
         <p>
-          If a studio cancels on you, or fails to deliver to standard, we place an accredited
-          replacement crew at no extra cost to you, or return your money. That obligation sits with
-          the network, not with the individual studio.
+          If the relationship with your studio breaks down before the 14-day mark, the desk moves
+          your booking to an equivalent accredited studio with your payments intact. If a studio
+          cancels on you, or fails to deliver to standard, we place a replacement crew at no extra
+          cost or return your money. That obligation sits with the network.
         </p>
       </Section>
 
       <Section title="Delivery and revisions">
         <p>
-          Delivery dates are agreed in writing at booking and recorded by the desk. Raw media is
-          handed to our vault after each event, so no studio can withhold your footage over a
-          dispute. Revisions cover objective faults — missed agreed moments, damaged files, colour
-          and audio errors — and a fixed number of aesthetic revision rounds stated in your quote.
+          Delivery dates are agreed in writing at booking. Raw media is backed up by the desk on the
+          night, so no studio can withhold your footage. If a studio misses the agreed delivery date,
+          the desk&rsquo;s own editors finish the work to the same brief. Revisions cover objective
+          faults and a fixed number of aesthetic rounds stated in your quote.
         </p>
       </Section>
 
