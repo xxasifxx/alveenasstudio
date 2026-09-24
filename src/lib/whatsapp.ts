@@ -65,6 +65,8 @@ export interface GuildBriefInput {
   craft: string;
   experience: string;
   links?: string;
+  leadDp?: string;
+  cameraSystems?: string;
   womenOnly: boolean;
   availability: string[];
 }

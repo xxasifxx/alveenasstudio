@@ -309,7 +309,7 @@ export default function TalentProfile() {
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
                     <span>
                       <span className="font-medium text-stone-800">Protected Milestone Payments:</span>{' '}
-                      25% date lock, 70% by T-14, balance on the first day of shooting.
+                      25% date lock, 70% by T-14, balance before the first shoot day.
                     </span>
                   </li>
                   <li className="flex items-start gap-2 text-xs leading-relaxed text-stone-600">

@@ -629,7 +629,7 @@ const Overseas = () => {
                     />
                     <span>
                       <span className="font-semibold text-stone-800">Final 30%:</span>{" "}
-                      Collected on the first day of shooting, before call time. Post-production funds remain locked under the Secured Milestone Protocol
+                      Requested before the first day of shooting; your ground contact can settle in cash with our liaison at wrap where agreed. Post-production funds remain locked under the Secured Milestone Protocol
                       until you approve your films online.
                     </span>
                   </li>
