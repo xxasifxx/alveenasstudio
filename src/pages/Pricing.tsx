@@ -692,11 +692,6 @@ const Pricing = () => {
         {/* ── 4. Guild shield ─────────────────────────────────────── */}
         <GuildShield />
 
-        {/* ── 5. Protected Milestone Payments stepper ───────────────────────────────────── */}
-        <MilestoneStepper />
-
-        {/* ── 6. FAQ ──────────────────────────────────────────────── */}
-        <PricingFAQ />
 
         {/* ── 7. Concierge bar ────────────────────────────────────── */}
         <section className="bg-stone-950 px-6 py-16 text-center">

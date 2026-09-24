@@ -239,39 +239,6 @@ const Privacy: React.FC = () => {
         </div>
       </section>
 
-      {/* §2.3 The Grounded Guarantees */}
-      <section className="bg-white border-y border-stone-200 py-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
-            The Four Operating Standards
-          </p>
-          <h2 className="font-playfair text-3xl md:text-4xl mb-10">
-            What we promise — without the jargon.
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {GUARANTEES.map((s) => (
-              <Card key={s.title} className="bg-[#faf9f7] border-stone-200 shadow-sm">
-                <CardContent className="p-7">
-                  <span className="flex items-center justify-center h-11 w-11 rounded-full bg-yellow-50 border border-yellow-200 mb-4">
-                    <s.icon className="h-5 w-5 text-yellow-700" />
-                  </span>
-                  <p className="text-sm font-semibold uppercase tracking-[0.12em] text-stone-700 mb-1">
-                    {s.eyebrow}
-                  </p>
-                  <h3 className="font-playfair text-lg mb-2 leading-snug">{s.title}</h3>
-                  <p className="text-stone-600 text-sm leading-relaxed mb-4">{s.body}</p>
-                  <p className="text-sm text-stone-700 border-t border-stone-200 pt-4">
-                    <strong className="text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700">
-                      Operational Pin:{" "}
-                    </strong>
-                    {s.pin}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Vault — storage, retention, access, non-disclosure */}
       <section id="vault" className="max-w-6xl mx-auto px-6 py-20 scroll-mt-28">
@@ -356,33 +323,6 @@ const Privacy: React.FC = () => {
         </Link>
       </section>
 
-      {/* §2.5 Practical Scenarios & Family Questions */}
-      <section className="bg-white border-y border-stone-200 py-20">
-        <div className="max-w-6xl mx-auto px-6">
-          <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
-            Practical Scenarios &amp; Family Questions
-          </p>
-          <h2 className="font-playfair text-3xl md:text-4xl mb-4">
-            Answered the same way the desk answers them.
-          </h2>
-          <p className="text-stone-600 max-w-3xl mb-10">
-            The questions brides, mothers, and elders ask most — with
-            unambiguous answers.
-          </p>
-          <Accordion type="single" collapsible className="max-w-4xl">
-            {FAQS.map((f, i) => (
-              <AccordionItem key={f.question} value={`faq-${i + 1}`} className="border-stone-200">
-                <AccordionTrigger className="text-left text-stone-900 hover:no-underline">
-                  <span className="font-playfair text-lg pr-4">{f.question}</span>
-                </AccordionTrigger>
-                <AccordionContent className="text-stone-600 text-sm leading-relaxed">
-                  {f.answer}
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
-        </div>
-      </section>
 
       {/* §2.6 Desk Handoff & Confidential Consultation */}
       <section className="max-w-6xl mx-auto px-6 py-20">
