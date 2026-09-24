@@ -71,7 +71,7 @@ export interface GuildBriefInput {
 
 export function buildGuildBrief(v: GuildBriefInput): string {
   const lines: string[] = [
-    "Hello — I'd like to join the Photo Studio Network Guild.",
+    "Hello — I'd like to apply for studio accreditation with Photo Studio Network.",
     '',
     `Name: ${v.name.trim()}`,
     `Home city: ${v.homeCity.trim()}`,
@@ -81,6 +81,8 @@ export function buildGuildBrief(v: GuildBriefInput): string {
     `Experience: ${v.experience.trim()}`,
   ];
 
+  if (v.leadDp && v.leadDp.trim()) lines.push(`Lead DP: ${v.leadDp.trim()}`);
+  if (v.cameraSystems && v.cameraSystems.trim()) lines.push(`Camera systems: ${v.cameraSystems.trim()}`);
   if (v.links && v.links.trim()) {
     lines.push(`Portfolio: ${v.links.trim()}`);
   }

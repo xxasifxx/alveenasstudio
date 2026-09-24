@@ -34,6 +34,8 @@ export const TALENT_APPLICATION_SCHEMA = z
       .string()
       .min(20, 'A couple of lines in your own words is plenty — tell us what you have shot.'),
     links: z.string().optional(),
+    leadDp: z.string().optional(),
+    cameraSystems: z.string().optional(),
     /** §1.6 portion-level attestation — capability, not an event-level blob. */
     womenOnlyCapable: z.boolean(),
     availability: z.array(z.string().min(1)).min(1, 'Select at least one that fits.'),
@@ -51,6 +53,8 @@ export interface TalentApplication {
   otherCraft?: string;
   experience: string;
   links?: string;
+  leadDp?: string;
+  cameraSystems?: string;
   womenOnlyCapable: boolean;
   availability: string[];
 }
@@ -93,6 +97,8 @@ export function submitTalentApplication(input: unknown): GatewaySubmission {
     craft,
     experience: v.experience,
     links: v.links,
+    leadDp: v.leadDp,
+    cameraSystems: v.cameraSystems,
     womenOnly: v.womenOnlyCapable,
     availability: v.availability,
   });

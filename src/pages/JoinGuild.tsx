@@ -99,6 +99,8 @@ const guildFormSchema = z.object({
     .string()
     .min(20, 'A couple of lines in your own words is plenty.'),
   links: z.string().optional(),
+  leadDp: z.string().optional(),
+  cameraSystems: z.string().optional(),
   womenOnlyCapable: z.boolean(),
   availability: z.array(z.string()).min(1, 'Select at least one option.'),
 });
@@ -126,6 +128,8 @@ const JoinGuild = () => {
       otherCraft: '',
       experience: '',
       links: '',
+      leadDp: '',
+      cameraSystems: '',
       womenOnlyCapable: false,
       availability: [],
     },
@@ -155,6 +159,8 @@ const JoinGuild = () => {
       otherCraft: values.otherCraft,
       experience: values.experience,
       links: values.links,
+      leadDp: values.leadDp,
+      cameraSystems: values.cameraSystems,
       womenOnlyCapable: values.womenOnlyCapable,
       availability: values.availability,
     });
@@ -181,39 +187,36 @@ const JoinGuild = () => {
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
           <p className="text-yellow-500 text-sm font-medium tracking-[0.2em] uppercase mb-4">
-            The Photo Studio Network Guild
+            Photo Studio Network · Studio accreditation
           </p>
           <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl text-white font-semibold leading-tight">
-            You run your studio. We back you with production power.
+            Get paid two weeks before your first shoot day. Keep your gear covered. Fill your open dates.
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-stone-200 max-w-2xl mx-auto leading-relaxed">
-            Stop losing bookings to equipment limits, turning down large multi-day
-            weddings, or chasing families for uncollected balances. Join
-            Pakistan&rsquo;s accredited network of independent studios, lead
-            filmmakers, and agile field crew.
-          </p>
-          <p className="mt-4 text-sm text-stone-300">
-            Founded with the Women's Wing of the All Sialkot Photography and Movie
-            Association.
+            The desk takes the client&rsquo;s money, owes you your fee, and runs the day. You shoot.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
               href="#apply"
               className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-7 py-3.5 rounded-full font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all"
             >
-              Apply to join <ArrowRight className="h-4 w-4" />
+              Apply for accreditation <ArrowRight className="h-4 w-4" />
             </a>
             <a
-              href="#why"
+              href="#tracks"
               className="text-white/90 hover:text-yellow-400 underline underline-offset-4 transition-colors"
             >
-              Why studios join
+              See the two tracks
             </a>
+          </div>
+          <div className="mt-10 grid grid-cols-1 gap-3 text-sm text-stone-200 sm:grid-cols-3">
+            {['Advance 14 days before the event', 'Gear cover year-round', 'Day-shift pay within 48h of wrap'].map((t) => (
+              <p key={t} className="border border-white/20 px-3 py-2">{t}</p>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* What the founding operation ran, in its own numbers */}
       <section className="border-b border-stone-200 bg-stone-950 py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <p className="text-center text-xs uppercase tracking-[0.3em] text-yellow-500">
@@ -232,253 +235,114 @@ const JoinGuild = () => {
               </div>
             ))}
           </div>
-          <p className="mx-auto mt-8 max-w-2xl text-center text-sm leading-relaxed text-stone-400">
-            Bronze, Silver, Gold and Platinum tiers, three to four day weddings, crews of
-            three to nine. That desk workload is what the network now runs for every
-            member studio.
-          </p>
         </div>
       </section>
 
-      {/* The four reasons studios join */}
       <section id="why" className="py-20 sm:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            Four reasons a studio joins
+            What accreditation gives you
           </h2>
-          <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">
-            Leads, money, crew and a shopfront. The desk carries the administration so
-            your team stays on set.
-          </p>
-          <div className="mt-12 grid sm:grid-cols-2 gap-6">
+          <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              {
-                icon: TrendingUp,
-                title: 'Lead volume, matched to your city',
-                body: 'Families arrive through city and ceremony pages — mehndi photographers in Lahore, ladies-only nikah teams in Islamabad, walima film crews in Karachi. The desk confirms the dates and the ceremony list before the enquiry reaches you, and routes it to the studios that cover that city.',
-              },
-              {
-                icon: Wallet,
-                title: 'Payment certainty on every date',
-                body: 'Clients pay 25% at booking, top up to 70% fourteen days before the first event, and settle the last 30% on the first shooting day before call time. The money is collected and held centrally. You hand raw cards to the vault, the family approves final edits, and your payout is released. No chasing balances at the stage.',
-              },
-              {
-                icon: Users,
-                title: 'Crew and kit when the date is bigger than your team',
-                body: 'Take the four-day wedding with nine crew. Pull second camera operators, lighting technicians, drone pilots and female floor shooters from the network bench, and lease cinema bodies and lighting for the assignment. You stay the lead studio on the booking.',
-              },
-              {
-                icon: Camera,
-                title: 'A profile that works as your shopfront',
-                body: 'Your own page carries your name, your rates, your packages, your album and your client words — indexed for the cities and ceremonies you cover. Clients open the album, read your terms and enquire against your calendar. No commission on the work you bring in yourself.',
-              },
+              { icon: Aperture, title: 'Gear protection, year-round', body: 'Bodies, lenses and lighting covered through the network floater policy: drops, transit, storage and generator surges. If a body fails on set, the desk sends a loaner from the member pool the same day.' },
+              { icon: Wallet, title: 'Your advance, 14 days out', body: 'When the client reaches 70% at the fourteen-day mark, up to 45% of the contract lands with you. Fuel, crew deposits and rentals are paid before the day, not out of your pocket.' },
+              { icon: Clapperboard, title: 'Two tracks, per booking', body: 'Full-Service for your signature dates. Production-Only for open slots and demanding clients. You pick on each booking.' },
+              { icon: BadgeCheck, title: 'Membership that pays for itself', body: 'A refundable verification bond, credited back after your first delivered booking. The annual fee is credited back booking by booking, so an active studio pays nothing net.' },
+              { icon: TrendingUp, title: 'Qualified local enquiries', body: 'Families searching for your city and ceremony land on your profile. The desk confirms date and budget before the enquiry reaches you.' },
+              { icon: Users, title: 'Second-shooter income', body: 'Pick up B-camera and operator shifts for other member studios on open weekdays. Fixed day rates, paid by bank transfer within 48 hours of wrap.' },
             ].map((item) => (
-              <Card
-                key={item.title}
-                className="bg-white border-stone-200 shadow-sm hover:shadow-md transition-shadow"
-              >
+              <Card key={item.title} className="bg-white border-stone-200 shadow-sm">
                 <CardContent className="p-7">
                   <item.icon className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
-                  <h3 className="font-playfair text-xl font-semibold text-stone-900">
-                    {item.title}
-                  </h3>
+                  <h3 className="font-playfair text-xl font-semibold text-stone-900">{item.title}</h3>
                   <p className="mt-3 text-stone-600 leading-relaxed">{item.body}</p>
                 </CardContent>
               </Card>
             ))}
           </div>
-          <div className="mt-10 rounded-xl border border-stone-200 bg-white p-7 text-center">
-            <p className="font-playfair text-xl text-stone-900">
-              See a member profile as a client sees it.
-            </p>
-            <p className="mx-auto mt-3 max-w-xl text-stone-600">
-              Rates, packages, crew, album and enquiry button — the page your studio gets.
-            </p>
-            <a
-              href="/talent/alveena"
-              className="mt-5 inline-flex items-center gap-2 border border-stone-900 px-6 py-3 text-sm font-medium text-stone-900 transition-colors hover:bg-stone-900 hover:text-white"
-            >
-              Open a live profile <ArrowRight className="h-4 w-4" />
-            </a>
-          </div>
         </div>
       </section>
 
-
-      {/* Production profiles */}
-      <section className="py-20 sm:py-24 bg-white border-y border-stone-200">
+      <section id="tracks" className="py-20 sm:py-24 bg-white border-y border-stone-200 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            How Creators Work Within the Collective
+            Full-Service or Production-Only
           </h2>
-          <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">
-            There is no artificial ranking or self-grading. We match assignments to
-            the exact production capacity of your team.
-          </p>
-          <div className="mt-12 grid md:grid-cols-3 gap-6">
-            {[
-              {
-                icon: Clapperboard,
-                title: 'Lead Studios & Production Anchors',
-                body: 'Front major multi-day weddings, commercial campaigns, and institutional productions. Bring your visual signature and brand identity; the desk coordinates client milestone payments, logistics, and additional vetted crew when dates overlap.',
-              },
-              {
-                icon: Camera,
-                title: 'Specialist & Solo Leads',
-                body: 'Take dedicated bookings under your own profile — intimate nikahs, portrait sessions, commercial runs, or privacy functions — with complete contract and deposit protection. You shoot the day; the desk handles client administration.',
-              },
-              {
-                icon: TrendingUp,
-                title: 'Field Crew & Rising Talent',
-                body: 'Work paid day-rate shifts on live sets as supporting shooters, lighting assistants, gimbal operators, and sound technicians. Learn set dynamics on high-stakes luxury weddings, access pro-grade gear, and build delivered proof with compensation locked on wrap.',
-              },
-            ].map((profile) => (
-              <Card key={profile.title} className="bg-stone-50 border-stone-200">
-                <CardContent className="p-7">
-                  <profile.icon className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
-                  <h3 className="font-playfair text-xl font-semibold text-stone-900">
-                    {profile.title}
-                  </h3>
-                  <p className="mt-3 text-stone-600 leading-relaxed">{profile.body}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Standards & badges */}
-      <section className="py-20 sm:py-24">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            Standards &amp; What the Badges Mean
-          </h2>
-          <div className="mt-12 grid md:grid-cols-2 gap-6">
-            <Card className="bg-white border-stone-200">
-              <CardContent className="p-7">
-                <div className="flex items-center gap-3">
-                  <BadgeCheck className="h-8 w-8 text-green-700" strokeWidth={1.75} />
-                  <div>
-                    <p className="font-semibold text-stone-900">Network-verified</p>
-                    <p className="text-xs text-stone-500 uppercase tracking-wider">
-                      The badge clients trust
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-4 text-stone-600 leading-relaxed">
-                  The desk has reviewed your portfolio, confirmed references, and
-                  verified your equipment redundancy and set etiquette. Your profile
-                  carries the verified badge and receives direct client matches and
-                  lead bookings.
-                </p>
-              </CardContent>
-            </Card>
-            <Card className="bg-white border-stone-200">
-              <CardContent className="p-7">
-                <div className="flex items-center gap-3">
-                  <Clock3 className="h-8 w-8 text-amber-600" strokeWidth={1.75} />
-                  <div>
-                    <p className="font-semibold text-stone-900">
-                      Association-verified — accreditation in progress
-                    </p>
-                    <p className="text-xs text-stone-500 uppercase tracking-wider">
-                      Active bench member
-                    </p>
-                  </div>
-                </div>
-                <p className="mt-4 text-stone-600 leading-relaxed">
-                  You are actively shooting network assignments while your technical
-                  onboarding and redundancy checks complete. Full deposit protection,
-                  day-rate floors, and equipment access apply from day one.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-          <div className="mt-8 bg-white border border-stone-200 rounded-xl p-7">
-            <h3 className="font-playfair text-lg font-semibold text-stone-900">
-              The Set Standard Every Member Holds
-            </h3>
-            <ul className="mt-4 space-y-3">
-              {[
-                {
-                  lead: 'Prompt Raw Ingest:',
-                  rest: ' All camera media handed off to the network vault within 24 hours of wrap.',
-                },
-                {
-                  lead: 'Absolute Modesty & Privacy:',
-                  rest: ' Uncompromising discretion on all ladies-only and private family assignments.',
-                },
-                {
-                  lead: 'Set Etiquette (Adab):',
-                  rest: ' Unshakable respect for elders, prayer times, set protocols, and family boundaries.',
-                },
-                {
-                  lead: 'Absolute Calendar Integrity:',
-                  rest: ' When a date is locked and funded under the Secured Milestone Protocol, your commitment to that family is non-negotiable.',
-                },
-              ].map((line) => (
-                <li key={line.lead} className="flex gap-3 text-stone-600">
-                  <CheckCircle2 className="h-5 w-5 text-yellow-700 flex-shrink-0 mt-0.5" strokeWidth={1.75} />
-                  <span>
-                    <span className="font-medium text-stone-800">{line.lead}</span>
-                    {line.rest}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      {/* Equipment Syndicate & Ingest Vault */}
-      <section className="py-20 sm:py-24 bg-white border-y border-stone-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            The Equipment Syndicate &amp; Ingest Vault
-          </h2>
-          <p className="mt-6 text-stone-600 leading-relaxed text-center max-w-2xl mx-auto">
-            High-end production requires serious hardware and ironclad data
-            pipelines. The network solves both so individual creators don&rsquo;t
-            carry the burden alone.
-          </p>
           <div className="mt-12 grid md:grid-cols-2 gap-6">
             <Card className="bg-stone-50 border-stone-200">
               <CardContent className="p-7">
                 <Video className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
-                <p className="text-xs text-stone-500 uppercase tracking-wider">
-                  The Equipment Syndicate — Hardware Access
-                </p>
-                <h3 className="mt-1 font-playfair text-xl font-semibold text-stone-900">
-                  Cinema Kits on Demand
-                </h3>
-                <p className="mt-3 text-stone-600 leading-relaxed">
-                  Through our local equipment relationships in Sialkot, Lahore, and
-                  the Twin Cities, verified members can reserve high-end camera
-                  bodies, cinema primes, gimbal packages, and wireless lighting rigs
-                  for network assignments. If hardware malfunctions on set, our local
-                  network hot-swaps replacement units within the hour.
-                </p>
+                <h3 className="font-playfair text-2xl font-semibold text-stone-900">Full-Service · 75% to you</h3>
+                <p className="mt-3 text-stone-600 leading-relaxed">Direct, shoot and grade your own edit. The desk runs the contract, billing and the day.</p>
+                <ul className="mt-4 space-y-2 text-sm text-stone-700">
+                  <li>Up to 45% at the fourteen-day mark</li>
+                  <li>20% after the on-site card backup, within 48h of wrap</li>
+                  <li>10% when the client signs off the edit</li>
+                </ul>
+                <p className="mt-4 text-sm text-stone-500">Miss a delivery date and you lose the final 10%, nothing more. Our editors finish the film and your name stays clean with the family.</p>
               </CardContent>
             </Card>
             <Card className="bg-stone-50 border-stone-200">
               <CardContent className="p-7">
                 <HardDrive className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
-                <p className="text-xs text-stone-500 uppercase tracking-wider">
-                  The Network Ingest Vault — Cash-Flow Engine
-                </p>
-                <h3 className="mt-1 font-playfair text-xl font-semibold text-stone-900">
-                  24-Hour Raw Custody &amp; Payout Release
-                </h3>
-                <p className="mt-3 text-stone-600 leading-relaxed">
-                  Within 24 hours of wrap, original camera cards are backed up across
-                  physical studio drives and our redundant cloud vault. Data ingest
-                  immediately clears your production day-rate. Because client funds
-                  are already secured under the Secured Milestone Protocol, you never wait on album approvals to
-                  get paid for shooting.
-                </p>
+                <h3 className="font-playfair text-2xl font-semibold text-stone-900">Production-Only · 60% to you</h3>
+                <p className="mt-3 text-stone-600 leading-relaxed">Shoot in your own style, hand the cards to our liaison at wrap, and you&rsquo;re done. No editing backlog, no revision calls.</p>
+                <ul className="mt-4 space-y-2 text-sm text-stone-700">
+                  <li>Up to 40% at the fourteen-day mark</li>
+                  <li>20% after the on-site card backup, within 48h of wrap</li>
+                </ul>
+                <p className="mt-4 text-sm text-stone-500">Use it to take more dates in peak season, and for clients you&rsquo;d rather not edit for.</p>
               </CardContent>
             </Card>
           </div>
+          <div className="mt-8 grid md:grid-cols-3 gap-6 text-sm text-stone-600">
+            <p><span className="font-medium text-stone-900">Crew paid direct.</span> Day rates on your roster are held by the desk and paid to each crew member after the backup.</p>
+            <p><span className="font-medium text-stone-900">You can walk away.</span> If the client hasn&rsquo;t reached 70% at the fourteen-day mark, the date goes back on your calendar.</p>
+            <p><span className="font-medium text-stone-900">You get paid regardless.</span> The desk is your counterparty. A family&rsquo;s late balance is the desk&rsquo;s problem, not yours.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 sm:py-24">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
+            Raise your direct rate to your network rate
+          </h2>
+          <p className="mt-4 text-center text-stone-600">
+            A network booking pays you 75% with no collection risk. A direct client asking for more than 25% off leaves you with less, and you carry the risk. On shoot-only work the line is 40%.
+          </p>
+          <div className="mt-10 space-y-4">
+            {[
+              '“This is my network rate. It includes a guaranteed crew, backup on the night and a delivery date the network stands behind.”',
+              '“For shoot-only I can go 40% lower, and that’s the floor. Below that I’m better off taking a network date.”',
+              '“I can’t hold a date without a deposit. Through the network you pay 25%, refundable for 48 hours.”',
+            ].map((line) => (
+              <blockquote key={line} className="border-l-2 border-yellow-700 bg-white px-5 py-4 text-stone-700">{line}</blockquote>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-20 sm:py-24 bg-white border-y border-stone-200">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 grid md:grid-cols-2 gap-6">
+          <Card className="bg-stone-50 border-stone-200">
+            <CardContent className="p-7">
+              <Camera className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
+              <h3 className="font-playfair text-xl font-semibold text-stone-900">The member gear pool</h3>
+              <p className="mt-3 text-stone-600 leading-relaxed">List idle bodies, lenses and lights for other members to rent. Everything in the pool is covered in transit, on set and in storage.</p>
+            </CardContent>
+          </Card>
+          <Card className="bg-stone-50 border-stone-200">
+            <CardContent className="p-7">
+              <Scale className="h-7 w-7 text-yellow-700 mb-4" strokeWidth={1.75} />
+              <h3 className="font-playfair text-xl font-semibold text-stone-900">Commercial and destination work</h3>
+              <p className="mt-3 text-stone-600 leading-relaxed">On large commercial and destination productions the network directs, and member studios are hired as directors of photography at set day rates. No agency overhead, no waiting on corporate invoices.</p>
+            </CardContent>
+          </Card>
+        </div>
+        <div className="mt-8 text-center">
+          <a href="/vendor-terms" className="text-sm text-yellow-800 underline underline-offset-4">Read the full studio terms</a>
         </div>
       </section>
 
