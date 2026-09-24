@@ -38,9 +38,9 @@ const VendorTerms: React.FC = () => (
 
     <header className="bg-ink text-background">
       <div className="mx-auto max-w-4xl px-6 py-20">
-        <p className="text-[11px] uppercase tracking-[0.3em] text-bronze">Supplier agreement</p>
+        <p className="text-sm uppercase tracking-[0.12em] text-bronze">Supplier agreement</p>
         <h1 className="mt-3 font-newsreader text-4xl leading-tight sm:text-5xl">Studio Terms</h1>
-        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-background/75">
+        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-background/90">
           The master agreement every accredited studio and crew member works under. {POLICY_VERSION}.
         </p>
       </div>

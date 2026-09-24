@@ -10,7 +10,7 @@ const IntakeBar: React.FC = () => (
       <h2 className="max-w-3xl font-newsreader text-3xl leading-tight text-background md:text-5xl">
         Send us the date. We&rsquo;ll come back with studios who are free.
       </h2>
-      <p className="mt-4 max-w-xl text-background/70">
+      <p className="mt-4 max-w-xl text-background/90">
         No charge for the search, and no obligation to book.
       </p>
 

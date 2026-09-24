@@ -28,7 +28,7 @@ const HeroPortfolioTeaser: React.FC = () => {
     >
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-10">
-          <p className="text-yellow-400/80 text-xs uppercase tracking-widest font-playfair mb-3">
+          <p className="text-yellow-400/80 text-sm uppercase tracking-[0.12em] font-playfair mb-3">
             Recent Work
           </p>
           <h2 className="font-playfair text-2xl md:text-3xl gold-text-gradient mb-2">

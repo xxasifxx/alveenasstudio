@@ -306,7 +306,7 @@ export default function About() {
       <main className="bg-[#faf9f7] text-stone-800">
         {/* ── 1. Hero: institutional mission (§2.1) ───────────────── */}
         <section className="px-6 pb-14 pt-16 text-center sm:pt-20">
-          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+          <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
             Institutional Trade Pedigree &amp; Governance
           </p>
           <h1 className="mx-auto mt-4 max-w-3xl font-playfair text-4xl leading-tight text-stone-900 sm:text-5xl">
@@ -324,7 +324,7 @@ export default function About() {
             {CREDIBILITY_BADGES.map(({ icon: Icon, label }) => (
               <span
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-medium text-stone-700"
+                className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700"
               >
                 <Icon className="h-3.5 w-3.5 text-yellow-700" aria-hidden="true" />
                 {label}
@@ -355,7 +355,7 @@ export default function About() {
         {/* ── 2. The Sialkot genesis (§2.2) ───────────────────────── */}
         <section className="border-t border-stone-200 bg-white px-6 py-16">
           <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               The Sialkot Genesis
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -365,10 +365,10 @@ export default function About() {
             <div className="mt-10 grid gap-6 md:grid-cols-2">
               <div className="border border-stone-300">
                 <div className="border-b border-stone-200 bg-stone-50 px-6 py-5 text-center">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-stone-600">
+                  <h3 className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-stone-600">
                     The Client's Trauma
                   </h3>
-                  <p className="mt-1 text-xs text-stone-500">What Pakistani families endured</p>
+                  <p className="mt-1 text-sm text-stone-700">What Pakistani families endured</p>
                 </div>
                 <ul>
                   {CLIENT_TRAUMA.map((item) => (
@@ -385,10 +385,10 @@ export default function About() {
 
               <div className="border border-stone-300">
                 <div className="border-b border-stone-200 bg-stone-50 px-6 py-5 text-center">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-stone-600">
+                  <h3 className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-stone-600">
                     The Studio's Bottleneck
                   </h3>
-                  <p className="mt-1 text-xs text-stone-500">What honest photographers faced</p>
+                  <p className="mt-1 text-sm text-stone-700">What honest photographers faced</p>
                 </div>
                 <ul>
                   {STUDIO_BOTTLENECK.map((item) => (
@@ -427,7 +427,7 @@ export default function About() {
         {/* ── 3. The production guarantor (§2.3) ──────────────────── */}
         <section className="border-t border-stone-200 px-6 py-16">
           <div className="mx-auto max-w-5xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               The Production Guarantor
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -442,7 +442,7 @@ export default function About() {
                     i < MOR_ROWS.length - 1 ? "border-b border-stone-100" : ""
                   }`}
                 >
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-stone-900">
+                  <h3 className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-stone-900">
                     <span className="text-yellow-700">{i + 1}. </span>
                     {title}
                   </h3>
@@ -466,7 +466,7 @@ export default function About() {
         {/* ── 4. The four foundational charters (§2.4) ────────────── */}
         <section className="border-t border-stone-200 bg-white px-6 py-16">
           <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               Foundational Charters
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -480,20 +480,20 @@ export default function About() {
                     <span className="flex h-10 w-10 items-center justify-center rounded-full border border-stone-300 bg-white">
                       <Icon className="h-5 w-5 text-yellow-700" aria-hidden="true" />
                     </span>
-                    <span className="font-mono text-xs text-stone-400">0{i + 1}</span>
+                    <span className="font-mono text-sm text-stone-700">0{i + 1}</span>
                   </div>
                   <h3 className="mt-4 font-playfair text-xl text-stone-900">{title}</h3>
-                  <p className="font-mono text-[11px] uppercase tracking-wider text-stone-500">
+                  <p className="font-mono text-sm uppercase tracking-wider text-stone-700">
                     {tag}
                   </p>
                   <p className="mt-3 text-sm font-medium text-stone-800">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-yellow-800">
+                    <span className="font-mono text-sm uppercase tracking-wider text-yellow-800">
                       Principle:{" "}
                     </span>
                     {principle}
                   </p>
                   <p className="mt-3 border-t border-stone-100 pt-3 text-sm leading-relaxed text-stone-600">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-yellow-800">
+                    <span className="font-mono text-sm uppercase tracking-wider text-yellow-800">
                       Operation:{" "}
                     </span>
                     {operation}
@@ -507,7 +507,7 @@ export default function About() {
         {/* ── 5. Physical desks & the senior human desk (§2.5) ────── */}
         <section className="border-t border-stone-200 px-6 py-16">
           <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               Leadership &amp; The Physical Booking Desk
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -570,7 +570,7 @@ export default function About() {
         {/* ── 6. The accreditation code (§2.6) ────────────────────── */}
         <section className="border-t border-stone-200 bg-white px-6 py-16">
           <div className="mx-auto max-w-5xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               The Accreditation Code
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -582,19 +582,19 @@ export default function About() {
                 <div key={standard} className="border border-stone-200 bg-[#faf9f7] p-6">
                   <div className="flex items-center gap-2">
                     <Icon className="h-4 w-4 shrink-0 text-yellow-700" aria-hidden="true" />
-                    <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-stone-900">
+                    <h3 className="font-mono text-sm font-semibold uppercase tracking-[0.12em] text-stone-900">
                       {standard}
                     </h3>
                   </div>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <p className="text-sm leading-relaxed text-stone-600">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-stone-500">
+                      <span className="font-mono text-sm uppercase tracking-wider text-stone-700">
                         Verification:{" "}
                       </span>
                       {criteria}
                     </p>
                     <p className="text-sm leading-relaxed text-stone-600">
-                      <span className="font-mono text-[10px] uppercase tracking-wider text-yellow-800">
+                      <span className="font-mono text-sm uppercase tracking-wider text-yellow-800">
                         Your benefit:{" "}
                       </span>
                       {benefit}
@@ -609,7 +609,7 @@ export default function About() {
         {/* ── 7. Patriarch & institutional FAQ (§2.7) ─────────────── */}
         <section className="border-t border-stone-200 px-6 py-16">
           <div className="mx-auto max-w-3xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               Patriarch &amp; Institutional FAQ
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -622,7 +622,7 @@ export default function About() {
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left">
                     <span className="font-medium text-stone-800">{f.q}</span>
                     <ChevronDown
-                      className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180"
+                      className="h-4 w-4 shrink-0 text-stone-700 transition-transform group-open:rotate-180"
                       aria-hidden="true"
                     />
                   </summary>
@@ -635,13 +635,13 @@ export default function About() {
 
         {/* ── 8. Closing concierge bar (§2.8) ─────────────────────── */}
         <section className="bg-stone-950 px-6 py-16 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-500">
+          <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-500">
             Direct Production Intake
           </p>
           <h2 className="mx-auto mt-3 max-w-xl font-playfair text-3xl text-stone-50">
             Plan your celebration with Pakistan's accredited collective.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-stone-400">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-stone-700">
             Submit your event dates, city, and privacy requirements. A senior desk coordinator will
             review collective availability and return a comprehensive brief within{" "}
             {SLA_RESPONSE_WINDOW_HOURS} hours.
@@ -665,7 +665,7 @@ export default function About() {
               WhatsApp the Senior Desk
             </a>
           </div>
-          <p className="mt-4 font-mono text-[11px] tracking-wide text-stone-500">
+          <p className="mt-4 font-mono text-sm tracking-wide text-stone-700">
             {WHATSAPP_DISPLAY}
           </p>
         </section>

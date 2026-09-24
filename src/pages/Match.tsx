@@ -135,7 +135,7 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
           <button
             type="button"
             onClick={onRemove}
-            className="inline-flex items-center gap-1 text-sm text-stone-500 hover:text-red-700 h-11"
+            className="inline-flex items-center gap-1 text-sm text-stone-700 hover:text-red-700 h-11"
           >
             <Trash2 className="h-4 w-4" /> Remove Day
           </button>
@@ -144,11 +144,11 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
 
       <div className="space-y-2">
         <Label>Key Portions &amp; Timeline Segments</Label>
-        <p className="text-xs text-stone-500">
+        <p className="text-sm text-stone-700">
           e.g., Bridal prep, stage arrivals, rukhsati, dinner &amp; family portraits.
         </p>
         {fields.length === 0 && (
-          <p className="text-sm text-stone-400">No portions yet — add one below.</p>
+          <p className="text-sm text-stone-700">No portions yet — add one below.</p>
         )}
         {fields.map((field, pIndex) => (
           <div
@@ -171,7 +171,7 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
             <button
               type="button"
               onClick={() => remove(pIndex)}
-              className="text-stone-400 hover:text-red-700"
+              className="text-stone-700 hover:text-red-700"
               aria-label="Remove portion"
             >
               <Trash2 className="h-4 w-4" />
@@ -392,7 +392,7 @@ const Match: React.FC = () => {
 
       <div className="max-w-3xl mx-auto px-6 py-16">
         {/* header */}
-        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+        <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
           The Production Desk Brief
         </p>
         <h1 className="font-playfair text-3xl md:text-4xl mb-4">
@@ -421,7 +421,7 @@ const Match: React.FC = () => {
             <li
               className={`flex-1 rounded-lg border px-4 py-3 ${
                 stage2Open
-                  ? 'border-stone-200 bg-white text-stone-500'
+                  ? 'border-stone-200 bg-white text-stone-700'
                   : 'border-yellow-700 bg-yellow-50 text-yellow-900 font-medium'
               }`}
             >
@@ -431,7 +431,7 @@ const Match: React.FC = () => {
               className={`flex-1 rounded-lg border px-4 py-3 ${
                 stage2Open
                   ? 'border-yellow-700 bg-yellow-50 text-yellow-900 font-medium'
-                  : 'border-stone-200 bg-white text-stone-500'
+                  : 'border-stone-200 bg-white text-stone-700'
               }`}
             >
               2 · Family Context &amp; Preferences — Opens as Needed
@@ -449,7 +449,7 @@ const Match: React.FC = () => {
               <div className="flex items-start gap-3">
                 <BadgeCheck className="h-6 w-6 text-green-700 mt-0.5 shrink-0" />
                 <div>
-                  <p className="text-xs uppercase tracking-[0.25em] text-green-700 mb-1">
+                  <p className="text-sm uppercase tracking-[0.12em] text-green-700 mb-1">
                     Production Brief Ready
                   </p>
                   <h2 className="font-playfair text-2xl mb-1">
@@ -464,7 +464,7 @@ const Match: React.FC = () => {
               </div>
 
               <div className="space-y-2">
-                <p className="text-xs font-medium uppercase tracking-wide text-stone-500">
+                <p className="text-sm font-medium uppercase tracking-wide text-stone-700">
                   Structured Brief Summary (Compiled for WhatsApp)
                 </p>
                 <pre className="whitespace-pre-wrap rounded-lg bg-[#faf9f7] border border-stone-200 p-4 text-sm text-stone-800 font-sans">
@@ -482,7 +482,7 @@ const Match: React.FC = () => {
 
               <dl className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                 <div className="rounded-md border border-stone-200 p-3">
-                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">
+                  <dt className="text-sm uppercase tracking-wide text-stone-700 mb-1">
                     Response SLA
                   </dt>
                   <dd className="text-stone-700">
@@ -493,7 +493,7 @@ const Match: React.FC = () => {
                   </dd>
                 </div>
                 <div className="rounded-md border border-stone-200 p-3">
-                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">
+                  <dt className="text-sm uppercase tracking-wide text-stone-700 mb-1">
                     Billing Structure
                   </dt>
                   <dd className="text-stone-700">
@@ -503,7 +503,7 @@ const Match: React.FC = () => {
                   </dd>
                 </div>
                 <div className="rounded-md border border-stone-200 p-3">
-                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">
+                  <dt className="text-sm uppercase tracking-wide text-stone-700 mb-1">
                     Pricing Transparency
                   </dt>
                   <dd className="text-stone-700">
@@ -514,7 +514,7 @@ const Match: React.FC = () => {
                   </dd>
                 </div>
                 <div className="rounded-md border border-stone-200 p-3">
-                  <dt className="text-xs uppercase tracking-wide text-stone-500 mb-1">
+                  <dt className="text-sm uppercase tracking-wide text-stone-700 mb-1">
                     Production Security
                   </dt>
                   <dd className="text-stone-700">
@@ -544,7 +544,7 @@ const Match: React.FC = () => {
                 </Button>
               </div>
 
-              <p className="text-xs text-stone-500 border-t border-stone-100 pt-4">
+              <p className="text-sm text-stone-700 border-t border-stone-100 pt-4">
                 <span className="font-medium text-stone-600">Security Guarantee</span> —
                 Photo Studio Network Client Pledge: Submitting a brief incurs zero
                 financial obligation. No payment is collected until you review a matched
@@ -564,7 +564,7 @@ const Match: React.FC = () => {
                   </span>
                   <div>
                     <h2 className="font-playfair text-xl">Event Essentials</h2>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-sm text-stone-700">
                       Occasion, city, and dates. This is all we need to check collective
                       availability.
                     </p>
@@ -622,7 +622,7 @@ const Match: React.FC = () => {
                   {errors.city?.message && (
                     <p className="text-sm text-red-700">{errors.city.message}</p>
                   )}
-                  <p className="text-xs text-stone-500">
+                  <p className="text-sm text-stone-700">
                     Planning across multiple cities or an unlisted region? Select your
                     primary hub — our regional production desks coordinate cross-city
                     transport and gear logistics.
@@ -632,7 +632,7 @@ const Match: React.FC = () => {
                 {/* 3 — the days (editable day-table, §3.1) */}
                 <div className="space-y-3">
                   <Label>Schedule &amp; Portions of the Event</Label>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-sm text-stone-700">
                     Add each day of your celebration. Approximate dates are completely
                     fine. For each day, you can specify key portions (e.g., ladies&rsquo;
                     mehndi, couple portraits, stage entrance) and mark segments that
@@ -672,7 +672,7 @@ const Match: React.FC = () => {
                     >
                       Continue to Production Brief <ArrowRight className="ml-2 h-4 w-4" />
                     </Button>
-                    <p className="text-xs text-stone-500">
+                    <p className="text-sm text-stone-700">
                       If your brief needs no specialized privacy or tone adjustments,
                       your WhatsApp dispatch compiles immediately — a short brief is a
                       valid brief.
@@ -697,7 +697,7 @@ const Match: React.FC = () => {
                       <h2 className="font-playfair text-xl">
                         Family Context &amp; Production Standards
                       </h2>
-                      <p className="text-xs text-stone-500">
+                      <p className="text-sm text-stone-700">
                         This section opened to help us configure your crew, privacy
                         protections, and communication preferences. Answer what feels
                         relevant; skip the rest.
@@ -713,7 +713,7 @@ const Match: React.FC = () => {
                         key={id}
                         className="rounded-lg border border-yellow-200 bg-yellow-50/50 p-4 space-y-1"
                       >
-                        <p className="text-xs uppercase tracking-wide text-yellow-700">
+                        <p className="text-sm uppercase tracking-wide text-yellow-700">
                           {panel.eyebrow}
                         </p>
                         <h3 className="font-medium text-yellow-900 flex items-center gap-2">

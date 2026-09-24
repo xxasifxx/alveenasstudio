@@ -95,7 +95,7 @@ const Index: React.FC = () => {
 
       {/* Where the network comes from — one line, stated plainly */}
       <section className="border-b border-sand bg-ink">
-        <p className="mx-auto max-w-6xl px-6 py-4 text-[13px] leading-relaxed text-background/75">
+        <p className="mx-auto max-w-6xl px-6 py-4 text-[13px] leading-relaxed text-background/90">
           Founded by{" "}
           <Link to="/talent/alveena" className="text-bronze hover:underline">
             Alveena Asif
@@ -110,7 +110,7 @@ const Index: React.FC = () => {
       {/* Featured studios — an earned spotlight from the directory */}
       <section id="studios" className="pt-20">
         <div className="mx-auto max-w-6xl px-6">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+          <p className="text-sm uppercase tracking-[0.12em] text-muted-foreground">
             Featured this month
           </p>
           <h2 className="mt-3 max-w-2xl font-newsreader text-[1.9rem] leading-[1.1] md:text-4xl">

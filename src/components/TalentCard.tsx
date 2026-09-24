@@ -6,7 +6,7 @@ function BadgeChip({ supplier }: { supplier: Supplier }) {
   const isVerified = supplier.badge === 'network-verified';
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-sm font-medium ${
         isVerified
           ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
           : 'border-amber-200 bg-amber-50 text-amber-800'
@@ -38,7 +38,7 @@ export default function TalentCard({ supplier }: { supplier: Supplier }) {
           />
         ) : (
           <div className="flex aspect-[4/5] w-full items-center justify-center bg-stone-100">
-            <Camera className="h-10 w-10 text-stone-300" aria-hidden="true" />
+            <Camera className="h-10 w-10 text-stone-700" aria-hidden="true" />
           </div>
         )}
       </Link>
@@ -53,13 +53,13 @@ export default function TalentCard({ supplier }: { supplier: Supplier }) {
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{supplier.headline}</p>
 
-        <p className="mt-3 flex items-start gap-1.5 text-xs text-stone-500">
+        <p className="mt-3 flex items-start gap-1.5 text-sm text-stone-700">
           <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-yellow-700" aria-hidden="true" />
           Hub: {supplier.homeCity} · Mobilizes to {supplier.citiesServed.join(', ')}
         </p>
 
         {affiliationSummary(supplier) && (
-          <p className="mt-1.5 flex items-start gap-1.5 text-xs text-stone-500">
+          <p className="mt-1.5 flex items-start gap-1.5 text-sm text-stone-700">
             <Users className="mt-0.5 h-3.5 w-3.5 shrink-0 text-yellow-700" aria-hidden="true" />
             {affiliationSummary(supplier)}
           </p>
@@ -69,18 +69,18 @@ export default function TalentCard({ supplier }: { supplier: Supplier }) {
           {supplier.crafts.slice(0, 3).map((craft) => (
             <span
               key={craft}
-              className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs text-stone-600"
+              className="rounded-full bg-stone-100 px-2.5 py-0.5 text-sm text-stone-600"
             >
               {CRAFT_LABELS[craft]}
             </span>
           ))}
           {extraCrafts > 0 && (
-            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs text-stone-500">
+            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-sm text-stone-700">
               +{extraCrafts} more
             </span>
           )}
           {supplier.womenOnlyCrew && (
-            <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs text-rose-700">
+            <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-sm text-rose-700">
               Female Camera Operators · Privacy Discretion
             </span>
           )}
@@ -95,7 +95,7 @@ export default function TalentCard({ supplier }: { supplier: Supplier }) {
           </Link>
           <Link
             to={`/match?supplier=${supplier.slug}`}
-            className="font-medium text-stone-500 hover:text-yellow-800"
+            className="font-medium text-stone-700 hover:text-yellow-800"
           >
             Request for Your Dates
           </Link>

@@ -242,7 +242,7 @@ const FilmReelPortfolio = () => {
             
             <div className="p-8">
               <h3 className="text-3xl font-playfair gold-text-gradient mb-2">{selectedImage.title}</h3>
-              <p className="text-gray-400 mb-4">{selectedImage.season} {selectedImage.year}</p>
+              <p className="text-gray-700 mb-4">{selectedImage.season} {selectedImage.year}</p>
               
               <p className="text-gray-300 font-playfair italic leading-relaxed mb-6">
                 "{selectedImage.poeticDescription}"

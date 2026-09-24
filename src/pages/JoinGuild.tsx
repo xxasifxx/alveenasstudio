@@ -186,7 +186,7 @@ const JoinGuild = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
-          <p className="text-yellow-500 text-sm font-medium tracking-[0.2em] uppercase mb-4">
+          <p className="text-yellow-500 text-sm font-medium tracking-[0.12em] uppercase mb-4">
             Photo Studio Network · Studio accreditation
           </p>
           <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl text-white font-semibold leading-tight">
@@ -219,7 +219,7 @@ const JoinGuild = () => {
 
       <section className="border-b border-stone-200 bg-stone-950 py-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <p className="text-center text-xs uppercase tracking-[0.3em] text-yellow-500">
+          <p className="text-center text-sm uppercase tracking-[0.12em] text-yellow-500">
             The founding studio&rsquo;s own book, 2021&ndash;2023
           </p>
           <div className="mt-8 grid grid-cols-2 gap-8 text-center md:grid-cols-4">
@@ -231,7 +231,7 @@ const JoinGuild = () => {
             ].map((stat) => (
               <div key={stat.label}>
                 <p className="font-playfair text-3xl text-white sm:text-4xl">{stat.figure}</p>
-                <p className="mt-2 text-xs leading-relaxed text-stone-400">{stat.label}</p>
+                <p className="mt-2 text-sm leading-relaxed text-stone-700">{stat.label}</p>
               </div>
             ))}
           </div>
@@ -280,7 +280,7 @@ const JoinGuild = () => {
                   <li>20% after the on-site card backup, within 48h of wrap</li>
                   <li>10% when the client signs off the edit</li>
                 </ul>
-                <p className="mt-4 text-sm text-stone-500">Miss a delivery date and you lose the final 10%, nothing more. Our editors finish the film and your name stays clean with the family.</p>
+                <p className="mt-4 text-sm text-stone-700">Miss a delivery date and you lose the final 10%, nothing more. Our editors finish the film and your name stays clean with the family.</p>
               </CardContent>
             </Card>
             <Card className="bg-stone-50 border-stone-200">
@@ -292,7 +292,7 @@ const JoinGuild = () => {
                   <li>Up to 40% at the fourteen-day mark</li>
                   <li>20% after the on-site card backup, within 48h of wrap</li>
                 </ul>
-                <p className="mt-4 text-sm text-stone-500">Use it to take more dates in peak season, and for clients you&rsquo;d rather not edit for.</p>
+                <p className="mt-4 text-sm text-stone-700">Use it to take more dates in peak season, and for clients you&rsquo;d rather not edit for.</p>
               </CardContent>
             </Card>
           </div>
@@ -434,7 +434,7 @@ const JoinGuild = () => {
 
                 <div className="space-y-2">
                   <Label>Working Territory</Label>
-                  <p className="text-xs text-stone-500">
+                  <p className="text-sm text-stone-700">
                     Select every territory you can realistically take bookings in.
                   </p>
                   <div className="flex flex-wrap gap-2">
@@ -543,7 +543,7 @@ const JoinGuild = () => {
                     placeholder="Instagram handle, YouTube reel, Drive folder, or portfolio website"
                     {...register('links')}
                   />
-                  <p className="text-xs text-stone-500">
+                  <p className="text-sm text-stone-700">
                     Direct links to recent live work are preferred.
                   </p>
                 </div>
@@ -586,7 +586,7 @@ const JoinGuild = () => {
                     <span className="font-medium">
                       I can serve as a dedicated female camera operator for ladies-only (privacy) functions.
                     </span>{' '}
-                    <span className="text-stone-500">
+                    <span className="text-stone-700">
                       Checked members are eligible for dedicated women-only
                       assignments. Strict family modesty and privacy protocols apply.
                     </span>
@@ -600,7 +600,7 @@ const JoinGuild = () => {
               >
                 Submit portfolio for accreditation
               </Button>
-              <p className="text-center text-sm text-stone-500">
+              <p className="text-center text-sm text-stone-700">
                 We review reels and kit lists within 48 hours. No exclusivity. Questions first?
                 WhatsApp {WHATSAPP_DISPLAY}.
               </p>

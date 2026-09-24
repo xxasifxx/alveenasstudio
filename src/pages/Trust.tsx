@@ -159,19 +159,19 @@ const Trust: React.FC = () => {
       {/* §2.1 Hero */}
       <section className="bg-stone-900 text-white">
         <div className="max-w-6xl mx-auto px-6 py-20">
-          <p className="text-xs uppercase tracking-[0.25em] text-yellow-400 mb-5">
+          <p className="text-sm uppercase tracking-[0.12em] text-yellow-400 mb-5">
             The Completion Guarantee &amp; Client Charter
           </p>
           <h1 className="font-playfair text-4xl md:text-5xl leading-tight mb-6">
             Every date protected. Every frame delivered.
           </h1>
-          <p className="text-white/75 text-lg max-w-3xl mb-4">
+          <p className="text-white/90 text-lg max-w-3xl mb-4">
             A wedding cannot be repeated. These published standards govern how your
             dates are locked, how your investment is safeguarded in segregated
             protected milestone payments, and how our central network vault ensures your films
             and heirloom albums are completed without delay.
           </p>
-          <p className="text-white/60 text-sm max-w-3xl mb-8">
+          <p className="text-white/90 text-sm max-w-3xl mb-8">
             Payment of the initial 25% date reservation deposit constitutes mutual
             acceptance of the published standards on this page, versioned by date.{" "}
             {POLICY_VERSION}.
@@ -192,7 +192,7 @@ const Trust: React.FC = () => {
 
       {/* §2.2 The Two-Ledger Architecture */}
       <section className="max-w-6xl mx-auto px-6 py-20">
-        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+        <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
           Two Ledgers · One Complete Guarantee
         </p>
         <h2 className="font-playfair text-3xl md:text-4xl mb-4">
@@ -208,7 +208,7 @@ const Trust: React.FC = () => {
         <div className="bg-white border border-stone-200 rounded-2xl shadow-sm overflow-hidden">
           {/* Client billing journey */}
           <div className="p-8 border-b border-stone-200 bg-[#faf9f7]">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500 mb-6">
+            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-stone-700 mb-6">
               Client Billing Journey — 3 Simple Steps, Paid Before the First Frame
             </p>
             <div className="flex flex-col md:flex-row md:items-stretch gap-3">
@@ -233,20 +233,20 @@ const Trust: React.FC = () => {
                 </p>
               </div>
             </div>
-            <p className="text-stone-500 text-sm mt-5 max-w-3xl">
+            <p className="text-stone-700 text-sm mt-5 max-w-3xl">
               Suppliers spend zero out-of-pocket until this 14-day threshold. The
               client is completely settled — the network holds the remaining balance until delivery.
             </p>
           </div>
           {/* Supplier incentive gates */}
           <div className="p-8 bg-stone-900 text-white">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-400 mb-6">
+            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-yellow-400 mb-6">
               Supplier Incentive Gates — Skin in the Game &amp; Data Safety
             </p>
             <div className="flex flex-col md:flex-row md:items-stretch gap-3">
               <div className="flex-1 bg-white/5 border border-white/15 rounded-xl p-5">
                 <p className="font-playfair text-lg mb-1">Gate 1: Vault Ingest Payout</p>
-                <p className="text-white/70 text-sm">
+                <p className="text-white/90 text-sm">
                   Raw camera cards verified in the network master vault within
                   24–48 hours of wrap to clear shooting fees.
                 </p>
@@ -255,7 +255,7 @@ const Trust: React.FC = () => {
               <ArrowDown className="md:hidden self-center h-5 w-5 text-yellow-400 mx-auto" />
               <div className="flex-1 bg-white/5 border border-white/15 rounded-xl p-5">
                 <p className="font-playfair text-lg mb-1">Gate 2: Delivery &amp; Acceptance Payout</p>
-                <p className="text-white/70 text-sm">
+                <p className="text-white/90 text-sm">
                   Final films &amp; heirloom albums approved; forfeited to a backup
                   editor if stalled.
                 </p>
@@ -268,7 +268,7 @@ const Trust: React.FC = () => {
       {/* §2.3 The Client Billing Journey */}
       <section className="bg-white border-y border-stone-200 py-20">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+          <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
             The Client Billing Journey
           </p>
           <h2 className="font-playfair text-3xl md:text-4xl mb-10">
@@ -281,12 +281,12 @@ const Trust: React.FC = () => {
                 className="bg-[#faf9f7] border border-stone-200 rounded-xl p-7"
               >
                 <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 mb-2">
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700 shrink-0">
+                  <p className="text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700 shrink-0">
                     {s.step}
                   </p>
                   <h3 className="font-playfair text-xl text-stone-900">{s.headline}</h3>
                 </div>
-                <p className="text-sm text-stone-500 mb-3">{s.timing}</p>
+                <p className="text-sm text-stone-700 mb-3">{s.timing}</p>
                 <p className="text-stone-600 text-sm leading-relaxed">{s.body}</p>
                 {s.step === "Step 2" && (
                   <p className="text-stone-600 text-sm leading-relaxed mt-4">
@@ -298,12 +298,12 @@ const Trust: React.FC = () => {
             ))}
             <div className="bg-yellow-50 border border-yellow-200 rounded-xl p-7">
               <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 mb-2">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700 shrink-0">
+                <p className="text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700 shrink-0">
                   Callout
                 </p>
                 <h3 className="font-playfair text-xl text-stone-900">Conditional Early Lock</h3>
               </div>
-              <p className="text-sm text-stone-500 mb-3">
+              <p className="text-sm text-stone-700 mb-3">
                 Between Booking &amp; T-14 (Agreed in Writing)
               </p>
               <p className="text-stone-700 text-sm leading-relaxed">
@@ -320,7 +320,7 @@ const Trust: React.FC = () => {
 
       {/* §2.4 The Supplier Incentive Ledger */}
       <section className="max-w-6xl mx-auto px-6 py-20">
-        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+        <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
           The Delivery Mechanism
         </p>
         <h2 className="font-playfair text-3xl md:text-4xl mb-4">
@@ -349,7 +349,7 @@ const Trust: React.FC = () => {
       {/* §2.5 The Network Safety Net */}
       <section className="bg-white border-y border-stone-200 py-20">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+          <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
             The Network Safety Net
           </p>
           <h2 className="font-playfair text-3xl md:text-4xl mb-4">
@@ -366,7 +366,7 @@ const Trust: React.FC = () => {
                   <span className="flex items-center justify-center h-11 w-11 rounded-full bg-yellow-50 border border-yellow-200 mb-4">
                     <n.icon className="h-5 w-5 text-yellow-700" />
                   </span>
-                  <p className="text-xs font-semibold uppercase tracking-[0.2em] text-stone-500 mb-1">
+                  <p className="text-sm font-semibold uppercase tracking-[0.12em] text-stone-700 mb-1">
                     {n.risk}
                   </p>
                   <h3 className="font-playfair text-lg mb-2 leading-snug">{n.headline}</h3>
@@ -385,7 +385,7 @@ const Trust: React.FC = () => {
             <Card key={p.title} className="bg-stone-900 text-white border-stone-800 shadow-sm">
               <CardContent className="p-8 flex flex-col h-full">
                 <h3 className="font-playfair text-2xl mb-3">{p.title}</h3>
-                <p className="text-white/70 text-sm leading-relaxed mb-6">{p.summary}</p>
+                <p className="text-white/90 text-sm leading-relaxed mb-6">{p.summary}</p>
                 <Link
                   to={p.to}
                   className="mt-auto inline-flex items-center text-yellow-400 hover:text-yellow-300 text-sm font-medium"
@@ -401,7 +401,7 @@ const Trust: React.FC = () => {
       {/* Full law — cancellation (TRUST-002: §1.4 verbatim + C-16) */}
       <section id="cancellation" className="bg-white border-y border-stone-200 py-20 scroll-mt-6">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+          <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
             Cancellation &amp; Fair Refund Policy
           </p>
           <h2 className="font-playfair text-3xl md:text-4xl mb-4">
@@ -440,7 +440,7 @@ const Trust: React.FC = () => {
 
       {/* Full law — privacy & consent (declared + evidenced, R-11/G7) */}
       <section id="privacy" className="max-w-6xl mx-auto px-6 py-20 scroll-mt-6">
-        <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+        <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
           Privacy, Modesty &amp; Evidenced Consent
         </p>
         <h2 className="font-playfair text-3xl md:text-4xl mb-4">
@@ -469,7 +469,7 @@ const Trust: React.FC = () => {
       {/* §2.7 Private Concierge Intake */}
       <section className="bg-white border-y border-stone-200 py-20">
         <div className="max-w-6xl mx-auto px-6">
-          <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+          <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
             Private Intake
           </p>
           <h2 className="font-playfair text-3xl md:text-4xl mb-6">
@@ -527,7 +527,7 @@ const Trust: React.FC = () => {
       {/* TRUST-008 — governance strip: version pin + operator sign-off placeholder (R-12) */}
       <section className="border-t border-stone-200 bg-[#faf9f7]">
         <div className="max-w-6xl mx-auto px-6 py-6">
-          <p className="text-xs text-stone-500">
+          <p className="text-sm text-stone-700">
             {POLICY_VERSION} · Institutional Completion Charter · Operator sign-off:
             pending — Alveena
           </p>

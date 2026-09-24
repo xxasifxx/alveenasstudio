@@ -15,7 +15,7 @@ const HeroShowroom: React.FC = () => (
     <div className="absolute inset-x-0 bottom-0 h-1/2 bg-ink/45 md:h-2/5" />
 
     <div className="relative w-full max-w-6xl mx-auto px-6 pb-10 pt-24 md:pb-14">
-      <p className="text-[10px] uppercase tracking-[0.35em] text-bronze">
+      <p className="text-sm uppercase tracking-[0.12em] text-bronze">
         Accredited studios
       </p>
 

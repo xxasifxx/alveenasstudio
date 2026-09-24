@@ -131,7 +131,7 @@ const ServicesSection = () => {
                     <Icon className="w-8 h-8 text-yellow-400" />
                   </div>
                   <h3 className="text-2xl font-playfair text-white mb-3">{service.title}</h3>
-                  <p className="text-gray-400 mb-4">{service.description}</p>
+                  <p className="text-gray-700 mb-4">{service.description}</p>
                   <p className="text-sm text-yellow-400/80 italic mb-4">{service.marketShare}</p>
                 </div>
 
@@ -170,37 +170,37 @@ const ServicesSection = () => {
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
               <div className="text-2xl font-bold text-yellow-400 mb-2">63%</div>
               <div className="text-white font-medium mb-1">Wedding Services</div>
-              <div className="text-gray-400 text-sm">Primary revenue stream</div>
+              <div className="text-gray-700 text-sm">Primary revenue stream</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
               <div className="text-2xl font-bold text-yellow-400 mb-2">9%</div>
               <div className="text-white font-medium mb-1">Corporate Events</div>
-              <div className="text-gray-400 text-sm">Growing market segment</div>
+              <div className="text-gray-700 text-sm">Growing market segment</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
               <div className="text-2xl font-bold text-yellow-400 mb-2">9%</div>
               <div className="text-white font-medium mb-1">Real Estate</div>
-              <div className="text-gray-400 text-sm">Underserved opportunity</div>
+              <div className="text-gray-700 text-sm">Underserved opportunity</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
               <div className="text-2xl font-bold text-yellow-400 mb-2">9%</div>
               <div className="text-white font-medium mb-1">Personal Branding</div>
-              <div className="text-gray-400 text-sm">Digital age demand</div>
+              <div className="text-gray-700 text-sm">Digital age demand</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
               <div className="text-2xl font-bold text-yellow-400 mb-2">8%</div>
               <div className="text-white font-medium mb-1">Restaurant & F&B</div>
-              <div className="text-gray-400 text-sm">Social media driven</div>
+              <div className="text-gray-700 text-sm">Social media driven</div>
             </div>
             
             <div className="text-center p-6 bg-yellow-400/10 rounded-2xl">
               <div className="text-2xl font-bold text-yellow-400 mb-2">2%</div>
               <div className="text-white font-medium mb-1">Education & Training</div>
-              <div className="text-gray-400 text-sm">Community building</div>
+              <div className="text-gray-700 text-sm">Community building</div>
             </div>
           </div>
           
@@ -226,7 +226,7 @@ const ServicesSection = () => {
                   <span className="text-black font-bold text-xl">{item.step}</span>
                 </div>
                 <h4 className="text-xl font-playfair text-white mb-2">{item.title}</h4>
-                <p className="text-gray-400 text-sm">{item.description}</p>
+                <p className="text-gray-700 text-sm">{item.description}</p>
               </div>
             ))}
           </div>
