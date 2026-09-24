@@ -167,7 +167,7 @@ const Trust: React.FC = () => {
           </h1>
           <p className="text-white/90 text-lg max-w-3xl mb-4">
             A wedding cannot be repeated. These published standards govern how your
-            dates are locked, how your investment is safeguarded in segregated
+            dates are locked, how your investment is safeguarded through protected
             protected milestone payments, and how our central network vault ensures your films
             and heirloom albums are completed without delay.
           </p>

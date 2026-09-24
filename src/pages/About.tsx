@@ -67,7 +67,7 @@ const ABOUT_JSON_LD = {
 
 const CREDIBILITY_BADGES = [
   { icon: MapPin, label: "Founded in Sialkot Industrial Triangle" },
-  { icon: FileSignature, label: "Merchant of Record Legal Backing" },
+  { icon: FileSignature, label: "Clearing desk on every booking" },
   { icon: Building2, label: "Active Physical Production Desks" },
   { icon: Lock, label: "Central Vault Data Underwrite" },
 ];
@@ -117,7 +117,7 @@ const MOR_ROWS = [
   },
   {
     title: "Protected Milestone Payments",
-    body: "Your deposit is held in the network's segregated collection account. Released to crews only upon vault ingest.",
+    body: "Your deposit is held by the clearing desk. Studios are paid against milestones after card backup.",
   },
   {
     title: "Active Bench Redundancy",

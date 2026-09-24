@@ -239,7 +239,7 @@ const EXPANSION_PROVIDES = [
   {
     icon: FileCheck,
     title: "Contract-Backed Protected Milestone Payments",
-    body: "Funds deposited into segregated collection account before load-in; zero chasing families for final stage balances at 3:00 AM.",
+    body: "The clearing desk collects from the family and pays you on schedule. No chasing balances on the night.",
   },
   {
     icon: Package,
