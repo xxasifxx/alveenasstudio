@@ -17,7 +17,7 @@ const Navbar = () => {
               Alveena's
             </span>
           </div>
-          <span className="font-playfair text-xs tracking-wider uppercase text-yellow-400 -mt-5 ml-2">
+          <span className="font-playfair text-sm tracking-wider uppercase text-yellow-400 -mt-5 ml-2">
             Photography
           </span>
         </div>

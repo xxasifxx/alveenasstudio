@@ -165,7 +165,7 @@ const CulturalCredentials: React.FC = () => {
               <div className="bg-gradient-to-br from-gray-900/80 via-black/80 to-gray-900/80 backdrop-blur-md border border-yellow-400/20 rounded-xl p-6 hover:border-yellow-400/40 transition-all duration-300">
                 <div className="text-4xl font-bold gold-text-gradient mb-2">{stat.number}</div>
                 <div className="text-white font-playfair font-semibold mb-2">{stat.label}</div>
-                <div className="text-gray-400 text-sm">{stat.description}</div>
+                <div className="text-gray-700 text-sm">{stat.description}</div>
               </div>
             </div>
           ))}
@@ -213,11 +213,11 @@ const CulturalCredentials: React.FC = () => {
                   {/* Content */}
                   <h4 className="text-white font-playfair font-semibold text-lg mb-2">{credential.title}</h4>
                   <p className="text-yellow-400 font-medium text-sm mb-2">{credential.organization}</p>
-                  <p className="text-gray-400 text-sm mb-3">{credential.description}</p>
+                  <p className="text-gray-700 text-sm mb-3">{credential.description}</p>
                   
                   {/* Year Badge */}
                   <div className="inline-block bg-yellow-400/10 border border-yellow-400/20 rounded-full px-3 py-1">
-                    <span className="text-yellow-400 text-xs font-medium">{credential.year}</span>
+                    <span className="text-yellow-400 text-sm font-medium">{credential.year}</span>
                   </div>
                 </motion.div>
               );
@@ -253,10 +253,10 @@ const CulturalCredentials: React.FC = () => {
                 
                 <h4 className="text-white font-playfair font-semibold text-lg mb-2">{involvement.organization}</h4>
                 <p className="text-yellow-400 font-medium text-sm mb-2">{involvement.role}</p>
-                <p className="text-gray-400 text-sm mb-3">{involvement.description}</p>
+                <p className="text-gray-700 text-sm mb-3">{involvement.description}</p>
                 
                 <div className="inline-block bg-yellow-400/10 border border-yellow-400/20 rounded-full px-3 py-1">
-                  <span className="text-yellow-400 text-xs font-medium">{involvement.years}</span>
+                  <span className="text-yellow-400 text-sm font-medium">{involvement.years}</span>
                 </div>
               </motion.div>
             ))}
@@ -290,17 +290,17 @@ const CulturalCredentials: React.FC = () => {
             <div className="flex justify-center items-center space-x-6">
               <div className="text-center">
                 <Star className="w-6 h-6 text-yellow-400 mx-auto mb-1" />
-                <div className="text-sm text-gray-400">Verified Credentials</div>
+                <div className="text-sm text-gray-700">Verified Credentials</div>
               </div>
               <div className="w-px h-8 bg-yellow-400/20"></div>
               <div className="text-center">
                 <Heart className="w-6 h-6 text-yellow-400 mx-auto mb-1" />
-                <div className="text-sm text-gray-400">Community Trusted</div>
+                <div className="text-sm text-gray-700">Community Trusted</div>
               </div>
               <div className="w-px h-8 bg-yellow-400/20"></div>
               <div className="text-center">
                 <Building className="w-6 h-6 text-yellow-500 mx-auto mb-1" />
-                <div className="text-sm text-gray-400">Religiously Sensitive</div>
+                <div className="text-sm text-gray-700">Religiously Sensitive</div>
               </div>
             </div>
           </div>

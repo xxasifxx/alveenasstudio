@@ -48,7 +48,7 @@ const Column: React.FC<{ title: string; links: { to: string; label: string }[] }
 );
 
 const SiteFooter: React.FC = () => (
-  <footer className="bg-ink text-stone-400">
+  <footer className="bg-ink text-stone-700">
     <div className="max-w-6xl mx-auto px-6 py-14 grid gap-10 md:grid-cols-3">
       <div>
         <Link to="/" className="inline-flex items-center gap-2 text-stone-100">
@@ -79,7 +79,7 @@ const SiteFooter: React.FC = () => (
     </div>
 
     <div className="border-t border-stone-800">
-      <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col gap-2 text-center text-xs text-stone-500 md:flex-row md:justify-between md:text-left">
+      <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col gap-2 text-center text-sm text-stone-700 md:flex-row md:justify-between md:text-left">
         <p>© {new Date().getFullYear()} Photo Studio Network · photo-studio.online</p>
         <p>Deposits held by the desk and released on delivery.</p>
       </div>

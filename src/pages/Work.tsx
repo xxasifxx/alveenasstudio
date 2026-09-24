@@ -45,7 +45,7 @@ const Work: React.FC = () => {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/30" />
         <div className="relative max-w-6xl mx-auto px-6 pb-14 pt-32 w-full">
-          <p className="text-xs uppercase tracking-[0.25em] text-yellow-300 mb-4">
+          <p className="text-sm uppercase tracking-[0.12em] text-yellow-300 mb-4">
             The Visual Archive
           </p>
           <h1 className="font-playfair text-4xl md:text-6xl text-white leading-tight max-w-2xl">
@@ -62,7 +62,7 @@ const Work: React.FC = () => {
               (badge) => (
                 <span
                   key={badge}
-                  className="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs font-medium text-white backdrop-blur-sm"
+                  className="rounded-full border border-white/30 bg-white/10 px-3 py-1 text-sm font-medium text-white backdrop-blur-sm"
                 >
                   {badge}
                 </span>
@@ -92,7 +92,7 @@ const Work: React.FC = () => {
 
         {/* Discretion & Consent explainer */}
         <div className="mt-8 rounded-lg border border-rose-200 bg-rose-50 p-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-rose-700">
+          <p className="text-sm font-semibold uppercase tracking-[0.12em] text-rose-700">
             Our Non-Exhibition Guarantee
           </p>
           <h2 className="mt-2 font-playfair text-xl font-semibold text-stone-900">
@@ -129,7 +129,7 @@ const Work: React.FC = () => {
                 />
                 <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-4 pt-10 translate-y-1 opacity-95 transition-transform duration-300 group-hover:translate-y-0">
                   <p className="text-white font-medium">{w.title}</p>
-                  <p className="text-white/75 text-sm mt-0.5">
+                  <p className="text-white/90 text-sm mt-0.5">
                     {w.city} · Lead Studio:{' '}
                     {supplier ? (
                       <Link to={`/talent/${supplier.slug}`} className="underline underline-offset-2 hover:text-yellow-300">
@@ -139,7 +139,7 @@ const Work: React.FC = () => {
                       'Network photographer'
                     )}
                   </p>
-                  <span className="mt-2 inline-block rounded-full border border-white/30 bg-white/10 px-2 py-0.5 text-[11px] font-medium text-white/90">
+                  <span className="mt-2 inline-block rounded-full border border-white/30 bg-white/10 px-2 py-0.5 text-sm font-medium text-white/90">
                     {WORK_CATEGORY_LABELS[w.category]}
                   </span>
                   <div className="mt-2 flex flex-wrap items-center gap-3 text-sm opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -169,7 +169,7 @@ const Work: React.FC = () => {
       {reels.length > 0 && (
         <section className="border-t border-stone-200 bg-white">
           <div className="max-w-6xl mx-auto px-6 py-14">
-            <p className="text-xs uppercase tracking-[0.25em] text-yellow-700 mb-3">
+            <p className="text-sm uppercase tracking-[0.12em] text-yellow-700 mb-3">
               Motion &amp; Cinema
             </p>
             <h2 className="font-playfair text-3xl md:text-4xl text-stone-900 max-w-2xl">
@@ -200,7 +200,7 @@ const Work: React.FC = () => {
                         href={`https://www.instagram.com/${supplier.instagramHandle}/`}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-stone-500 underline underline-offset-2 hover:text-yellow-800"
+                        className="text-stone-700 underline underline-offset-2 hover:text-yellow-800"
                       >
                         {' '}(@{supplier.instagramHandle})
                       </a>
@@ -215,7 +215,7 @@ const Work: React.FC = () => {
 
       {/* CTA */}
       <section className="max-w-3xl mx-auto px-6 py-16 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-yellow-700 mb-4">
+        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700 mb-4">
           Begin Your Curation
         </p>
         <Camera className="h-6 w-6 mx-auto text-yellow-700 mb-4" />

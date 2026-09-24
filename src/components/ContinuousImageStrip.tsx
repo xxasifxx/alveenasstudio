@@ -186,7 +186,7 @@ const ContinuousImageStrip = ({
           {/* Active blurbs */}
           {blurbs && blurbs[activeImageIndex] && blurbs[activeImageIndex].length > 0 && (
             <div className="mb-3 w-full transition-opacity duration-500">
-              <div className="text-xs md:text-sm text-white/90 leading-tight">
+              <div className="text-sm md:text-sm text-white/90 leading-tight">
                 {blurbs[activeImageIndex].map((blurb, index) => (
                   <div key={index} className="mb-2 last:mb-0">
                     {blurb}
@@ -198,7 +198,7 @@ const ContinuousImageStrip = ({
           
           {/* Active final statement */}
           {finalStatements && finalStatements[activeImageIndex] && (
-            <div className="text-xs md:text-sm text-yellow-100 italic font-playfair drop-shadow-lg transition-opacity duration-500 text-center md:text-left leading-tight">
+            <div className="text-sm md:text-sm text-yellow-100 italic font-playfair drop-shadow-lg transition-opacity duration-500 text-center md:text-left leading-tight">
               {finalStatements[activeImageIndex]}
             </div>
           )}

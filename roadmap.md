@@ -8,3 +8,7 @@
 - [x] Studio terms: mutual covenant rewrite
 - [x] Trust / pricing / overseas / studio terms lines: payment wording
 - [x] Verify script wave5-clearing + full checks + browser pass
+
+## Readability & trimming (done)
+- [x] Low-vision font, 17px base, no text under 14px, stronger contrast
+- [x] Trimmed About, Trust, Pricing, Privacy, Overseas, Partners

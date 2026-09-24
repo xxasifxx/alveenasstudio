@@ -258,7 +258,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
     >
       {/* One bar: where you are, and the one action */}
       <div className="flex items-center justify-between gap-3 border-b border-[#8A6A2F]/30 px-3 py-2.5 sm:px-6">
-        <p className="min-w-0 truncate text-[11px] uppercase tracking-[0.24em] text-[#C8A45C]">
+        <p className="min-w-0 truncate text-sm uppercase tracking-[0.12em] text-[#C8A45C]">
           {studioName} · {leaf.ceremony}
           <span className="ml-3 text-[#C8A45C]/50">
             {index + 1} / {leaves.length}
@@ -271,7 +271,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
             )}
             target="_blank"
             rel="noopener noreferrer"
-            className="mr-1 hidden items-center gap-2 border border-[#8A6A2F] px-4 py-2 text-xs text-[#C8A45C] transition-colors hover:bg-[#8A6A2F] hover:text-background sm:inline-flex"
+            className="mr-1 hidden items-center gap-2 border border-[#8A6A2F] px-4 py-2 text-sm text-[#C8A45C] transition-colors hover:bg-[#8A6A2F] hover:text-background sm:inline-flex"
           >
             <MessageCircle className="h-3.5 w-3.5" /> Check dates
           </a>
@@ -425,14 +425,14 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
         {/* End of album, in place of a dead arrow */}
         {atEnd && zoom === 1 && (
-          <span className="pointer-events-none absolute bottom-3 right-3 text-[10px] uppercase tracking-[0.28em] text-[#C8A45C]/55 sm:bottom-5 sm:right-6">
+          <span className="pointer-events-none absolute bottom-3 right-3 text-sm uppercase tracking-[0.12em] text-[#C8A45C]/55 sm:bottom-5 sm:right-6">
             End of album
           </span>
         )}
 
         {/* Zoom affordance, briefly */}
         <span
-          className={`pointer-events-none absolute bottom-3 left-3 text-[10px] uppercase tracking-[0.24em] text-[#C8A45C]/55 transition-opacity duration-700 max-sm:hidden sm:bottom-5 sm:left-6 ${
+          className={`pointer-events-none absolute bottom-3 left-3 text-sm uppercase tracking-[0.12em] text-[#C8A45C]/55 transition-opacity duration-700 max-sm:hidden sm:bottom-5 sm:left-6 ${
             hint && zoom === 1 ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -450,7 +450,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <span className="text-[10px] uppercase tracking-[0.28em] text-[#C8A45C]/60">
+        <span className="text-sm uppercase tracking-[0.12em] text-[#C8A45C]/60">
           {atEnd ? 'End of album' : `${index + 1} / ${leaves.length}`}
         </span>
         <button
@@ -465,14 +465,14 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
       {/* Binding note, one line */}
       <div className="flex items-center justify-between gap-3 border-t border-[#8A6A2F]/30 px-3 py-2.5 sm:px-6">
-        <p className="truncate text-[11px] text-[#C8A45C]/55">{coverNote}</p>
+        <p className="truncate text-sm text-[#C8A45C]/55">{coverNote}</p>
         <a
           href={buildWhatsAppHref(
             `Hello — I've just looked through ${studioName}'s album. Could you check their dates for me?`,
           )}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex shrink-0 items-center gap-2 border border-[#8A6A2F] px-4 py-2 text-xs text-[#C8A45C] transition-colors hover:bg-[#8A6A2F] hover:text-background sm:hidden"
+          className="inline-flex shrink-0 items-center gap-2 border border-[#8A6A2F] px-4 py-2 text-sm text-[#C8A45C] transition-colors hover:bg-[#8A6A2F] hover:text-background sm:hidden"
         >
           <MessageCircle className="h-3.5 w-3.5" /> Check dates
         </a>

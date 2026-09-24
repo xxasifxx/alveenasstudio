@@ -21,7 +21,7 @@ function BadgeChip({ supplier }: { supplier: Supplier }) {
   const isVerified = supplier.badge === 'network-verified';
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-sm font-medium ${
         isVerified
           ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
           : 'border-amber-200 bg-amber-50 text-amber-800'
@@ -53,7 +53,7 @@ function SupplierCard({ supplier }: { supplier: Supplier }) {
           />
         ) : (
           <div className="flex aspect-[4/5] w-full items-center justify-center bg-stone-100">
-            <Camera className="h-10 w-10 text-stone-300" aria-hidden="true" />
+            <Camera className="h-10 w-10 text-stone-700" aria-hidden="true" />
           </div>
         )}
       </Link>
@@ -68,7 +68,7 @@ function SupplierCard({ supplier }: { supplier: Supplier }) {
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{supplier.headline}</p>
 
-        <p className="mt-3 flex items-start gap-1.5 text-xs text-stone-500">
+        <p className="mt-3 flex items-start gap-1.5 text-sm text-stone-700">
           <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-yellow-700" aria-hidden="true" />
           Hub: {supplier.homeCity} · Mobilizes to {supplier.citiesServed.join(', ')}
         </p>
@@ -77,18 +77,18 @@ function SupplierCard({ supplier }: { supplier: Supplier }) {
           {supplier.crafts.slice(0, 3).map((craft) => (
             <span
               key={craft}
-              className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs text-stone-600"
+              className="rounded-full bg-stone-100 px-2.5 py-0.5 text-sm text-stone-600"
             >
               {CRAFT_LABELS[craft]}
             </span>
           ))}
           {extraCrafts > 0 && (
-            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-xs text-stone-500">
+            <span className="rounded-full bg-stone-100 px-2.5 py-0.5 text-sm text-stone-700">
               +{extraCrafts} more
             </span>
           )}
           {supplier.womenOnlyCrew && (
-            <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-xs text-rose-700">
+            <span className="rounded-full border border-rose-200 bg-rose-50 px-2.5 py-0.5 text-sm text-rose-700">
               Female Camera Operators · Privacy Discretion
             </span>
           )}
@@ -103,7 +103,7 @@ function SupplierCard({ supplier }: { supplier: Supplier }) {
           </Link>
           <Link
             to={`/match?supplier=${supplier.slug}`}
-            className="font-medium text-stone-500 hover:text-yellow-800"
+            className="font-medium text-stone-700 hover:text-yellow-800"
           >
             Request for Your Dates
           </Link>
@@ -186,7 +186,7 @@ export default function Talent() {
       <section className="border-b border-stone-200 bg-[#faf9f7]">
         <div className="container mx-auto px-4 py-14 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.25em] text-yellow-700">
+            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700">
               The Accredited Collective
             </p>
             <h1 className="mt-4 font-playfair text-4xl font-bold text-stone-900 sm:text-5xl">
@@ -227,7 +227,7 @@ export default function Talent() {
           <div className="rounded-lg border border-stone-200 bg-white p-5">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div>
-                <label htmlFor="filter-city" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone-500">
+                <label htmlFor="filter-city" className="mb-1.5 block text-sm font-medium uppercase tracking-wider text-stone-700">
                   Primary City
                 </label>
                 <select
@@ -244,7 +244,7 @@ export default function Talent() {
               </div>
 
               <div>
-                <label htmlFor="filter-craft" className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone-500">
+                <label htmlFor="filter-craft" className="mb-1.5 block text-sm font-medium uppercase tracking-wider text-stone-700">
                   Specialization
                 </label>
                 <select
@@ -261,7 +261,7 @@ export default function Talent() {
               </div>
 
               <div>
-                <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone-500">
+                <span className="mb-1.5 block text-sm font-medium uppercase tracking-wider text-stone-700">
                   Modesty &amp; Privacy
                 </span>
                 <button
@@ -279,7 +279,7 @@ export default function Talent() {
               </div>
 
               <div>
-                <span className="mb-1.5 block text-xs font-medium uppercase tracking-wider text-stone-500">
+                <span className="mb-1.5 block text-sm font-medium uppercase tracking-wider text-stone-700">
                   Accreditation
                 </span>
                 <button
@@ -297,7 +297,7 @@ export default function Talent() {
               </div>
             </div>
 
-            <p className="mt-4 border-t border-stone-100 pt-3 text-xs leading-relaxed text-stone-500">
+            <p className="mt-4 border-t border-stone-100 pt-3 text-sm leading-relaxed text-stone-700">
               Privacy filter displays studios with accredited female camera operators for
               ladies-only functions. Every booking follows strict Advance Stage Coordination
               (Adab) on the day, and nothing is published to social media without the family's
@@ -319,7 +319,7 @@ export default function Talent() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="text-sm font-medium text-stone-500 underline underline-offset-4 hover:text-yellow-800"
+                className="text-sm font-medium text-stone-700 underline underline-offset-4 hover:text-yellow-800"
               >
                 Reset Filters
               </button>
@@ -335,7 +335,7 @@ export default function Talent() {
             </div>
           ) : (
             <div className="mt-6 rounded-lg border border-stone-200 bg-white px-6 py-14 text-center">
-              <Users className="mx-auto h-8 w-8 text-stone-300" aria-hidden="true" />
+              <Users className="mx-auto h-8 w-8 text-stone-700" aria-hidden="true" />
               <h2 className="mt-4 font-playfair text-2xl font-semibold text-stone-900">
                 No studios match this specific combination yet
               </h2>

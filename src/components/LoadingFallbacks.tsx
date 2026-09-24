@@ -28,11 +28,11 @@ export const PageLoader = () => (
       />
     </motion.div>
 
-    <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-stone-500">
+    <p className="font-mono text-sm uppercase tracking-[0.12em] text-stone-700">
       Photo Studio Network
     </p>
     <h2 className="mt-3 font-playfair text-xl text-stone-800">Loading Visual Archive&hellip;</h2>
-    <p className="mt-2 font-mono text-[11px] tracking-wide text-stone-400">
+    <p className="mt-2 font-mono text-sm tracking-wide text-stone-700">
       Guaranteed lead locks &middot; Protected milestone payments &middot; Your files held by the network
     </p>
   </div>
@@ -48,6 +48,6 @@ export const AsyncBoundaryLoader = () => (
       className="h-2 w-2 rounded-full bg-yellow-600/70 animate-pulse"
       aria-hidden="true"
     />
-    <span className="ml-2.5 text-sm text-stone-500">Loading production details&hellip;</span>
+    <span className="ml-2.5 text-sm text-stone-700">Loading production details&hellip;</span>
   </div>
 );

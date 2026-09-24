@@ -239,7 +239,7 @@ const EXPANSION_PROVIDES = [
   {
     icon: FileCheck,
     title: "Contract-Backed Protected Milestone Payments",
-    body: "Funds deposited into segregated collection account before load-in; zero chasing families for final stage balances at 3:00 AM.",
+    body: "The clearing desk collects from the family and pays you on schedule. No chasing balances on the night.",
   },
   {
     icon: Package,
@@ -319,10 +319,10 @@ const CREDIT_COPY =
 
 /** Shared chip styles for the intake multi-selects. */
 const chipClass = (selected: boolean) =>
-  `rounded-full border px-4 py-2 text-xs font-medium transition-colors ${
+  `rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
     selected
       ? "border-yellow-600 bg-yellow-700/10 text-yellow-500"
-      : "border-stone-700 text-stone-300 hover:border-stone-500"
+      : "border-stone-700 text-stone-700 hover:border-stone-500"
   }`;
 
 export default function Partners() {
@@ -363,7 +363,7 @@ export default function Partners() {
       <main className="bg-[#faf9f7] text-stone-800">
         {/* ── 1. Hero: B2B value proposition (§2.1) ───────────────── */}
         <section className="px-6 pb-14 pt-16 text-center sm:pt-20">
-          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+          <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
             Venue &amp; Event Production Syndicate
           </p>
           <h1 className="mx-auto mt-4 max-w-3xl font-playfair text-4xl leading-tight text-stone-900 sm:text-5xl">
@@ -380,7 +380,7 @@ export default function Partners() {
             {TRUST_BADGES.map(({ icon: Icon, label }) => (
               <span
                 key={label}
-                className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-xs font-medium text-stone-700"
+                className="inline-flex items-center gap-2 rounded-full border border-stone-300 bg-white px-4 py-2 text-sm font-medium text-stone-700"
               >
                 <Icon className="h-3.5 w-3.5 text-yellow-700" aria-hidden="true" />
                 {label}
@@ -408,76 +408,11 @@ export default function Partners() {
           </div>
         </section>
 
-        {/* ── 2. The field reality: rogue crews vs. the standard (§2.2) ── */}
-        <section className="border-t border-stone-200 bg-white px-6 py-16">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-              The Field Reality
-            </p>
-            <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
-              Rogue freelancers vs. the network standard.
-            </h2>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {/* Liability column */}
-              <div className="border border-stone-300">
-                <div className="border-b border-stone-200 bg-stone-50 px-6 py-5 text-center">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-stone-600">
-                    The Unvetted Instagram Crew
-                  </h3>
-                  <p className="mt-1 text-xs text-stone-500">Operational liability for your team</p>
-                </div>
-                <ul>
-                  {CONTRAST_ROWS.map((row) => (
-                    <li key={row.label} className="border-b border-stone-100 px-6 py-4 last:border-b-0">
-                      <div className="flex items-center gap-2">
-                        <X className="h-4 w-4 shrink-0 text-red-700" aria-hidden="true" />
-                        <p className="text-sm font-semibold text-stone-800">{row.label}</p>
-                        <span className="ml-auto rounded bg-red-100 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-red-800">
-                          {row.liabilityStatus}
-                        </span>
-                      </div>
-                      <p className="mt-1 pl-6 text-sm leading-relaxed text-stone-600">
-                        {row.liabilityBody}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Network standard column */}
-              <div className="border-2 border-yellow-700 bg-white shadow-lg">
-                <div className="border-b border-yellow-700/20 bg-yellow-700/5 px-6 py-5 text-center">
-                  <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.25em] text-yellow-800">
-                    The Photo Studio Network Partner
-                  </h3>
-                  <p className="mt-1 text-xs text-stone-600">Zero-liability technical unit</p>
-                </div>
-                <ul>
-                  {CONTRAST_ROWS.map((row) => (
-                    <li key={row.standardTitle} className="border-b border-stone-100 px-6 py-4 last:border-b-0">
-                      <div className="flex items-center gap-2">
-                        <Check className="h-4 w-4 shrink-0 text-yellow-800" aria-hidden="true" />
-                        <p className="text-sm font-semibold text-stone-800">{row.standardTitle}</p>
-                        <span className="ml-auto rounded bg-yellow-100 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-yellow-800">
-                          {row.standardStatus}
-                        </span>
-                      </div>
-                      <p className="mt-1 pl-6 text-sm leading-relaxed text-stone-600">
-                        {row.standardBody}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* ── 3. The four operational pillars (§2.3) ──────────────── */}
         <section className="border-t border-stone-200 px-6 py-16">
           <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               Operational Pillars
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -489,9 +424,9 @@ export default function Partners() {
                 <div key={title} className="flex flex-col border border-stone-200 bg-white p-6">
                   <div className="flex items-center justify-between">
                     <Icon className="h-6 w-6 text-yellow-700" aria-hidden="true" />
-                    <span className="font-mono text-xs text-stone-400">0{i + 1}</span>
+                    <span className="font-mono text-sm text-stone-700">0{i + 1}</span>
                   </div>
-                  <h3 className="mt-4 font-mono text-xs font-semibold uppercase tracking-[0.2em] text-stone-900">
+                  <h3 className="mt-4 font-mono text-sm font-semibold uppercase tracking-[0.12em] text-stone-900">
                     {title}
                   </h3>
                   <ul className="mt-3 space-y-1.5">
@@ -511,39 +446,11 @@ export default function Partners() {
           </div>
         </section>
 
-        {/* ── 4. Spatial archetype mastery (§2.4) ─────────────────── */}
-        <section className="border-t border-stone-200 bg-white px-6 py-16">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-              Spatial Archetype Mastery
-            </p>
-            <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
-              Fluency across complex layouts.
-            </h2>
-
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
-              {ARCHETYPES.map(({ icon: Icon, name, venues, fluency }) => (
-                <div key={name} className="border border-stone-200 bg-[#faf9f7] p-6">
-                  <div className="flex items-center gap-3">
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-stone-300 bg-white">
-                      <Icon className="h-5 w-5 text-yellow-700" aria-hidden="true" />
-                    </span>
-                    <h3 className="font-playfair text-xl text-stone-900">{name}</h3>
-                  </div>
-                  <p className="mt-3 font-mono text-[11px] uppercase tracking-wider text-stone-500">
-                    {venues}
-                  </p>
-                  <p className="mt-3 text-sm leading-relaxed text-stone-600">{fluency}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* ── 5. The partner referral engine (§2.5) ───────────────── */}
         <section className="border-t border-stone-200 px-6 py-16">
           <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               The Partner Referral Engine
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -558,7 +465,7 @@ export default function Partners() {
                   <p className="mt-2 text-sm leading-relaxed text-stone-600">{step.body}</p>
                   {i < REFERRAL_STEPS.length - 1 && (
                     <ArrowRight
-                      className="absolute -right-5 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-stone-300 md:block"
+                      className="absolute -right-5 top-1/2 hidden h-5 w-5 -translate-y-1/2 text-stone-700 md:block"
                       aria-hidden="true"
                     />
                   )}
@@ -614,98 +521,18 @@ export default function Partners() {
           </div>
         </section>
 
-        {/* ── 6. Multi-trade horizon (§2.6) ───────────────────────── */}
-        <section className="border-t border-stone-200 bg-white px-6 py-16">
-          <div className="mx-auto max-w-5xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-              The Expansion Horizon
-            </p>
-            <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
-              Bringing institutional trust to the entire wedding floor.
-            </h2>
 
-            <div className="mx-auto mt-6 max-w-3xl space-y-4 text-sm leading-relaxed text-stone-600">
-              <p>
-                We proved in photography and film that you can eradicate vendor fraud, eliminate
-                stage friction, and protect supplier cash flow through protected milestone payments, equipment
-                syndicates, and centralized quality underwrite. Now, we are preparing to extend the
-                exact same operational infrastructure to the trades that build the rest of the
-                celebration.
-              </p>
-              <p>
-                Whether you run a floral atelier, a concert-grade truss and lighting company, a
-                luxury catering outfit, or an independent bridal studio—register your interest to be
-                notified when our syndicate surface launches for your trade.
-              </p>
-            </div>
-
-            <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {TRADE_CATEGORIES.map(({ icon: Icon, label }) => (
-                <a
-                  key={label}
-                  href="#partner-brief"
-                  className="flex items-center gap-3 rounded-lg border border-stone-200 bg-[#faf9f7] px-4 py-3 text-sm font-medium text-stone-700 hover:border-yellow-700 hover:text-yellow-800"
-                >
-                  <Icon className="h-4 w-4 shrink-0 text-yellow-700" aria-hidden="true" />
-                  {label}
-                </a>
-              ))}
-            </div>
-
-            <h3 className="mt-12 text-center font-playfair text-2xl text-stone-900">
-              What the expanded syndicate will provide to other trades
-            </h3>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              {EXPANSION_PROVIDES.map(({ icon: Icon, title, body }) => (
-                <div key={title} className="border border-stone-200 bg-[#faf9f7] p-6">
-                  <div className="flex items-center gap-2">
-                    <Icon className="h-4 w-4 text-yellow-700" aria-hidden="true" />
-                    <p className="text-sm font-semibold text-stone-800">{title}</p>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-stone-600">{body}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* ── 7. Partner FAQ (§2.7) ───────────────────────────────── */}
-        <section className="border-t border-stone-200 px-6 py-16">
-          <div className="mx-auto max-w-3xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-              Partner FAQ
-            </p>
-            <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
-              Quick answers for hall directors &amp; planners.
-            </h2>
-
-            <div className="mt-10 border-t border-stone-200">
-              {FAQS.map((f) => (
-                <details key={f.q} className="group border-b border-stone-200">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left">
-                    <span className="font-medium text-stone-800">{f.q}</span>
-                    <ChevronDown
-                      className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="pb-5 text-sm leading-relaxed text-stone-600">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* ── 8. Onboarding & alert intake (§2.8) ─────────────────── */}
         <section id="partner-brief" className="scroll-mt-16 bg-stone-950 px-6 py-16">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-500">
+            <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-500">
               Trade Syndicate Onboarding &amp; Category Alerts
             </p>
             <h2 className="mt-3 font-playfair text-3xl text-stone-50">
               Register your firm or join the category expansion waitlist.
             </h2>
-            <p className="mt-4 text-sm leading-relaxed text-stone-400">
+            <p className="mt-4 text-sm leading-relaxed text-stone-700">
               Connect directly with our senior trade desk. Register your venue specs, join our
               wedding planner media referral roster, or sign up for priority notification as we open
               syndicate underwriting to other wedding verticals.
@@ -716,7 +543,7 @@ export default function Partners() {
               <div>
                 <label
                   htmlFor="partner-org"
-                  className="font-mono text-[11px] uppercase tracking-[0.25em] text-yellow-500"
+                  className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-500"
                 >
                   Organization / Brand Name
                 </label>
@@ -726,10 +553,10 @@ export default function Partners() {
                   value={org}
                   onChange={(e) => setOrg(e.target.value)}
                   placeholder="e.g. Saffron Events, Grand Marquee Lahore"
-                  className="mt-2 w-full rounded-lg border border-stone-700 bg-stone-900 px-4 py-3 text-sm text-stone-100 placeholder:text-stone-500 focus:border-yellow-600 focus:outline-none"
+                  className="mt-2 w-full rounded-lg border border-stone-700 bg-stone-900 px-4 py-3 text-sm text-stone-100 placeholder:text-stone-700 focus:border-yellow-600 focus:outline-none"
                 />
                 {orgMissing && (
-                  <p className="mt-2 text-xs text-red-400">
+                  <p className="mt-2 text-sm text-red-400">
                     Please add your organization or brand name — the desk needs it to log your
                     partner reference.
                   </p>
@@ -738,10 +565,10 @@ export default function Partners() {
 
               {/* Intake field 2 — Primary Trade Discipline (multi-select) */}
               <fieldset>
-                <legend className="font-mono text-[11px] uppercase tracking-[0.25em] text-yellow-500">
+                <legend className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-500">
                   Primary Trade Discipline
                 </legend>
-                <p className="mt-1 text-xs text-stone-500">Select all that apply.</p>
+                <p className="mt-1 text-sm text-stone-700">Select all that apply.</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {DISCIPLINES.map((d) => (
                     <button
@@ -759,10 +586,10 @@ export default function Partners() {
 
               {/* Intake field 3 — Primary Operational Cities (multi-select chips) */}
               <fieldset>
-                <legend className="font-mono text-[11px] uppercase tracking-[0.25em] text-yellow-500">
+                <legend className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-500">
                   Primary Operational Cities
                 </legend>
-                <p className="mt-1 text-xs text-stone-500">Select all that apply.</p>
+                <p className="mt-1 text-sm text-stone-700">Select all that apply.</p>
                 <div className="mt-3 flex flex-wrap gap-2">
                   {CITIES.map((c) => (
                     <button
@@ -780,12 +607,12 @@ export default function Partners() {
 
               {/* Intake field 4 — Collaboration Goals (checkboxes) */}
               <fieldset>
-                <legend className="font-mono text-[11px] uppercase tracking-[0.25em] text-yellow-500">
+                <legend className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-500">
                   Collaboration Goals
                 </legend>
                 <div className="mt-3 space-y-2">
                   {GOALS.map((g) => (
-                    <label key={g} className="flex cursor-pointer items-start gap-3 text-sm text-stone-300">
+                    <label key={g} className="flex cursor-pointer items-start gap-3 text-sm text-stone-700">
                       <input
                         type="checkbox"
                         checked={goals.includes(g)}
@@ -818,11 +645,11 @@ export default function Partners() {
               </div>
             </form>
 
-            <p className="mt-6 text-xs text-stone-400">
+            <p className="mt-6 text-sm text-stone-700">
               The senior trade desk responds within {SLA_RESPONSE_WINDOW_HOURS} hours during desk
               hours.
             </p>
-            <p className="mt-2 font-mono text-[11px] tracking-wide text-stone-500">
+            <p className="mt-2 font-mono text-sm tracking-wide text-stone-700">
               {WHATSAPP_DISPLAY}
             </p>
           </div>

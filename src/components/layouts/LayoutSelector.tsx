@@ -24,7 +24,7 @@ const LayoutSelector = ({ layoutType, images, title, description, finalStatement
               {description}
             </div>
           )}
-          <div className="text-xs md:text-sm text-white/90 leading-tight">
+          <div className="text-sm md:text-sm text-white/90 leading-tight">
             {blurb}
           </div>
         </div>

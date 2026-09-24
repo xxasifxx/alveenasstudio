@@ -19,16 +19,16 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				'ballet': ['Ballet', 'Allura', 'cursive'],
-				'script': ['Allura', 'Ballet', 'cursive'],
+				'ballet': ['Atkinson Hyperlegible', 'system-ui', 'sans-serif'],
+				'script': ['Atkinson Hyperlegible', 'system-ui', 'sans-serif'],
 				/* Editorial serif — headlines everywhere. `playfair` kept as an
 				   alias so legacy pages inherit the new face automatically. */
 				'newsreader': ['Newsreader', 'Cormorant Garamond', 'Georgia', 'serif'],
 				'playfair': ['Newsreader', 'Cormorant Garamond', 'Georgia', 'serif'],
 				'cormorant': ['Newsreader', 'Cormorant Garamond', 'Georgia', 'serif'],
 				/* Neutral sans — body copy. `manrope` aliased for the same reason. */
-				'barlow': ['Barlow', 'system-ui', 'sans-serif'],
-				'manrope': ['Barlow', 'system-ui', 'sans-serif'],
+				'barlow': ['Atkinson Hyperlegible', 'system-ui', 'sans-serif'],
+				'manrope': ['Atkinson Hyperlegible', 'system-ui', 'sans-serif'],
 			},
 			colors: {
 				border: 'hsl(var(--border))',

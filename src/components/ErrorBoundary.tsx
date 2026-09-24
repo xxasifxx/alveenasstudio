@@ -24,7 +24,7 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State
       return (
         <div className="flex min-h-screen items-center justify-center bg-[#faf9f7] px-6 text-stone-900">
           <div className="w-full max-w-lg rounded-xl border border-stone-200 bg-white p-8 text-center shadow-sm">
-            <p className="text-xs uppercase tracking-[0.25em] text-stone-500">
+            <p className="text-sm uppercase tracking-[0.12em] text-stone-700">
               Photo Studio Network &middot; Desk Notice
             </p>
             <h1 className="mt-4 font-playfair text-4xl md:text-5xl">
@@ -59,17 +59,17 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State
             <p className="mt-6">
               <Link
                 to="/"
-                className="text-sm text-stone-500 underline underline-offset-4 hover:text-stone-900"
+                className="text-sm text-stone-700 underline underline-offset-4 hover:text-stone-900"
               >
                 ← Return to Collective Home
               </Link>
             </p>
 
             <details className="mt-6 text-left">
-              <summary className="cursor-pointer text-xs uppercase tracking-[0.15em] text-stone-400 hover:text-stone-600">
+              <summary className="cursor-pointer text-sm uppercase tracking-[0.15em] text-stone-700 hover:text-stone-600">
                 Technical Exception Reference (Desk Support)
               </summary>
-              <pre className="mt-3 max-h-40 overflow-auto rounded-lg bg-stone-50 p-3 text-left font-mono text-[11px] leading-relaxed text-stone-500">
+              <pre className="mt-3 max-h-40 overflow-auto rounded-lg bg-stone-50 p-3 text-left font-mono text-sm leading-relaxed text-stone-700">
                 {this.state.error?.message ?? "Unknown runtime exception"}
                 {"\n"}
                 {this.state.error?.stack ?? ""}

@@ -224,23 +224,23 @@ const RateCardGrid = ({ tiers, arcView }: { tiers: TierSpec[]; arcView: boolean 
         }
       >
         {t.badge ? (
-          <div className="bg-yellow-700 py-1.5 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-white">
+          <div className="bg-yellow-700 py-1.5 text-center font-mono text-sm uppercase tracking-[0.12em] text-white">
             {t.badge}
           </div>
         ) : null}
 
         <div className="flex h-full flex-col p-6">
           <h3 className="font-playfair text-xl text-stone-900">{t.name}</h3>
-          <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-stone-400">{t.bracket}</p>
+          <p className="mt-0.5 text-sm uppercase tracking-[0.18em] text-stone-700">{t.bracket}</p>
 
           <div className="mt-5 border-b border-stone-100 pb-5">
             <p className="font-playfair text-3xl text-stone-900">
               {arcView ? t.arcRate : t.dayRate}
             </p>
-            <p className="mt-1 text-sm text-stone-500">
+            <p className="mt-1 text-sm text-stone-700">
               {arcView ? "complete 3-day wedding arc" : "per ceremony day"}
             </p>
-            <p className="mt-1.5 font-mono text-[11px] tracking-wide text-stone-400">
+            <p className="mt-1.5 font-mono text-sm tracking-wide text-stone-700">
               {arcView ? `${t.dayRate} / day` : `${t.arcRate} · 3-day arc`}
             </p>
           </div>
@@ -296,7 +296,7 @@ const STREET_TRAPS = [
 const StreetMath = () => (
   <section className="border-y border-stone-200 bg-stone-100/60 px-6 py-16">
     <div className="mx-auto max-w-6xl">
-      <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+      <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
         The Street Math
       </p>
       <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -314,7 +314,7 @@ const StreetMath = () => (
             <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-stone-700">
               The Street Bait-and-Switch
             </h3>
-            <p className="mt-1 text-sm text-stone-500">
+            <p className="mt-1 text-sm text-stone-700">
               Advertised as &ldquo;75,000 PKR for 3 Days&rdquo;
             </p>
           </div>
@@ -323,7 +323,7 @@ const StreetMath = () => (
               <span className="text-sm font-medium text-stone-700">Advertised Upfront Rate</span>
               <span className="font-playfair text-xl text-stone-900">PKR 75,000</span>
             </div>
-            <p className="mt-1 text-xs text-stone-400">
+            <p className="mt-1 text-sm text-stone-700">
               Solo shooter, single SD card, zero backup
             </p>
 
@@ -336,7 +336,7 @@ const StreetMath = () => (
                       <span className="text-sm font-medium text-stone-800">{t.label}</span>
                       <span className="text-sm font-semibold text-red-700">{t.amount}</span>
                     </div>
-                    <p className="mt-0.5 text-xs text-stone-400">{t.note}</p>
+                    <p className="mt-0.5 text-sm text-stone-700">{t.note}</p>
                   </div>
                 </li>
               ))}
@@ -349,7 +349,7 @@ const StreetMath = () => (
               </span>
               <span className="font-playfair text-2xl text-stone-900">PKR 130,000</span>
             </div>
-            <p className="mt-1 text-xs text-red-700">+ 8 months of stress &amp; unbacked files</p>
+            <p className="mt-1 text-sm text-red-700">+ 8 months of stress &amp; unbacked files</p>
           </div>
         </div>
 
@@ -359,7 +359,7 @@ const StreetMath = () => (
             <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-yellow-800">
               The Photo Studio Network Standard
             </h3>
-            <p className="mt-1 text-sm text-stone-500">All-Inclusive Entry Floor: 135,000 PKR</p>
+            <p className="mt-1 text-sm text-stone-700">All-Inclusive Entry Floor: 135,000 PKR</p>
           </div>
           <div className="px-6 py-5">
             <div className="flex items-baseline justify-between gap-4">
@@ -401,7 +401,7 @@ const StreetMath = () => (
                       Included
                     </span>
                   </div>
-                  <p className="mt-0.5 text-xs text-stone-400">{r.note}</p>
+                  <p className="mt-0.5 text-sm text-stone-700">{r.note}</p>
                 </li>
               ))}
             </ul>
@@ -413,7 +413,7 @@ const StreetMath = () => (
               </span>
               <span className="font-playfair text-2xl text-stone-900">PKR 135,000</span>
             </div>
-            <p className="mt-1 text-xs text-emerald-700">
+            <p className="mt-1 text-sm text-emerald-700">
               + Guaranteed vault backup &amp; protected milestone payments
             </p>
           </div>
@@ -448,7 +448,7 @@ const GUILD_CARDS = [
 const GuildShield = () => (
   <section className="px-6 py-16">
     <div className="mx-auto max-w-6xl">
-      <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+      <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
         The Guild Shield
       </p>
       <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -475,7 +475,7 @@ const GuildShield = () => (
 const MilestoneStepper = () => (
   <section className="border-y border-stone-200 bg-white px-6 py-16">
     <div className="mx-auto max-w-6xl">
-      <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+      <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
         Protected Milestone Payments
       </p>
       <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -514,7 +514,7 @@ const MilestoneStepper = () => (
             <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full border border-yellow-700/40 bg-[#faf9f7]">
               <s.icon className="h-5 w-5 text-yellow-700" strokeWidth={1.5} aria-hidden="true" />
             </div>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.25em] text-stone-400">
+            <p className="mt-4 font-mono text-sm uppercase tracking-[0.12em] text-stone-700">
               {s.step}
             </p>
             <h3 className="mt-1.5 font-playfair text-xl text-stone-900">{s.title}</h3>
@@ -552,7 +552,7 @@ const FAQS = [
 const PricingFAQ = () => (
   <section className="px-6 py-16">
     <div className="mx-auto max-w-3xl">
-      <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+      <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
         Quick Answers
       </p>
       <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -565,7 +565,7 @@ const PricingFAQ = () => (
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left">
               <span className="font-medium text-stone-800">{f.q}</span>
               <ChevronDown
-                className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180"
+                className="h-4 w-4 shrink-0 text-stone-700 transition-transform group-open:rotate-180"
                 aria-hidden="true"
               />
             </summary>
@@ -598,7 +598,7 @@ const Pricing = () => {
       <main className="bg-[#faf9f7] text-stone-800">
         {/* ── 1. Hero ─────────────────────────────────────────────── */}
         <section className="px-6 pb-12 pt-16 text-center md:pt-20">
-          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+          <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
             Transparent Wedding Economics
           </p>
           <h1 className="mx-auto mt-4 max-w-3xl font-playfair text-4xl text-stone-900 md:text-5xl">
@@ -616,7 +616,7 @@ const Pricing = () => {
             {TRUST_PILLS.map((p) => (
               <li
                 key={p}
-                className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-600"
+                className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-sm font-medium text-stone-600"
               >
                 <Check className="h-3.5 w-3.5 text-yellow-700" aria-hidden="true" />
                 {p}
@@ -638,8 +638,8 @@ const Pricing = () => {
                 onClick={() => setCircuitIdx(i)}
                 className={
                   i === circuitIdx
-                    ? "rounded-full bg-yellow-700 px-4 py-2 text-xs font-semibold text-white md:text-sm"
-                    : "rounded-full px-4 py-2 text-xs font-semibold text-stone-500 hover:bg-stone-100 hover:text-stone-800 md:text-sm"
+                    ? "rounded-full bg-yellow-700 px-4 py-2 text-sm font-semibold text-white md:text-sm"
+                    : "rounded-full px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-800 md:text-sm"
                 }
               >
                 {c.tab}
@@ -662,8 +662,8 @@ const Pricing = () => {
                   onClick={() => setArcView(false)}
                   className={
                     !arcView
-                      ? "rounded-full bg-stone-900 px-4 py-1.5 text-xs font-semibold text-white"
-                      : "rounded-full px-4 py-1.5 text-xs font-semibold text-stone-500 hover:text-stone-800"
+                      ? "rounded-full bg-stone-900 px-4 py-1.5 text-sm font-semibold text-white"
+                      : "rounded-full px-4 py-1.5 text-sm font-semibold text-stone-700 hover:text-stone-800"
                   }
                 >
                   Per Day
@@ -674,8 +674,8 @@ const Pricing = () => {
                   onClick={() => setArcView(true)}
                   className={
                     arcView
-                      ? "rounded-full bg-stone-900 px-4 py-1.5 text-xs font-semibold text-white"
-                      : "rounded-full px-4 py-1.5 text-xs font-semibold text-stone-500 hover:text-stone-800"
+                      ? "rounded-full bg-stone-900 px-4 py-1.5 text-sm font-semibold text-white"
+                      : "rounded-full px-4 py-1.5 text-sm font-semibold text-stone-700 hover:text-stone-800"
                   }
                 >
                   3-Day Arc
@@ -692,21 +692,16 @@ const Pricing = () => {
         {/* ── 4. Guild shield ─────────────────────────────────────── */}
         <GuildShield />
 
-        {/* ── 5. Protected Milestone Payments stepper ───────────────────────────────────── */}
-        <MilestoneStepper />
-
-        {/* ── 6. FAQ ──────────────────────────────────────────────── */}
-        <PricingFAQ />
 
         {/* ── 7. Concierge bar ────────────────────────────────────── */}
         <section className="bg-stone-950 px-6 py-16 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-500">
+          <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-500">
             Need an exact configuration?
           </p>
           <h2 className="mx-auto mt-3 max-w-xl font-playfair text-3xl text-stone-50">
             Calculate your celebration with the desk.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-stone-400">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-stone-700">
             Submit your dates and requirements. Receive a verified studio match and exact quote
             within {SLA_RESPONSE_WINDOW_HOURS} hours.
           </p>
@@ -729,7 +724,7 @@ const Pricing = () => {
               Consult Desk on WhatsApp
             </a>
           </div>
-          <p className="mt-4 font-mono text-[11px] tracking-wide text-stone-500">
+          <p className="mt-4 font-mono text-sm tracking-wide text-stone-700">
             {WHATSAPP_DISPLAY}
           </p>
         </section>

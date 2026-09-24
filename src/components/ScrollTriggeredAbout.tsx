@@ -164,25 +164,25 @@ const ScrollTriggeredAbout = () => {
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Camera className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
               <h4 className="text-xl font-playfair text-white mb-2">2016-2023</h4>
-              <p className="text-gray-400 text-sm">Eight Years of Growth</p>
+              <p className="text-gray-700 text-sm">Eight Years of Growth</p>
             </div>
             
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Heart className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
               <h4 className="text-xl font-playfair text-white mb-2">Peak Years</h4>
-              <p className="text-gray-400 text-sm">Established Excellence</p>
+              <p className="text-gray-700 text-sm">Established Excellence</p>
             </div>
             
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Users className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
               <h4 className="text-xl font-playfair text-white mb-2">Strategic</h4>
-              <p className="text-gray-400 text-sm">Planning Phase</p>
+              <p className="text-gray-700 text-sm">Planning Phase</p>
             </div>
             
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Star className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
               <h4 className="text-xl font-playfair text-white mb-2">2026</h4>
-              <p className="text-gray-400 text-sm">Return Season</p>
+              <p className="text-gray-700 text-sm">Return Season</p>
             </div>
           </div>
         </div>
@@ -237,7 +237,7 @@ const ScrollTriggeredAbout = () => {
                   <item.icon className="w-8 h-8 text-black" />
                 </div>
                 <h4 className="text-xl font-playfair text-white mb-3">{item.title}</h4>
-                <p className="text-gray-400 text-sm">{item.description}</p>
+                <p className="text-gray-700 text-sm">{item.description}</p>
               </div>
             ))}
           </div>
@@ -283,7 +283,7 @@ const ScrollTriggeredAbout = () => {
                 <div className="w-2 h-2 bg-yellow-400 rounded-full mt-3 flex-shrink-0"></div>
                 <div>
                   <h4 className="text-lg font-medium text-white mb-2">{advantage.title}</h4>
-                  <p className="text-gray-400">{advantage.description}</p>
+                  <p className="text-gray-700">{advantage.description}</p>
                 </div>
               </div>
             ))}

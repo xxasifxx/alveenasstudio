@@ -181,7 +181,7 @@ const LongTailLanding: React.FC = () => {
       {/* §3.1 Hero — intent-specific with archetype fluency strip */}
       <section className="border-b border-stone-200 bg-white px-6 pb-16 pt-32">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-yellow-700">
+          <p className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700">
             <Link to={ct.path} className="hover:text-yellow-800">
               {ct.shortLabel}
             </Link>
@@ -196,7 +196,7 @@ const LongTailLanding: React.FC = () => {
             secure data custody, and protected milestone payments on every date.
           </p>
           {modifier && (
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-stone-500">
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-stone-700">
               <ShieldCheck className="mr-1.5 inline h-4 w-4 text-yellow-700" aria-hidden="true" />
               {modifier.reassurance}
             </p>
@@ -205,7 +205,7 @@ const LongTailLanding: React.FC = () => {
           {/* Operational callout — production archetypes, never venue guesswork */}
           {city && (
             <div className="mx-auto mt-8 max-w-3xl rounded-xl border border-stone-200 bg-[#faf9f7] p-6 text-left">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
+              <p className="text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700">
                 Production Realities · {city.districtLabel}
               </p>
               <ul className="mt-4 space-y-2.5">
@@ -243,7 +243,7 @@ const LongTailLanding: React.FC = () => {
 
       {/* §3.2 Dynamic visual proof — zero-maintenance asset query */}
       <section className="mx-auto w-full max-w-6xl px-6 py-16">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700">
           Visual Caliber
         </p>
         <h2 className="mt-3 text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
@@ -283,7 +283,7 @@ const LongTailLanding: React.FC = () => {
                       {studio && (
                         <Link
                           to={`/talent/${studio.slug}`}
-                          className="mt-2 inline-block text-xs font-medium text-yellow-800 underline decoration-yellow-600 decoration-2 underline-offset-4 hover:text-yellow-900"
+                          className="mt-2 inline-block text-sm font-medium text-yellow-800 underline decoration-yellow-600 decoration-2 underline-offset-4 hover:text-yellow-900"
                         >
                           {studio.name}
                         </Link>
@@ -294,7 +294,7 @@ const LongTailLanding: React.FC = () => {
               })}
             </div>
             {usedNetworkFallback && city && (
-              <p className="mt-6 text-center text-xs leading-relaxed text-stone-500">
+              <p className="mt-6 text-center text-sm leading-relaxed text-stone-700">
                 Frames produced by accredited Photo Studio Network studios active across the{' '}
                 {city.label} circuit.
               </p>
@@ -330,7 +330,7 @@ const LongTailLanding: React.FC = () => {
 
       {/* §3.4 Local talent bench — dynamic supplier filter */}
       <section className="mx-auto w-full max-w-6xl px-6 py-16">
-        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
+        <p className="text-center text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700">
           {city ? city.regionalHub : 'Photo Studio Network'}
         </p>
         <h2 className="mt-3 text-center font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
@@ -382,7 +382,7 @@ const LongTailLanding: React.FC = () => {
       {city && otherCities.length > 0 && (
         <section className="border-t border-stone-200 bg-white">
           <div className="mx-auto w-full max-w-4xl px-6 py-12 text-center">
-            <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700">
               Explore Other Circuits
             </p>
             <div className="flex flex-wrap justify-center gap-2">
@@ -390,7 +390,7 @@ const LongTailLanding: React.FC = () => {
                 <Link
                   key={c.id}
                   to={hubHref(c.id)}
-                  className="rounded-full border border-stone-300 bg-white px-3 py-1.5 text-xs text-stone-700 transition hover:border-yellow-700 hover:text-yellow-800"
+                  className="rounded-full border border-stone-300 bg-white px-3 py-1.5 text-sm text-stone-700 transition hover:border-yellow-700 hover:text-yellow-800"
                 >
                   {c.label} {evDisplay}
                   <ArrowRight className="ml-1 inline h-3 w-3" aria-hidden="true" />
@@ -403,13 +403,13 @@ const LongTailLanding: React.FC = () => {
 
       {/* §3.6 Bottom conversion strip */}
       <section className="mt-auto bg-stone-900 px-6 py-16 text-center">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-yellow-500">
+        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-yellow-500">
           Begin Your Brief
         </p>
         <h2 className="mt-3 font-playfair text-3xl font-bold text-white md:text-4xl">
           Plan your {evDisplay} in {city ? city.label : 'Pakistan'}.
         </h2>
-        <p className="mx-auto mt-3 max-w-xl text-stone-300">
+        <p className="mx-auto mt-3 max-w-xl text-stone-700">
           Submit your dates and requirements. Our senior desk checks collective calendar
           availability and equipment packages within 2 hours—with zero fee to brief.
         </p>

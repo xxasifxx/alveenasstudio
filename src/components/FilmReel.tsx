@@ -174,11 +174,11 @@ const FilmReel: React.FC<FilmReelProps> = ({
           
           {/* Speed control */}
           <div className="hidden sm:flex items-center space-x-2">
-            <span className="text-xs text-gray-400">Speed:</span>
+            <span className="text-sm text-gray-700">Speed:</span>
             <select 
               value={currentSpeed}
               onChange={(e) => changeSpeed(Number(e.target.value))}
-              className="text-xs bg-black/50 border border-yellow-400/20 rounded text-yellow-400 px-1 py-0.5"
+              className="text-sm bg-black/50 border border-yellow-400/20 rounded text-yellow-400 px-1 py-0.5"
               aria-label="Reel speed"
             >
               <option value="5">Slow</option>
@@ -190,7 +190,7 @@ const FilmReel: React.FC<FilmReelProps> = ({
       </div>
       
       {/* Accessible instructions */}
-      <p className="text-xs text-gray-400 mb-2">
+      <p className="text-sm text-gray-700 mb-2">
         <span className="sr-only">Accessibility instructions: </span>
         Use arrow keys to navigate, space to pause/play when focused
       </p>

@@ -74,7 +74,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
       >
         <div className="relative bg-background shadow-[0_30px_70px_-40px_rgba(0,0,0,0.65)]">
           {/* Position marker */}
-          <span className="absolute -top-3 left-6 z-30 bg-bronze px-3 py-1 text-[10px] uppercase tracking-[0.3em] text-background">
+          <span className="absolute -top-3 left-6 z-30 bg-bronze px-3 py-1 text-sm uppercase tracking-[0.12em] text-background">
             Featured · {String(position).padStart(2, '0')}
           </span>
 
@@ -108,13 +108,13 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 </div>
               </div>
 
-              <p className="mt-4 inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-bronze">
+              <p className="mt-4 inline-flex items-center gap-1.5 text-sm uppercase tracking-[0.18em] text-bronze">
                 <BadgeCheck className="h-3.5 w-3.5" />
                 {BADGE_LABELS[studio.badge]}
               </p>
 
               {affiliationSummary(studio) && (
-                <p className="mt-2 text-[12px] leading-snug text-muted-foreground">
+                <p className="mt-2 text-sm leading-snug text-muted-foreground">
                   {affiliationSummary(studio)}
                 </p>
               )}
@@ -161,7 +161,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                   {show.badges.map((b) => (
                     <span
                       key={b}
-                      className="border border-bronze/45 bg-bronze/10 px-2.5 py-1 text-[11px] uppercase tracking-[0.12em] text-bronze"
+                      className="border border-bronze/45 bg-bronze/10 px-2.5 py-1 text-sm uppercase tracking-[0.12em] text-bronze"
                     >
                       {b}
                     </span>
@@ -169,7 +169,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 </div>
               )}
 
-              <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              <p className="text-sm uppercase tracking-[0.12em] text-muted-foreground">
                 Set by the studio
               </p>
               <ul className="mt-3 space-y-1.5">
@@ -180,7 +180,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 ))}
               </ul>
 
-              <p className="mt-7 text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              <p className="mt-7 text-sm uppercase tracking-[0.12em] text-muted-foreground">
                 Booking terms
               </p>
               <ul className="mt-3 space-y-1.5">
@@ -196,7 +196,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                   ? `From PKR ${studio.fromRatePKR.toLocaleString()}`
                   : 'Rate advised on enquiry'}
               </p>
-              <p className="text-xs text-muted-foreground">
+              <p className="text-sm text-muted-foreground">
                 Deposit held by the desk until delivery.
               </p>
 
@@ -244,7 +244,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                     <p className="mt-5 text-center font-newsreader text-lg text-background">
                       Open the album
                     </p>
-                    <p className="mt-1 text-center text-xs text-background/60">
+                    <p className="mt-1 text-center text-sm text-background/90">
                       {show.album!.spreads.map((s) => s.ceremony).join(' · ')}
                     </p>
                   </button>

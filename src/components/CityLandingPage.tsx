@@ -126,7 +126,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
           />
           <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-black/30" />
           <div className="relative mx-auto w-full max-w-6xl px-6 pb-14 pt-32">
-            <p className="mb-4 flex items-center gap-2 text-xs uppercase tracking-[0.25em] text-yellow-300">
+            <p className="mb-4 flex items-center gap-2 text-sm uppercase tracking-[0.12em] text-yellow-300">
               <MapPin className="h-4 w-4" aria-hidden="true" />
               {city} · Pakistan
             </p>
@@ -175,7 +175,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
         {/* Local members */}
         <section className="mx-auto w-full max-w-6xl px-6 py-14">
           <div className="mb-8 text-center">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-yellow-700">
+            <p className="mb-2 text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700">
               The network in {city}
             </p>
             <h2 className="font-playfair text-3xl font-bold text-stone-900 md:text-4xl">
@@ -204,7 +204,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
                 )}
                 <div className="p-5">
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-medium ${
+                    className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-sm font-medium ${
                       m.badge === 'network-verified'
                         ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
                         : 'border-amber-200 bg-amber-50 text-amber-800'
@@ -286,10 +286,10 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
                     <blockquote className="mt-3 flex-1 text-sm leading-relaxed text-stone-700">
                       “{q.quote}”
                     </blockquote>
-                    <figcaption className="mt-4 border-t border-stone-100 pt-3 text-xs text-stone-500">
+                    <figcaption className="mt-4 border-t border-stone-100 pt-3 text-sm text-stone-700">
                       <span className="font-medium text-stone-700">{q.attribution}</span> · {q.occasion}
                       {q.illustrative && (
-                        <span className="mt-2 block text-[11px] uppercase tracking-[0.18em] text-stone-400">
+                        <span className="mt-2 block text-sm uppercase tracking-[0.18em] text-stone-700">
                           Illustrative example
                         </span>
                       )}
@@ -326,7 +326,7 @@ const CityLandingPage: React.FC<CityLandingPageProps> = ({
           <h2 className="font-playfair text-4xl font-bold text-white md:text-5xl">
             Tell the desk about your day in {city}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-stone-300">
+          <p className="mx-auto mt-4 max-w-xl text-stone-700">
             One brief, one reply — the same day. Book through the network and your deposit is held
             centrally, released only on delivery.
           </p>

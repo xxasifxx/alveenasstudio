@@ -40,25 +40,25 @@ const AboutSection = () => {
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Camera className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
               <h4 className="text-xl font-cormorant text-white mb-2">2016-2023</h4>
-              <p className="text-gray-400 text-sm">Eight Years of Growth</p>
+              <p className="text-gray-700 text-sm">Eight Years of Growth</p>
             </div>
             
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Heart className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
               <h4 className="text-xl font-cormorant text-white mb-2">Peak Years</h4>
-              <p className="text-gray-400 text-sm">Established Excellence</p>
+              <p className="text-gray-700 text-sm">Established Excellence</p>
             </div>
             
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Users className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
               <h4 className="text-xl font-cormorant text-white mb-2">Strategic</h4>
-              <p className="text-gray-400 text-sm">Planning Phase</p>
+              <p className="text-gray-700 text-sm">Planning Phase</p>
             </div>
             
             <div className="bg-gradient-to-br from-yellow-400/10 to-yellow-600/10 p-6 rounded-2xl border border-yellow-400/20 text-center">
               <Star className="w-12 h-12 text-yellow-400 mx-auto mb-4" />
               <h4 className="text-xl font-cormorant text-white mb-2">2026</h4>
-              <p className="text-gray-400 text-sm">Return Season</p>
+              <p className="text-gray-700 text-sm">Return Season</p>
             </div>
           </div>
         </div>
@@ -78,7 +78,7 @@ const AboutSection = () => {
                 <Heart className="w-8 h-8 text-black" />
               </div>
               <h4 className="text-xl font-cormorant text-white mb-3">Cultural Heritage Mastery</h4>
-              <p className="text-gray-400 text-sm">Eight years specializing in Nikah, Mehndi, Sangeet, Haldi, Baraat, and Walima ceremonies with profound respect for tradition</p>
+              <p className="text-gray-700 text-sm">Eight years specializing in Nikah, Mehndi, Sangeet, Haldi, Baraat, and Walima ceremonies with profound respect for tradition</p>
             </div>
             
             <div className="text-center">
@@ -86,7 +86,7 @@ const AboutSection = () => {
                 <Award className="w-8 h-8 text-black" />
               </div>
               <h4 className="text-xl font-cormorant text-white mb-3">Proven Excellence</h4>
-              <p className="text-gray-400 text-sm">From freelance beginnings to peak-capacity bookings through consistent artistic growth</p>
+              <p className="text-gray-700 text-sm">From freelance beginnings to peak-capacity bookings through consistent artistic growth</p>
             </div>
             
             <div className="text-center">
@@ -94,7 +94,7 @@ const AboutSection = () => {
                 <Users className="w-8 h-8 text-black" />
               </div>
               <h4 className="text-xl font-cormorant text-white mb-3">Strategic Vision</h4>
-              <p className="text-gray-400 text-sm">Currently developing next-generation approaches for 2026 season return</p>
+              <p className="text-gray-700 text-sm">Currently developing next-generation approaches for 2026 season return</p>
             </div>
           </div>
         </div>
@@ -107,7 +107,7 @@ const AboutSection = () => {
               <div className="w-2 h-2 bg-yellow-400 rounded-full mt-3 flex-shrink-0"></div>
               <div>
                 <h4 className="text-lg font-medium text-white mb-2">Evolutionary Growth</h4>
-                <p className="text-gray-400">Eight years of continuous learning, from freelance foundations to peak-season mastery.</p>
+                <p className="text-gray-700">Eight years of continuous learning, from freelance foundations to peak-season mastery.</p>
               </div>
             </div>
             
@@ -115,7 +115,7 @@ const AboutSection = () => {
               <div className="w-2 h-2 bg-yellow-400 rounded-full mt-3 flex-shrink-0"></div>
               <div>
                 <h4 className="text-lg font-medium text-white mb-2">Strategic Positioning</h4>
-                <p className="text-gray-400">Taking intentional time to develop enhanced approaches ensures exceptional service upon return.</p>
+                <p className="text-gray-700">Taking intentional time to develop enhanced approaches ensures exceptional service upon return.</p>
               </div>
             </div>
             
@@ -123,7 +123,7 @@ const AboutSection = () => {
               <div className="w-2 h-2 bg-yellow-400 rounded-full mt-3 flex-shrink-0"></div>
               <div>
                 <h4 className="text-lg font-medium text-white mb-2">Regional Cultural Expertise</h4>
-                <p className="text-gray-400">Deep understanding of family traditions and ceremonial customs across Gujranwala, Lahore, Sialkot, and Gujrat regions.</p>
+                <p className="text-gray-700">Deep understanding of family traditions and ceremonial customs across Gujranwala, Lahore, Sialkot, and Gujrat regions.</p>
               </div>
             </div>
           </div>

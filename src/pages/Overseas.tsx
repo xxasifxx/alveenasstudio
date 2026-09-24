@@ -258,21 +258,21 @@ const OverseasTierCard = ({ tier, currency }: { tier: OverseasTier; currency: Cu
     }
   >
     {tier.badge ? (
-      <div className="bg-yellow-700 py-1.5 text-center font-mono text-[11px] uppercase tracking-[0.25em] text-white">
+      <div className="bg-yellow-700 py-1.5 text-center font-mono text-sm uppercase tracking-[0.12em] text-white">
         {tier.badge}
       </div>
     ) : null}
 
     <div className="flex h-full flex-col p-6">
       <h3 className="font-playfair text-xl text-stone-900">{tier.name}</h3>
-      <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-stone-400">{tier.bracket}</p>
+      <p className="mt-0.5 text-sm uppercase tracking-[0.18em] text-stone-700">{tier.bracket}</p>
 
       <div className="mt-5 border-b border-stone-100 pb-5">
         <p className="font-playfair text-3xl text-stone-900">{tier.price[currency]}</p>
-        <p className="mt-1 text-sm text-stone-500">
+        <p className="mt-1 text-sm text-stone-700">
           {currency === "PKR" ? "binding 3-day arc floor" : "approximate · 3-day arc"}
         </p>
-        <p className="mt-1.5 font-mono text-[11px] tracking-wide text-stone-400">
+        <p className="mt-1.5 font-mono text-sm tracking-wide text-stone-700">
           Binding: {tier.pkrArc}
         </p>
       </div>
@@ -321,7 +321,7 @@ const Overseas = () => {
       <main className="bg-[#faf9f7] text-stone-800">
         {/* ── 1. Hero ─────────────────────────────────────────────── */}
         <section className="px-6 pb-12 pt-16 text-center md:pt-20">
-          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+          <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
             The Overseas Diaspora Concierge
           </p>
           <h1 className="mx-auto mt-4 max-w-3xl font-playfair text-4xl text-stone-900 md:text-5xl">
@@ -343,7 +343,7 @@ const Overseas = () => {
             ].map((p) => (
               <li
                 key={p}
-                className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-xs font-medium text-stone-600"
+                className="inline-flex items-center gap-1.5 rounded-full border border-stone-200 bg-white px-3.5 py-1.5 text-sm font-medium text-stone-600"
               >
                 <Check className="h-3.5 w-3.5 text-yellow-700" aria-hidden="true" />
                 {p}
@@ -365,8 +365,8 @@ const Overseas = () => {
                 onClick={() => setCurrency(c.id)}
                 className={
                   c.id === currency
-                    ? "rounded-full bg-yellow-700 px-4 py-2 text-xs font-semibold text-white md:text-sm"
-                    : "rounded-full px-4 py-2 text-xs font-semibold text-stone-500 hover:bg-stone-100 hover:text-stone-800 md:text-sm"
+                    ? "rounded-full bg-yellow-700 px-4 py-2 text-sm font-semibold text-white md:text-sm"
+                    : "rounded-full px-4 py-2 text-sm font-semibold text-stone-700 hover:bg-stone-100 hover:text-stone-800 md:text-sm"
                 }
               >
                 {c.tab}
@@ -375,89 +375,11 @@ const Overseas = () => {
           </div>
         </section>
 
-        {/* ── 2. The Overseas Tax Trap ────────────────────────────── */}
-        <section className="border-y border-stone-200 bg-stone-100/60 px-6 py-16">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-              The Overseas Tax Trap
-            </p>
-            <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
-              Street gouging vs. our published parity.
-            </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-stone-600">
-              The +150% foreign dialing-code markup is arbitrary — and avoidable.
-            </p>
-
-            <div className="mt-10 grid gap-6 lg:grid-cols-2">
-              {/* Street studio */}
-              <div className="border border-stone-300 bg-white">
-                <div className="border-b border-stone-200 bg-stone-50 px-6 py-4">
-                  <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-stone-700">
-                    The Unregulated Street Studio
-                  </h3>
-                  <p className="mt-1 text-sm text-stone-500">
-                    The +44 / +1 / +971 WhatsApp Markup
-                  </p>
-                </div>
-                <ul className="space-y-4 px-6 py-5">
-                  {TRAP_ROWS.map((r) => (
-                    <li key={r.label} className="flex items-start gap-3">
-                      <AlertTriangle
-                        className="mt-0.5 h-4 w-4 shrink-0 text-red-700"
-                        aria-hidden="true"
-                      />
-                      <div className="flex-1">
-                        <div className="flex items-baseline justify-between gap-4">
-                          <span className="text-sm font-medium text-stone-800">{r.label}</span>
-                          <span className="text-sm font-semibold uppercase text-red-700">
-                            {r.value}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-xs text-stone-400">{r.note}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Network standard */}
-              <div className="border-2 border-yellow-700 bg-white shadow-lg">
-                <div className="border-b border-yellow-700/20 bg-yellow-700/5 px-6 py-4">
-                  <h3 className="text-sm font-bold uppercase tracking-[0.15em] text-yellow-800">
-                    The Photo Studio Network Standard
-                  </h3>
-                  <p className="mt-1 text-sm text-stone-500">
-                    Strict Domestic Rate Floor Parity
-                  </p>
-                </div>
-                <ul className="space-y-4 px-6 py-5">
-                  {PARITY_ROWS.map((r) => (
-                    <li key={r.label} className="flex items-start gap-3">
-                      <Check
-                        className="mt-0.5 h-4 w-4 shrink-0 text-yellow-700"
-                        aria-hidden="true"
-                      />
-                      <div className="flex-1">
-                        <div className="flex items-baseline justify-between gap-4">
-                          <span className="text-sm font-medium text-stone-800">{r.label}</span>
-                          <span className="text-sm font-semibold uppercase text-yellow-800">
-                            {r.value}
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-xs text-stone-400">{r.note}</p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
 
         {/* ── 3. The Dual-Liaison Engine ──────────────────────────── */}
         <section className="px-6 py-16">
           <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               The Dual-Liaison Engine
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
@@ -475,7 +397,7 @@ const Overseas = () => {
                 <h3 className="mt-3 font-playfair text-lg text-stone-900">
                   Overseas Client (You)
                 </h3>
-                <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-stone-400">
+                <p className="mt-0.5 text-sm uppercase tracking-[0.18em] text-stone-700">
                   London / New York / Dubai
                 </p>
                 <ul className="mt-4 space-y-2 text-left">
@@ -500,7 +422,7 @@ const Overseas = () => {
                 <h3 className="mt-3 font-playfair text-lg text-stone-900">
                   Local Liaison (Ground Team)
                 </h3>
-                <p className="mt-0.5 text-xs uppercase tracking-[0.18em] text-stone-400">
+                <p className="mt-0.5 text-sm uppercase tracking-[0.18em] text-stone-700">
                   Lahore / Pindi / Sialkot
                 </p>
                 <ul className="mt-4 space-y-2 text-left">
@@ -529,10 +451,10 @@ const Overseas = () => {
               <h3 className="mt-3 font-playfair text-xl text-stone-50">
                 The Photo Studio Network Booking Desk
               </h3>
-              <p className="mt-1 text-sm text-stone-300">
+              <p className="mt-1 text-sm text-stone-700">
                 Single point of communication. Aligned to your operational time zone.
               </p>
-              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-stone-400">
+              <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-stone-700">
                 We keep your local elders informed with gracious set adab, while keeping your
                 contract, footage, and money 100% digitally secured.
               </p>
@@ -553,13 +475,13 @@ const Overseas = () => {
         {/* ── 4. Estimated currency tiers ─────────────────────────── */}
         <section className="border-y border-stone-200 bg-white px-6 py-16">
           <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
+            <p className="text-center font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
               Estimated International Rate Equivalents
             </p>
             <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
               Direct conversion of published PKR floors.
             </h2>
-            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-stone-500">
+            <p className="mx-auto mt-3 max-w-2xl text-center text-sm text-stone-700">
               Approximate benchmarks at current exchange rates. PKR remains the binding
               transactional currency — every card shows the binding floor.
             </p>
@@ -572,158 +494,16 @@ const Overseas = () => {
           </div>
         </section>
 
-        {/* ── 5. Remote protected milestone payments & courier ──────────────────────────── */}
-        <section className="px-6 py-16">
-          <div className="mx-auto max-w-6xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-              Remote Protected Milestone Payments &amp; Courier
-            </p>
-            <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
-              Pay safely from abroad. Receive everything at home.
-            </h2>
-
-            <div className="mt-10 grid gap-6 lg:grid-cols-2">
-              {/* Protected Milestone Payments */}
-              <div className="border border-stone-200 bg-white p-6 md:p-8">
-                <Banknote className="h-7 w-7 text-yellow-700" strokeWidth={1.5} aria-hidden="true" />
-                <h3 className="mt-4 font-playfair text-xl text-stone-900">
-                  1. Frictionless Remote Protected Milestone Payments
-                </h3>
-                <p className="mt-3 text-sm leading-relaxed text-stone-600">
-                  <span className="font-semibold text-stone-800">
-                    Zero Informal Cash Hand-offs:
-                  </span>{" "}
-                  Never wire money to an unverified individual's personal account. Payments clear
-                  safely through international wire (SWIFT), Wise, or foreign debit/credit rails
-                  into the network's corporate collection account.
-                </p>
-
-                <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.25em] text-stone-400">
-                  The 3-Step Remote Settlement
-                </p>
-                <ol className="mt-3 space-y-3.5">
-                  <li className="flex items-start gap-3 text-sm text-stone-600">
-                    <CalendarCheck
-                      className="mt-0.5 h-4 w-4 shrink-0 text-yellow-700"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <span className="font-semibold text-stone-800">
-                        {DEPOSIT_TARGET_FLOOR_PERCENT}% Date Lock:
-                      </span>{" "}
-                      Blocks your lead artist's calendar exclusively.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3 text-sm text-stone-600">
-                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-yellow-700" aria-hidden="true" />
-                    <span>
-                      <span className="font-semibold text-stone-800">{DEPOSIT_TARGET_CEILING_PERCENT}% at T-14:</span>{" "}
-                      Locks your exact crew, shared equipment, and travel logistics 14
-                      days before your first event.
-                    </span>
-                  </li>
-                  <li className="flex items-start gap-3 text-sm text-stone-600">
-                    <FileCheck
-                      className="mt-0.5 h-4 w-4 shrink-0 text-yellow-700"
-                      aria-hidden="true"
-                    />
-                    <span>
-                      <span className="font-semibold text-stone-800">Final 30%:</span>{" "}
-                      Requested before the first day of shooting; your ground contact can settle in cash with our liaison at wrap where agreed. Post-production funds remain locked under the Secured Milestone Protocol
-                      until you approve your films online.
-                    </span>
-                  </li>
-                </ol>
-              </div>
-
-              {/* Vault & courier */}
-              <div className="border border-stone-200 bg-white p-6 md:p-8">
-                <Cloud className="h-7 w-7 text-yellow-700" strokeWidth={1.5} aria-hidden="true" />
-                <h3 className="mt-4 font-playfair text-xl text-stone-900">
-                  2. The Secure Media Vault &amp; Global Courier
-                </h3>
-                <ul className="mt-5 space-y-5">
-                  <li>
-                    <div className="flex items-center gap-2">
-                      <ShieldCheck className="h-4 w-4 text-yellow-700" aria-hidden="true" />
-                      <p className="text-sm font-semibold text-stone-800">
-                        24–48h Central Vault Ingest
-                      </p>
-                    </div>
-                    <p className="mt-1 text-sm leading-relaxed text-stone-600">
-                      Even after you board your flight home, your camera files are safe. Raw
-                      footage is ingested into our central digital vault before shooting crews
-                      receive their payouts.
-                    </p>
-                  </li>
-                  <li>
-                    <div className="flex items-center gap-2">
-                      <Video className="h-4 w-4 text-yellow-700" aria-hidden="true" />
-                      <p className="text-sm font-semibold text-stone-800">
-                        Private Cloud Streaming
-                      </p>
-                    </div>
-                    <p className="mt-1 text-sm leading-relaxed text-stone-600">
-                      High-bitrate cinematic teasers, documentary cuts, and full-resolution stills
-                      galleries accessible via private, expirable web links for your family in the
-                      UK, US, or Gulf.
-                    </p>
-                  </li>
-                  <li>
-                    <div className="flex items-center gap-2">
-                      <PackageCheck className="h-4 w-4 text-yellow-700" aria-hidden="true" />
-                      <p className="text-sm font-semibold text-stone-800">
-                        Insured Doorstep Album Delivery
-                      </p>
-                    </div>
-                    <p className="mt-1 text-sm leading-relaxed text-stone-600">
-                      Your hand-bound, lay-flat photographic albums are securely packaged and
-                      dispatched via tracked DHL Express or FedEx directly to your home abroad—
-                      with zero reliance on busy local cousins to package and mail them.
-                    </p>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ── 6. Diaspora FAQ ─────────────────────────────────────── */}
-        <section className="border-t border-stone-200 bg-white px-6 py-16">
-          <div className="mx-auto max-w-3xl">
-            <p className="text-center font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-800">
-              Diaspora FAQ
-            </p>
-            <h2 className="mt-3 text-center font-playfair text-3xl text-stone-900">
-              Quick answers for overseas brides &amp; parents.
-            </h2>
-
-            <div className="mt-10 border-t border-stone-200">
-              {FAQS.map((f) => (
-                <details key={f.q} className="group border-b border-stone-200">
-                  <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-left">
-                    <span className="font-medium text-stone-800">{f.q}</span>
-                    <ChevronDown
-                      className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180"
-                      aria-hidden="true"
-                    />
-                  </summary>
-                  <p className="pb-5 text-sm leading-relaxed text-stone-600">{f.a}</p>
-                </details>
-              ))}
-            </div>
-          </div>
-        </section>
 
         {/* ── 7. Concierge bar ────────────────────────────────────── */}
         <section className="bg-stone-950 px-6 py-16 text-center">
-          <p className="font-mono text-[11px] uppercase tracking-[0.35em] text-yellow-500">
+          <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-500">
             Direct Diaspora Intake
           </p>
           <h2 className="mx-auto mt-3 max-w-xl font-playfair text-3xl text-stone-50">
             Brief the overseas desk for your celebration.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-stone-400">
+          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-stone-700">
             Submit your tentative dates and cities. A senior coordinator reviews calendar
             availability and replies with an exact quote within {SLA_RESPONSE_WINDOW_HOURS} hours
             in your time zone.
@@ -747,7 +527,7 @@ const Overseas = () => {
               WhatsApp the Overseas Desk
             </a>
           </div>
-          <p className="mt-4 font-mono text-[11px] tracking-wide text-stone-500">
+          <p className="mt-4 font-mono text-sm tracking-wide text-stone-700">
             {WHATSAPP_DISPLAY}
           </p>
         </section>
@@ -759,7 +539,7 @@ const Overseas = () => {
 /** Decorative connector between the liaison cards and the desk band. */
 const ArrowDown = () => (
   <div className="mt-4 flex justify-center" aria-hidden="true">
-    <ArrowRight className="h-4 w-4 rotate-90 text-stone-300" />
+    <ArrowRight className="h-4 w-4 rotate-90 text-stone-700" />
   </div>
 );
 

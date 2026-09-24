@@ -19,7 +19,7 @@ const NotFound = () => {
         noindex
       />
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#faf9f7] px-6 py-24 text-center">
-        <p className="text-xs uppercase tracking-[0.25em] text-stone-500">
+        <p className="text-sm uppercase tracking-[0.12em] text-stone-700">
           Photo Studio Network
         </p>
         <h1 className="mt-4 font-playfair text-7xl md:text-8xl text-stone-900">404</h1>
@@ -56,13 +56,13 @@ const NotFound = () => {
         <p className="mt-10">
           <Link
             to="/"
-            className="text-sm text-stone-500 underline underline-offset-4 hover:text-stone-900"
+            className="text-sm text-stone-700 underline underline-offset-4 hover:text-stone-900"
           >
             ← Return to Home
           </Link>
         </p>
 
-        <p className="mt-6 inline-flex items-center gap-1.5 text-sm text-stone-500">
+        <p className="mt-6 inline-flex items-center gap-1.5 text-sm text-stone-700">
           Need direct assistance? WhatsApp our desk:
           <a
             href={buildWhatsAppHref(CHROME_WHATSAPP_PREFILLS.NAVBAR_MOBILE)}
