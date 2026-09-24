@@ -1305,7 +1305,7 @@ check('TN-002: unified gateway — strict schema refuses B8 probes; one submissi
   assertThrows(() => parseTalentApplication({ ...app, budget: 5000 }), 'B8 probe key refused by the strict schema (§5.8)');
   assertThrows(() => submitTalentApplication({ ...app, guests: 250 }), 'B8 probe key refused on the submission path too');
   const sub = submitTalentApplication(app);
-  assert(sub.brief.includes("Hello — I'd like to join the Photo Studio Network Guild."), 'the ONE desk brief builder compiles the guild brief (MATCH-011 rail)');
+  assert(sub.brief.includes("Hello — I'd like to apply for studio accreditation with Photo Studio Network."), 'the ONE desk brief builder compiles the guild brief (MATCH-011 rail)');
   assert(sub.brief.includes('Name: Ayesha Khan') && sub.brief.includes('Home city: Sialkot'), 'brief carries the application verbatim');
   assert(sub.brief.includes('Women-only assignments: yes, I can take them'), '§1.6 portion-level attestation rides the brief');
   assert(sub.whatsappHref.startsWith('https://wa.me/'), 'single desk line — the wa.me href (wave-1 rail)');

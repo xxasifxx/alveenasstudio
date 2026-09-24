@@ -314,7 +314,7 @@ const JoinGuild = () => {
           </p>
           <div className="mt-10 space-y-4">
             {[
-              '“This is my network rate. It includes a guaranteed crew, backup on the night and a delivery date the network stands behind.”',
+              '“This is my network rate. It includes a confirmed crew, backup on the night and a delivery date the network stands behind.”',
               '“For shoot-only I can go 40% lower, and that’s the floor. Below that I’m better off taking a network date.”',
               '“I can’t hold a date without a deposit. Through the network you pay 25%, refundable for 48 hours.”',
             ].map((line) => (
