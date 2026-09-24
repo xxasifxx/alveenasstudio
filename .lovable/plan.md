@@ -33,7 +33,7 @@ Day 1     aim 100%   -                     case by case, a family may settle in 
 - **Day-shift pay**: released after the first backup and within 48 hours of wrap. That window lets the desk run basic quality checks and flag unusual or fraudulent shooters before money moves.
 - Advance cap = 70% cleared minus the track's desk take (45% or 30%, then limited to 39% on Production-Only).
 - **Missed delivery on Full-Service** is an internal breach state, not a track. The studio forfeits the final 10% and payout stops at 65%. That 10% funds the rescue bench. It is also the editor penalty cap.
-- Strike 1 is forgiven. Strike 2 reclassifies the studio to `RESTRICTED_TO_PRODUCTION_ONLY`, so later bookings run 60/40 from day one.
+- Strike 1 is forgiven. Strike 2 moves the studio's own bookings to 60/40, with post-production open to other firms. The studio can still volunteer for post-production on any booking, like any post firm bidding for that stake. On-time delivery there restores its right to claim Full-Service on its own bookings.
 
 ## If the client falls short
 
@@ -51,7 +51,7 @@ Day 1     aim 100%   -                     case by case, a family may settle in 
 
 ## Other rules
 
-- Price floors: a direct discount is capped at 25% on full-service and 40% on shoot-only.
+- Base-rate scripts: join-page talking points that help studios raise their direct base rate to their platform price. A direct discount beyond 25% (full-service) or 40% (shoot-only) earns less than a platform booking. These are persuasion copy, not enforced rules.
 - Post-T-14 cancellation: the studio asserts itemized hard liabilities and is paid for them in cash. The rest becomes Family Credit, valid 24 months and transferable across immediate family.
 - Pre-shoot reassignment to an equivalent studio before T-14, with capital staying on the platform.
 - Crew wages are ring-fenced and paid directly after the first backup. Crew do not take private cash tips or side deals on set.
@@ -69,18 +69,18 @@ Day 1     aim 100%   -                     case by case, a family may settle in 
 
 ## Wording rules kept
 
-- Central counterparty language is adopted. "Escrow" stays banned in active files, so the contrast is written as "a holding agent that freezes funds in a dispute".
+- The desk is described as a clearinghouse. It steps in between client and studio, becoming the counterparty to each: it collects from the client, owes the studio, and guarantees performance and settlement on both sides. The copy says what the desk does and does not compare it to other models.
 - The legal role line "Managed Marketplace Administrator and Authorized Collection Agent" stays next to the principal description.
 - Existing meaning is kept: vendor payouts are gated on vault ingest and edit approval (these become the ingest and sign-off releases), and Alveena's association office stays separate from network accreditation.
 
 ## Technical notes
 
-- `src/config/deskConfig.ts`: `COMMERCIAL_TRACKS = { FULL_SERVICE: { studio 75, desk 25, releases [45, 20, 10] }, PRODUCTION_ONLY: { studio 60, desk 40, releases [39, 21, 0] } }`, `COOLING_OFF_HOURS = 48`, `PRE_T14_FEE_REFUND_SHARE = 0.5`, `CALENDAR_BAR_PERCENT = 70`, `RAW_RELEASE_PERCENT = 90`, `POST_PRODUCTION_PERCENT = 100`, `DAY_SHIFT_RELEASE_HOURS = 48`, `SUBSTITUTE_NOTICE_HOURS = 72`, `FAMILY_CREDIT_MONTHS = 24`, `FLOOR_FULL_SERVICE = 25`, `FLOOR_SHOOT_ONLY = 40`, and `VERIFICATION_BOND_PKR` and `MEMBERSHIP_FEE_PKR` (sample values). `EDITOR_PENALTY_CAP` is derived from the Full-Service final release.
+- `src/config/deskConfig.ts`: `COMMERCIAL_TRACKS = { FULL_SERVICE: { studio 75, desk 25, releases [45, 20, 10] }, PRODUCTION_ONLY: { studio 60, desk 40, releases [39, 21, 0] } }`, `COOLING_OFF_HOURS = 48`, `PRE_T14_FEE_REFUND_SHARE = 0.5`, `CALENDAR_BAR_PERCENT = 70`, `RAW_RELEASE_PERCENT = 90`, `POST_PRODUCTION_PERCENT = 100`, `DAY_SHIFT_RELEASE_HOURS = 48`, `SUBSTITUTE_NOTICE_HOURS = 72`, `FAMILY_CREDIT_MONTHS = 24`, and `VERIFICATION_BOND_PKR` and `MEMBERSHIP_FEE_PKR` (sample values). `EDITOR_PENALTY_CAP` is derived from the Full-Service final release.
 - `src/lib/desk/ledger.ts`: add kinds `BOOKING_CUSTODY`, `FEE_EARNED_AT_T14`, `MOBILIZATION_ADVANCE`, `CARD_BACKUP_RECORDED`, `QC_FLAG`, `CREW_WAGE_RINGFENCE`, `CREW_WAGE_RELEASE`, `CASH_AT_WRAP_COMMITMENT`, `CASH_RECEIVED_BY_LIAISON`, `SUNK_COST_ASSERTION`, `SLA_BREACH_FORFEIT`, `STUDIO_STRIKE`, `TRACK_RESTRICTED`, `BOND_RECEIVED`, `BOND_CREDITED`, `MEMBERSHIP_CREDIT`.
 - `src/lib/desk/payouts.ts`: track-aware gates (T14_ADVANCE, DAY_SHIFT after `CARD_BACKUP_RECORDED` within 48h and blocked by an open `QC_FLAG`, FINAL_SIGNOFF), with an advance ≤ cleared − desk take invariant.
 - New `src/lib/desk/deliverableGate.ts`: `deliverableAccess(clearedPercent)` returns none, raw files (≥90) or edit (100).
 - `src/lib/desk/cancellation.ts`: `calendarDecisionAtT14(clearedPercent)` returns keep or drop. Cooling-off and pre-T-14 refunds read from custody, and the post-T-14 path runs assertion then credit.
-- New `src/lib/desk/studioDiscipline.ts`: `recordSlaBreach()` forfeits 10% and adds a strike. The second strike sets `RESTRICTED_TO_PRODUCTION_ONLY`.
+- New `src/lib/desk/studioDiscipline.ts`: `recordSlaBreach()` forfeits 10% and adds a strike. The second strike sets `POST_PRODUCTION_OPEN`: the studio's own bookings default to 60/40 and it may volunteer for post-production like any post firm. `recordOnTimeDelivery()` on volunteered post work restores `FULL_SERVICE_ELIGIBLE`. The base-rate scripts are page copy only, with no config constants.
 - Pages: `JoinGuild.tsx` (new sections plus extended intake fields in `src/lib/talent/gateway.ts` and `buildGuildBrief`), `Terms.tsx`, `VendorTerms.tsx`, `Trust.tsx`, `Pricing.tsx`, `Match.tsx`.
 - Verify: new `scripts/verify/wave5-clearing.ts` checks track sums, release sums, the advance invariant, custody until T-14, the calendar decision at 69 and 70, deliverable access at 89, 90 and 100, that day-shift pay is blocked before backup and by a QC flag, the breach forfeit, the strikes, the bond credit and credit expiry. Also run `validate-landings`, `verify:all`, typecheck, build, and a browser pass over `/join`, `/terms`, `/vendor-terms`, `/trust` at phone and desktop sizes.
 - Add these tasks to `roadmap.md` once building starts.
