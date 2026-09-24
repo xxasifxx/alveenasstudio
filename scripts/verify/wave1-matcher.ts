@@ -506,7 +506,7 @@ check('MATCH-011: desk rails preserved — number, href and guild brief unchange
     womenOnly: true,
     availability: ['2026-06'],
   });
-  assert(guild.includes('join the Photo Studio Network Guild'), 'guild brief lost');
+  assert(guild.includes('studio accreditation with Photo Studio Network'), 'guild brief lost');
 });
 
 console.log('\n[6] MATCH-007/008 — floor registry + association-set routing (R-27 sample fill; refusals kept via injection)');
