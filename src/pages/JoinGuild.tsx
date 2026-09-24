@@ -249,7 +249,7 @@ const JoinGuild = () => {
               { icon: Wallet, title: 'Your advance, 14 days out', body: 'When the client reaches 70% at the fourteen-day mark, up to 45% of the contract lands with you. Fuel, crew deposits and rentals are paid before the day, not out of your pocket.' },
               { icon: Clapperboard, title: 'Two tracks, per booking', body: 'Full-Service for your signature dates. Production-Only for open slots and demanding clients. You pick on each booking.' },
               { icon: BadgeCheck, title: 'Membership that pays for itself', body: 'A refundable verification bond, credited back after your first delivered booking. The annual fee is credited back booking by booking, so an active studio pays nothing net.' },
-              { icon: TrendingUp, title: 'Qualified local enquiries', body: 'Families searching for your city and ceremony land on your profile. The desk confirms date and budget before the enquiry reaches you.' },
+              { icon: TrendingUp, title: 'Qualified local enquiries', body: 'Families searching for your city and ceremony land on your profile. The desk confirms the date and ceremony list before the enquiry reaches you.' },
               { icon: Users, title: 'Second-shooter income', body: 'Pick up B-camera and operator shifts for other member studios on open weekdays. Fixed day rates, paid by bank transfer within 48 hours of wrap.' },
             ].map((item) => (
               <Card key={item.title} className="bg-white border-stone-200 shadow-sm">
