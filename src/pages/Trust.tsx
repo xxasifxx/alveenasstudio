@@ -56,8 +56,8 @@ const BILLING_STEPS = [
   {
     step: "Step 3",
     headline: "Remaining 30% Settlement",
-    timing: "First Day of Shooting, Before Call Time",
-    body: "The booking is paid in full before the first camera is raised. Nothing is collected once the event is under way, and nothing is chased during the months your films and albums are being edited.",
+    timing: "Requested Before the First Shooting Day",
+    body: "The desk requests the final 30% before the first shooting day. You can also settle it with the on-site liaison at wrap. Full terms are on the Terms page.",
   },
 ];
 
@@ -252,7 +252,7 @@ const Trust: React.FC = () => {
             The Network Safety Net
           </p>
           <h2 className="font-playfair text-3xl md:text-4xl mb-4">
-            Four ways the network underwrites your studio.
+            What the network covers if something goes wrong.
           </h2>
           <p className="text-stone-600 max-w-3xl mb-10">
             The network acts as a completion guarantor — solving the four
