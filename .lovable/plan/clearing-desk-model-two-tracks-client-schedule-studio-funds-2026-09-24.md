@@ -24,14 +24,16 @@ Day 1     aim 100%   -                     case by case, a family may settle in 
 
 ## Two commercial tracks
 
-| Track | Studio | Desk | T-14 advance | Day-shift release (within 48h of wrap) | Final sign-off |
-|---|---|---|---|---|---|
-| Full-Service | 75% | 25% | up to 45% | 20% | 10% |
-| Production-Only | 60% | 40% | up to 39% | 21% (all liquid within 48h) | none |
+
+| Track           | Studio | Desk | T-14 advance | Day-shift release (within 48h of wrap) | Final sign-off |
+| --------------- | ------ | ---- | ------------ | -------------------------------------- | -------------- |
+| Full-Service    | 75%    | 25%  | up to 45%    | 20%                                    | 10%            |
+| Production-Only | 60%    | 40%  | up to 39%    | 21% (all liquid within 48h)            | none           |
+
 
 - **Card handover**: the liaison backs up the cards on site into network storage. Studios and freelancers get the files back within 48 hours.
 - **Day-shift pay**: released after the first backup and within 48 hours of wrap. That window lets the desk run basic quality checks and flag unusual or fraudulent shooters before money moves.
-- Advance cap = 70% cleared minus the track's desk take (45% or 30%, then limited to 39% on Production-Only).
+- Advance cap = 70% cleared minus the track's desk take (45% or 30%, then limited to 40% on Production-Only).
 - **Missed delivery on Full-Service** is an internal breach state, not a track. The studio forfeits the final 10% and payout stops at 65%. That 10% funds the rescue bench. It is also the editor penalty cap.
 - Strike 1 is forgiven. Strike 2 moves the studio's own bookings to 60/40, with post-production open to other firms. The studio can still volunteer for post-production on any booking, like any post firm bidding for that stake. On-time delivery there restores its right to claim Full-Service on its own bookings.
 
@@ -75,7 +77,7 @@ Day 1     aim 100%   -                     case by case, a family may settle in 
 
 ## Technical notes
 
-- `src/config/deskConfig.ts`: `COMMERCIAL_TRACKS = { FULL_SERVICE: { studio 75, desk 25, releases [45, 20, 10] }, PRODUCTION_ONLY: { studio 60, desk 40, releases [39, 21, 0] } }`, `COOLING_OFF_HOURS = 48`, `PRE_T14_FEE_REFUND_SHARE = 0.5`, `CALENDAR_BAR_PERCENT = 70`, `RAW_RELEASE_PERCENT = 90`, `POST_PRODUCTION_PERCENT = 100`, `DAY_SHIFT_RELEASE_HOURS = 48`, `SUBSTITUTE_NOTICE_HOURS = 72`, `FAMILY_CREDIT_MONTHS = 24`, and `VERIFICATION_BOND_PKR` and `MEMBERSHIP_FEE_PKR` (sample values). `EDITOR_PENALTY_CAP` is derived from the Full-Service final release.
+- `src/config/deskConfig.ts`: `COMMERCIAL_TRACKS = { FULL_SERVICE: { studio 75, desk 25, releases [45, 20, 10] }, PRODUCTION_ONLY: { studio 60, desk 40, releases [40, 20, 0] } }`, `COOLING_OFF_HOURS = 48`, `PRE_T14_FEE_REFUND_SHARE = 0.5`, `CALENDAR_BAR_PERCENT = 70`, `RAW_RELEASE_PERCENT = 90`, `POST_PRODUCTION_PERCENT = 100`, `DAY_SHIFT_RELEASE_HOURS = 48`, `SUBSTITUTE_NOTICE_HOURS = 72`, `FAMILY_CREDIT_MONTHS = 24`, and `VERIFICATION_BOND_PKR` and `MEMBERSHIP_FEE_PKR` (sample values). `EDITOR_PENALTY_CAP` is derived from the Full-Service final release.
 - `src/lib/desk/ledger.ts`: add kinds `BOOKING_CUSTODY`, `FEE_EARNED_AT_T14`, `MOBILIZATION_ADVANCE`, `CARD_BACKUP_RECORDED`, `QC_FLAG`, `CREW_WAGE_RINGFENCE`, `CREW_WAGE_RELEASE`, `CASH_AT_WRAP_COMMITMENT`, `CASH_RECEIVED_BY_LIAISON`, `SUNK_COST_ASSERTION`, `SLA_BREACH_FORFEIT`, `STUDIO_STRIKE`, `TRACK_RESTRICTED`, `BOND_RECEIVED`, `BOND_CREDITED`, `MEMBERSHIP_CREDIT`.
 - `src/lib/desk/payouts.ts`: track-aware gates (T14_ADVANCE, DAY_SHIFT after `CARD_BACKUP_RECORDED` within 48h and blocked by an open `QC_FLAG`, FINAL_SIGNOFF), with an advance ≤ cleared − desk take invariant.
 - New `src/lib/desk/deliverableGate.ts`: `deliverableAccess(clearedPercent)` returns none, raw files (≥90) or edit (100).

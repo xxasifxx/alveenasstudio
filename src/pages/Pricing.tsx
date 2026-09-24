@@ -507,7 +507,7 @@ const MilestoneStepper = () => (
             icon: FileCheck,
             step: "Step 3",
             title: "Final 30% on the First Shooting Day",
-            body: "Collected before the crew's first call time. You are fully paid up before the event, with no post-event invoices. The studio's balance stays protected until album approval.",
+            body: "Requested before the first day of shooting. Where agreed, the balance can be paid in cash to the desk's liaison at wrap. Raw files are released at 90% and editing starts at 100%.",
           },
         ].map((s) => (
           <div key={s.step} className="relative text-center">

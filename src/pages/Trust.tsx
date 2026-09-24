@@ -229,7 +229,7 @@ const Trust: React.FC = () => {
               <div className="flex-1 bg-white border border-stone-200 rounded-xl p-5">
                 <p className="font-playfair text-lg text-stone-900 mb-1">3. Final 30%</p>
                 <p className="text-stone-600 text-sm">
-                  First day of shooting, before call time. No post-event invoices.
+                  Before the first day of shooting, or in cash to the liaison at wrap where agreed. Raw files at 90%, editing at 100%.
                 </p>
               </div>
             </div>

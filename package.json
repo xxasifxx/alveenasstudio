@@ -19,7 +19,8 @@
     "verify:wave4-supplier": "node node_modules/esbuild/bin/esbuild scripts/verify/wave4-supplier.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave4-supplier.cjs && node node_modules/.cache/wave4-supplier.cjs",
     "verify:wave4-postevent": "node node_modules/esbuild/bin/esbuild scripts/verify/wave4-postevent.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave4-postevent.cjs && node node_modules/.cache/wave4-postevent.cjs",
     "verify:wave4": "npm run verify:wave4-operator && npm run verify:wave4-supplier && npm run verify:wave4-postevent",
-    "verify:all": "npm run verify:desk && npm run verify:matcher && npm run verify:wave2 && npm run verify:wave4",
+    "verify:wave5": "node node_modules/esbuild/bin/esbuild scripts/verify/wave5-clearing.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave5-clearing.cjs && node node_modules/.cache/wave5-clearing.cjs",
+    "verify:all": "npm run verify:desk && npm run verify:matcher && npm run verify:wave2 && npm run verify:wave4 && npm run verify:wave5",
     "e2e": "node scripts/e2e/run.mjs",
     "exercise:desk": "node node_modules/esbuild/bin/esbuild scripts/exercises/wave1-desk-exercises.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-desk-exercises.cjs && node node_modules/.cache/wave1-desk-exercises.cjs",
     "exercise:ops": "node node_modules/esbuild/bin/esbuild scripts/exercises/wave3-ops-drills.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave3-ops-drills.cjs && node node_modules/.cache/wave3-ops-drills.cjs"

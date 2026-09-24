@@ -49,67 +49,101 @@ const VendorTerms: React.FC = () => (
     <main className="mx-auto max-w-4xl px-6 pb-20">
       <Section title="Your status">
         <p>
-          You work as an independent business contracted for each engagement. Nothing in this
-          agreement creates employment, partnership or exclusivity. You carry your own tax
-          registration and are responsible for your own crew, insurance and statutory obligations.
+          You work as an independent business contracted for each engagement. Nothing here creates
+          employment, partnership or exclusivity. You carry your own tax registration, crew and
+          statutory obligations.
         </p>
         <p>
           Photo Studio Network acts as Managed Marketplace Administrator and Authorized Collection
-          Agent. We contract with the client, collect all payment for the engagement and pay you
-          against the milestones below. You do not invoice the client directly, and you do not take
-          payment from the client on the day.
+          Agent, and as the clearinghouse for the booking: the desk is the counterparty to the client
+          and to you. It collects from the client and pays you against the milestones below,
+          whether or not the client has settled the final balance. You do not invoice the client or
+          take payment on the day.
         </p>
       </Section>
 
-      <Section title="Identity and accreditation">
+      <Section id="tracks" title="Two tracks, chosen per booking">
         <ul className="list-disc space-y-2 pl-5">
-          <li>CNIC verification for the studio principal and every crew member placed on a booking.</li>
-          <li>Business registration or association membership evidence where it exists.</li>
-          <li>Equipment declaration, including backup bodies, cards and lighting.</li>
-          <li>Portfolio and technical review before your first accredited booking.</li>
-          <li>Re-verification on request; accreditation can be suspended while a review is open.</li>
-        </ul>
-      </Section>
-
-      <Section title="Conduct and service standards">
-        <ul className="list-disc space-y-2 pl-5">
-          <li>Reply to a desk assignment within the agreed response window.</li>
-          <li>Arrive at the agreed call time with the declared equipment and named crew.</li>
-          <li>No substitutions of the lead without written desk approval.</li>
           <li>
-            Respect the family's privacy instructions, including female-crew requirements and
-            screened areas, without argument on the day.
+            <span className="font-medium text-ink">Full-Service, 75% to the studio.</span> You shoot
+            and deliver the edit. Up to 45% at the fourteen-day mark, 20% after the day-shift backup,
+            10% at the client&rsquo;s sign-off.
           </li>
-          <li>Hand in raw media to the network vault after wrap, on the agreed schedule.</li>
-          <li>Never publish or share client media. Publication rights sit with the client only.</li>
-          <li>No direct solicitation of a network client for work outside the platform.</li>
+          <li>
+            <span className="font-medium text-ink">Production-Only, 60% to the studio.</span> You
+            shoot and hand over the cards. Up to 40% at the fourteen-day mark and 20% after the
+            backup. The desk handles editing and revisions.
+          </li>
         </ul>
       </Section>
 
-      <Section id="payouts" title="Payouts">
+      <Section title="Ground coordination">
         <p>
-          Shooting fees are released after raw media is ingested into the vault. Post-production
-          fees are released once the client approves the final edit. Payouts are made to the
-          registered studio account only.
+          The desk&rsquo;s on-site liaison represents operations on location. The liaison checks kit
+          lists, protects your schedule, speaks to the family and handles logistics. Refer overtime,
+          client negotiation and schedule changes to the liaison.
+        </p>
+      </Section>
+
+      <Section title="Verified roster">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>CNIC verification for the studio principal and every crew member on a booking.</li>
+          <li>The people on the call sheet are the people who arrive on set.</li>
+          <li>
+            In an emergency, tell the liaison at least 72 hours ahead. An approved substitute is
+            arranged without holding your advance.
+          </li>
+          <li>Equipment declaration, including backup bodies, cards and lighting.</li>
+          <li>
+            A refundable verification bond at registration, credited back after your first
+            delivered booking. The annual membership fee is credited back through bookings.
+          </li>
+        </ul>
+      </Section>
+
+      <Section id="payouts" title="Cards, backup and payout">
+        <p>
+          The liaison backs up your cards on site at wrap. The network then holds custody of the
+          footage, and you get your files back within 48 hours. Day-shift pay is released after
+          that first backup, within 48 hours of wrap. The window allows a basic quality check;
+          pay is held while a check is open.
+        </p>
+        <p>
+          Crew day rates, rentals and travel are paid directly by bank transfer from funds the desk
+          holds for them. Crew do not take private cash tips, outside deals or side contracts on
+          client sets.
+        </p>
+      </Section>
+
+      <Section title="Performance and delivery">
+        <p>
+          Once you draw the fourteen-day advance, you are committed to the shoot. If a crew member
+          drops out, you fill the slot or supply an approved equal replacement at your cost.
+        </p>
+        <p>
+          On Full-Service, a missed delivery date costs the final 10% and nothing more. The desk&rsquo;s
+          editors finish the work and your name stays clean with the client. The first miss is
+          forgiven. After a second, your own bookings default to Production-Only. You can still
+          take post-production work on any booking like any post firm, and delivering it on time
+          restores Full-Service.
         </p>
       </Section>
 
       <Section id="set-off" title="Right of set-off">
         <p>
-          Where the network has covered a cost that is your responsibility — replacement equipment,
-          damage to leased or network-owned equipment, a replacement crew after a no-show, or a
-          client refund caused by your failure to deliver — we may deduct that amount from any
-          payout owed to you, on current or future bookings. We will tell you the amount and reason
-          in writing before the deduction is made.
+          Where the network has covered a cost that is your responsibility, such as replacement
+          equipment or a replacement crew after a no-show, we may deduct it from any payout owed to
+          you. We tell you the amount and reason in writing first.
         </p>
       </Section>
 
-      <Section title="Suspension and removal">
-        <p>
-          Missed call times, undeclared substitutions, media withheld from the vault, publication
-          without consent, or attempts to take a client off-platform lead to suspension and, on
-          repeat or serious breach, removal from the accredited roster.
-        </p>
+      <Section title="Privacy and conduct">
+        <ul className="list-disc space-y-2 pl-5">
+          <li>Respect the family&rsquo;s privacy instructions, including female-crew requirements.</li>
+          <li>Never publish or share client media without written consent.</li>
+          <li>No direct solicitation of a network client for off-platform work.</li>
+          <li>Repeat or serious breach leads to suspension or removal from the roster.</li>
+        </ul>
       </Section>
 
       <Section title="Applying or asking">

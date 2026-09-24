@@ -231,7 +231,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Bring total payments up to 70% fourteen days before the first event.",
-        "Pay the last 30% on the first day of shooting before call time.",
+        "Pay the last 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-01.jpg",
@@ -298,7 +298,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Bring total payments up to 70% fourteen days before the first event.",
-        "Pay the remaining 30% on the first day of shooting before call time.",
+        "Pay the remaining 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-02.jpg",
@@ -377,7 +377,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Pay a further 45% fourteen days before the first event, bringing the total paid to 70%.",
-        "Pay the final 30% on the first day of shooting before call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-03.jpg",
@@ -444,7 +444,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% to hold the date.",
         "Bring total payments to 70% fourteen days before the first event.",
-        "Pay the final 30% on the first day of shooting before call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-04.jpg",
@@ -523,7 +523,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Pay a further 45% fourteen days before the first event, bringing the total paid to 70%.",
-        "Pay the final 30% on the first day of shooting before call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-05.jpg",
@@ -597,7 +597,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Pay a further 45% fourteen days before the first event, bringing the paid total to 70%.",
-        "Pay the final 30% on the first day of shooting before crew call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-01.jpg",
@@ -671,7 +671,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Pay a further 45% fourteen days before the first event, bringing the total paid to 70%.",
-        "Pay the final 30% on the first day of shooting before call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-02.jpg",
@@ -745,7 +745,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Bring the total paid to 70% fourteen days before the first event. This instalment is 45% of the package total.",
-        "Pay the final 30% on the first day of shooting before call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-03.jpg",
@@ -817,7 +817,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Bring total payments up to 70% fourteen days before the first event.",
-        "Pay the last 30% on the first day of shooting before call time.",
+        "Pay the last 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-04.jpg",
@@ -891,7 +891,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Pay a further 45% fourteen days before the first event, bringing the total paid to 70%.",
-        "Pay the final 30% on the first day of shooting before call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-05.jpg",
@@ -958,7 +958,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Bring total payments to 70% fourteen days before the first event.",
-        "Pay the last 30% on the first day of shooting before call time.",
+        "Pay the last 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-01.jpg",
@@ -1032,7 +1032,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Bring the total paid to 70% fourteen days before the first event.",
-        "Pay the final 30% on the first day of shooting before call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-02.jpg",
@@ -1099,7 +1099,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Pay a further 45% fourteen days before the first event, bringing total payments to 70%.",
-        "Pay the final 30% on the first day of shooting before call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-03.jpg",
@@ -1171,7 +1171,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Pay a further 45% fourteen days before the first event, bringing total payment to 70%.",
-        "Pay the final 30% on the first day of shooting before crew call time.",
+        "Pay the final 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-04.jpg",
@@ -1238,7 +1238,7 @@ export const SUPPLIERS: Supplier[] = [
       terms: [
         "Pay 25% of the package total to hold the date.",
         "Bring total payments to 70% fourteen days before the first event.",
-        "Pay the remaining 30% on the first shooting day before crew call time.",
+        "Pay the remaining 30% before the first day of shooting.",
       ],
       album: {
         cover: "/generated/album-cover-05.jpg",
