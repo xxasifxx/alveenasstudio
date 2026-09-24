@@ -486,12 +486,11 @@ const JoinGuild = () => {
       <section id="apply" className="py-20 sm:py-24 scroll-mt-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
           <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
-            Apply to the Bench in Two Minutes
+            Apply for studio accreditation
           </h2>
           <p className="mt-4 text-center text-stone-600">
-            Everyone applies — nobody is grandfathered in. Tell us what you shoot,
-            where you work, and share links to your work. Your submission compiles
-            directly into a clean brief for the senior desk.
+            Everyone applies, including the founding studio. Your answers become a brief
+            the desk reads on WhatsApp.
           </p>
 
           {submittedHref ? (
@@ -658,6 +657,21 @@ const JoinGuild = () => {
                   )}
                 </div>
 
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div className="space-y-2">
+                    <Label htmlFor="leadDp">Lead DP / Lead Photographer</Label>
+                    <Input id="leadDp" placeholder="Who leads your shoots" {...register('leadDp')} />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="cameraSystems">Primary Camera Systems</Label>
+                    <Input
+                      id="cameraSystems"
+                      placeholder="e.g. Sony FX3, Canon R5, DJI Mini"
+                      {...register('cameraSystems')}
+                    />
+                  </div>
+                </div>
+
                 <div className="space-y-2">
                   <Label htmlFor="links">Portfolio &amp; Recent Work Links</Label>
                   <Input
@@ -720,11 +734,11 @@ const JoinGuild = () => {
                 type="submit"
                 className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 hover:from-yellow-600 hover:to-yellow-700 font-semibold text-base py-6 rounded-full"
               >
-                Continue to WhatsApp Application
+                Submit portfolio for accreditation
               </Button>
               <p className="text-center text-sm text-stone-500">
-                Have questions before applying? Message the desk directly on WhatsApp
-                at {WHATSAPP_DISPLAY} — same-day response.
+                We review reels and kit lists within 48 hours. No exclusivity. Questions first?
+                WhatsApp {WHATSAPP_DISPLAY}.
               </p>
             </form>
           )}
