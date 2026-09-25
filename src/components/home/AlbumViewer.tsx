@@ -253,7 +253,11 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
       ? sheetLayout(studioSlug, index, leaf.images.length, narrow)
       : null;
   const pageRatio =
-    leaf.kind === 'sheet' ? (ratios[leaf.src] ?? 1.5) : (layout?.ratio ?? 1.5);
+    leaf.kind === 'sheet'
+      ? (ratios[leaf.src] ?? 1.5)
+      : narrow
+        ? (ratios[leaf.images[0]] ?? 1.5)
+        : (layout?.ratio ?? 1.5);
   /** Full-bleed plates are meant to cross the crease; other pages must not. */
   const creaseOverImage =
     leaf.kind === 'sheet' || (layout?.slots.some((s) => s.includes('col-span-6')) ?? false);
