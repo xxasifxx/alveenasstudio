@@ -31,7 +31,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 24 10% 10%;
 
-    --primary: 39 49% 36%;      /* #8A6A2F bronze — AA against white text */
+    --primary: 36 55% 29%;      /* #8A6A2F bronze — AA against white text */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 40 5% 96%;     /* stone-100 */
@@ -52,7 +52,7 @@
 
     /* Editorial surface tokens */
     --ink: 24 10% 10%;          /* #1C1917 */
-    --bronze-accent: 39 49% 36%;/* #8A6A2F */
+    --bronze-accent: 36 55% 29%;/* #8A6A2F */
     --sand: 40 22% 92%;         /* #EFECE6 */
 
     --radius: 0.5rem;
@@ -870,4 +870,11 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+/* Text inside dark sections: lift muted and bronze text to AA */
+:where(.bg-ink, .bg-stone-900, .bg-stone-950, .bg-black) :where(.text-stone-700, .text-stone-600, .text-muted-foreground) {
+  color: hsl(var(--ink-foreground) / 0.85);
+}
+:where(.bg-ink, .bg-stone-900, .bg-stone-950, .bg-black) :where(.text-bronze, .text-primary) {
+  color: hsl(var(--bronze-on-ink));
 }
