@@ -318,7 +318,7 @@ const Overseas = () => {
         jsonLd={SERVICE_JSON_LD}
       />
 
-      <main className="bg-[#faf9f7] text-stone-800">
+      <div className="bg-background text-foreground">
         {/* ── 1. Hero ─────────────────────────────────────────────── */}
         <section className="px-6 pb-12 pt-16 text-center md:pt-20">
           <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
@@ -531,7 +531,7 @@ const Overseas = () => {
             {WHATSAPP_DISPLAY}
           </p>
         </section>
-      </main>
+      </div>
     </>
   );
 };

@@ -303,7 +303,7 @@ export default function About() {
         keywords="about photo studio network, accredited wedding photographers pakistan, wedding production guarantor, sialkot wedding photography guild, lahore wedding film collective, wedding payment protection pakistan"
         jsonLd={ABOUT_JSON_LD}
       />
-      <main className="bg-[#faf9f7] text-stone-800">
+      <div className="bg-background text-foreground">
         {/* ── 1. Hero: institutional mission (§2.1) ───────────────── */}
         <section className="px-6 pb-14 pt-16 text-center sm:pt-20">
           <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
@@ -429,7 +429,7 @@ export default function About() {
             {WHATSAPP_DISPLAY}
           </p>
         </section>
-      </main>
+      </div>
     </>
   );
 }

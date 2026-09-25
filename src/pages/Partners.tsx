@@ -360,7 +360,7 @@ export default function Partners() {
         keywords="wedding planner partner pakistan, venue photography syndicate lahore, event media production partner islamabad, marquee photography protocol, banquet media referral program sialkot, event vendor guild pakistan, decor and lighting payment protection pakistan"
         jsonLd={SERVICE_JSON_LD}
       />
-      <main className="bg-[#faf9f7] text-stone-800">
+      <div className="bg-background text-foreground">
         {/* ── 1. Hero: B2B value proposition (§2.1) ───────────────── */}
         <section className="px-6 pb-14 pt-16 text-center sm:pt-20">
           <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
@@ -654,7 +654,7 @@ export default function Partners() {
             </p>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

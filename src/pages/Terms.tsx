@@ -46,7 +46,7 @@ const Terms: React.FC = () => (
       </div>
     </header>
 
-    <main className="mx-auto max-w-4xl px-6 pb-20">
+    <div className="mx-auto max-w-4xl px-6 pb-20">
       <Section title="Who you are contracting with">
         <p>
           Photo Studio Network operates as a Managed Marketplace Administrator and Authorized
@@ -175,7 +175,7 @@ const Terms: React.FC = () => (
           </a>
         </p>
       </Section>
-    </main>
+    </div>
 
     <SiteFooter />
   </div>
