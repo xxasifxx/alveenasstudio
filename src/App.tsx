@@ -57,7 +57,9 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ErrorBoundary>
+            <a href="#content" className="skip-link">Skip to content</a>
             <ScrollAwareNavbar />
+            <main id="content" tabIndex={-1} className="outline-none">
             <Suspense fallback={<PageLoader />}>
               <Routes>
               <Route path="/" element={<Index />} />
@@ -140,6 +142,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
+            </main>
           </ErrorBoundary>
         </BrowserRouter>
       </TooltipProvider>

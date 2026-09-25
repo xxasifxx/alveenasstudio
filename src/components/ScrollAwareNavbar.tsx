@@ -8,9 +8,8 @@ import { buildWhatsAppHref, WHATSAPP_DISPLAY, CHROME_WHATSAPP_PREFILLS } from '@
 const HERO_ROUTES = ['/', '/join-guild'];
 
 const NAV_LINKS = [
-  { to: '/talent', label: 'Studios by City' },
-  { to: '/pricing', label: 'Pricing Guide' },
-  { to: '/trust', label: 'Trust & guarantees' },
+  { to: '/talent', label: 'Find a studio' },
+  { to: '/join-guild', label: 'For studios' },
 ];
 
 const ScrollAwareNavbar = () => {
@@ -38,10 +37,11 @@ const ScrollAwareNavbar = () => {
 
   return (
     <nav
+      aria-label="Main"
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         solid
           ? 'bg-background/95 backdrop-blur-md border-b border-sand py-3'
-          : 'bg-gradient-to-b from-ink/50 to-transparent py-4'
+          : 'bg-ink/80 backdrop-blur-sm py-4'
       }`}
     >
       <div className="max-w-6xl mx-auto px-6">
@@ -49,7 +49,8 @@ const ScrollAwareNavbar = () => {
           {/* Wordmark */}
           <Link to="/" className="flex items-center gap-2.5 group">
             <Aperture
-              className="h-5 w-5 text-primary transition-transform duration-500 group-hover:rotate-45"
+              aria-hidden="true"
+              className="h-5 w-5 text-bronze-on-ink transition-transform duration-500 group-hover:rotate-45"
               strokeWidth={1.75}
             />
             <span className={`font-newsreader text-xl tracking-wide ${textColor}`}>
@@ -80,13 +81,14 @@ const ScrollAwareNavbar = () => {
           <button
             className={`md:hidden p-2 ${textColor}`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle navigation menu"
+            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
 
-        {/* Mobile panel — the same four links, nothing more */}
+        {/* Mobile panel — client and studio links, nothing more */}
         {isMobileMenuOpen && (
           <div className="md:hidden mt-3 border border-sand bg-background p-5">
             <div className="flex flex-col">

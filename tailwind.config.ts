@@ -77,6 +77,9 @@ export default {
 				ink: 'hsl(var(--ink))',
 				sand: 'hsl(var(--sand))',
 				bronze: 'hsl(var(--bronze-accent))',
+				'bronze-strong': 'hsl(var(--bronze-strong))',
+				'bronze-on-ink': 'hsl(var(--bronze-on-ink))',
+				'ink-foreground': 'hsl(var(--ink-foreground))',
 				gold: {
 					pure: 'hsl(var(--pure-gold))',
 					warm: 'hsl(var(--warm-gold))',
