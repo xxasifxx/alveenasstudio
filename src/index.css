@@ -872,9 +872,27 @@
   }
 }
 /* Text inside dark sections: lift muted and bronze text to AA */
-:where(.bg-ink, .bg-stone-900, .bg-stone-950, .bg-black) :where(.text-stone-700, .text-stone-600, .text-muted-foreground) {
+.bg-ink .text-stone-700,
+.bg-ink .text-stone-600,
+.bg-ink .text-muted-foreground,
+.bg-stone-900 .text-stone-700,
+.bg-stone-900 .text-stone-600,
+.bg-stone-900 .text-muted-foreground,
+.bg-stone-950 .text-stone-700,
+.bg-stone-950 .text-stone-600,
+.bg-stone-950 .text-muted-foreground,
+.bg-black .text-stone-700,
+.bg-black .text-stone-600,
+.bg-black .text-muted-foreground {
   color: hsl(var(--ink-foreground) / 0.85);
 }
-:where(.bg-ink, .bg-stone-900, .bg-stone-950, .bg-black) :where(.text-bronze, .text-primary) {
+.bg-ink .text-bronze,
+.bg-ink .text-primary,
+.bg-stone-900 .text-bronze,
+.bg-stone-900 .text-primary,
+.bg-stone-950 .text-bronze,
+.bg-stone-950 .text-primary,
+.bg-black .text-bronze,
+.bg-black .text-primary {
   color: hsl(var(--bronze-on-ink));
 }
