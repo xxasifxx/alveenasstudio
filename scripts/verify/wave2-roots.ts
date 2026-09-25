@@ -1519,7 +1519,6 @@ const STANDARD_PAGE_PATHS = [
   'src/pages/Talent.tsx',
   'src/pages/TalentProfile.tsx',
   'src/pages/Trust.tsx',
-  'src/pages/Work.tsx',
 ];
 
 const standardPageSources = () =>
