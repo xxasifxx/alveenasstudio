@@ -39,7 +39,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
     if (albumOpen === wasOpen.current) return;
     wasOpen.current = albumOpen;
     const el = rowRef.current;
-    if (!el) return;
+    if (!el || window.innerWidth < 768) return;
     // Bring the expanded row (or the restored cover) into view.
     requestAnimationFrame(() => {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
