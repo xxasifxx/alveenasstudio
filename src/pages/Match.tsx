@@ -156,6 +156,7 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
             className="flex flex-col sm:flex-row sm:items-center gap-2 rounded-md border border-stone-200 bg-white p-3"
           >
             <Input
+              aria-label="Segment name"
               {...register(`days.${dayIndex}.portions.${pIndex}.label` as const)}
               placeholder={`Segment name (e.g., Ladies' Dholki & Dances)`}
               className="h-10 flex-1 border-stone-300 focus:border-yellow-700 focus:ring-yellow-700"

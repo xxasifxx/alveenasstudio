@@ -12,3 +12,12 @@
 ## Readability & trimming (done)
 - [x] Low-vision font, 17px base, no text under 14px, stronger contrast
 - [x] Trimmed About, Trust, Pricing, Privacy, Overseas, Partners
+
+## Accessibility & navigation redesign (2026-09-25)
+- [x] Skip link, single main landmark, focus outlines, reduced motion
+- [x] Contrast: darker bronze, readable text on dark sections, footer colours
+- [x] Header: Find a studio / For studios / Brief the desk; footer without city list
+- [x] Heading order, form autofill, album page announcements
+- [x] Fixed city pages crashing (review lookup)
+- [x] Removed unused old components and pages
+- [x] axe check: 0 violations on 14 pages at desktop and phone

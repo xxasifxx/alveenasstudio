@@ -595,7 +595,7 @@ const Pricing = () => {
         keywords="wedding photography rates Pakistan, shaadi photography cost Lahore, 3 day wedding package price Islamabad, Sialkot wedding photographer rates, wedding media pricing guide"
       />
 
-      <main className="bg-[#faf9f7] text-stone-800">
+      <div className="bg-background text-foreground">
         {/* ── 1. Hero ─────────────────────────────────────────────── */}
         <section className="px-6 pb-12 pt-16 text-center md:pt-20">
           <p className="font-mono text-sm uppercase tracking-[0.12em] text-yellow-800">
@@ -728,7 +728,7 @@ const Pricing = () => {
             {WHATSAPP_DISPLAY}
           </p>
         </section>
-      </main>
+      </div>
     </>
   );
 };

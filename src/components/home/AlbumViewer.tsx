@@ -260,8 +260,8 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
       <div className="flex items-center justify-between gap-3 border-b border-[#8A6A2F]/30 px-3 py-2.5 sm:px-6">
         <p className="min-w-0 truncate text-sm uppercase tracking-[0.12em] text-[#C8A45C]">
           {studioName} · {leaf.ceremony}
-          <span className="ml-3 text-[#C8A45C]/50">
-            {index + 1} / {leaves.length}
+          <span className="ml-3 text-bronze-on-ink" aria-live="polite">
+            <span className="sr-only">Page </span>{index + 1}<span aria-hidden="true"> / </span><span className="sr-only"> of </span>{leaves.length}
           </span>
         </p>
         <div className="flex shrink-0 items-center gap-1">

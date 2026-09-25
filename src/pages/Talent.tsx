@@ -61,11 +61,11 @@ function SupplierCard({ supplier }: { supplier: Supplier }) {
       <div className="flex flex-1 flex-col p-5">
         <BadgeChip supplier={supplier} />
 
-        <h3 className="mt-3 font-playfair text-xl font-semibold text-stone-900">
+        <h2 className="mt-3 font-playfair text-xl font-semibold text-stone-900">
           <Link to={`/talent/${supplier.slug}`} className="hover:text-yellow-800">
             {supplier.name}
           </Link>
-        </h3>
+        </h2>
         <p className="mt-1.5 text-sm leading-relaxed text-stone-600">{supplier.headline}</p>
 
         <p className="mt-3 flex items-start gap-1.5 text-sm text-stone-700">

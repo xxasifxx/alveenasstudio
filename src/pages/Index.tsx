@@ -97,7 +97,7 @@ const Index: React.FC = () => {
       <section className="border-b border-sand bg-ink">
         <p className="mx-auto max-w-6xl px-6 py-4 text-[13px] leading-relaxed text-background/90">
           Founded by{" "}
-          <Link to="/talent/alveena" className="text-bronze hover:underline">
+          <Link to="/talent/alveena" className="text-bronze-on-ink underline">
             Alveena Asif
           </Link>
           , President of the Women&rsquo;s Wing of the All Sialkot Photography and Movie

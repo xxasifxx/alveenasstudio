@@ -31,7 +31,7 @@
     --popover: 0 0% 100%;
     --popover-foreground: 24 10% 10%;
 
-    --primary: 39 49% 36%;      /* #8A6A2F bronze — AA against white text */
+    --primary: 36 55% 29%;      /* #8A6A2F bronze — AA against white text */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 40 5% 96%;     /* stone-100 */
@@ -52,7 +52,7 @@
 
     /* Editorial surface tokens */
     --ink: 24 10% 10%;          /* #1C1917 */
-    --bronze-accent: 39 49% 36%;/* #8A6A2F */
+    --bronze-accent: 36 55% 29%;/* #8A6A2F */
     --sand: 40 22% 92%;         /* #EFECE6 */
 
     --radius: 0.5rem;
@@ -844,4 +844,55 @@
   .accessible-button:active {
     transform: translateY(0);
   }
+}
+
+/* Accessibility layer */
+:root {
+  --bronze-strong: 36 55% 28%;   /* ~6:1 on ivory */
+  --bronze-on-ink: 38 60% 66%;   /* ~7:1 on ink */
+  --ink-foreground: 30 20% 92%;
+}
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+.bg-ink :where(a, button):focus-visible { outline-color: hsl(var(--bronze-on-ink)); }
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 100;
+  background: hsl(var(--ink)); color: hsl(var(--ink-foreground));
+  padding: 0.75rem 1rem;
+}
+.skip-link:focus { top: 1rem; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Text inside dark sections: lift muted and bronze text to AA */
+.bg-ink .text-stone-700,
+.bg-ink .text-stone-600,
+.bg-ink .text-muted-foreground,
+.bg-stone-900 .text-stone-700,
+.bg-stone-900 .text-stone-600,
+.bg-stone-900 .text-muted-foreground,
+.bg-stone-950 .text-stone-700,
+.bg-stone-950 .text-stone-600,
+.bg-stone-950 .text-muted-foreground,
+.bg-black .text-stone-700,
+.bg-black .text-stone-600,
+.bg-black .text-muted-foreground {
+  color: hsl(var(--ink-foreground) / 0.85);
+}
+.bg-ink .text-bronze,
+.bg-ink .text-primary,
+.bg-stone-900 .text-bronze,
+.bg-stone-900 .text-primary,
+.bg-stone-950 .text-bronze,
+.bg-stone-950 .text-primary,
+.bg-black .text-bronze,
+.bg-black .text-primary {
+  color: hsl(var(--bronze-on-ink));
 }

@@ -402,6 +402,7 @@ const JoinGuild = () => {
                     <Label htmlFor="name">Your Name or Studio Name</Label>
                     <Input
                       id="name"
+                      autoComplete="name"
                       placeholder="e.g. Ayesha Khan / Horizon Films"
                       {...register('name')}
                     />
@@ -466,6 +467,7 @@ const JoinGuild = () => {
                     <Label htmlFor="phone">Phone / WhatsApp Number</Label>
                     <Input
                       id="phone"
+                    autoComplete="tel"
                       placeholder="03xx xxxxxxx"
                       inputMode="tel"
                       {...register('phone')}

@@ -986,7 +986,7 @@ export const QUOTE_REGISTRY: QuoteRegistryEntry[] = [
  */
 export const getQuoteById = (id: string): QuoteRegistryEntry | undefined => {
   const q = QUOTE_REGISTRY.find((entry) => entry.id === id);
-  return q && (q.consentOnFile === true && !!q.evidenceRef?.trim()) || q.illustrative === true ? q : undefined;
+  return q && ((q.consentOnFile === true && !!q.evidenceRef?.trim()) || q.illustrative === true) ? q : undefined;
 };
 
 export const getQuotesForSupplier = (slug: string): QuoteRegistryEntry[] =>

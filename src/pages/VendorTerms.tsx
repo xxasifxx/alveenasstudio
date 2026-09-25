@@ -46,7 +46,7 @@ const VendorTerms: React.FC = () => (
       </div>
     </header>
 
-    <main className="mx-auto max-w-4xl px-6 pb-20">
+    <div className="mx-auto max-w-4xl px-6 pb-20">
       <Section title="Your status">
         <p>
           You work as an independent business contracted for each engagement. Nothing here creates
@@ -163,7 +163,7 @@ const VendorTerms: React.FC = () => (
           </a>
         </p>
       </Section>
-    </main>
+    </div>
 
     <SiteFooter />
   </div>
