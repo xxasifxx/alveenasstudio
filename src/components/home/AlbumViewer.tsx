@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, Maximize2, MessageCircle, X } from 'lucide-r
 import type { AlbumSpread } from '@/data/suppliers';
 import { ROW_CLASS, framesPerSpread, sheetLayout, sheetSignature } from '@/lib/albumLayouts';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
+import { createPortal } from 'react-dom';
 import { useIsMobile } from '@/hooks/use-mobile';
 
 interface AlbumViewerProps {
@@ -260,7 +261,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   const edgeBtn =
     'absolute top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 place-items-center rounded-full border border-[#8A6A2F]/50 bg-[#18110d]/80 text-[#C8A45C] backdrop-blur transition-colors hover:bg-[#8A6A2F] hover:text-background disabled:pointer-events-none disabled:opacity-0 sm:grid';
 
-  return (
+  const view = (
     <div
       className={`flex w-full flex-col bg-[#18110d] motion-safe:animate-fade-in ${
         narrow ? 'fixed inset-0 z-[100] h-dvh' : 'relative'
@@ -492,6 +493,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
       </div>
     </div>
   );
+  return narrow ? createPortal(view, document.body) : view;
 };
 
 export default AlbumViewer;
