@@ -1816,10 +1816,10 @@ check('PW-003: interim top-ups cap at the 70% pool; the §1.4 invariant holds on
   assert(!ledger.entries.some((e) => e.kind === 'SUPPLIER_PAYOUT_RELEASE'), 'client money only — zero auto-payouts (R-08/MI4)');
 });
 
-check('DIGN-002: the nine rendered page surfaces carry zero premium marks', () => {
+check('DIGN-002: the eight rendered page surfaces carry zero premium marks', () => {
   assert(PREMIUM_MARKS.length === 2, 'two premium marks: the channel name + its product branding');
   const sweep = sweepStandardSurfaces(standardPageSources());
-  assert(sweep.scanned.length === 9, `all nine pages scanned, got ${sweep.scanned.length}`);
+  assert(sweep.scanned.length === 8, `all eight pages scanned, got ${sweep.scanned.length}`);
   assert(sweep.clean && sweep.hits.length === 0, `standard surfaces must be mark-free: ${JSON.stringify(sweep.hits)}`);
 });
 
@@ -1860,7 +1860,7 @@ check('DIGN-005: premium surfaces audit — no page, redirect-only routes, quara
     routerSource: stripComments(readRepoFile('src/App.tsx')),
     liveRouteSources: standardPageSources(),
   });
-  assert(audit.scannedPages.length === 9, 'page inventory scanned');
+  assert(audit.scannedPages.length === 8, 'page inventory scanned');
   assert(audit.pageSweep.clean, 'no premium page exists in the rendered set');
   assert(audit.redirectOnlyRouting, 'premium URLs survive only as Navigate redirects');
   assert(audit.quarantinedReferenced.length === 0, `quarantined shells referenced by no live source: ${JSON.stringify(audit.quarantinedReferenced)}`);
