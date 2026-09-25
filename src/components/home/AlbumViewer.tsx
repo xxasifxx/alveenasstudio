@@ -74,7 +74,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   const ratios = useRatios(allImages);
   /** Paper, gutter and binding character — this studio's own print house. */
   const sig = sheetSignature(studioSlug);
-  const perSpread = framesPerSpread(narrow);
+  const perSpread = narrow ? 1 : framesPerSpread(narrow);
 
   /** Build the book: finished sheets stay whole, loose frames fill a designed page. */
   const leaves = useMemo<Leaf[]>(() => {
@@ -158,6 +158,16 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
   useEffect(() => {
     setIndex((i) => Math.min(i, Math.max(leaves.length - 1, 0)));
   }, [leaves.length]);
+
+  // Phones: the album takes the whole screen, and the page behind stops scrolling.
+  useEffect(() => {
+    if (!narrow) return;
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [narrow]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -252,15 +262,18 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
   return (
     <div
-      className="relative flex w-full flex-col bg-[#18110d] motion-safe:animate-fade-in"
-      role="group"
+      className={`flex w-full flex-col bg-[#18110d] motion-safe:animate-fade-in ${
+        narrow ? 'fixed inset-0 z-[100] h-dvh' : 'relative'
+      }`}
+      role={narrow ? 'dialog' : 'group'}
+      aria-modal={narrow || undefined}
       aria-label={`${studioName} album`}
     >
       {/* One bar: where you are, and the one action */}
       <div className="flex items-center justify-between gap-3 border-b border-[#8A6A2F]/30 px-3 py-2.5 sm:px-6">
         <p className="min-w-0 truncate text-sm uppercase tracking-[0.12em] text-[#C8A45C]">
           {studioName} · {leaf.ceremony}
-          <span className="ml-3 text-bronze-on-ink" aria-live="polite">
+          <span className="ml-3 text-[#D9BD7E]" aria-live="polite">
             <span className="sr-only">Page </span>{index + 1}<span aria-hidden="true"> / </span><span className="sr-only"> of </span>{leaves.length}
           </span>
         </p>
@@ -279,7 +292,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
             <button
               onClick={resetZoom}
               aria-label="Fit spread"
-              className="p-2 text-[#C8A45C] hover:text-background"
+              className="grid h-11 w-11 place-items-center text-[#E3C88A] hover:text-background"
             >
               <Maximize2 className="h-4 w-4" />
             </button>
@@ -287,7 +300,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           <button
             onClick={onClose}
             aria-label="Close album"
-            className="p-2 text-[#C8A45C] hover:text-background"
+            className="grid h-11 w-11 place-items-center text-[#E3C88A] hover:text-background"
           >
             <X className="h-5 w-5" />
           </button>
@@ -303,7 +316,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         onPointerCancel={onPointerUp}
         onDoubleClick={onDoubleClick}
         onWheel={onWheel}
-        className="relative flex touch-none select-none items-center justify-center overflow-hidden px-3 py-4 sm:px-16 sm:py-10"
+        className={`relative flex touch-none select-none items-center justify-center overflow-hidden px-3 py-4 sm:px-16 sm:py-10 ${narrow ? 'min-h-0 flex-1' : ''}`}
         style={{ perspective: '2200px' }}
       >
         {/* Cover, opening into the first spread */}
@@ -330,7 +343,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
             transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`,
             transition: zoom === 1 ? 'transform 260ms ease-out' : 'none',
             // Fit the whole page in the screen height by narrowing the book.
-            maxWidth: `min(1480px, calc(${pageRatio} * ${narrow ? '58vh' : '68vh'}))`,
+            maxWidth: narrow ? `min(100%, calc(${pageRatio} * (100dvh - 220px)))` : `min(1480px, calc(${pageRatio} * 68vh))`,
           }}
         >
           {/* page edges stacked behind the open sheet */}
@@ -377,7 +390,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
                       alt={`${leaf.ceremony} — frame ${i + 1}`}
                       loading="lazy"
                       draggable={false}
-                      className="h-full w-full object-cover"
+                      className={`h-full w-full ${narrow ? 'object-contain' : 'object-cover'}`}
                     />
                   </div>
                 ))}
@@ -425,14 +438,14 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
         {/* End of album, in place of a dead arrow */}
         {atEnd && zoom === 1 && (
-          <span className="pointer-events-none absolute bottom-3 right-3 text-sm uppercase tracking-[0.12em] text-[#C8A45C]/55 sm:bottom-5 sm:right-6">
+          <span className="pointer-events-none absolute bottom-3 right-3 text-sm uppercase tracking-[0.12em] text-[#D9BD7E] sm:bottom-5 sm:right-6">
             End of album
           </span>
         )}
 
         {/* Zoom affordance, briefly */}
         <span
-          className={`pointer-events-none absolute bottom-3 left-3 text-sm uppercase tracking-[0.12em] text-[#C8A45C]/55 transition-opacity duration-700 max-sm:hidden sm:bottom-5 sm:left-6 ${
+          className={`pointer-events-none absolute bottom-3 left-3 text-sm uppercase tracking-[0.12em] text-[#D9BD7E] transition-opacity duration-700 max-sm:hidden sm:bottom-5 sm:left-6 ${
             hint && zoom === 1 ? 'opacity-100' : 'opacity-0'
           }`}
         >
@@ -446,18 +459,18 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           onClick={() => go('prev')}
           disabled={atStart || zoom > 1}
           aria-label="Previous spread"
-          className="grid h-10 w-12 place-items-center rounded-full border border-[#8A6A2F]/50 text-[#C8A45C] disabled:opacity-25"
+          className="grid h-12 w-16 place-items-center rounded-full border border-[#C8A45C] text-[#E3C88A] disabled:opacity-40"
         >
           <ChevronLeft className="h-5 w-5" />
         </button>
-        <span className="text-sm uppercase tracking-[0.12em] text-[#C8A45C]/60">
+        <span className="text-sm uppercase tracking-[0.12em] text-[#E3C88A]">
           {atEnd ? 'End of album' : `${index + 1} / ${leaves.length}`}
         </span>
         <button
           onClick={() => go('next')}
           disabled={atEnd || zoom > 1}
           aria-label="Next spread"
-          className="grid h-10 w-12 place-items-center rounded-full border border-[#8A6A2F]/50 text-[#C8A45C] disabled:opacity-25"
+          className="grid h-12 w-16 place-items-center rounded-full border border-[#C8A45C] text-[#E3C88A] disabled:opacity-40"
         >
           <ChevronRight className="h-5 w-5" />
         </button>
@@ -465,7 +478,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
 
       {/* Binding note, one line */}
       <div className="flex items-center justify-between gap-3 border-t border-[#8A6A2F]/30 px-3 py-2.5 sm:px-6">
-        <p className="truncate text-sm text-[#C8A45C]/55">{coverNote}</p>
+        <p className="truncate text-sm text-[#D9BD7E]">{coverNote}</p>
         <a
           href={buildWhatsAppHref(
             `Hello — I've just looked through ${studioName}'s album. Could you check their dates for me?`,

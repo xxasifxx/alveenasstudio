@@ -217,27 +217,6 @@ const JoinGuild = () => {
         </div>
       </section>
 
-      <section className="border-b border-stone-200 bg-stone-950 py-14">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <p className="text-center text-sm uppercase tracking-[0.12em] text-yellow-500">
-            The founding studio&rsquo;s own book, 2021&ndash;2023
-          </p>
-          <div className="mt-8 grid grid-cols-2 gap-8 text-center md:grid-cols-4">
-            {[
-              { figure: '44', label: 'weddings and functions booked' },
-              { figure: 'PKR 7.28m', label: 'invoiced across those dates' },
-              { figure: 'PKR 165,000', label: 'average booking value' },
-              { figure: '3 days', label: 'average length of each wedding booking' },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <p className="font-playfair text-3xl text-white sm:text-4xl">{stat.figure}</p>
-                <p className="mt-2 text-sm leading-relaxed text-stone-700">{stat.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section id="why" className="py-20 sm:py-24">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className="font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center">
