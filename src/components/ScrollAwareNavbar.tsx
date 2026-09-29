@@ -2,15 +2,50 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Aperture, MessageCircle } from 'lucide-react';
 import { buildWhatsAppHref, WHATSAPP_DISPLAY, CHROME_WHATSAPP_PREFILLS } from '@/lib/whatsapp';
+import { LANG, copy, otherLangHref } from '@/i18n';
 
 // Routes with a full-bleed photo hero — the navbar starts transparent over them
 // and turns solid once scrolled. Everywhere else it is solid from the top.
 const HERO_ROUTES = ['/', '/join-guild'];
 
-const NAV_LINKS = [
-  { to: '/talent', label: 'Find a studio' },
-  { to: '/join-guild', label: 'For studios' },
-];
+const T = copy({
+  en: {
+    links: [
+      { to: '/talent', label: 'Find a studio' },
+      { to: '/join-guild', label: 'For studios' },
+    ],
+    cta: '{T.cta}',
+    open: 'Open menu',
+    close: 'Close menu',
+    switchLabel: 'اردو',
+    switchAria: 'اردو میں پڑھیں',
+  },
+  ur: {
+    links: [
+      { to: '/talent', label: 'سٹوڈیو ڈھونڈیں' },
+      { to: '/join-guild', label: 'سٹوڈیو مالکان کے لیے' },
+    ],
+    cta: 'اپنی تاریخ بتائیں ←',
+    open: 'مینو کھولیں',
+    close: 'مینو بند کریں',
+    switchLabel: 'English',
+    switchAria: 'Read in English',
+  },
+});
+const NAV_LINKS = T.links;
+
+/** Full navigation to the twin address; the router basename changes with it. */
+const LangSwitch = ({ className }: { className: string }) => (
+  <a
+    href={otherLangHref()}
+    hrefLang={LANG === 'ur' ? 'en' : 'ur'}
+    lang={LANG === 'ur' ? 'en' : 'ur'}
+    aria-label={T.switchAria}
+    className={className}
+  >
+    {T.switchLabel}
+  </a>
+);
 
 const ScrollAwareNavbar = () => {
   const location = useLocation();
@@ -38,7 +73,7 @@ const ScrollAwareNavbar = () => {
   return (
     <nav
       aria-label="Main"
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         solid
           ? 'bg-background/95 backdrop-blur-md border-b border-sand py-3'
           : 'bg-ink/80 backdrop-blur-sm py-4'
@@ -69,23 +104,27 @@ const ScrollAwareNavbar = () => {
                 {link.label}
               </Link>
             ))}
+            <LangSwitch className={`text-sm border border-current/30 px-3 py-1.5 hover:text-primary ${textColor}`} />
             <Link
               to="/match"
               className="bg-primary text-primary-foreground px-5 py-2.5 text-sm"
             >
-              Brief the Desk →
+              {T.cta}
             </Link>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile: language switch stays visible beside the menu button */}
+          <div className="md:hidden flex items-center gap-2">
+          <LangSwitch className={`text-sm px-2 py-1.5 ${textColor}`} />
           <button
             className={`md:hidden p-2 ${textColor}`}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={isMobileMenuOpen ? T.close : T.open}
             aria-expanded={isMobileMenuOpen}
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
+          </div>
         </div>
 
         {/* Mobile panel — client and studio links, nothing more */}
@@ -109,7 +148,7 @@ const ScrollAwareNavbar = () => {
               onClick={() => setIsMobileMenuOpen(false)}
               className="mt-5 block bg-primary text-primary-foreground px-5 py-3.5 text-center text-sm"
             >
-              Brief the Desk →
+              {T.cta}
             </Link>
 
             <a
