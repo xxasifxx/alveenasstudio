@@ -125,7 +125,8 @@ const guildFormSchema = z.object({
 type GuildFormValues = z.infer<typeof guildFormSchema>;
 
 const JoinGuild = () => {
-  const [archetype, setArchetype] = useState<Archetype>('studio');
+  const [archetype, setArchetype] = useState<Archetype | null>(null);
+  const vendor = archetype === 'vendor';
   const [submittedHref, setSubmittedHref] = useState<string | null>(null);
   const [submittedBrief, setSubmittedBrief] = useState<string>('');
   const [referralLink, setReferralLink] = useState<string>('');
@@ -164,6 +165,12 @@ const JoinGuild = () => {
   const watchWorkCities = watch('workCities');
   const watchAvailability = watch('availability');
   const watchWomenOnly = watch('womenOnlyCapable');
+
+  const pick = (id: Archetype) => {
+    setArchetype(id);
+    setValue('craft', id === 'vendor' ? 'Other' : '');
+    requestAnimationFrame(() => document.getElementById('why')?.scrollIntoView({ behavior: 'smooth' }));
+  };
 
   const toggleArrayValue = (field: 'workCities' | 'availability', value: string) => {
     const current = watch(field);
@@ -246,7 +253,7 @@ const JoinGuild = () => {
                 <button
                   key={a.id}
                   type="button"
-                  onClick={() => setArchetype(a.id)}
+                  onClick={() => pick(a.id)}
                   aria-pressed={active}
                   className={`border px-5 py-4 transition-colors ${
                     active ? 'border-yellow-500 bg-yellow-500/10 text-white' : 'border-white/25 text-stone-300 hover:border-yellow-500/60'
@@ -259,49 +266,37 @@ const JoinGuild = () => {
               );
             })}
           </div>
-          <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <a href="#apply" className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-7 py-3.5 rounded-full font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all">
-              {JT.ctaApply} <ArrowRight className="h-4 w-4 rtl:rotate-180" />
-            </a>
-            <a href="#tracks" className="text-white/90 hover:text-yellow-400 underline underline-offset-4 transition-colors">{JT.ctaTracks}</a>
-          </div>
-          <div className="mt-8 grid grid-cols-1 gap-3 text-sm text-stone-200 sm:grid-cols-3">
-            {JT.chips.map((t) => <p key={t} className="border border-white/20 px-3 py-2">{t}</p>)}
-          </div>
         </div>
       </section>
 
-      {archetype === 'studio' && (
-        <section id="why" className="py-16 sm:py-20">
-          <div className="max-w-6xl mx-auto px-4 sm:px-6">
-            <h2 className={h2}>{JT.studioH2}</h2>
-            <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {JT.studioReasons.map((r, i) => card(r, REASON_ICONS[i]))}
-            </div>
-          </div>
-        </section>
-      )}
+      {archetype && (<>
+      <section id="why" className="py-16 sm:py-20 scroll-mt-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          {archetype === 'studio' && (
+            <>
+              <h2 className={h2}>{JT.studioH2}</h2>
+              <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                {JT.studioReasons.map((r, i) => card(r, REASON_ICONS[i]))}
+              </div>
+            </>
+          )}
+          {archetype === 'operator' && (
+            <>
+              <h2 className={h2}>{JT.operatorH2}</h2>
+              <div className="mt-10 grid md:grid-cols-3 gap-5">{JT.operatorItems.map((r) => card(r))}</div>
+            </>
+          )}
+          {vendor && (
+            <>
+              <h2 className={h2}>{JT.vendorH2}</h2>
+              <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">{JT.vendorSub}</p>
+              <div className="mt-10 grid md:grid-cols-3 gap-5">{JT.vendorItems.map((r) => card(r))}</div>
+            </>
+          )}
+        </div>
+      </section>
 
-      {archetype === 'operator' && (
-        <section id="why" className="py-16 sm:py-20">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <h2 className={h2}>{JT.operatorH2}</h2>
-            <div className="mt-10 grid md:grid-cols-3 gap-5">{JT.operatorItems.map((r) => card(r))}</div>
-          </div>
-        </section>
-      )}
-
-      {archetype === 'vendor' && (
-        <section id="why" className="py-16 sm:py-20">
-          <div className="max-w-5xl mx-auto px-4 sm:px-6">
-            <h2 className={h2}>{JT.vendorH2}</h2>
-            <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">{JT.vendorSub}</p>
-            <div className="mt-10 grid md:grid-cols-3 gap-5">{JT.vendorItems.map((r) => card(r))}</div>
-          </div>
-        </section>
-      )}
-
-      {archetype === 'studio' && (
+      {archetype === 'studio' && (<>
         <section className="py-16 sm:py-20 bg-white border-y border-stone-200">
           <div className="max-w-3xl mx-auto px-4 sm:px-6">
             <h2 className={h2}>{JT.clientsH2}</h2>
@@ -314,15 +309,14 @@ const JoinGuild = () => {
             <p className="mt-5 text-center text-sm text-stone-600">{JT.clientsNote}</p>
           </div>
         </section>
-      )}
 
-      <section id="tracks" className="py-16 sm:py-20 bg-white border-y border-stone-200 scroll-mt-16">
+      <section id="tracks" className="py-16 sm:py-20 scroll-mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className={h2}>{JT.tracksH2}</h2>
           <p className="mt-4 text-center text-stone-600">{JT.tracksSub}</p>
           <div className="mt-10 grid md:grid-cols-2 gap-5">
             {[{ t: JT.full, Icon: Video }, { t: JT.prod, Icon: HardDrive }].map(({ t, Icon }) => (
-              <Card key={t.title} className="bg-stone-50 border-stone-200">
+              <Card key={t.title} className="bg-white border-stone-200">
                 <CardContent className="p-6">
                   <Icon className="h-6 w-6 text-yellow-700 mb-3" strokeWidth={1.75} />
                   <h3 className="font-playfair text-2xl font-semibold text-stone-900">{t.title}</h3>
@@ -348,7 +342,7 @@ const JoinGuild = () => {
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
+      <section className="py-16 sm:py-20 bg-white border-y border-stone-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h2 className={h2}>{JT.memberH2}</h2>
           <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -363,6 +357,7 @@ const JoinGuild = () => {
           </div>
         </div>
       </section>
+      </>)}
 
       <section id="apply" className="py-16 sm:py-20 scroll-mt-16">
         <div className="max-w-3xl mx-auto px-4 sm:px-6">
@@ -439,19 +434,26 @@ const JoinGuild = () => {
                     <Input id="phone" dir="ltr" autoComplete="tel" placeholder="03xx xxxxxxx" inputMode="tel" {...register('phone')} />
                     <Err m={errors.phone?.message} />
                   </div>
-                  <div className="space-y-2">
-                    <Label>{JT.f.craft}</Label>
-                    <Select value={watchCraft} onValueChange={(v) => setValue('craft', v, { shouldValidate: true })}>
-                      <SelectTrigger aria-label={JT.f.craft}><SelectValue placeholder={JT.f.craftPh} /></SelectTrigger>
-                      <SelectContent>
-                        {CRAFTS.map((c) => <SelectItem key={c} value={c}>{JT.craftLabel(c)}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                    <Err m={errors.craft?.message} />
-                  </div>
+                  {vendor ? (
+                    <div className="space-y-2">
+                      <Label htmlFor="otherCraft">{JT.f.trade}</Label>
+                      <Input id="otherCraft" placeholder={JT.f.tradePh} {...register('otherCraft')} />
+                    </div>
+                  ) : (
+                    <div className="space-y-2">
+                      <Label>{JT.f.craft}</Label>
+                      <Select value={watchCraft} onValueChange={(v) => setValue('craft', v, { shouldValidate: true })}>
+                        <SelectTrigger aria-label={JT.f.craft}><SelectValue placeholder={JT.f.craftPh} /></SelectTrigger>
+                        <SelectContent>
+                          {CRAFTS.map((c) => <SelectItem key={c} value={c}>{JT.craftLabel(c)}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+                      <Err m={errors.craft?.message} />
+                    </div>
+                  )}
                 </div>
 
-                {watchCraft === 'Other' && (
+                {!vendor && watchCraft === 'Other' && (
                   <div className="space-y-2">
                     <Label htmlFor="otherCraft">{JT.f.otherCraft}</Label>
                     <Input id="otherCraft" placeholder={JT.f.otherCraftPh} {...register('otherCraft')} />
@@ -486,16 +488,20 @@ const JoinGuild = () => {
                   <Err m={errors.experience?.message} />
                 </div>
 
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="space-y-2">
-                    <Label htmlFor="leadDp">{JT.f.leadDp}</Label>
-                    <Input id="leadDp" placeholder={JT.f.leadDpPh} {...register('leadDp')} />
+                {!vendor && (
+                  <div className="grid sm:grid-cols-2 gap-5">
+                    {archetype === 'operator' && (
+                      <div className="space-y-2">
+                        <Label htmlFor="leadDp">{JT.f.leadDp}</Label>
+                        <Input id="leadDp" placeholder={JT.f.leadDpPh} {...register('leadDp')} />
+                      </div>
+                    )}
+                    <div className="space-y-2">
+                      <Label htmlFor="cameraSystems">{JT.f.cameras}</Label>
+                      <Input id="cameraSystems" dir="ltr" placeholder="Sony FX3, Canon R5, DJI Mini" {...register('cameraSystems')} />
+                    </div>
                   </div>
-                  <div className="space-y-2">
-                    <Label htmlFor="cameraSystems">{JT.f.cameras}</Label>
-                    <Input id="cameraSystems" dir="ltr" placeholder="Sony FX3, Canon R5, DJI Mini" {...register('cameraSystems')} />
-                  </div>
-                </div>
+                )}
 
                 <div className="space-y-2">
                   <Label htmlFor="links">{JT.f.links}</Label>
@@ -515,12 +521,14 @@ const JoinGuild = () => {
                   <Err m={errors.availability?.message} />
                 </div>
 
-                <div className="flex items-start gap-3 bg-stone-50 border border-stone-200 rounded-lg p-4">
-                  <input id="womenOnlyCapable" type="checkbox" checked={watchWomenOnly} onChange={(e) => setValue('womenOnlyCapable', e.target.checked)} className="mt-1 h-4 w-4 accent-yellow-700" />
-                  <Label htmlFor="womenOnlyCapable" className="font-normal cursor-pointer">
-                    <span className="font-medium">{JT.f.womenTitle}</span> <span className="text-stone-700">{JT.f.womenBody}</span>
-                  </Label>
-                </div>
+                {!vendor && (
+                  <div className="flex items-start gap-3 bg-stone-50 border border-stone-200 rounded-lg p-4">
+                    <input id="womenOnlyCapable" type="checkbox" checked={watchWomenOnly} onChange={(e) => setValue('womenOnlyCapable', e.target.checked)} className="mt-1 h-4 w-4 accent-yellow-700" />
+                    <Label htmlFor="womenOnlyCapable" className="font-normal cursor-pointer">
+                      <span className="font-medium">{JT.f.womenTitle}</span> <span className="text-stone-700">{JT.f.womenBody}</span>
+                    </Label>
+                  </div>
+                )}
 
                 <div className="space-y-2 border-t border-stone-200 pt-6">
                   <Label htmlFor="referrals">{JT.f.referrals}</Label>
@@ -537,6 +545,7 @@ const JoinGuild = () => {
           )}
         </div>
       </section>
+      </>)}
 
       <SiteFooter />
     </div>
