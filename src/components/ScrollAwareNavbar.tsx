@@ -11,10 +11,10 @@ const HERO_ROUTES = ['/', '/join-guild'];
 const T = copy({
   en: {
     links: [
-      { to: '/talent', label: 'Find a studio' },
-      { to: '/join-guild', label: 'For studios' },
+      { to: '/talent', label: 'Network' },
+      { to: '/join-guild', label: 'Join the network' },
     ],
-    cta: '{T.cta}',
+    cta: 'Brief the Desk →',
     open: 'Open menu',
     close: 'Close menu',
     switchLabel: 'اردو',
@@ -22,8 +22,8 @@ const T = copy({
   },
   ur: {
     links: [
-      { to: '/talent', label: 'سٹوڈیو ڈھونڈیں' },
-      { to: '/join-guild', label: 'سٹوڈیو مالکان کے لیے' },
+      { to: '/talent', label: 'نیٹ ورک' },
+      { to: '/join-guild', label: 'نیٹ ورک میں شامل ہوں' },
     ],
     cta: 'اپنی تاریخ بتائیں ←',
     open: 'مینو کھولیں',
