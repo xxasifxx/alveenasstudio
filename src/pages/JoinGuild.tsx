@@ -252,7 +252,7 @@ const JoinGuild = () => {
       {
         icon: Archive,
         title: 'Your dead archives start earning',
-        body: 'The MiniDV tapes, DVDs and drives on your back-office shelves earn nothing today. Pre-register them at intake and they are grandfathered in for priority digitization and ongoing revenue-share when the Heritage Vault launches. Digitization is billed to families as a separate service and split with you — never bundled into a booking cut.',
+        body: 'The MiniDV tapes, DVDs and drives on your back-office shelves earn nothing today. Pre-register them at intake and they are grandfathered in for priority digitization and ongoing royalty-share when the Heritage Vault launches. Digitization is billed to families as a separate service and split with you — never bundled into a booking cut.',
       },
       {
         icon: TrendingUp,
@@ -810,7 +810,7 @@ const JoinGuild = () => {
                         {...register('legacyArchiveEstimate')}
                       />
                       <p className="text-sm text-stone-700">
-                        Pre-registers your archive for priority digitization and revenue-share when the
+                        Pre-registers your archive for priority digitization and royalty-share when the
                         Heritage Vault launches.
                       </p>
                     </div>
