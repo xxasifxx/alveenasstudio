@@ -83,6 +83,20 @@ export interface SupplierMembership {
   role?: string;
 }
 
+/**
+ * A vendor in another event vertical this studio has worked alongside,
+ * identified from ingested shoot records. Data shape only — no live
+ * cross-vertical concierge exists yet; copy must not promise one.
+ */
+export interface CollaboratorTag {
+  /** Vertical: dj, decor, catering, marquee, sound, power, transport, venue. */
+  vertical: string;
+  /** Firm name as credited, e.g. "Sialkot Sound & Light". */
+  firm: string;
+  /** City where the collaboration was observed. */
+  city?: string;
+}
+
 /** Another studio this member works for as a named creative. */
 export interface NamedCreativeCredit {
   studio: string;
@@ -119,6 +133,8 @@ export interface Supplier {
   memberships?: SupplierMembership[];
   /** Other network studios this member works for as a named creative. */
   alsoShootsFor?: NamedCreativeCredit[];
+  /** Verified cross-vertical collaborators identified from ingested shoot records. */
+  collaborators?: CollaboratorTag[];
   /** Quote ids from quoteRegistry shown on the profile. */
   quoteIds?: string[];
   /** Set false to hide from the directory without deleting. */
