@@ -45,6 +45,11 @@ Reposition `/join-guild` from an individual-freelancer intake into a studio-owne
 - Frame it as hard to qualify for: approval requires the studio to self-insure against the SLAs the desk sets for itself as clearing house (replacement crew at no extra cost, delivery-date guarantees, deposit custody). The studio must demonstrate it can absorb those liabilities itself.
 - Position it on the page as an exception for established firms with their own bench depth, not a headline tier — the default tracks remain Full-Service 75% and Production-Only 60%.
 
+### 7. Desk services are billed separately
+
+- When the desk provides services (post-production, editing bench, liaison, gear cross-hire), they are charged like any other service provider's work — a separate line, never bundled into or netted against the booking fee.
+- The booking fee stays clean: it is the desk's clearing and management revenue, not a wallet studios draw services from.
+
 ## What Does Not Change
 
 - The gateway schema's B8 rule: no budget/guests/venue/coverage probes in intake.
