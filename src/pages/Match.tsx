@@ -499,7 +499,7 @@ const Match: React.FC = () => {
                     {MT.billingTitle}
                   </dt>
                   <dd className="text-stone-700">
-                    {MT.billingBody(bookingFeeDisplay(feePercent))}
+                    {MT.billingBody(LANG === 'ur' && feePercent !== null ? `${feePercent}%` : bookingFeeDisplay(feePercent))}
                   </dd>
                 </div>
                 <div className="rounded-md border border-stone-200 p-3">
