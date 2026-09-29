@@ -912,3 +912,5 @@ h1:lang(ur), h2:lang(ur), h3:lang(ur) { line-height: 1.9 !important; }
 [class*="tracking-"]:lang(ur) { letter-spacing: 0 !important; }
 /* Arrows point the reading direction */
 [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
+/* Tailwind text-* sizes set tight line-heights that clip Nastaliq descenders. */
+p:lang(ur), li:lang(ur), label:lang(ur), dd:lang(ur), dt:lang(ur), span:lang(ur), a:lang(ur), button:lang(ur) { line-height: 2; }
