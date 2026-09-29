@@ -35,11 +35,17 @@ Reposition `/join-guild` from an individual-freelancer intake into a studio-owne
 - State plainly how the promotional membership works: desk ad spend on the studio's own keywords, spillover routing, and the Originator Override credit when the client books other verticals through Dignitas Events.
 - No referral-fee jargon; describe the outcome, not the mechanism.
 
+### 6. The 90/10 self-insured split
+
+- Studios may elect a 90/10 split (90% to the studio, 10% desk fee) by declining the desk's protections — no backfill guarantee, no shared gear cover, no desk-chased delivery.
+- Frame it as hard to qualify for: approval requires the studio to self-insure against the SLAs the desk enforces as clearing house (replacement crew at no extra cost, delivery-date guarantees, deposit custody). The studio must demonstrate it can absorb those liabilities itself.
+- Position it on the page as an exception for established firms with their own bench depth, not a headline tier — the default tracks remain Full-Service 75% and Production-Only 60%.
+
 ## What Does Not Change
 
 - The gateway schema's B8 rule: no budget/guests/venue/coverage probes in intake.
 - The single WhatsApp desk brief and desk line.
-- The two commercial tracks (Full-Service 75% / Production-Only 60%), custody and milestone rules, and all approved payment/cancellation language.
+- The two default commercial tracks (Full-Service 75% / Production-Only 60%), custody and milestone rules, and all approved payment/cancellation language. The 90/10 split is an opt-out exception, not a change to those tracks.
 - No backend, database, or Cloud work.
 
 ## Technical Notes
