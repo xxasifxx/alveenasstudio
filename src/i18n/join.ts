@@ -1,0 +1,327 @@
+import { copy } from "@/i18n";
+
+/** /join-guild copy. Form values stay English so the WhatsApp brief reads the same for the desk. */
+export const CITY_UR: Record<string, string> = {
+  Sialkot: "سیالکوٹ",
+  Lahore: "لاہور",
+  Islamabad: "اسلام آباد",
+  Rawalpindi: "راولپنڈی",
+  Gujranwala: "گوجرانوالہ",
+  Faisalabad: "فیصل آباد",
+  Multan: "ملتان",
+  Sargodha: "سرگودھا",
+  Bahawalpur: "بہاولپور",
+  Karachi: "کراچی",
+  Peshawar: "پشاور",
+  Hyderabad: "حیدرآباد",
+  Beyond: "باقی شہر",
+};
+
+export const CRAFT_UR: Record<string, string> = {
+  "Wedding Photography": "شادی کی فوٹوگرافی",
+  "Wedding Film & Cinema": "شادی کی فلم",
+  "Portrait & Heritage": "پورٹریٹ اور فیملی",
+  "Events & Corporate": "ایونٹ اور کارپوریٹ",
+  "Commercial & Brand": "کمرشل اور برانڈ",
+  "Drone & Aerial": "ڈرون",
+  "Lighting & Camera Assisting": "لائٹنگ اور کیمرہ اسسٹنٹ",
+  Other: "کچھ اور",
+};
+
+export const AVAIL_UR: Record<string, string> = {
+  "Full-time": "فل ٹائم",
+  "Freelance / Per Booking": "فری لانس / فی بکنگ",
+  "Peak Weekends Only": "صرف سیزن کے ویک اینڈ",
+  "Selective Dates": "کچھ خاص تاریخیں",
+};
+
+type Item = { title: string; body: string };
+
+export const JT = copy({
+  en: {
+    seoTitle: "Join the Guild | Photo Studio Network — Backing for Studios & Shooters",
+    seoDesc:
+      "Join Pakistan's accredited network of wedding studios and shooters. Gear cover all year, advances 14 days before the event, crew paid by Raast.",
+    eyebrow: "Photo Studio Network · The clearing desk",
+    h1: "Paid two weeks early. Gear covered all year. Open dates filled.",
+    intro:
+      "You already lend lenses, hire each other and pass on overflow work. The desk adds contracts, cover and payment to that network.",
+    which: "Which of these are you?",
+    arche: {
+      studio: { label: "I run a studio", hint: "Payroll, a gear fleet, several dates a peak weekend." },
+      operator: { label: "I shoot under my own name", hint: "A lead DP or operator, solo or for others." },
+      vendor: { label: "I run another trade", hint: "Marquee, decor, sound, catering, transport." },
+    },
+    ctaApply: "Apply for accreditation",
+    ctaTracks: "See the commercial tracks",
+    chips: ["Advance 14 days out", "Gear cover 365 days", "Crew paid within 48h"],
+
+    studioH2: "Why studio heads join",
+    studioReasons: [
+      { title: "Gear covered all year", body: "Bodies, glass and lights are covered on every shoot, with 2–5 day repairs through Nisbat Road and Hafeez Centre partners. Paid from membership, not your margin." },
+      { title: "Cash 14 days out", body: "45% (Full-Service) or 40% (Production-Only) releases two weeks before call time. Fuel, diesel and rentals are covered before you leave." },
+      { title: "Crew paid by Raast", body: "Day rates lock when a shift is accepted and reach the crew member's Raast ID within 48 hours of wrap." },
+      { title: "4% tax on corporate work", body: "Invoicing through the desk's PSEB registration cuts withholding from 8–15% to 4%. On a PKR 1.5M job that is PKR 60,000–110,000." },
+      { title: "Old archives start earning", body: "Register your tapes, DVDs and drives now for priority digitization and a royalty share when the Heritage Vault opens." },
+      { title: "Overflow and Originator Override", body: "When you are booked, your enquiries go to a peer and you get credit. When your client books the full event through our events arm, you earn 2–3% of those contracts." },
+    ] as Item[],
+
+    operatorH2: "Booked under your own name",
+    operatorItems: [
+      { title: "Your own profile", body: "Your cameras, reel and credits. Clients book you by name." },
+      { title: "Work from member studios", body: "B-camera and lead dispatches at fixed day rates, paid to Raast within 48 hours of wrap." },
+      { title: "Women-only assignments", body: "If you can cover ladies-only functions, the desk sends that work to you." },
+    ] as Item[],
+
+    vendorH2: "Same problems, same fix",
+    vendorSub: "Caterers front produce money. Decorators wait months for balances. You work the same halls we do.",
+    vendorItems: [
+      { title: "Secured milestones", body: "The desk holds the client's money and owes you your fee. Late balances are the desk's problem." },
+      { title: "A producer on the floor", body: "A Technical Floor Producer checks the generator, runs the timeline and settles vendor disputes." },
+      { title: "Seen in real shoot records", body: "Vendors who appear in our crews' shoot records get recommended to desk clients." },
+    ] as Item[],
+
+    clientsH2: "Your old clients stay yours",
+    clientsSub: "Your direct rate stays as it is. The desk package is a separate, higher offer.",
+    clientLines: [
+      "“My own shooting service is always here for you at my usual rate.”",
+      "“The full package runs through the desk: a floor producer, backup crew within the hour, footage backed up on the night, and your archive kept safe.”",
+      "“You skip paying an outside coordinator, and I get my full rate with the advance two weeks early.”",
+    ],
+    clientsNote: "An option, never an ultimatum.",
+
+    tracksH2: "Full-Service or Production-Only",
+    tracksSub: "You pick the track on each booking.",
+    full: {
+      title: "Full-Service · 75% to you",
+      body: "For your signature dates. You shoot and edit; services are bundled. The desk runs contract, billing and the day.",
+      points: ["45% before the event", "20% at ingest, within 48h of wrap", "10% when the client approves the edit"],
+      risk: "30 of your 75 points depend on performance. A late delivery costs the final 10%, and our editors finish the film.",
+    },
+    prod: {
+      title: "Production-Only · 60% to you",
+      body: "For open dates. Shoot, hand the cards over at wrap, and you're done. Editing is bundled.",
+      points: ["40% before the event", "20% at ingest, within 48h of wrap"],
+      risk: "20 of your 60 points depend on performance. Good for taking more peak-season dates.",
+    },
+    trackNotes: [
+      { lead: "Crew paid direct.", body: "Day rates are held by the desk and paid after backup." },
+      { lead: "You can walk away.", body: "If the client isn't at 70% by day 14, the date returns to you." },
+      { lead: "You get paid regardless.", body: "The desk is your counterparty, not the family." },
+    ],
+    x90: {
+      title: "The 90/10 exception",
+      body: "A firm with its own backup capacity can decline the desk's protections for 90/10. You still get only 45% in advance, so half of your 90 points depend on meeting the SLAs alone. Approval is hard to get.",
+      services: "Desk services like editing, liaison and gear hire are billed separately, never taken from the booking fee.",
+    },
+
+    memberH2: "Membership that pays for itself",
+    memberItems: [
+      { title: "Refundable bond", body: "Your registration deposit comes back after your first delivered booking." },
+      { title: "Zero net fee", body: "Each booking credits your annual fee back. Active studios pay nothing net." },
+      { title: "Local enquiries", body: "Families searching your city and ceremony land on your profile." },
+      { title: "B-camera income", body: "Fixed day rates from other member studios, paid within 48 hours." },
+    ] as Item[],
+    plainTitle: "To be clear:",
+    plainItems: [
+      "The on-site role is a Technical Floor Producer, not a wedding planner.",
+      "The Heritage Vault covers three years, extendable for a fee.",
+      "Tape digitization is a separate paid service, shared with the studio.",
+      "Gear claims are paid from membership, never from a booking.",
+    ],
+    termsLink: "Read the full studio terms",
+
+    applyH2: "Apply for accreditation",
+    applyingAs: "Applying as:",
+    briefNote: "Your answers become a WhatsApp brief for the desk.",
+    readyH: "Your brief is ready",
+    readyBody: "Open WhatsApp and send it. The desk replies within 24 hours.",
+    sendWa: "Send via WhatsApp",
+    edit: "Edit details",
+    refH: "Your referral link",
+    refBody: "Share it with a studio, DJ, decorator, caterer or transport firm. When they sign up and a booking through them completes, you get a transferable credit.",
+    shareWa: "Share on WhatsApp",
+    refShare: (name: string, link: string) => `${name} recommends you join the Photo Studio Network: ${link}`,
+
+    f: {
+      name: "Your name or studio name", namePh: "e.g. Ayesha Khan / Horizon Films",
+      homeCity: "Home city", homeCityPh: "Select a city",
+      territory: "Where you take bookings", territoryHint: "Pick every city you can realistically cover.",
+      phone: "Phone / WhatsApp", craft: "Main craft", craftPh: "Select your craft",
+      otherCraft: "Your specialty", otherCraftPh: "e.g. album design, colour grading",
+      firmName: "Firm name", firmPh: "As on your signboard",
+      crewSize: "Crew size", crewPh: "e.g. 3 full-time, 6 on call",
+      capacity: "Peak-season capacity", capacityPh: "e.g. 8 dates a weekend",
+      archives: "Old archives", archivesPh: "Rough count of weddings on tape, DVD or drive",
+      archivesHint: "Registers you for priority digitization when the Vault opens.",
+      experience: "Your work", experiencePh: "How long you've shot, the size of events, your setup.",
+      leadDp: "Lead DP / photographer", leadDpPh: "Who leads your shoots",
+      cameras: "Main cameras",
+      links: "Portfolio links", linksPh: "Instagram, YouTube, Drive or website",
+      linksHint: "Recent live work is best.",
+      availability: "Availability",
+      womenTitle: "I can work as a female camera operator at ladies-only functions.",
+      womenBody: "You become eligible for women-only assignments.",
+      referrals: "Recommend a vendor or studio (optional)",
+      referralsPh: "A DJ, decorator, caterer, marquee, sound or transport firm, or a peer studio. Name and contact.",
+      referralsHint: "You get a credit when they sign up and a booking completes. Your link comes next.",
+      submit: "Submit for accreditation",
+      foot: (wa: string) => `We review within 48 hours. No exclusivity. Questions? WhatsApp ${wa}.`,
+    },
+    err: {
+      name: "Enter your name or studio name.",
+      homeCity: "Select your city.",
+      workCities: "Select at least one city.",
+      phone: "Enter a number we can reach.",
+      craft: "Select your craft.",
+      experience: "A couple of lines is enough.",
+      availability: "Select at least one.",
+    },
+    city: (c: string) => c,
+    craftLabel: (c: string) => c,
+    availLabel: (a: string) => a,
+  },
+  ur: {
+    seoTitle: "گِلڈ میں شامل ہوں | فوٹو اسٹوڈیو نیٹ ورک",
+    seoDesc:
+      "پاکستان کے شادی اسٹوڈیوز اور فوٹوگرافرز کا نیٹ ورک۔ سارا سال گیئر کور، شادی سے 14 دن پہلے ایڈوانس، اور ٹیم کو Raast پر ادائیگی۔",
+    eyebrow: "فوٹو اسٹوڈیو نیٹ ورک · کلیئرنگ ڈیسک",
+    h1: "پیسے دو ہفتے پہلے۔ گیئر سارا سال کور۔ خالی تاریخیں بھری ہوئی۔",
+    intro:
+      "آپ پہلے ہی ایک دوسرے سے لینز لیتے ہیں، ایک دوسرے کو کام دیتے ہیں۔ ڈیسک اسی نیٹ ورک میں کنٹریکٹ، کور اور ادائیگی جوڑ دیتا ہے۔",
+    which: "آپ کون ہیں؟",
+    arche: {
+      studio: { label: "میرا اسٹوڈیو ہے", hint: "اپنی ٹیم، اپنا سامان، سیزن میں ہر ویک اینڈ کئی شادیاں۔" },
+      operator: { label: "میں اپنے نام سے شوٹ کرتا ہوں", hint: "لیڈ کیمرہ مین، اکیلے یا دوسروں کے لیے۔" },
+      vendor: { label: "میرا کوئی اور کام ہے", hint: "شامیانہ، ڈیکور، ساؤنڈ، کیٹرنگ، ٹرانسپورٹ۔" },
+    },
+    ctaApply: "اپلائی کریں",
+    ctaTracks: "ریٹ کیسے بنتے ہیں",
+    chips: ["14 دن پہلے ایڈوانس", "سارا سال گیئر کور", "48 گھنٹے میں ٹیم کی ادائیگی"],
+
+    studioH2: "اسٹوڈیو والے کیوں جڑتے ہیں",
+    studioReasons: [
+      { title: "سارا سال گیئر کور", body: "ہر شوٹ پر کیمرے، لینز اور لائٹس کور ہیں۔ نسبت روڈ اور حفیظ سینٹر کے پارٹنرز 2 سے 5 دن میں مرمت کرتے ہیں۔ خرچہ ممبرشپ سے، آپ کے منافع سے نہیں۔" },
+      { title: "14 دن پہلے پیسے", body: "فل سروس پر 45% اور پروڈکشن اونلی پر 40% شوٹ سے دو ہفتے پہلے مل جاتا ہے۔ پٹرول، ڈیزل اور کرائے کا سامان پہلے سے پورا۔" },
+      { title: "ٹیم کو Raast پر ادائیگی", body: "شفٹ قبول ہوتے ہی ریٹ پکا، اور شوٹ ختم ہونے کے 48 گھنٹے میں پیسے ٹیم کے Raast اکاؤنٹ میں۔" },
+      { title: "کارپوریٹ کام پر صرف 4% ٹیکس", body: "ڈیسک کی PSEB رجسٹریشن سے بل بنے تو ٹیکس کٹوتی 8 سے 15% کے بجائے 4% ہوتی ہے۔ 15 لاکھ کے کام پر 60 ہزار سے 1 لاکھ 10 ہزار کی بچت۔" },
+      { title: "پرانا ریکارڈ بھی کمائے گا", body: "اپنی پرانی ٹیپیں، DVDs اور ڈرائیوز ابھی رجسٹر کروائیں۔ ہیریٹیج والٹ کھلنے پر پہلے ڈیجیٹل ہوں گی اور آپ کو حصہ ملے گا۔" },
+      { title: "زیادہ کام اور اوریجینیٹر کمیشن", body: "آپ مصروف ہوں تو آپ کی انکوائری کسی ساتھی کو جاتی ہے اور کریڈٹ آپ کو ملتا ہے۔ آپ کا کلائنٹ پوری شادی ہماری ایونٹ کمپنی سے کروائے تو ان کنٹریکٹس کا 2 سے 3% آپ کا۔" },
+    ],
+
+    operatorH2: "بکنگ آپ کے اپنے نام سے",
+    operatorItems: [
+      { title: "آپ کی اپنی پروفائل", body: "آپ کے کیمرے، آپ کا کام، آپ کے کریڈٹ۔ کلائنٹ آپ کو نام سے بک کرتے ہیں۔" },
+      { title: "ممبر اسٹوڈیوز سے کام", body: "B-کیمرہ اور لیڈ کا کام طے شدہ ڈیلی ریٹ پر، 48 گھنٹے میں Raast پر ادائیگی۔" },
+      { title: "صرف خواتین والے فنکشن", body: "اگر آپ لیڈیز فنکشن کور کر سکتی ہیں تو ڈیسک وہ کام آپ کو دیتا ہے۔" },
+    ],
+
+    vendorH2: "مسئلے وہی، حل بھی وہی",
+    vendorSub: "کیٹرر سامان کے پیسے پہلے لگاتے ہیں، ڈیکوریٹر مہینوں بقایا کا انتظار کرتے ہیں۔ آپ بھی انہی ہالز میں کام کرتے ہیں جہاں ہم۔",
+    vendorItems: [
+      { title: "محفوظ قسطیں", body: "کلائنٹ کے پیسے ڈیسک کے پاس، اور آپ کی فیس ڈیسک کے ذمے۔ بقایا لیٹ ہو تو یہ ڈیسک کا مسئلہ ہے۔" },
+      { title: "فلور پر پروڈیوسر", body: "ٹیکنیکل فلور پروڈیوسر جنریٹر چیک کرتا ہے، ٹائم لائن چلاتا ہے اور وینڈرز کے جھگڑے نمٹاتا ہے۔" },
+      { title: "اصل شوٹس میں نظر آئیں", body: "جو وینڈرز ہماری ٹیموں کے شوٹ ریکارڈ میں آتے ہیں، انہیں ڈیسک کے کلائنٹس کو ریکمنڈ کیا جاتا ہے۔" },
+    ],
+
+    clientsH2: "پرانے کلائنٹ آپ ہی کے رہیں گے",
+    clientsSub: "آپ کا اپنا ریٹ ویسا ہی رہتا ہے۔ ڈیسک والا پیکج الگ اور اوپر کا آپشن ہے۔",
+    clientLines: [
+      "”میری اپنی سروس ہمیشہ آپ کے لیے اسی ریٹ پر ہے۔“",
+      "”پورا پیکج ڈیسک کے ذریعے ہوتا ہے: فلور پر پروڈیوسر، کچھ خراب ہو تو گھنٹے میں دوسری ٹیم، اسی رات فوٹیج کا بیک اپ، اور آپ کا ریکارڈ محفوظ۔“",
+      "”آپ کو الگ کوآرڈینیٹر نہیں رکھنا پڑتا، اور مجھے پورا ریٹ دو ہفتے پہلے مل جاتا ہے۔“",
+    ],
+    clientsNote: "یہ ایک آپشن ہے، زبردستی نہیں۔",
+
+    tracksH2: "فل سروس یا پروڈکشن اونلی",
+    tracksSub: "ہر بکنگ پر آپ خود چنتے ہیں۔",
+    full: {
+      title: "فل سروس · 75% آپ کا",
+      body: "آپ کی خاص بکنگز کے لیے۔ شوٹ بھی آپ، ایڈیٹ بھی آپ؛ سروسز شامل ہیں۔ کنٹریکٹ، بل اور دن ڈیسک سنبھالتا ہے۔",
+      points: ["45% شادی سے پہلے", "20% فوٹیج جمع ہونے پر، 48 گھنٹے میں", "10% جب کلائنٹ ایڈیٹ اوکے کرے"],
+      risk: "75 میں سے 30 پوائنٹ کام پر منحصر ہیں۔ ڈیلیوری لیٹ ہو تو صرف آخری 10% جاتا ہے، اور فلم ہمارے ایڈیٹر مکمل کرتے ہیں۔",
+    },
+    prod: {
+      title: "پروڈکشن اونلی · 60% آپ کا",
+      body: "خالی تاریخوں کے لیے۔ شوٹ کریں، کارڈ دے دیں، کام ختم۔ ایڈیٹنگ شامل ہے۔",
+      points: ["40% شادی سے پہلے", "20% فوٹیج جمع ہونے پر، 48 گھنٹے میں"],
+      risk: "60 میں سے 20 پوائنٹ کام پر منحصر ہیں۔ سیزن میں زیادہ بکنگ لینے کے لیے اچھا ہے۔",
+    },
+    trackNotes: [
+      { lead: "ٹیم کو سیدھی ادائیگی۔", body: "ڈیلی ریٹ ڈیسک کے پاس رہتا ہے اور بیک اپ کے بعد ملتا ہے۔" },
+      { lead: "آپ پیچھے ہٹ سکتے ہیں۔", body: "14 دن پہلے تک کلائنٹ نے 70% نہ دیا تو تاریخ آپ کی واپس۔" },
+      { lead: "پیسے ہر حال میں۔", body: "آپ کا حساب ڈیسک سے ہے، فیملی سے نہیں۔" },
+    ],
+    x90: {
+      title: "90/10 کا استثنا",
+      body: "جس فرم کے پاس اپنی بیک اپ ٹیم ہو، وہ ڈیسک کا تحفظ چھوڑ کر 90/10 لے سکتی ہے۔ ایڈوانس پھر بھی 45% ہی ملتا ہے، یعنی 90 میں سے آدھے پوائنٹ آپ کو اکیلے SLA پورے کرنے پر ملیں گے۔ منظوری مشکل سے ملتی ہے۔",
+      services: "ایڈیٹنگ، لائزان یا گیئر کرائے جیسی ڈیسک سروسز کا بل الگ بنتا ہے، بکنگ فیس سے نہیں کٹتا۔",
+    },
+
+    memberH2: "ممبرشپ جو اپنا خرچہ خود نکالے",
+    memberItems: [
+      { title: "واپس ملنے والی سیکیورٹی", body: "رجسٹریشن کی رقم پہلی بکنگ ڈیلیور ہوتے ہی واپس آ جاتی ہے۔" },
+      { title: "فیس عملاً صفر", body: "ہر بکنگ پر سالانہ فیس واپس کریڈٹ ہوتی ہے۔ ایکٹو اسٹوڈیو کا خرچہ صفر۔" },
+      { title: "اپنے شہر کی انکوائریاں", body: "آپ کے شہر اور فنکشن کو ڈھونڈنے والی فیملیز آپ کی پروفائل پر آتی ہیں۔" },
+      { title: "B-کیمرہ سے آمدن", body: "دوسرے ممبر اسٹوڈیوز سے طے شدہ ڈیلی ریٹ، 48 گھنٹے میں ادائیگی۔" },
+    ],
+    plainTitle: "صاف بات:",
+    plainItems: [
+      "فلور پر ٹیکنیکل پروڈیوسر ہوتا ہے، ویڈنگ پلانر نہیں۔",
+      "ہیریٹیج والٹ تین سال کے لیے ہے، فیس دے کر بڑھ سکتا ہے۔",
+      "ٹیپ ڈیجیٹل کروانا الگ پیڈ سروس ہے، اسٹوڈیو کو حصہ ملتا ہے۔",
+      "گیئر کا نقصان ممبرشپ سے پورا ہوتا ہے، بکنگ سے نہیں۔",
+    ],
+    termsLink: "اسٹوڈیو کی پوری شرائط پڑھیں (انگریزی)",
+
+    applyH2: "اپلائی کریں",
+    applyingAs: "آپ اپلائی کر رہے ہیں بطور:",
+    briefNote: "آپ کے جواب ڈیسک کو واٹس ایپ میسج بن کر جائیں گے۔",
+    readyH: "آپ کا میسج تیار ہے",
+    readyBody: "واٹس ایپ کھولیں اور بھیج دیں۔ ڈیسک 24 گھنٹے میں جواب دے گا۔",
+    sendWa: "واٹس ایپ پر بھیجیں",
+    edit: "تبدیلی کریں",
+    refH: "آپ کا ریفرل لنک",
+    refBody: "کسی اسٹوڈیو، DJ، ڈیکوریٹر، کیٹرر یا ٹرانسپورٹ والے کو بھیجیں۔ وہ جڑ جائیں اور ان کی کوئی بکنگ مکمل ہو تو آپ کو کریڈٹ ملے گا۔",
+    shareWa: "واٹس ایپ پر شیئر کریں",
+    refShare: (name: string, link: string) => `${name} کہتے ہیں آپ فوٹو اسٹوڈیو نیٹ ورک سے جڑیں: ${link}`,
+
+    f: {
+      name: "آپ کا یا اسٹوڈیو کا نام", namePh: "مثلاً عائشہ خان / ہورائزن فلمز",
+      homeCity: "آپ کا شہر", homeCityPh: "شہر چنیں",
+      territory: "کن شہروں میں کام لیتے ہیں", territoryHint: "جہاں واقعی جا سکتے ہیں، وہ سب چنیں۔",
+      phone: "فون / واٹس ایپ", craft: "آپ کا کام", craftPh: "کام چنیں",
+      otherCraft: "آپ کی مہارت", otherCraftPh: "مثلاً البم ڈیزائن، کلر گریڈنگ",
+      firmName: "فرم کا نام", firmPh: "جیسے بورڈ پر لکھا ہے",
+      crewSize: "ٹیم کتنی ہے", crewPh: "مثلاً 3 مستقل، 6 ضرورت پر",
+      capacity: "سیزن میں کتنی بکنگز", capacityPh: "مثلاً ہر ویک اینڈ 8",
+      archives: "پرانا ریکارڈ", archivesPh: "ٹیپ، DVD یا ڈرائیو پر کتنی شادیاں، اندازاً",
+      archivesHint: "والٹ کھلنے پر آپ کی باری پہلے آئے گی۔",
+      experience: "آپ کا کام", experiencePh: "کتنے سال سے شوٹ کر رہے ہیں، کتنے بڑے فنکشن، کیا سامان ہے۔",
+      leadDp: "لیڈ کیمرہ مین / فوٹوگرافر", leadDpPh: "آپ کی شوٹس کون لیڈ کرتا ہے",
+      cameras: "کون سے کیمرے",
+      links: "کام کے لنکس", linksPh: "انسٹاگرام، یوٹیوب، ڈرائیو یا ویب سائٹ",
+      linksHint: "حالیہ کام کے لنک سب سے اچھے ہیں۔",
+      availability: "کب فارغ ہوتے ہیں",
+      womenTitle: "میں لیڈیز فنکشن میں کیمرہ چلا سکتی ہوں۔",
+      womenBody: "آپ کو صرف خواتین والے فنکشنز کا کام مل سکے گا۔",
+      referrals: "کسی وینڈر یا اسٹوڈیو کا نام بتائیں (اختیاری)",
+      referralsPh: "DJ، ڈیکوریٹر، کیٹرر، شامیانہ، ساؤنڈ، ٹرانسپورٹ یا کوئی ساتھی اسٹوڈیو۔ نام اور نمبر۔",
+      referralsHint: "وہ جڑیں اور بکنگ مکمل ہو تو آپ کو کریڈٹ ملے گا۔ لنک اگلے قدم پر ملے گا۔",
+      submit: "اپلائی کریں",
+      foot: (wa: string) => `48 گھنٹے میں جواب۔ کوئی پابندی نہیں کہ صرف ہمارے ساتھ کام کریں۔ کوئی سوال؟ واٹس ایپ ${wa}۔`,
+    },
+    err: {
+      name: "اپنا یا اسٹوڈیو کا نام لکھیں۔",
+      homeCity: "اپنا شہر چنیں۔",
+      workCities: "کم از کم ایک شہر چنیں۔",
+      phone: "ایسا نمبر لکھیں جس پر بات ہو سکے۔",
+      craft: "اپنا کام چنیں۔",
+      experience: "دو تین لائنیں کافی ہیں۔",
+      availability: "کم از کم ایک چنیں۔",
+    },
+    city: (c: string) => CITY_UR[c] ?? c,
+    craftLabel: (c: string) => CRAFT_UR[c] ?? c,
+    availLabel: (a: string) => AVAIL_UR[a] ?? a,
+  },
+});

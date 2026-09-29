@@ -589,7 +589,8 @@ check('DESK-008/MATCH-014: bookingFeeDisplay is placeholder-safe and slot-fed', 
 });
 
 check('MATCH-014: the matcher page consumes the slots — no hardcoded fee or SLA', () => {
-  const src = stripComments(readRepoFile(join('src', 'pages', 'Match.tsx')));
+  // Copy lives in src/i18n/match.ts since the Urdu rollout; check page + copy together.
+  const src = stripComments(readRepoFile(join('src', 'pages', 'Match.tsx')) + readRepoFile(join('src', 'i18n', 'match.ts')));
   assert(
     src.includes('BOOKING_FEE_MATRIX') && src.includes('bookingFeeDisplay('),
     'matcher does not consume the deskConfig fee slot',
