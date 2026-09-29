@@ -38,7 +38,11 @@ Reposition `/join-guild` from an individual-freelancer intake into a studio-owne
 ### 6. The 90/10 self-insured split
 
 - Studios may elect a 90/10 split (90% to the studio, 10% desk fee) by declining the desk's protections — no backfill guarantee, no shared gear cover, no desk-chased delivery.
-- Frame it as hard to qualify for: approval requires the studio to self-insure against the SLAs the desk enforces as clearing house (replacement crew at no extra cost, delivery-date guarantees, deposit custody). The studio must demonstrate it can absorb those liabilities itself.
+- The trade-off is exposure, not just approval. The desk's milestone ladder puts a large share of every track at performance risk:
+  - **Full-Service 75%:** 45% accessible before the event, 20% at ingest, 10% at completion — 30 of 75 points (40%) depend on performance.
+  - **Production-Only 60%:** 40% advanced, 20% at ingest — 20 of 60 points (33%) depend on performance.
+  - **90/10 self-insured:** the studio still only accesses 45% in advance, so 45 of 90 points (50%) ride on meeting the SLAs alone, with no desk backfill if they miss.
+- Frame it as hard to qualify for: approval requires the studio to self-insure against the SLAs the desk sets for itself as clearing house (replacement crew at no extra cost, delivery-date guarantees, deposit custody). The studio must demonstrate it can absorb those liabilities itself.
 - Position it on the page as an exception for established firms with their own bench depth, not a headline tier — the default tracks remain Full-Service 75% and Production-Only 60%.
 
 ## What Does Not Change
