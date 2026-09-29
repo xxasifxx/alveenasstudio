@@ -1,3 +1,4 @@
+import { LANG } from '@/i18n';
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Maximize2, MessageCircle, X } from 'lucide-react';
 import type { AlbumSpread } from '@/data/suppliers';
@@ -444,7 +445,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
         {/* End of album, in place of a dead arrow */}
         {atEnd && zoom === 1 && (
           <span className="pointer-events-none absolute bottom-3 right-3 text-sm uppercase tracking-[0.12em] text-[#D9BD7E] sm:bottom-5 sm:right-6">
-            End of album
+            {LANG === 'ur' ? 'البم ختم' : 'End of album'}
           </span>
         )}
 
@@ -469,7 +470,7 @@ const AlbumViewer: React.FC<AlbumViewerProps> = ({
           <ChevronLeft className="h-5 w-5" />
         </button>
         <span className="text-sm uppercase tracking-[0.12em] text-[#E3C88A]">
-          {atEnd ? 'End of album' : `${index + 1} / ${leaves.length}`}
+          {atEnd ? (LANG === 'ur' ? 'البم ختم' : 'End of album') : `${index + 1} / ${leaves.length}`}
         </span>
         <button
           onClick={() => go('next')}

@@ -5,6 +5,46 @@ import type { Supplier } from '@/data/suppliers';
 import { BADGE_LABELS, affiliationSummary } from '@/data/suppliers';
 import { buildWhatsAppHref } from '@/lib/whatsapp';
 import AlbumViewer from './AlbumViewer';
+import { copy } from '@/i18n';
+
+const T = copy({
+  en: {
+    featured: 'Featured',
+    covers: 'Covers',
+    femaleCrew: 'Female crew',
+    yes: 'Yes',
+    onRequest: 'On request',
+    languages: 'Languages',
+    profile: 'Full profile',
+    setBy: 'Set by the studio',
+    terms: 'Booking terms',
+    from: (n: string) => `From PKR ${n}`,
+    onEnquiry: 'Rate advised on enquiry',
+    deposit: 'Deposit held by the desk until delivery.',
+    checkDates: 'Check dates',
+    openAlbum: 'Open the album',
+    director: (name: string) => `${name}, lead director`,
+    cover: (name: string) => `${name} album cover`,
+  },
+  ur: {
+    featured: 'نمایاں',
+    covers: 'شہر',
+    femaleCrew: 'خواتین کی ٹیم',
+    yes: 'ہاں',
+    onRequest: 'درخواست پر',
+    languages: 'زبانیں',
+    profile: 'پوری پروفائل',
+    setBy: 'سٹوڈیو کی خصوصیات',
+    terms: 'بکنگ کی شرائط',
+    from: (n: string) => `Rs ${n} سے شروع`,
+    onEnquiry: 'ریٹ پوچھنے پر بتایا جائے گا',
+    deposit: 'ایڈوانس ڈیلیوری تک ڈیسک کے پاس رہتا ہے۔',
+    checkDates: 'تاریخیں چیک کریں',
+    openAlbum: 'البم کھولیں',
+    director: (name: string) => `${name}، لیڈ ڈائریکٹر`,
+    cover: (name: string) => `${name} کے البم کا کور`,
+  },
+});
 
 interface StudioSuiteProps {
   studio: Supplier;
@@ -74,15 +114,15 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
       >
         <div className="relative bg-background shadow-[0_30px_70px_-40px_rgba(0,0,0,0.65)]">
           {/* Position marker */}
-          <span className="absolute -top-3 left-6 z-30 bg-bronze px-3 py-1 text-sm uppercase tracking-[0.12em] text-background">
-            Featured · {String(position).padStart(2, '0')}
+          <span className="absolute -top-3 start-6 z-30 bg-bronze px-3 py-1 text-sm uppercase tracking-[0.12em] text-background">
+            {T.featured} · {String(position).padStart(2, '0')}
           </span>
 
 
           <div className="grid gap-0 lg:grid-cols-12">
             {/* Left — identity and key facts */}
             <div
-              className={`p-7 lg:p-9 border-b lg:border-b-0 lg:border-r border-sand ${
+              className={`p-7 lg:p-9 border-b lg:border-b-0 lg:border-e border-sand ${
                 albumOpen ? 'hidden' : 'lg:col-span-4'
               }`}
             >
@@ -91,7 +131,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 {portrait ? (
                   <img
                     src={portrait}
-                    alt={`${studio.name}, lead director`}
+                    alt={T.director(studio.name)}
                     loading="lazy"
                     className="h-14 w-14 rounded-full object-cover ring-1 ring-bronze/40"
                   />
@@ -119,24 +159,24 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 </p>
               )}
 
-              <p className="mt-5 font-newsreader text-lg leading-snug text-ink/80">
+              <p dir="auto" className="mt-5 font-newsreader text-lg leading-snug text-ink/80">
                 {show.styleNote}
               </p>
 
               <dl className="mt-7 divide-y divide-sand border-y border-sand text-[13px]">
                 <div className="flex justify-between gap-4 py-2">
-                  <dt className="text-muted-foreground">Covers</dt>
-                  <dd className="text-right text-ink/70">
+                  <dt className="text-muted-foreground">{T.covers}</dt>
+                  <dd className="text-end text-ink/70">
                     {studio.citiesServed.join(' · ')}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-4 py-2">
-                  <dt className="text-muted-foreground">Female crew</dt>
-                  <dd className="text-ink/70">{studio.womenOnlyCrew ? 'Yes' : 'On request'}</dd>
+                  <dt className="text-muted-foreground">{T.femaleCrew}</dt>
+                  <dd className="text-ink/70">{studio.womenOnlyCrew ? T.yes : T.onRequest}</dd>
                 </div>
                 <div className="flex justify-between gap-4 py-2">
-                  <dt className="text-muted-foreground">Languages</dt>
-                  <dd className="text-right text-ink/70">{studio.languages.join(', ')}</dd>
+                  <dt className="text-muted-foreground">{T.languages}</dt>
+                  <dd className="text-end text-ink/70">{studio.languages.join(', ')}</dd>
                 </div>
               </dl>
 
@@ -145,13 +185,13 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 to={`/talent/${studio.slug}`}
                 className="mt-5 inline-flex items-center gap-1 text-sm text-bronze hover:underline"
               >
-                Full profile <ArrowUpRight className="h-4 w-4" />
+                {T.profile} <ArrowUpRight className="h-4 w-4 rtl-flip" />
               </Link>
             </div>
 
             {/* Middle — USPs, requirements, rate */}
             <div
-              className={`p-7 lg:p-9 border-b lg:border-b-0 lg:border-r border-sand ${
+              className={`p-7 lg:p-9 border-b lg:border-b-0 lg:border-e border-sand ${
                 albumOpen ? 'hidden' : 'lg:col-span-4'
               }`}
 
@@ -170,22 +210,22 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
               )}
 
               <p className="text-sm uppercase tracking-[0.12em] text-muted-foreground">
-                Set by the studio
+                {T.setBy}
               </p>
               <ul className="mt-3 space-y-1.5">
                 {show.usps.map((u) => (
-                  <li key={u} className="text-sm leading-relaxed text-ink/85">
+                  <li key={u} dir="auto" className="text-sm leading-relaxed text-ink/85">
                     {u}
                   </li>
                 ))}
               </ul>
 
               <p className="mt-7 text-sm uppercase tracking-[0.12em] text-muted-foreground">
-                Booking terms
+                {T.terms}
               </p>
               <ul className="mt-3 space-y-1.5">
                 {show.terms.map((t) => (
-                  <li key={t} className="text-[13px] leading-relaxed text-muted-foreground">
+                  <li key={t} dir="auto" className="text-[13px] leading-relaxed text-muted-foreground">
                     {t}
                   </li>
                 ))}
@@ -193,11 +233,11 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
 
               <p className="mt-7 font-newsreader text-2xl text-ink">
                 {studio.fromRatePKR
-                  ? `From PKR ${studio.fromRatePKR.toLocaleString()}`
-                  : 'Rate advised on enquiry'}
+                  ? T.from(studio.fromRatePKR.toLocaleString('en-US'))
+                  : T.onEnquiry}
               </p>
               <p className="text-sm text-muted-foreground">
-                Deposit held by the desk until delivery.
+                {T.deposit}
               </p>
 
 
@@ -209,7 +249,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 rel="noopener noreferrer"
                 className="mt-5 inline-flex items-center gap-2 bg-ink px-6 py-3 text-sm text-background hover:bg-bronze transition-colors"
               >
-                <MessageCircle className="h-4 w-4" /> Check dates
+                <MessageCircle className="h-4 w-4" /> {T.checkDates}
               </a>
             </div>
 
@@ -219,6 +259,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                 className={`min-w-0 overflow-hidden ${albumOpen ? 'lg:col-span-12' : 'lg:col-span-4'}`}
               >
                 {albumOpen ? (
+                  <div dir="ltr">
                   <AlbumViewer
                     studioName={studio.name}
                     studioSlug={studio.slug}
@@ -229,20 +270,21 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                     onClose={() => setAlbumOpen(false)}
                     inline
                   />
+                  </div>
                 ) : (
                   <button
                     onClick={() => setAlbumOpen(true)}
-                    className="group relative block h-full w-full overflow-hidden bg-ink p-7 text-left lg:p-9"
+                    className="group relative block h-full w-full overflow-hidden bg-ink p-7 text-start lg:p-9"
                   >
                     <img
                       src={show.album!.cover}
-                      alt={`${studio.name} album cover`}
+                      alt={T.cover(studio.name)}
                       loading="lazy"
                       className="mx-auto aspect-[3/4] w-full max-w-[300px] object-cover shadow-[0_30px_60px_-20px_rgba(0,0,0,0.85)] transition-transform duration-700 group-hover:-rotate-1 group-hover:scale-[1.02]"
                     />
 
                     <p className="mt-5 text-center font-newsreader text-lg text-background">
-                      Open the album
+                      {T.openAlbum}
                     </p>
                     <p className="mt-1 text-center text-sm text-background/90">
                       {show.album!.spreads.map((s) => s.ceremony).join(' · ')}

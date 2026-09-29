@@ -6,21 +6,50 @@ import {
   WHATSAPP_DISPLAY,
   CHROME_WHATSAPP_PREFILLS,
 } from '@/lib/whatsapp';
+import { copy } from '@/i18n';
 
-const NETWORK_LINKS = [
-  { to: '/talent', label: 'Find a studio' },
-  { to: '/match', label: 'Brief the desk' },
-  { to: '/pricing', label: 'Prices' },
-  { to: '/trust', label: 'What we cover' },
-  { to: '/join-guild', label: 'For studios' },
-];
-
-const POLICY_LINKS = [
-  { to: '/terms', label: 'Client terms' },
-  { to: '/vendor-terms', label: 'Studio terms' },
-  { to: '/privacy', label: 'Privacy' },
-  { to: '/about', label: 'About us' },
-];
+const T = copy({
+  en: {
+    network: [
+      { to: '/talent', label: 'Find a studio' },
+      { to: '/match', label: 'Brief the desk' },
+      { to: '/pricing', label: 'Prices' },
+      { to: '/trust', label: 'What we cover' },
+      { to: '/join-guild', label: 'For studios' },
+    ],
+    policies: [
+      { to: '/terms', label: 'Client terms' },
+      { to: '/vendor-terms', label: 'Studio terms' },
+      { to: '/privacy', label: 'Privacy' },
+      { to: '/about', label: 'About us' },
+    ],
+    networkTitle: 'The network',
+    policiesTitle: 'Policies',
+    blurb:
+      'Accredited wedding studios across Pakistan, booked through one desk that holds the deposit until the work is delivered.',
+    foot: 'Deposits held by the desk and released on delivery.',
+  },
+  ur: {
+    network: [
+      { to: '/talent', label: 'سٹوڈیو ڈھونڈیں' },
+      { to: '/match', label: 'اپنی تاریخ بتائیں' },
+      { to: '/pricing', label: 'ریٹس' },
+      { to: '/trust', label: 'ہم کس چیز کی ذمہ داری لیتے ہیں' },
+      { to: '/join-guild', label: 'سٹوڈیو مالکان کے لیے' },
+    ],
+    policies: [
+      { to: '/terms', label: 'کلائنٹ کی شرائط' },
+      { to: '/vendor-terms', label: 'سٹوڈیو کی شرائط' },
+      { to: '/privacy', label: 'پرائیویسی' },
+      { to: '/about', label: 'ہمارے بارے میں' },
+    ],
+    networkTitle: 'نیٹ ورک',
+    policiesTitle: 'پالیسیاں',
+    blurb:
+      'پورے پاکستان کے منظور شدہ ویڈنگ سٹوڈیو، ایک ڈیسک کے ذریعے بک ہوتے ہیں۔ ایڈوانس ڈیسک کے پاس رہتا ہے جب تک کام ڈیلیور نہ ہو جائے۔',
+    foot: 'ایڈوانس ڈیسک کے پاس رہتا ہے اور ڈیلیوری پر سٹوڈیو کو جاتا ہے۔',
+  },
+});
 
 const Column: React.FC<{ title: string; links: { to: string; label: string }[] }> = ({
   title,
@@ -49,8 +78,7 @@ const SiteFooter: React.FC = () => (
           <span className="font-newsreader text-lg">Photo Studio Network</span>
         </Link>
         <p className="mt-4 text-sm leading-relaxed">
-          Accredited wedding studios across Pakistan, booked through one desk that
-          holds the deposit until the work is delivered.
+          {T.blurb}
         </p>
         <a
           href={buildWhatsAppHref(CHROME_WHATSAPP_PREFILLS.FOOTER_CONCIERGE)}
@@ -63,15 +91,15 @@ const SiteFooter: React.FC = () => (
         </a>
       </div>
 
-      <Column title="The network" links={NETWORK_LINKS} />
+      <Column title={T.networkTitle} links={T.network} />
 
-      <Column title="Policies" links={POLICY_LINKS} />
+      <Column title={T.policiesTitle} links={T.policies} />
     </div>
 
     <div className="border-t border-ink-foreground/20">
-      <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col gap-2 text-center text-sm text-ink-foreground/90 md:flex-row md:justify-between md:text-left">
+      <div className="max-w-6xl mx-auto px-6 py-5 flex flex-col gap-2 text-center text-sm text-ink-foreground/90 md:flex-row md:justify-between md:text-start">
         <p>© {new Date().getFullYear()} Photo Studio Network · photo-studio.online</p>
-        <p>Deposits held by the desk and released on delivery.</p>
+        <p>{T.foot}</p>
       </div>
     </div>
   </footer>

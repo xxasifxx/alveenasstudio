@@ -27,7 +27,6 @@ import { tmpdir } from 'node:os';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
 const SITE = 'https://photo-studio.online';
-const TODAY = new Date().toISOString().slice(0, 10);
 
 // Evergreen URLs — live static routes only.
 const EVERGREEN = [
@@ -80,7 +79,7 @@ function changefreqFor(d) {
 }
 
 function urlEntry(loc, priority, changefreq) {
-  return `  <url><loc>${SITE}${loc}</loc><lastmod>${TODAY}</lastmod><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
+  return `  <url><loc>${SITE}${loc}</loc><changefreq>${changefreq}</changefreq><priority>${priority}</priority></url>`;
 }
 
 async function main() {
@@ -111,6 +110,15 @@ async function main() {
     if (seen.has(d.slug)) continue;
     seen.add(d.slug);
     lines.push(urlEntry(d.slug, priorityFor(d), changefreqFor(d)));
+  }
+
+  // Urdu twins — only pages with written Urdu copy (mirrors URDU_READY in src/i18n).
+  const { URDU_READY } = await loadTsModule('src/i18n/index.ts');
+  const urReady = [...seen].filter((loc) =>
+    URDU_READY.some((r) => (typeof r === 'string' ? r === loc : r.test(loc))),
+  );
+  for (const loc of urReady) {
+    lines.push(urlEntry(loc === '/' ? '/ur' : `/ur${loc}`, '0.8', 'weekly'));
   }
 
   lines.push('</urlset>');
