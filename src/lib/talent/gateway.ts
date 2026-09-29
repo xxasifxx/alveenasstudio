@@ -117,6 +117,12 @@ export function submitTalentApplication(input: unknown): GatewaySubmission {
     cameraSystems: v.cameraSystems,
     womenOnly: v.womenOnlyCapable,
     availability: v.availability,
+    archetype: v.archetype,
+    firmName: v.firmName,
+    crewSize: v.crewSize,
+    seasonalCapacity: v.seasonalCapacity,
+    legacyArchiveEstimate: v.legacyArchiveEstimate,
+    referrals: v.referrals,
   });
   return Object.freeze({ brief, whatsappHref: buildWhatsAppHref(brief) });
 }

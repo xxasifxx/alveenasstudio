@@ -69,6 +69,12 @@ export interface GuildBriefInput {
   cameraSystems?: string;
   womenOnly: boolean;
   availability: string[];
+  archetype?: 'studio' | 'operator' | 'vendor';
+  firmName?: string;
+  crewSize?: string;
+  seasonalCapacity?: string;
+  legacyArchiveEstimate?: string;
+  referrals?: string;
 }
 
 export function buildGuildBrief(v: GuildBriefInput): string {
