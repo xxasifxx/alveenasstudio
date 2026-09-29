@@ -9,59 +9,144 @@ import LedgerItem from "@/components/home/LedgerItem";
 import IntakeBar from "@/components/home/IntakeBar";
 import { spotlightStudios } from "@/data/suppliers";
 import { lookupVisitorCity, nearbyCities } from "@/lib/visitorCity";
+import { copy } from "@/i18n";
 
 
 /** Plain-language reasons to book through the desk rather than a cheap ad. */
-const PROTECTIONS = [
-  {
-    title: "Someone always turns up",
-    claim: "If your photographer falls ill, another accredited crew takes the date.",
-    detail:
-      "Every accredited studio is part of the same roster. If a shooter cannot make your day, the desk sends a crew of the same standard at the agreed price. You are not left calling around the night before.",
-    to: "/trust",
-    linkLabel: "How cover works",
+const T = copy({
+  en: {
+    seoTitle: "Photo Studio Network | Accredited Wedding Studios Across Pakistan",
+    seoDesc:
+      "Browse accredited Pakistani wedding studios, open their albums, and book dates through a desk that holds your deposit until delivery.",
+    seoKeywords:
+      "wedding photographer Pakistan, accredited wedding studios, ladies only photographer Lahore, women only wedding photography, photo studio network Sialkot, book wedding studio Islamabad",
+    home: "Home",
+    founderPre: "Founded by ",
+    founderName: "Alveena Asif",
+    founderPost:
+      ", President of the Women\u2019s Wing of the All Sialkot Photography and Movie Association. Every studio listed here is accredited by the network.",
+    featuredEyebrow: "Featured this month",
+    featuredH2: "Studios the desk is putting forward right now.",
+    featuredSub: "Chosen from the directory on delivery record and client feedback.",
+    protectionsH2: "What you get that a cheap advert cannot give you.",
+    protections: [
+      {
+        title: "Someone always turns up",
+        claim: "If your photographer falls ill, another accredited crew takes the date.",
+        detail:
+          "Every accredited studio is part of the same roster. If a shooter cannot make your day, the desk sends a crew of the same standard at the agreed price. You are not left calling around the night before.",
+        to: "/trust",
+        linkLabel: "How cover works",
+      },
+      {
+        title: "Spare cameras on hand",
+        claim: "The network keeps backup bodies and lights ready for member crews.",
+        detail:
+          "Gear fails. Shared equipment is held centrally and can reach a hall the same day, so a dead camera or a blown light does not end your coverage.",
+        to: "/trust",
+        linkLabel: "What the network holds",
+      },
+      {
+        title: "Your date for delivery, in writing",
+        claim: "Photos and film land when promised, and we chase the edit.",
+        detail:
+          "Delivery dates go on the booking, not in a chat. If editing runs slow, the desk follows it up for you and the shared editing bench can take the work on.",
+        to: "/trust",
+        linkLabel: "Delivery terms",
+      },
+      {
+        title: "The price you agreed",
+        claim: "No new charges on the day, and no fee to get your own files.",
+        detail:
+          "Coverage, crew and deliverables are written down before you pay. Studios cannot add charges mid-event, and your raw files are yours without an extra invoice.",
+        to: "/pricing",
+        linkLabel: "See the rate card",
+      },
+      {
+        title: "Female crews, strict privacy",
+        claim: "Women-only teams for segregated halls, and nothing posted online.",
+        detail:
+          "Ask for a female crew and you get one. Nothing from your event is published anywhere unless your family asks us to.",
+        to: "/ladies-only-crews",
+        linkLabel: "Female crews",
+      },
+      {
+        title: "Your deposit sits with us",
+        claim: "Money moves to the studio as the work is delivered.",
+        detail:
+          "You pay the desk, not a stranger\u2019s account. Funds are released against delivery, which is why booking through us is safer than paying a studio up front.",
+        to: "/trust",
+        linkLabel: "Deposit terms",
+      },
+    ],
   },
-  {
-    title: "Spare cameras on hand",
-    claim: "The network keeps backup bodies and lights ready for member crews.",
-    detail:
-      "Gear fails. Shared equipment is held centrally and can reach a hall the same day, so a dead camera or a blown light does not end your coverage.",
-    to: "/trust",
-    linkLabel: "What the network holds",
+  ur: {
+    seoTitle: "Photo Studio Network | پاکستان بھر کے منظور شدہ ویڈنگ سٹوڈیو",
+    seoDesc:
+      "منظور شدہ پاکستانی ویڈنگ سٹوڈیو دیکھیں، ان کے البم کھولیں، اور تاریخ ایسے ڈیسک کے ذریعے بک کریں جو ڈیلیوری تک آپ کا ایڈوانس اپنے پاس رکھتا ہے۔",
+    seoKeywords:
+      "شادی فوٹوگرافر لاہور، ویڈنگ فوٹوگرافر پاکستان، خواتین فوٹوگرافر، لیڈیز فوٹوگرافر سیالکوٹ، مہندی فوٹوگرافی، بارات ویڈیو، ولیمہ فوٹوگرافر اسلام آباد",
+    home: "ہوم",
+    founderPre: "نیٹ ورک کی بانی ",
+    founderName: "الوینہ آصف",
+    founderPost:
+      " ہیں، جو آل سیالکوٹ فوٹوگرافی اینڈ مووی ایسوسی ایشن کے ویمن ونگ کی صدر ہیں۔ یہاں موجود ہر سٹوڈیو نیٹ ورک سے منظور شدہ ہے۔",
+    featuredEyebrow: "اس مہینے نمایاں",
+    featuredH2: "وہ سٹوڈیو جنہیں ڈیسک اس وقت آگے رکھ رہا ہے۔",
+    featuredSub: "ڈیلیوری کے ریکارڈ اور کلائنٹس کی رائے دیکھ کر ڈائریکٹری سے چنے گئے۔",
+    protectionsH2: "وہ چیزیں جو ایک سستا اشتہار آپ کو نہیں دے سکتا۔",
+    protections: [
+      {
+        title: "کوئی نہ کوئی ضرور پہنچے گا",
+        claim: "اگر آپ کا فوٹوگرافر بیمار ہو جائے تو نیٹ ورک کی دوسری منظور شدہ ٹیم وہ تاریخ سنبھال لیتی ہے۔",
+        detail:
+          "ہر منظور شدہ سٹوڈیو ایک ہی روسٹر کا حصہ ہے۔ اگر کوئی فوٹوگرافر آپ کے دن نہ آ سکے تو ڈیسک اسی معیار کی ٹیم طے شدہ ریٹ پر بھیجتا ہے۔ شادی سے ایک رات پہلے آپ کو ادھر ادھر فون نہیں کرنے پڑتے۔",
+        to: "/trust",
+        linkLabel: "بیک اپ کیسے کام کرتا ہے",
+      },
+      {
+        title: "اضافی کیمرے ہر وقت تیار",
+        claim: "نیٹ ورک ممبر ٹیموں کے لیے بیک اپ کیمرے اور لائٹس تیار رکھتا ہے۔",
+        detail:
+          "سامان خراب ہو جاتا ہے۔ مشترکہ سامان ایک جگہ رکھا جاتا ہے اور اسی دن ہال تک پہنچ سکتا ہے، اس لیے ایک کیمرہ یا لائٹ خراب ہونے سے آپ کی کوریج نہیں رکتی۔",
+        to: "/trust",
+        linkLabel: "نیٹ ورک کے پاس کیا کیا ہے",
+      },
+      {
+        title: "ڈیلیوری کی تاریخ لکھ کر",
+        claim: "تصویریں اور ویڈیو وعدے کے دن ملتی ہیں، اور ایڈیٹنگ کے پیچھے ہم لگے رہتے ہیں۔",
+        detail:
+          "ڈیلیوری کی تاریخ بکنگ پر لکھی جاتی ہے، صرف چیٹ میں نہیں۔ اگر ایڈیٹنگ میں دیر ہو تو ڈیسک آپ کی طرف سے پیچھا کرتا ہے، اور ضرورت پڑے تو نیٹ ورک کی ایڈیٹنگ ٹیم کام سنبھال لیتی ہے۔",
+        to: "/trust",
+        linkLabel: "ڈیلیوری کی شرائط",
+      },
+      {
+        title: "جو ریٹ طے ہوا، وہی",
+        claim: "شادی والے دن کوئی نیا خرچہ نہیں، اور اپنی فائلیں لینے کی کوئی فیس نہیں۔",
+        detail:
+          "کوریج، ٹیم اور ڈیلیوری کی تفصیل پیمنٹ سے پہلے لکھی جاتی ہے۔ سٹوڈیو تقریب کے دوران چارجز نہیں بڑھا سکتے، اور آپ کی را فائلیں آپ کی ہیں، ان کا الگ بل نہیں بنتا۔",
+        to: "/pricing",
+        linkLabel: "ریٹ کارڈ دیکھیں",
+      },
+      {
+        title: "خواتین کی ٹیم، پوری پرائیویسی",
+        claim: "الگ ہال کے لیے صرف خواتین کی ٹیم، اور کچھ بھی آن لائن پوسٹ نہیں ہوتا۔",
+        detail:
+          "خواتین کی ٹیم مانگیں تو خواتین کی ٹیم ہی آئے گی۔ آپ کی تقریب کی کوئی تصویر کہیں شیئر نہیں ہوتی جب تک آپ کی فیملی خود نہ کہے۔",
+        to: "/ladies-only-crews",
+        linkLabel: "خواتین کی ٹیم",
+      },
+      {
+        title: "آپ کا ایڈوانس ہمارے پاس",
+        claim: "پیسے سٹوڈیو کو اسی حساب سے جاتے ہیں جیسے جیسے کام ڈیلیور ہوتا ہے۔",
+        detail:
+          "آپ پیمنٹ ڈیسک کو کرتے ہیں، کسی انجان اکاؤنٹ میں نہیں۔ رقم ڈیلیوری کے حساب سے آگے جاتی ہے، اسی لیے ہمارے ذریعے بکنگ سٹوڈیو کو پہلے سے پیسے دینے سے زیادہ محفوظ ہے۔",
+        to: "/trust",
+        linkLabel: "ایڈوانس کی شرائط",
+      },
+    ],
   },
-  {
-    title: "Your date for delivery, in writing",
-    claim: "Photos and film land when promised, and we chase the edit.",
-    detail:
-      "Delivery dates go on the booking, not in a chat. If editing runs slow, the desk follows it up for you and the shared editing bench can take the work on.",
-    to: "/trust",
-    linkLabel: "Delivery terms",
-  },
-  {
-    title: "The price you agreed",
-    claim: "No new charges on the day, and no fee to get your own files.",
-    detail:
-      "Coverage, crew and deliverables are written down before you pay. Studios cannot add charges mid-event, and your raw files are yours without an extra invoice.",
-    to: "/pricing",
-    linkLabel: "See the rate card",
-  },
-  {
-    title: "Female crews, strict privacy",
-    claim: "Women-only teams for segregated halls, and nothing posted online.",
-    detail:
-      "Ask for a female crew and you get one. Nothing from your event is published anywhere unless your family asks us to.",
-    to: "/ladies-only-crews",
-    linkLabel: "Female crews",
-  },
-  {
-    title: "Your deposit sits with us",
-    claim: "Money moves to the studio as the work is delivered.",
-    detail:
-      "You pay the desk, not a stranger's account. Funds are released against delivery, which is why booking through us is safer than paying a studio up front.",
-    to: "/trust",
-    linkLabel: "Deposit terms",
-  },
-];
+});
 
 const Index: React.FC = () => {
   // Paint a spotlight straight away, then re-pick around the visitor's own city.
@@ -84,11 +169,11 @@ const Index: React.FC = () => {
   return (
     <div className="min-h-screen bg-background text-ink font-barlow">
       <SEO
-        title="Photo Studio Network | Accredited Wedding Studios Across Pakistan"
-        description="Browse accredited Pakistani wedding studios, open their albums, and book dates through a desk that holds your deposit until delivery."
+        title={T.seoTitle}
+        description={T.seoDesc}
         canonical="/"
-        keywords="wedding photographer Pakistan, accredited wedding studios, ladies only photographer Lahore, women only wedding photography, photo studio network Sialkot, book wedding studio Islamabad"
-        breadcrumbs={[{ name: "Home", path: "/" }]}
+        keywords={T.seoKeywords}
+        breadcrumbs={[{ name: T.home, path: "/" }]}
       />
 
       <HeroShowroom />
@@ -96,12 +181,11 @@ const Index: React.FC = () => {
       {/* Where the network comes from — one line, stated plainly */}
       <section className="border-b border-sand bg-ink">
         <p className="mx-auto max-w-6xl px-6 py-4 text-[13px] leading-relaxed text-background/90">
-          Founded by{" "}
+          {T.founderPre}
           <Link to="/talent/alveena" className="text-bronze-on-ink underline">
-            Alveena Asif
+            {T.founderName}
           </Link>
-          , President of the Women&rsquo;s Wing of the All Sialkot Photography and Movie
-          Association. Every studio listed here is accredited by the network.
+          {T.founderPost}
         </p>
       </section>
 
@@ -111,13 +195,13 @@ const Index: React.FC = () => {
       <section id="studios" className="pt-20">
         <div className="mx-auto max-w-6xl px-6">
           <p className="text-sm uppercase tracking-[0.12em] text-muted-foreground">
-            Featured this month
+            {T.featuredEyebrow}
           </p>
           <h2 className="mt-3 max-w-2xl font-newsreader text-[1.9rem] leading-[1.1] md:text-4xl">
-            Studios the desk is putting forward right now.
+            {T.featuredH2}
           </h2>
           <p className="mt-3 max-w-xl text-[15px] text-muted-foreground">
-            Chosen from the directory on delivery record and client feedback.
+            {T.featuredSub}
           </p>
         </div>
         <div className="mt-10">
@@ -138,10 +222,10 @@ const Index: React.FC = () => {
       <section className="border-y border-sand bg-sand/40">
         <div className="mx-auto max-w-6xl px-6 py-24">
           <h2 className="max-w-2xl font-newsreader text-[1.9rem] leading-[1.1] md:text-4xl">
-            What you get that a cheap advert cannot give you.
+            {T.protectionsH2}
           </h2>
           <div className="mt-12">
-            {PROTECTIONS.map((p, i) => (
+            {T.protections.map((p, i) => (
               <LedgerItem key={p.title} index={i + 1} lead={i === 0} {...p} />
             ))}
           </div>
