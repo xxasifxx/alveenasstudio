@@ -1,5 +1,6 @@
 import React from "react";
 import { Helmet } from "react-helmet-async";
+import { LANG, appPath, isUrduReady, urPath } from "@/i18n";
 
 const SITE_ORIGIN = "https://photo-studio.online";
 const DEFAULT_OG = `${SITE_ORIGIN}/og-image.jpg`;
@@ -25,7 +26,7 @@ const buildBreadcrumbLd = (items: { name: string; path: string }[]) => ({
     "@type": "ListItem",
     position: idx + 1,
     name: item.name,
-    item: `${SITE_ORIGIN}${item.path}`,
+    item: `${SITE_ORIGIN}${LANG === "ur" && isUrduReady(item.path) ? urPath(item.path) : item.path}`,
   })),
 });
 
@@ -39,13 +40,16 @@ const SEO: React.FC<SEOProps> = ({
   jsonLd,
   breadcrumbs,
 }) => {
-  const path = canonical
+  // Canonical is written as the English path; the Urdu twin is derived.
+  const basePath = canonical
     ? canonical.startsWith("http")
-      ? canonical
-      : `${SITE_ORIGIN}${canonical}`
-    : typeof window !== "undefined"
-      ? `${SITE_ORIGIN}${window.location.pathname}`
-      : SITE_ORIGIN;
+      ? canonical.replace(SITE_ORIGIN, "") || "/"
+      : canonical
+    : appPath();
+  const hasUrdu = isUrduReady(basePath);
+  const enUrl = `${SITE_ORIGIN}${basePath}`;
+  const urUrl = `${SITE_ORIGIN}${urPath(basePath)}`;
+  const path = LANG === "ur" && hasUrdu ? urUrl : enUrl;
 
   const ldBlocks: Record<string, unknown>[] = [];
   if (jsonLd) {
@@ -68,7 +72,10 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:url" content={path} />
       <meta property="og:image" content={ogImage} />
       <meta property="og:site_name" content="Photo Studio" />
-      <meta property="og:locale" content="en_US" />
+      <meta property="og:locale" content={LANG === "ur" ? "ur_PK" : "en_US"} />
+      {hasUrdu ? <link rel="alternate" hrefLang="en" href={enUrl} /> : null}
+      {hasUrdu ? <link rel="alternate" hrefLang="ur" href={urUrl} /> : null}
+      {hasUrdu ? <link rel="alternate" hrefLang="x-default" href={enUrl} /> : null}
 
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={title} />
