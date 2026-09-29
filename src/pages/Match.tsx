@@ -468,7 +468,7 @@ const Match: React.FC = () => {
                 <p className="text-sm font-medium uppercase tracking-wide text-stone-700">
                   {MT.summary}
                 </p>
-                <pre dir={LANG === 'ur' ? 'rtl' : 'ltr'} lang={LANG} className={`whitespace-pre-wrap rounded-lg bg-[#faf9f7] border border-stone-200 p-4 text-sm text-stone-800 font-sans ${LANG === 'ur' ? 'text-right urdu-font' : 'text-left'}`}>
+                <pre dir={LANG === 'ur' ? 'rtl' : 'ltr'} lang={LANG} className={`whitespace-pre-wrap rounded-lg bg-[#faf9f7] border border-stone-200 p-4 text-sm text-stone-800 ${LANG === 'ur' ? 'text-right' : 'text-left font-sans'}`}>
                   {result.brief}
                 </pre>
               </div>
