@@ -453,14 +453,14 @@ const JoinGuild = () => {
             <div className="mt-10 space-y-4">
               {[
                 '“For my personal shooting service, I am always here for you at my standard rate.”',
-                '“If you want the institutional package, it runs through the clearing desk: an on-site producer who manages the floor, a guaranteed replacement crew within the hour if anything fails, your footage verified and backed up on the night, and your family’s archive preserved in the Heritage Vault.”',
+                '“If you want the institutional package, it runs through the clearing desk: an on-site producer who manages the floor, a replacement crew dispatched within the hour if anything fails, your footage verified and backed up on the night, and your family’s archive preserved in the Heritage Vault.”',
                 '“The family that upgrades saves what they would have paid an outside event coordinator — and you net your full asking rate, with the advance in hand two weeks out and zero hardware liability.”',
               ].map((line) => (
                 <blockquote key={line} className="border-l-2 border-yellow-700 bg-stone-50 px-5 py-4 text-stone-700">{line}</blockquote>
               ))}
             </div>
             <p className="mt-6 text-center text-sm text-stone-600">
-              An elevated option, never a markup ultimatum. The client with a rigid budget keeps your
+              An elevated option, never a markup ultimatum. The client with a fixed ceiling keeps your
               traditional direct service.
             </p>
           </div>
@@ -523,16 +523,16 @@ const JoinGuild = () => {
           <Card className="mt-8 bg-white border-stone-200">
             <CardContent className="p-7">
               <h3 className="font-playfair text-xl font-semibold text-stone-900">
-                The 90/10 self-insured exception
+                The 90/10 self-covered exception
               </h3>
               <p className="mt-3 text-stone-600 leading-relaxed">
                 An established firm with its own bench depth may elect 90/10 by declining the desk&rsquo;s
-                protections — no backfill guarantee, no shared gear cover, no desk-chased delivery.
+                protections — no desk backfill, no shared gear cover, no desk-chased delivery.
                 The exposure rises, not just the approval bar: you still access only 45% in advance,
                 so half of your ninety points ride on meeting the SLAs alone, with no desk backfill if
-                you miss. Qualification requires demonstrating you can self-insure against the
-                standards the desk sets for itself — replacement crew at no extra cost, delivery-date
-                guarantees, deposit custody. It is an exception, not a headline tier.
+                you miss. Qualification requires demonstrating you can carry the downside yourself
+                against the standards the desk sets for itself — replacement crew at no extra cost,
+                delivery-date commitments, deposit custody. It is an exception, not a headline tier.
               </p>
               <p className="mt-3 text-sm text-stone-600">
                 Desk services — post-production, the editing bench, liaison, gear cross-hire — are
@@ -568,7 +568,7 @@ const JoinGuild = () => {
               },
               {
                 icon: Clapperboard,
-                title: 'Guaranteed second-shooter income',
+                title: 'Verified second-shooter income',
                 body: 'Pick up verified B-camera and lead-operator dispatches for fellow accredited studios. Fixed day rates, paid by bank transfer within 48 hours of wrap.',
               },
             ].map((item) => (
