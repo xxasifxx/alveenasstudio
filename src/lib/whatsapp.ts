@@ -242,6 +242,65 @@ export interface MatchBriefInput {
   table: EventDayTable;
   /** Routing context passthrough — a request, never a probe (the desk confirms availability). */
   requestedSupplier?: string;
+  /** Message language — Urdu senders get the brief in Urdu so nothing bounces off English. */
+  lang?: 'en' | 'ur';
+}
+
+const OCCASION_HEADLINE_UR: Record<OccasionCode, string> = {
+  WEDDING_ARC: 'شادی — پورا سلسلہ (کئی دن کی تقریبات)',
+  PORTRAITS_HERITAGE: 'جوڑے کی اور خاندانی تصاویر',
+  ATELIER_STUDIO: 'سٹوڈیو سیشن',
+  CULTURAL_EVENT: 'خاندانی یا ثقافتی تقریب',
+  MICRO_EVENT_ENCOUNTERS: 'چھوٹی تقریب',
+  DESTINATION_ADVENTURE: 'بیرونِ شہر شادی اور ٹور',
+  CORPORATE: 'کمپنی یا برانڈ کا کام',
+  OTHER: 'خاص تقریب',
+};
+
+/** Urdu twin of buildMatchBrief — same §6 sections, conversational register. */
+function buildMatchBriefUrdu(v: MatchBriefInput): string {
+  const { table } = v;
+  const city = table.days[0]?.city ?? '';
+  const lines: string[] = [
+    'اسلام علیکم — میں نے فوٹو سٹوڈیو نیٹ ورک کی ویب سائٹ سے بکنگ کی تفصیل بھیجی ہے۔',
+    '',
+    'تقریب اور شہر:',
+    `• تقریب: ${OCCASION_HEADLINE_UR[table.occasion]}`,
+    `• مین شہر: ${city}`,
+  ];
+
+  if (v.requestedSupplier) {
+    lines.push(`پسندیدہ فوٹوگرافر: ${v.requestedSupplier} (ڈیسک پہلے تاریخ کی تصدیق کرے گا)`);
+  }
+
+  lines.push('', 'تقریبات کا شیڈول:');
+
+  table.days.forEach((d, i) => {
+    const head = d.label ? `• دن ${i + 1}: ${d.label} (${d.date})` : `• دن ${i + 1}: ${d.date}`;
+    lines.push(head);
+    d.portions.forEach((p) => {
+      lines.push(
+        p.womenOnlyDesired ? `  • ${p.label} — صرف خواتین کے لیے` : `  • ${p.label}`,
+      );
+    });
+  });
+
+  const context = table.contextBrief?.trim();
+  if (context) {
+    lines.push('', 'مزید تفصیل:');
+    context.split('\n').forEach((ln) => {
+      const trimmed = ln.trim();
+      if (trimmed) lines.push(`• ${trimmed}`);
+    });
+  }
+
+  if (table.adjacentFamilyEvents?.trim()) {
+    if (!context) lines.push('', 'مزید تفصیل:');
+    lines.push(`• ساتھ کی تقریبات: ${table.adjacentFamilyEvents.trim()}`);
+  }
+
+  lines.push('', 'photo-studio.online سے بھیجا گیا — بکنگ فارم (/match)');
+  return lines.join('\n');
 }
 
 /**
@@ -251,6 +310,7 @@ export interface MatchBriefInput {
  * is exercised by the verify scripts, not by the client message.
  */
 export function buildMatchBrief(v: MatchBriefInput): string {
+  if (v.lang === 'ur') return buildMatchBriefUrdu(v);
   const { table } = v;
   const city = table.days[0]?.city ?? '';
   const lines: string[] = [

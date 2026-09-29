@@ -67,6 +67,7 @@ import {
 import { NETWORK_CITIES, getSupplierBySlug } from '@/data/suppliers';
 import { getCityFloor } from '@/lib/cityFloors';
 import { MT, errText } from '@/i18n/match';
+import { LANG } from '@/i18n';
 
 const TRIGGER_ICONS: Record<EiTriggerId, LucideIcon> = {
   vendor_trauma_callback: ShieldCheck,
@@ -202,6 +203,7 @@ const DayRowEditor: React.FC<DayRowEditorProps> = ({
 const Match: React.FC = () => {
   const [searchParams] = useSearchParams();
   const [stage2Open, setStage2Open] = useState(false);
+  const [briefSent, setBriefSent] = useState(false);
   const [decisionMaker, setDecisionMaker] = useState<DecisionMakerId | ''>('');
   const [result, setResult] = useState<{
     brief: string;
@@ -329,7 +331,9 @@ const Match: React.FC = () => {
     const brief = buildMatchBrief({
       table,
       requestedSupplier: requestedSupplier?.name,
+      lang: LANG,
     });
+    setBriefSent(false);
 
     setResult({
       brief,
@@ -464,7 +468,7 @@ const Match: React.FC = () => {
                 <p className="text-sm font-medium uppercase tracking-wide text-stone-700">
                   {MT.summary}
                 </p>
-                <pre dir="ltr" lang="en" className="whitespace-pre-wrap text-left rounded-lg bg-[#faf9f7] border border-stone-200 p-4 text-sm text-stone-800 font-sans">
+                <pre dir={LANG === 'ur' ? 'rtl' : 'ltr'} lang={LANG} className={`whitespace-pre-wrap rounded-lg bg-[#faf9f7] border border-stone-200 p-4 text-sm text-stone-800 ${LANG === 'ur' ? 'text-right' : 'text-left font-sans'}`}>
                   {result.brief}
                 </pre>
               </div>
@@ -524,6 +528,7 @@ const Match: React.FC = () => {
                   href={result.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => setBriefSent(true)}
                   className="inline-flex items-center justify-center gap-2 h-12 px-6 rounded-md bg-[#25D366] hover:bg-[#1eb855] text-white font-medium"
                 >
                   <MessageCircle className="h-5 w-5" /> {MT.send}
@@ -538,6 +543,16 @@ const Match: React.FC = () => {
                   {MT.edit}
                 </Button>
               </div>
+
+              {briefSent && (
+                <div className="rounded-lg border border-green-200 bg-green-50/70 p-4 flex gap-3">
+                  <BadgeCheck className="h-5 w-5 text-green-700 shrink-0 mt-0.5" />
+                  <div>
+                    <p className="text-sm font-medium text-green-800">{MT.sentTitle}</p>
+                    <p className="text-sm text-stone-700">{MT.sentBody(slaCopy)}</p>
+                  </div>
+                </div>
+              )}
 
               <p className="text-sm text-stone-700 border-t border-stone-100 pt-4">
                 <span className="font-medium text-stone-600">{MT.pledgeTitle}</span>
