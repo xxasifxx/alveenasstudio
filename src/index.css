@@ -896,3 +896,18 @@
 .bg-black .text-primary {
   color: hsl(var(--bronze-on-ink));
 }
+
+/* Urdu (Nastaliq). Nastaliq needs tall lines; tracking and uppercase break it. */
+html[lang="ur"] body,
+[lang="ur"] .font-newsreader,
+[lang="ur"] .font-barlow,
+[lang="ur"] .font-playfair {
+  font-family: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
+}
+[lang="ur"] { line-height: 2.1; }
+[lang="ur"] h1, [lang="ur"] h2, [lang="ur"] h3 { line-height: 1.9 !important; }
+[lang="ur"] .uppercase { text-transform: none; letter-spacing: 0 !important; }
+[lang="ur"] [class*="tracking-"] { letter-spacing: 0 !important; }
+[lang="en"] { line-height: normal; }
+/* Arrows point the reading direction */
+[dir="rtl"] .rtl-flip { transform: scaleX(-1); }
