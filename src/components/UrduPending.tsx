@@ -11,7 +11,7 @@ const UrduPending: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { pathname } = useLocation();
   if (LANG !== "ur" || isUrduReady(pathname)) return <>{children}</>;
   return (
-    <div lang="en" dir="ltr">
+    <div lang="en" dir="ltr" className="leading-normal">
       <Helmet>
         <meta name="robots" content="noindex, follow" />
       </Helmet>
