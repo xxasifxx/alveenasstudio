@@ -30,7 +30,7 @@ const LedgerItem: React.FC<LedgerItemProps> = ({
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="w-full text-left grid grid-cols-[2.5rem_1fr_1.5rem] gap-4 items-start"
+        className="w-full text-start grid grid-cols-[2.5rem_1fr_1.5rem] gap-4 items-start"
       >
         <span className="font-newsreader text-xl text-muted-foreground">
           {String(index).padStart(2, '0')}
@@ -56,13 +56,13 @@ const LedgerItem: React.FC<LedgerItemProps> = ({
 
 
       {open && (
-        <div className="pl-0 sm:pl-[3.5rem] mt-4 max-w-2xl motion-safe:animate-fade-in">
+        <div className="ps-0 sm:ps-[3.5rem] mt-4 max-w-2xl motion-safe:animate-fade-in">
           <p className="text-sm text-muted-foreground leading-relaxed">{detail}</p>
           <Link
             to={to}
             className="mt-3 inline-flex items-center gap-1 text-sm text-primary hover:underline"
           >
-            {linkLabel} <ArrowRight className="h-4 w-4" />
+            {linkLabel} <ArrowRight className="h-4 w-4 rtl-flip" />
           </Link>
         </div>
       )}
