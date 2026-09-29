@@ -45,7 +45,7 @@ Reposition `/join-guild` from an individual-freelancer intake into a studio-owne
 
 - The gateway schema's B8 rule: no budget/guests/venue/coverage probes in intake.
 - The single WhatsApp desk brief and desk line.
-- The two commercial tracks (Full-Service 75% / Production-Only 60%), custody and milestone rules, and all approved payment/cancellation language.
+- The two default commercial tracks (Full-Service 75% / Production-Only 60%), custody and milestone rules, and all approved payment/cancellation language. The 90/10 split is an opt-out exception, not a change to those tracks.
 - No backend, database, or Cloud work.
 
 ## Technical Notes
