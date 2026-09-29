@@ -64,7 +64,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta name="description" content={description} />
       {keywords ? <meta name="keywords" content={keywords} /> : null}
       <link rel="canonical" href={path} />
-      <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
+      <meta name="robots" content={noindex ? "noindex, nofollow" : LANG === "ur" && !hasUrdu ? "noindex, follow" : "index, follow"} />
 
       <meta property="og:type" content="website" />
       <meta property="og:title" content={title} />
