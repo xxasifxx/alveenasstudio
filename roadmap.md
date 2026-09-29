@@ -4,7 +4,7 @@
 - [x] Homepage, menu, footer
 - [x] Package Builder (/match)
 - [ ] Directory and profile UI labels
-- [ ] Join guild
+- [x] Join guild (English also shortened)
 - [ ] City and event page templates (300+ pages)
 - [ ] Legal pages ("English version governs" notice)
 - [ ] Studio card data (USPs, terms, style notes) in Urdu
