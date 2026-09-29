@@ -39,6 +39,16 @@ export const TALENT_APPLICATION_SCHEMA = z
     /** §1.6 portion-level attestation — capability, not an event-level blob. */
     womenOnlyCapable: z.boolean(),
     availability: z.array(z.string().min(1)).min(1, 'Select at least one that fits.'),
+    /** Self-assessed archetype picked at the hero: studio owner, senior operator, or peer vendor. */
+    archetype: z.enum(['studio', 'operator', 'vendor']).optional(),
+    /** Studio-shaped fields — optional additions, never probes. */
+    firmName: z.string().optional(),
+    crewSize: z.string().optional(),
+    seasonalCapacity: z.string().optional(),
+    /** Vault pre-registration: rough count of legacy archives (tape/DVD/drive) held. */
+    legacyArchiveEstimate: z.string().optional(),
+    /** Named vendors or peer studios the applicant recommends, freeform. */
+    referrals: z.string().optional(),
   })
   .strict();
 
@@ -57,6 +67,12 @@ export interface TalentApplication {
   cameraSystems?: string;
   womenOnlyCapable: boolean;
   availability: string[];
+  archetype?: 'studio' | 'operator' | 'vendor';
+  firmName?: string;
+  crewSize?: string;
+  seasonalCapacity?: string;
+  legacyArchiveEstimate?: string;
+  referrals?: string;
 }
 
 export type TalentApplicationValues = TalentApplication;
@@ -101,6 +117,12 @@ export function submitTalentApplication(input: unknown): GatewaySubmission {
     cameraSystems: v.cameraSystems,
     womenOnly: v.womenOnlyCapable,
     availability: v.availability,
+    archetype: v.archetype,
+    firmName: v.firmName,
+    crewSize: v.crewSize,
+    seasonalCapacity: v.seasonalCapacity,
+    legacyArchiveEstimate: v.legacyArchiveEstimate,
+    referrals: v.referrals,
   });
   return Object.freeze({ brief, whatsappHref: buildWhatsAppHref(brief) });
 }
