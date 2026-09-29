@@ -312,7 +312,7 @@ export const TRIGGER_PANELS: Record<EiTriggerId, TriggerPanel> = {
       'When you designate a celebration as ladies-only, accredited female camera operators manage the floor with complete ' +
       'discretion—giving the bride, cousins, and guests total freedom to celebrate without male presence. Lighting is pre-set ' +
       'before guests arrive or handled via unobtrusive on-camera setups, and our team provides advance warning before any male ' +
-      "family members enter the stage for rasmaat. Your family's izzat is strictly protected: zero footage is ever shared on " +
+      "family members enter the stage for rasmaat. Nothing from your event is shared: zero footage is ever shared on " +
       'Instagram, TikTok, or studio display screens without explicit, written permission.',
   },
   decision_maker_tone: {

@@ -2,7 +2,8 @@
 
 - [x] Foundation: /ur addresses, language switch, right-to-left layout, Nastaliq font, hreflang, Urdu sitemap entries, banned-word check
 - [x] Homepage, menu, footer
-- [ ] Package Builder (/match) and directory/profiles UI labels
+- [x] Package Builder (/match)
+- [ ] Directory and profile UI labels
 - [ ] Join guild
 - [ ] City and event page templates (300+ pages)
 - [ ] Legal pages ("English version governs" notice)
