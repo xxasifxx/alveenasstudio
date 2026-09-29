@@ -257,7 +257,7 @@ const JoinGuild = () => {
       {
         icon: TrendingUp,
         title: 'Spillover capture and the Originator Override',
-        body: 'The desk runs ad spend on your brand keywords and city searches. When you are already booked, the enquiry routes to a vetted peer instead of dying — and you are credited. And when your client clears the full event through the network’s parent event-management arm — venue, catering, decor, sound, the 85–90% of the spend that is not media — you earn a 2–3% Originator Override on those contracts. On a PKR 5M wedding, that is PKR 100,000–150,000 for work you never staffed.',
+        body: 'The desk runs ad spend on your brand keywords and city searches. When you are already booked, the enquiry routes to a vetted peer instead of dying — and you are credited. And when your client clears the full event through the network’s parent event-management arm — marquee, catering, decor, sound, the 85–90% of the spend that is not media — you earn a 2–3% Originator Override on those contracts. On a PKR 5M wedding, that is PKR 100,000–150,000 for work you never staffed.',
       },
     ],
     []
