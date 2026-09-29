@@ -103,6 +103,25 @@ export function buildGuildBrief(v: GuildBriefInput): string {
     lines.push(`Availability: ${v.availability.join(', ')}`);
   }
 
+  if (v.archetype) {
+    const label =
+      v.archetype === 'studio'
+        ? 'Studio / firm owner'
+        : v.archetype === 'operator'
+          ? 'Senior lead DP / operator'
+          : 'Peer vendor / affiliated trade';
+    lines.push(`Applying as: ${label}`);
+  }
+  if (v.firmName?.trim()) lines.push(`Firm: ${v.firmName.trim()}`);
+  if (v.crewSize?.trim()) lines.push(`Crew size: ${v.crewSize.trim()}`);
+  if (v.seasonalCapacity?.trim()) lines.push(`Peak-season capacity: ${v.seasonalCapacity.trim()}`);
+  if (v.legacyArchiveEstimate?.trim()) {
+    lines.push(`Legacy archives held (tape/DVD/drive): ${v.legacyArchiveEstimate.trim()}`);
+  }
+  if (v.referrals?.trim()) {
+    lines.push(`Recommends: ${v.referrals.trim()}`);
+  }
+
   lines.push('', 'Sent from photo-studio.online/join-guild');
   return lines.join('\n');
 }
