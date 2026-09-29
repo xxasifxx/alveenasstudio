@@ -75,7 +75,7 @@ const SiteFooter: React.FC = () => (
       <div>
         <Link to="/" className="inline-flex items-center gap-2 text-ink-foreground">
           <Aperture className="h-5 w-5 text-bronze-on-ink" aria-hidden="true" />
-          <span className="font-newsreader text-lg">Photo Studio Network</span>
+          <span lang="en" className="font-newsreader text-lg">Photo Studio Network</span>
         </Link>
         <p className="mt-4 text-sm leading-relaxed">
           {T.blurb}

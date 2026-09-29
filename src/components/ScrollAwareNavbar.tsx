@@ -88,7 +88,7 @@ const ScrollAwareNavbar = () => {
               className="h-5 w-5 text-bronze-on-ink transition-transform duration-500 group-hover:rotate-45"
               strokeWidth={1.75}
             />
-            <span className={`font-newsreader text-xl tracking-wide ${textColor}`}>
+            <span lang="en" className={`font-newsreader text-xl tracking-wide whitespace-nowrap ${textColor}`}>
               Photo Studio Network
             </span>
           </Link>
