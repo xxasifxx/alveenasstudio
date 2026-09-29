@@ -57,11 +57,12 @@ const App = () => (
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <BrowserRouter>
+        <BrowserRouter basename={LANG === "ur" ? UR_PREFIX : undefined}>
           <ErrorBoundary>
-            <a href="#content" className="skip-link">Skip to content</a>
+            <a href="#content" className="skip-link">{LANG === "ur" ? "مواد پر جائیں" : "Skip to content"}</a>
             <ScrollAwareNavbar />
             <main id="content" tabIndex={-1} className="outline-none">
+            <UrduPending>
             <Suspense fallback={<PageLoader />}>
               <Routes>
               <Route path="/" element={<Index />} />
@@ -144,6 +145,7 @@ const App = () => (
               <Route path="*" element={<NotFound />} />
               </Routes>
             </Suspense>
+            </UrduPending>
             </main>
           </ErrorBoundary>
         </BrowserRouter>
