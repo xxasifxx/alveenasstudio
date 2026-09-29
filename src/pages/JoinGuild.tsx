@@ -242,7 +242,7 @@ const JoinGuild = () => {
       {
         icon: Users,
         title: 'Crew paid direct, by Raast',
-        body: 'You already hire each other as second shooters and chase the day-rate for 45 days over WhatsApp. Through the desk, the rate is locked from cleared funds when the shift is accepted, and wired to the crew member’s Raast ID within 48 hours of wrap. Zero debt, zero awkwardness.',
+        body: 'You already hire each other as B-camera operators and chase the day-rate for 45 days over WhatsApp. Through the desk, the rate is locked from cleared funds when the shift is accepted, and wired to the crew member’s Raast ID within 48 hours of wrap. Zero debt, zero awkwardness.',
       },
       {
         icon: Landmark,
@@ -287,7 +287,7 @@ const JoinGuild = () => {
             Get paid two weeks before call time. Protect your glass year-round. Fill your open dates.
           </h1>
           <p className="mt-6 text-lg sm:text-xl text-stone-200 max-w-2xl mx-auto leading-relaxed">
-            You already borrow each other&rsquo;s lenses, hire each other as second shooters, and pass
+            You already borrow each other&rsquo;s lenses, hire each other as B-camera operators, and pass
             overflow gigs to friends — with no protection, no contract, and no fee for the referral.
             The desk puts a legal, financial and hardware shield around the network you already run.
           </p>
@@ -568,7 +568,7 @@ const JoinGuild = () => {
               },
               {
                 icon: Clapperboard,
-                title: 'Verified second-shooter income',
+                title: 'Verified B-camera income',
                 body: 'Pick up verified B-camera and lead-operator dispatches for fellow accredited studios. Fixed day rates, paid by bank transfer within 48 hours of wrap.',
               },
             ].map((item) => (
