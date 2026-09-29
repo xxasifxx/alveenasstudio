@@ -44,6 +44,9 @@ export const MT = copy({
     securityBody:
       "Raw media ingested into the network vault within 24–48 hours of wrap. Balance held under the Secured Milestone Protocol until finished films are delivered.",
     send: "Send Brief to the Desk on WhatsApp",
+    sentTitle: "Opened in WhatsApp",
+    sentBody: (sla: string) =>
+      `Your brief is loaded in WhatsApp — press Send there and it reaches the desk. A senior coordinator replies ${sla}.`,
     edit: "Edit Brief Details",
     pledgeTitle: "Security Guarantee",
     pledge:
@@ -121,7 +124,7 @@ export const MT = copy({
     readyH2: "آپ کی تفصیل ڈیسک کو بھیجنے کے لیے تیار ہے۔",
     readyBody: (wa: string, sla: string) =>
       `یہ تفصیل واٹس ایپ پر ہمارے ڈیسک کو بھیجیں (${wa})۔ یہاں انسان جواب دیتے ہیں، کوئی بوٹ نہیں۔ سینئر کوآرڈینیٹر ٹیم اور سامان دیکھ کر ${sla} جواب دے گا۔`,
-    summary: "واٹس ایپ پر جانے والی تفصیل (ڈیسک کے لیے انگریزی میں)",
+    summary: "واٹس ایپ پر جانے والی تفصیل",
     depositNote: "آپ کا ایڈوانس نیٹ ورک کے پاس رہتا ہے، اور اسی حساب سے آگے جاتا ہے جیسے کام ڈیلیور ہو اور آپ اسے قبول کریں۔",
     slaTitle: "جواب کب ملے گا",
     slaBody: (sla: string, open: string, close: string, deputy: string) =>
@@ -136,6 +139,9 @@ export const MT = copy({
     securityBody:
       "شوٹ ختم ہونے کے 24 سے 48 گھنٹے میں را فائلیں نیٹ ورک کے پاس محفوظ ہو جاتی ہیں۔ باقی رقم Secured Milestone Protocol کے تحت تب تک رکی رہتی ہے جب تک فائنل ویڈیو ڈیلیور نہ ہو۔",
     send: "واٹس ایپ پر ڈیسک کو بھیجیں",
+    sentTitle: "واٹس ایپ میں کھل گئی",
+    sentBody: (sla: string) =>
+      `تفصیل واٹس ایپ میں تیار ہے — وہاں بھیجیں دبا دیں، یہ سیدھا ڈیسک کے پاس پہنچ جائے گی۔ سینئر کوآرڈینیٹر ${sla} جواب دے گا۔`,
     edit: "تفصیل میں تبدیلی کریں",
     pledgeTitle: "ہمارا وعدہ",
     pledge:
