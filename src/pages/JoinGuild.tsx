@@ -39,6 +39,8 @@ import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
 import { WHATSAPP_DISPLAY } from '@/lib/whatsapp';
 import { submitTalentApplication } from '@/lib/talent/gateway';
+import { LANG, urPath } from '@/i18n';
+import { JT } from '@/i18n/join';
 
 /* ------------------------------------------------------------------ */
 /* Options                                                             */
@@ -91,46 +93,28 @@ const AVAILABILITY_OPTIONS = [
 
 type Archetype = 'studio' | 'operator' | 'vendor';
 
-const ARCHETYPES: { id: Archetype; label: string; hint: string; icon: typeof Building2 }[] = [
-  {
-    id: 'studio',
-    label: 'I run a studio',
-    hint: 'Payroll, a gear fleet, five to ten dates on a peak weekend.',
-    icon: Building2,
-  },
-  {
-    id: 'operator',
-    label: 'I shoot under my own name',
-    hint: 'A senior lead DP or operator, on my own or as lead for others.',
-    icon: UserCheck,
-  },
-  {
-    id: 'vendor',
-    label: 'I run another trade',
-    hint: 'Marquee, decor, sound, catering, transport — the same halls.',
-    icon: Handshake,
-  },
+const ARCHETYPES: { id: Archetype; icon: typeof Building2 }[] = [
+  { id: 'studio', icon: Building2 },
+  { id: 'operator', icon: UserCheck },
+  { id: 'vendor', icon: Handshake },
 ];
 
-/* ------------------------------------------------------------------ */
-/* Form                                                                */
-/* ------------------------------------------------------------------ */
+const REASON_ICONS = [ShieldCheck, Wallet, Users, Landmark, Archive, TrendingUp];
+const MEMBER_ICONS = [BadgeCheck, Wallet, TrendingUp, Clapperboard];
 
 const guildFormSchema = z.object({
-  name: z.string().min(2, 'Enter your name or studio name as it should appear.'),
-  homeCity: z.string().min(1, 'Select your home base.'),
-  workCities: z.array(z.string()).min(1, 'Select at least one territory.'),
-  phone: z.string().min(7, 'A direct number the desk can reach you on.'),
-  craft: z.string().min(1, 'Select your primary craft.'),
+  name: z.string().min(2, JT.err.name),
+  homeCity: z.string().min(1, JT.err.homeCity),
+  workCities: z.array(z.string()).min(1, JT.err.workCities),
+  phone: z.string().min(7, JT.err.phone),
+  craft: z.string().min(1, JT.err.craft),
   otherCraft: z.string().optional(),
-  experience: z
-    .string()
-    .min(20, 'A couple of lines in your own words is plenty.'),
+  experience: z.string().min(20, JT.err.experience),
   links: z.string().optional(),
   leadDp: z.string().optional(),
   cameraSystems: z.string().optional(),
   womenOnlyCapable: z.boolean(),
-  availability: z.array(z.string()).min(1, 'Select at least one option.'),
+  availability: z.array(z.string()).min(1, JT.err.availability),
   firmName: z.string().optional(),
   crewSize: z.string().optional(),
   seasonalCapacity: z.string().optional(),
