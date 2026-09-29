@@ -11,6 +11,8 @@ import NotFound from "./pages/NotFound";
 import { PageLoader } from "./components/LoadingFallbacks";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { buildLongTailLandings } from "./lib/keywordGraph";
+import UrduPending from "./components/UrduPending";
+import { LANG, UR_PREFIX } from "./i18n";
 
 // Client path
 const Talent = lazy(() => import("./pages/Talent"));
