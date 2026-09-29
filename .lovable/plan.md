@@ -49,10 +49,10 @@ Every intake path (all three archetypes) ends with one optional step:
 - On submission the page generates a shareable referral link for the applicant — client-side link construction (e.g. `photo-studio.online/join-guild?ref=<code>` plus a prefilled WhatsApp share text naming the referrer). No backend tracking in this pass; the desk reconciles attributions on the WhatsApp line.
 - The referral bonus is stated honestly per the desk's loyalty rules: transferable credit, desk-discretionary amount, issued only after the referred firm signs up AND a booking through them fully resolves. No instant-cash promises, no invented numbers.
 - Copy hook ties back to the cross-vertical idea: the referrer's named collaborators become the verified collaborator tags on their studio profile once ingested.
-
-
+### 5. Cross-vertical discovery, framed honestly
 
 - Studio profiles carry verified collaborator tags (DJ, decor, catering, marquee) identified from ingested shoot records.
+
 - The profile card can prompt contextual questions ("Can you recommend a DJ you worked with?") bridging to the Dignitas intake desk.
 - Scope: data shape (collaborator tags on studio records) and copy hooks only. No RAG/chatbot backend in this pass — the copy must not promise a live concierge that does not exist yet.
 
