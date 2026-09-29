@@ -543,4 +543,8 @@ const JoinGuild = () => {
   );
 };
 
+// TN-002 HARVEST NOTE: JoinGuild is a thin UI over the unified talent gateway
+// (src/lib/talent/gateway.ts, §A1.1) — exactly ONE intake path exists; craft
+// resolution and the desk brief live in the gateway, and B8 probes are
+// refused at the strict schema.
 export default JoinGuild;
