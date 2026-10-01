@@ -117,10 +117,10 @@ export const JT = copy({
 
     memberH2: "Membership that pays for itself",
     memberItems: [
-      { title: "Refundable bond", body: "Your registration deposit comes back after your first delivered booking." },
-      { title: "Zero net fee", body: "Each booking credits your annual fee back. Active studios pay nothing net." },
-      { title: "Local enquiries", body: "Families searching your city and ceremony land on your profile." },
-      { title: "B-camera income", body: "Fixed day rates from other member studios, paid within 48 hours." },
+      { title: "PKR 10,000 bond, refundable", body: "A one-time registration bond. It comes back in full — unless an operator shows gross negligence or makes a large claim inside their first month." },
+      { title: "PKR 1,000–5,000 a month, rebated", body: "The annual fee, split into monthly payments by studio size. Every successful booking credits it back, so an active studio's net fee tends to zero." },
+      { title: "A physical audit, in person", body: "A representative visits your studio, logs equipment serial numbers and verifies NADRA identity and receipts. It is the barrier that keeps frauds out." },
+      { title: "The pot stands behind you", body: "Bonds and fees pool across the network, so a valued operator's significant early loss is resolved fast — without touching booking-fee collections." },
     ] as Item[],
     plainTitle: "To be clear:",
     plainItems: [
@@ -261,10 +261,10 @@ export const JT = copy({
 
     memberH2: "ممبرشپ جو اپنا خرچہ خود نکالے",
     memberItems: [
-      { title: "واپس ملنے والی سیکیورٹی", body: "رجسٹریشن کی رقم پہلی بکنگ ڈیلیور ہوتے ہی واپس آ جاتی ہے۔" },
-      { title: "فیس عملاً صفر", body: "ہر بکنگ پر سالانہ فیس واپس کریڈٹ ہوتی ہے۔ ایکٹو اسٹوڈیو کا خرچہ صفر۔" },
-      { title: "اپنے شہر کی انکوائریاں", body: "آپ کے شہر اور فنکشن کو ڈھونڈنے والی فیملیز آپ کی پروفائل پر آتی ہیں۔" },
-      { title: "B-کیمرہ سے آمدن", body: "دوسرے ممبر اسٹوڈیوز سے طے شدہ ڈیلی ریٹ، 48 گھنٹے میں ادائیگی۔" },
+      { title: "10,000 روپے بانڈ، واپس ملنے والا", body: "رجسٹریشن کا ایک دفعہ کا بانڈ۔ پورا واپس ملتا ہے — بس پہلے مہینے میں گھٹیا کام یا بڑا کلیم ہو تو تحفظ ختم ہو جاتا ہے۔" },
+      { title: "ماہانہ 1,000 تا 5,000، واپس کریڈٹ", body: "سالانہ فیس، اسٹوڈیو کے سائز کے حساب سے مہینے وار قسطوں میں۔ ہر کامیاب بکنگ پر واپس کریڈٹ ہوتی ہے، یعنی ایکٹو اسٹوڈیو کی فیس عملاً صفر۔" },
+      { title: "حاضر ہو کر جانچ", body: "نمائندہ آپ کے اسٹوڈیو آتا ہے، سامان کے سیریل نمبر لکھتا ہے اور شناختی کارڈ اور رسیدیں چیک کرتا ہے۔ یہی رکاوٹ فراڈیوں کو باہر رکھتی ہے۔" },
+      { title: "نیٹ ورک کا پوٹ آپ کے ساتھ", body: "بانڈ اور فیسیں نیٹ ورک میں جمع رہتی ہیں، تاکہ کسی قابل ساتھی کا شروع کا بڑا نقصان فوری پورا ہو سکے — بکنگ فیس کی رقم چھوئے بغیر۔" },
     ],
     plainTitle: "صاف بات:",
     plainItems: [
