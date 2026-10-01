@@ -80,6 +80,9 @@ export const JT = copy({
       { title: "A producer on the floor", body: "A Technical Floor Producer checks the generator, runs the timeline and settles vendor disputes." },
       { title: "Seen in real shoot records", body: "Vendors who appear in our crews' shoot records get recommended to desk clients." },
     ] as Item[],
+    vendorMoneyH: "How money works for your trade",
+    vendorMoneyBody:
+      "Secured milestones, a producer on the floor, and mobilization advances for stock and materials. Advance timing and the desk's share are set per trade at accreditation, and confirmed in writing before your first booking.",
 
     clientsH2: "Your old clients stay yours",
     clientsSub: "Your direct rate stays as it is. The desk package is a separate, higher offer.",
@@ -224,6 +227,9 @@ export const JT = copy({
       { title: "فلور پر پروڈیوسر", body: "ٹیکنیکل فلور پروڈیوسر جنریٹر چیک کرتا ہے، ٹائم لائن چلاتا ہے اور وینڈرز کے جھگڑے نمٹاتا ہے۔" },
       { title: "اصل شوٹس میں نظر آئیں", body: "جو وینڈرز ہماری ٹیموں کے شوٹ ریکارڈ میں آتے ہیں، انہیں ڈیسک کے کلائنٹس کو ریکمنڈ کیا جاتا ہے۔" },
     ],
+    vendorMoneyH: "آپ کے کام میں پیسے کیسے چلتے ہیں",
+    vendorMoneyBody:
+      "محفوظ قسطیں، فلور پر پروڈیوسر، اور سامان اور راشن کے لیے ایڈوانس۔ ایڈوانس کب ملے گا اور ڈیسک کا حصہ کتنا، یہ ہر کام کے حساب سے منظوری کے وقت طے ہوتا ہے اور پہلی بکنگ سے پہلے لکھ کر دیا جاتا ہے۔",
 
     clientsH2: "پرانے کلائنٹ آپ ہی کے رہیں گے",
     clientsSub: "آپ کا اپنا ریٹ ویسا ہی رہتا ہے۔ ڈیسک والا پیکج الگ اور اوپر کا آپشن ہے۔",
