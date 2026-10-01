@@ -22,7 +22,10 @@ Clients currently never learn the events arm exists.
 
 `/join-guild` mentions "Refundable bond" and "Zero net fee" with no numbers and no explanation of what the fee buys.
 
-- State the tiers plainly: registration deposit PKR 15,000 / 30,000 / 60,000 by studio size (confirm exact tier mapping before publishing — placeholder wording will say "by studio size" if unconfirmed).
+- State the figures plainly, keeping the two charges distinct:
+  - **Registration bond: PKR 10,000, one-time, refundable.** It unwinds protection if an operator shows gross negligence or makes a large claim before surviving their first month.
+  - **Annual fee: PKR 1,000–5,000 per month (annual fee split into monthly payments), rebated against successful bookings** — so an active studio's net fee tends to zero.
+- Add one line on why the pot exists: at ~20 studios the bond and fee pool lets the network resolve a valued operator's significant early loss fast, without touching booking-fee collections. Frame it as the network standing behind its own — do not call it insurance.
 - Add one membership item explaining the physical audit: a representative visits the studio, logs equipment serial numbers, verifies NADRA identity and receipts. Frame it as the barrier that keeps frauds out.
 - Urdu translations.
 
