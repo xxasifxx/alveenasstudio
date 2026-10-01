@@ -80,6 +80,9 @@ export const JT = copy({
       { title: "A producer on the floor", body: "A Technical Floor Producer checks the generator, runs the timeline and settles vendor disputes." },
       { title: "Seen in real shoot records", body: "Vendors who appear in our crews' shoot records get recommended to desk clients." },
     ] as Item[],
+    vendorMoneyH: "How money works for your trade",
+    vendorMoneyBody:
+      "Secured milestones, a producer on the floor, and mobilization advances for stock and materials. Advance timing and the desk's share are set per trade at accreditation, and confirmed in writing before your first booking.",
 
     clientsH2: "Your old clients stay yours",
     clientsSub: "Your direct rate stays as it is. The desk package is a separate, higher offer.",
@@ -117,10 +120,10 @@ export const JT = copy({
 
     memberH2: "Membership that pays for itself",
     memberItems: [
-      { title: "Refundable bond", body: "Your registration deposit comes back after your first delivered booking." },
-      { title: "Zero net fee", body: "Each booking credits your annual fee back. Active studios pay nothing net." },
-      { title: "Local enquiries", body: "Families searching your city and ceremony land on your profile." },
-      { title: "B-camera income", body: "Fixed day rates from other member studios, paid within 48 hours." },
+      { title: "PKR 10,000 bond, refundable", body: "A one-time registration bond. It comes back in full — unless an operator shows gross negligence or makes a large claim inside their first month." },
+      { title: "PKR 1,000–5,000 a month, rebated", body: "The annual fee, split into monthly payments by studio size. Every successful booking credits it back, so an active studio's net fee tends to zero." },
+      { title: "A physical audit, in person", body: "A representative visits your studio, logs equipment serial numbers and verifies NADRA identity and receipts. It is the barrier that keeps frauds out." },
+      { title: "The pot stands behind you", body: "Bonds and fees pool across the network, so a valued operator's significant early loss is resolved fast — without touching booking-fee collections." },
     ] as Item[],
     plainTitle: "To be clear:",
     plainItems: [
@@ -156,6 +159,7 @@ export const JT = copy({
       archives: "Old archives", archivesPh: "Rough count of weddings on tape, DVD or drive",
       archivesHint: "Registers you for priority digitization when the Vault opens.",
       experience: "Your work", experiencePh: "How long you've shot, the size of events, your setup.",
+      experiencePhVendor: "Guests you can cater for, marquee sizes, your stock and crew.",
       leadDp: "Lead DP / photographer", leadDpPh: "Who leads your shoots",
       cameras: "Main cameras",
       links: "Portfolio links", linksPh: "Instagram, YouTube, Drive or website",
@@ -224,6 +228,9 @@ export const JT = copy({
       { title: "فلور پر پروڈیوسر", body: "ٹیکنیکل فلور پروڈیوسر جنریٹر چیک کرتا ہے، ٹائم لائن چلاتا ہے اور وینڈرز کے جھگڑے نمٹاتا ہے۔" },
       { title: "اصل شوٹس میں نظر آئیں", body: "جو وینڈرز ہماری ٹیموں کے شوٹ ریکارڈ میں آتے ہیں، انہیں ڈیسک کے کلائنٹس کو ریکمنڈ کیا جاتا ہے۔" },
     ],
+    vendorMoneyH: "آپ کے کام میں پیسے کیسے چلتے ہیں",
+    vendorMoneyBody:
+      "محفوظ قسطیں، فلور پر پروڈیوسر، اور سامان اور راشن کے لیے ایڈوانس۔ ایڈوانس کب ملے گا اور ڈیسک کا حصہ کتنا، یہ ہر کام کے حساب سے منظوری کے وقت طے ہوتا ہے اور پہلی بکنگ سے پہلے لکھ کر دیا جاتا ہے۔",
 
     clientsH2: "پرانے کلائنٹ آپ ہی کے رہیں گے",
     clientsSub: "آپ کا اپنا ریٹ ویسا ہی رہتا ہے۔ ڈیسک والا پیکج الگ اور اوپر کا آپشن ہے۔",
@@ -261,10 +268,10 @@ export const JT = copy({
 
     memberH2: "ممبرشپ جو اپنا خرچہ خود نکالے",
     memberItems: [
-      { title: "واپس ملنے والی سیکیورٹی", body: "رجسٹریشن کی رقم پہلی بکنگ ڈیلیور ہوتے ہی واپس آ جاتی ہے۔" },
-      { title: "فیس عملاً صفر", body: "ہر بکنگ پر سالانہ فیس واپس کریڈٹ ہوتی ہے۔ ایکٹو اسٹوڈیو کا خرچہ صفر۔" },
-      { title: "اپنے شہر کی انکوائریاں", body: "آپ کے شہر اور فنکشن کو ڈھونڈنے والی فیملیز آپ کی پروفائل پر آتی ہیں۔" },
-      { title: "B-کیمرہ سے آمدن", body: "دوسرے ممبر اسٹوڈیوز سے طے شدہ ڈیلی ریٹ، 48 گھنٹے میں ادائیگی۔" },
+      { title: "10,000 روپے بانڈ، واپس ملنے والا", body: "رجسٹریشن کا ایک دفعہ کا بانڈ۔ پورا واپس ملتا ہے — بس پہلے مہینے میں گھٹیا کام یا بڑا کلیم ہو تو تحفظ ختم ہو جاتا ہے۔" },
+      { title: "ماہانہ 1,000 تا 5,000، واپس کریڈٹ", body: "سالانہ فیس، اسٹوڈیو کے سائز کے حساب سے مہینے وار قسطوں میں۔ ہر کامیاب بکنگ پر واپس کریڈٹ ہوتی ہے، یعنی ایکٹو اسٹوڈیو کی فیس عملاً صفر۔" },
+      { title: "حاضر ہو کر جانچ", body: "نمائندہ آپ کے اسٹوڈیو آتا ہے، سامان کے سیریل نمبر لکھتا ہے اور شناختی کارڈ اور رسیدیں چیک کرتا ہے۔ یہی رکاوٹ فراڈیوں کو باہر رکھتی ہے۔" },
+      { title: "نیٹ ورک کا پوٹ آپ کے ساتھ", body: "بانڈ اور فیسیں نیٹ ورک میں جمع رہتی ہیں، تاکہ کسی قابل ساتھی کا شروع کا بڑا نقصان فوری پورا ہو سکے — بکنگ فیس کی رقم چھوئے بغیر۔" },
     ],
     plainTitle: "صاف بات:",
     plainItems: [
@@ -300,6 +307,7 @@ export const JT = copy({
       archives: "پرانا ریکارڈ", archivesPh: "ٹیپ، DVD یا ڈرائیو پر کتنی شادیاں، اندازاً",
       archivesHint: "والٹ کھلنے پر آپ کی باری پہلے آئے گی۔",
       experience: "آپ کا کام", experiencePh: "کتنے سال سے شوٹ کر رہے ہیں، کتنے بڑے فنکشن، کیا سامان ہے۔",
+      experiencePhVendor: "کتنے مہمانوں کا کھانا بنا سکتے ہیں، شامیانے کے سائز، سامان اور ٹیم۔",
       leadDp: "لیڈ کیمرہ مین / فوٹوگرافر", leadDpPh: "آپ کی شوٹس کون لیڈ کرتا ہے",
       cameras: "کون سے کیمرے",
       links: "کام کے لنکس", linksPh: "انسٹاگرام، یوٹیوب، ڈرائیو یا ویب سائٹ",

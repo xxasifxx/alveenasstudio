@@ -51,6 +51,8 @@ export const CHROME_WHATSAPP_PREFILLS = {
     'Hello Trade Desk — I represent an event company ([insert trade: planner/venue/decor/lighting/sound]) and would like to discuss the partner syndicate and category expansion.',
   ABOUT_SENIOR_DESK:
     'Hello Senior Desk — I am reading about the Photo Studio Network and would like to ask a question about your standards and governance.',
+  EVENTS_BRIDGE:
+    "Hello — I'm planning an event and would like the full coordination package (venues, decor, catering, hospitality) through Dignitas Events. Please tell me more.",
 } as const;
 
 /* ------------------------------------------------------------------ */

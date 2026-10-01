@@ -78,7 +78,19 @@ const T = copy({
         to: "/trust",
         linkLabel: "Deposit terms",
       },
+      {
+        title: "Your film, kept for good",
+        claim: "Vaulted permanently — and old family tapes and DVDs digitized.",
+        detail:
+          "A freelancer hands you a Drive link that expires in 30 days. The desk vaults your event film and photos permanently, and can digitize the family's old tapes and DVDs into the same archive.",
+        to: "/trust",
+        linkLabel: "The Heritage Vault",
+      },
     ],
+    bridgeH2: "One desk for the whole event.",
+    bridgeBody:
+      "Venues, decor, catering and hospitality run through Dignitas Events, our event arm. Tell the desk what you're planning and it coordinates the lot.",
+    bridgeCta: "Tell the desk about your event",
   },
   ur: {
     seoTitle: "Photo Studio Network | پاکستان بھر کے منظور شدہ ویڈنگ سٹوڈیو",
@@ -144,7 +156,19 @@ const T = copy({
         to: "/trust",
         linkLabel: "ایڈوانس کی شرائط",
       },
+      {
+        title: "آپ کی فلم، ہمیشہ کے لیے محفوظ",
+        claim: "فلم اور تصویریں مستقل والٹ میں — پرانی ٹیپیں اور DVDs بھی ڈیجیٹل۔",
+        detail:
+          "فری لانسر 30 دن والا ڈرائیو لنک دیتا ہے۔ ڈیسک آپ کی تقریب کی فلم اور تصویریں مستقل محفوظ رکھتا ہے، اور فیملی کی پرانی ٹیپیں اور DVDs بھی اسی آرکائیو میں ڈیجیٹل کر سکتا ہے۔",
+        to: "/trust",
+        linkLabel: "ہیریٹیج والٹ",
+      },
     ],
+    bridgeH2: "پوری تقریب کے لیے ایک ہی ڈیسک۔",
+    bridgeBody:
+      "ہال، ڈیکور، کھانا اور مہمان نوازی ہماری ایونٹ کمپنی Dignitas Events کے ذریعے ہوتی ہے۔ ڈیسک کو بتائیں کیا کرنا ہے، باقی وہی سنبھالے گا۔",
+    bridgeCta: "ڈیسک کو اپنی تقریب بتائیں",
   },
 });
 
