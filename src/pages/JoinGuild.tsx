@@ -291,6 +291,10 @@ const JoinGuild = () => {
               <h2 className={h2}>{JT.vendorH2}</h2>
               <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">{JT.vendorSub}</p>
               <div className="mt-10 grid md:grid-cols-3 gap-5">{JT.vendorItems.map((r) => card(r))}</div>
+              <div className="mt-8 max-w-3xl mx-auto border border-stone-200 bg-stone-50 px-6 py-5 text-sm text-stone-600 leading-relaxed">
+                <p className="font-medium text-stone-900">{JT.vendorMoneyH}</p>
+                <p className="mt-2">{JT.vendorMoneyBody}</p>
+              </div>
             </>
           )}
         </div>
@@ -484,7 +488,7 @@ const JoinGuild = () => {
 
                 <div className="space-y-2">
                   <Label htmlFor="experience">{JT.f.experience}</Label>
-                  <Textarea id="experience" rows={4} placeholder={JT.f.experiencePh} {...register('experience')} />
+                  <Textarea id="experience" rows={4} placeholder={vendor ? JT.f.experiencePhVendor : JT.f.experiencePh} {...register('experience')} />
                   <Err m={errors.experience?.message} />
                 </div>
 
