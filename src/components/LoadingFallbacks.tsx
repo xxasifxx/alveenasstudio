@@ -29,7 +29,7 @@ export const PageLoader = () => (
     </motion.div>
 
     <p className="font-mono text-sm uppercase tracking-[0.12em] text-stone-700">
-      Photo Studio Network
+      Dignitas
     </p>
     <h2 className="mt-3 font-playfair text-xl text-stone-800">Loading Visual Archive&hellip;</h2>
     <p className="mt-2 font-mono text-sm tracking-wide text-stone-700">

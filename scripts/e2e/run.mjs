@@ -339,34 +339,50 @@ async function main() {
       await page.screenshot({ path: path.join(EVID, 'e2e-match-brief.png'), fullPage: true });
     });
 
-    /* ---- UI journey: /join-guild guild application → WhatsApp panel ---- */
+    /* ---- UI journey: /join-guild §12 talent gateway wizard → WhatsApp panel ---- */
     await recordJourney('ui:join-guild', async (check) => {
       await page.goto(`${BASE}/join-guild`, { waitUntil: 'networkidle2' });
 
+      // Step 1: work mode — a Card, not a <button>, so click via data-testid.
+      await page.evaluate(() => document.querySelector('[data-testid="mode-individual_crew"]')?.click());
+      await page.waitForFunction(
+        () => !!document.querySelector('[data-testid="craft-lead_photographer"]'),
+        { timeout: 5000 },
+      );
+      await clickButtonByText(page, 'Lead photographer'); // craft chip (exact-text button)
+
+      const next = () => clickButtonByText(page, 'Continue');
+      await next(); // → step 2: path promise (informational)
+      await next(); // → step 3: essentials
       await setReactValue(page, '#name', 'Ayesha Khan (E2E)');
-      await openRadixSelect(page, 'Home city');
+      await openRadixSelect(page, 'City you are based in');
       await clickRadixOption(page, 'Lahore');
+      await setReactValue(page, '#phone', '0300 1234567');
+      await next(); // → step 4: capacity + working area
       await clickButtonByText(page, 'Lahore'); // work-cities chip (exact-text button)
       await clickButtonByText(page, 'Islamabad');
-      await setReactValue(page, '#phone', '0300 1234567');
-      await openRadixSelect(page, 'Your craft');
-      await clickRadixOption(page, 'Wedding photography');
-      await setReactValue(
-        page,
-        '#experience',
-        'Eight years shooting weddings across Lahore and Islamabad; I lead a two-person crew and edit my own work.',
-      );
       await clickButtonByText(page, 'Full-time'); // availability chip
-      await page.evaluate(() => document.querySelector('#womenOnlyCapable')?.click());
       await page.screenshot({ path: path.join(EVID, 'e2e-join-guild-form.png'), fullPage: true });
-
-      await clickButtonByText(page, 'Continue to WhatsApp');
+      await next(); // → step 5: craft questions
+      await setReactValue(page, '#kit', 'Sony A7III + two lenses');
+      await page.evaluate(() => {
+        const lbl = [...document.querySelectorAll('label')].find(
+          (l) => l.querySelector('input[type="checkbox"]') && /women/i.test(l.textContent),
+        );
+        lbl?.querySelector('input')?.click();
+      });
+      await next(); // → step 6: money
+      await next(); // → step 7: referrals
+      await next(); // → step 8: review
+      await page.evaluate(() => document.querySelector('[data-testid="join-submit"]')?.click());
       await page.waitForFunction(
-        () => document.body.innerText.includes('Your application is ready to send'),
+        () => document.body.innerText.includes('Your brief is ready.'),
         { timeout: 8000 },
       );
-      check('application submitted panel renders', true);
-      const href = await page.evaluate(() => document.querySelector('a[href^="https://wa.me"]')?.href ?? '');
+      check('honest WhatsApp result panel renders (§8)', true);
+      const href = await page.evaluate(
+        () => document.querySelector('[data-testid="send-whatsapp"]')?.href ?? '',
+      );
       check('Send on WhatsApp CTA present', href.startsWith('https://wa.me/'), href.slice(0, 48));
       await page.screenshot({ path: path.join(EVID, 'e2e-join-guild-submitted.png'), fullPage: true });
     });

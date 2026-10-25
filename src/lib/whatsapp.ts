@@ -41,6 +41,8 @@ export const CHROME_WHATSAPP_PREFILLS = {
     "Hello — I'm exploring the Photo Studio Network and would like to ask a question.",
   FOOTER_CONCIERGE:
     'Hello — I\'d like to consult the desk regarding Photo Studio Network standards and availability.',
+  FOOTER_DIGNITAS:
+    'Hello — I want more than photography for my event. Can Dignitas Events coordinate the venue, decor, food and guest arrangements?',
   ERROR_BOUNDARY:
     'Hello — I encountered an issue on photo-studio.online and need assistance from the desk.',
   PRICING_DESK:
@@ -56,76 +58,264 @@ export const CHROME_WHATSAPP_PREFILLS = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* Guild application brief                                             */
+/* Talent intake brief (docs/02 §8/§12) — one normalized object in,    */
+/* plain-language desk brief out. Empty or irrelevant answers are      */
+/* omitted; nothing is ever claimed as delivered before Send.          */
 /* ------------------------------------------------------------------ */
 
-export interface GuildBriefInput {
+export interface TalentBriefInput {
+  /* §12 normalized model. */
+  work_mode: 'media_business' | 'individual_crew' | 'allied_trade';
+  craft_family: string;
+  craft: string;
+  /* Essentials. */
   name: string;
   homeCity: string;
   workCities: string[];
   phone: string;
-  craft: string;
-  experience: string;
-  links?: string;
-  leadDp?: string;
-  cameraSystems?: string;
-  womenOnly: boolean;
-  availability: string[];
-  archetype?: 'studio' | 'operator' | 'vendor';
+  womenOnlyCapable: boolean;
+  /* Capacity + craft-adaptive answers (all optional; omitted when empty). */
+  otherCraft?: string;
+  availability?: string[];
+  years?: string;
+  chargeUnit?: string;
+  teamSize?: string;
+  jobSize?: string;
   firmName?: string;
   crewSize?: string;
-  seasonalCapacity?: string;
-  legacyArchiveEstimate?: string;
+  kit?: string;
+  role?: string;
+  rawHandoff?: string;
+  postWorkType?: string;
+  software?: string;
+  workstation?: string;
+  monthlyCapacity?: string;
+  turnaround?: string;
+  reviewRounds?: string;
+  fileTransfer?: string;
+  kitOwnership?: string;
+  setupStrike?: string;
+  overtimeRule?: string;
+  powerNeeds?: string;
+  vehicle?: string;
+  licenceStatus?: string;
+  outstationRoutes?: string;
+  overnightAvailability?: string;
+  fuelTollNeeds?: string;
+  craftNotes?: string;
+  stuckMoney?: string;
+  preWorkCosts?: string[];
+  advanceTiming?: string[];
+  topProblem?: string[];
+  signOff?: string;
+  settlementNeed?: string;
+  /* Portfolio + referrals. */
+  links?: string;
   referrals?: string;
+  /** Introduction code from ?ref= — recorded, never auto-tracked (§9). */
+  referredBy?: string;
 }
 
-export function buildGuildBrief(v: GuildBriefInput): string {
+type BriefLang = 'en' | 'ur';
+
+const PATH_LABEL: Record<TalentBriefInput['work_mode'], { en: string; ur: string }> = {
+  media_business: { en: 'Media or production business', ur: 'میڈیا یا پروڈکشن کا کاروبار' },
+  individual_crew: { en: 'Individual production crew', ur: 'انفرادی پروڈکشن کریو' },
+  allied_trade: { en: 'Allied event services', ur: 'ایونٹ کی دوسری سروسز' },
+};
+
+const trimOrSkip = (s?: string): string => (s && s.trim() ? s.trim() : '');
+
+/**
+ * Compile the talent intake into a plain-language WhatsApp brief:
+ * language selected, application type, top-level path, exact craft,
+ * identity, capacity, the relevant technical answers, advance need,
+ * recurring problem, sign-off preference, portfolio, referrals and the
+ * source/referral code — per docs/02 §8.
+ */
+export function buildTalentBrief(v: TalentBriefInput, lang: BriefLang = 'en'): string {
+  if (lang === 'ur') return buildTalentBriefUrdu(v);
+  const allied = v.work_mode === 'allied_trade';
   const lines: string[] = [
-    "Hello — I'd like to apply for studio accreditation with Photo Studio Network.",
+    allied
+      ? 'Hello — I want to pre-register my trade with Photo Studio Network.'
+      : "Hello — I'd like to apply for accreditation with Photo Studio Network.",
+    '',
+    `Application: ${allied ? 'Trade pre-registration' : 'Media accreditation'}`,
+    `Path: ${PATH_LABEL[v.work_mode].en}`,
+    `Craft: ${v.craft}`,
+    `Language: English`,
     '',
     `Name: ${v.name.trim()}`,
-    `Home city: ${v.homeCity.trim()}`,
-    `Territory: ${v.workCities.join(', ')}`,
-    `Phone / WhatsApp: ${v.phone.trim()}`,
-    `Craft: ${v.craft}`,
-    `Experience: ${v.experience.trim()}`,
+    `City: ${v.homeCity.trim()} — works in ${v.workCities.join(', ')}`,
+    `WhatsApp: ${v.phone.trim()}`,
   ];
 
-  if (v.leadDp && v.leadDp.trim()) lines.push(`Lead DP: ${v.leadDp.trim()}`);
-  if (v.cameraSystems && v.cameraSystems.trim()) lines.push(`Camera systems: ${v.cameraSystems.trim()}`);
-  if (v.links && v.links.trim()) {
-    lines.push(`Portfolio: ${v.links.trim()}`);
+  const capacity: Array<[string, string]> = [
+    ['Firm', trimOrSkip(v.firmName)],
+    ['Crew', trimOrSkip(v.crewSize)],
+    ['Team', trimOrSkip(v.teamSize)],
+    ['Job size', trimOrSkip(v.jobSize)],
+    ['Availability', v.availability?.length ? v.availability.join(', ') : ''],
+    ['Years doing this work', trimOrSkip(v.years)],
+    ['Charges by', trimOrSkip(v.chargeUnit)],
+  ];
+  const technical: Array<[string, string]> = [
+    ['Camera and support kit', trimOrSkip(v.kit)],
+    ['Role', trimOrSkip(v.role)],
+    ['Raw-card handoff', trimOrSkip(v.rawHandoff)],
+    ['Work type', trimOrSkip(v.postWorkType)],
+    ['Software', trimOrSkip(v.software)],
+    ['Workstation and storage', trimOrSkip(v.workstation)],
+    ['Monthly capacity', trimOrSkip(v.monthlyCapacity)],
+    ['Typical turnaround', trimOrSkip(v.turnaround)],
+    ['Review rounds', trimOrSkip(v.reviewRounds)],
+    ['File transfer', trimOrSkip(v.fileTransfer)],
+    ['Kit owned vs operated', trimOrSkip(v.kitOwnership)],
+    ['Setup and strike', trimOrSkip(v.setupStrike)],
+    ['Overtime rule', trimOrSkip(v.overtimeRule)],
+    ['Power dependencies', trimOrSkip(v.powerNeeds)],
+    ['Vehicle or dispatch role', trimOrSkip(v.vehicle)],
+    ['Licence / verification', trimOrSkip(v.licenceStatus)],
+    ['Outstation routes', trimOrSkip(v.outstationRoutes)],
+    ['Overnight availability', trimOrSkip(v.overnightAvailability)],
+    ['Fuel, toll and waiting needs', trimOrSkip(v.fuelTollNeeds)],
+    ['Work notes', trimOrSkip(v.craftNotes)],
+  ];
+  const money: Array<[string, string]> = [
+    ['In ten jobs, money still stuck in', trimOrSkip(v.stuckMoney)],
+    ['Before work I pay for', v.preWorkCosts?.length ? v.preWorkCosts.join(', ') : ''],
+    ['Advance needed', v.advanceTiming?.length ? v.advanceTiming.join(', ') : ''],
+    ['Biggest recurring problem', v.topProblem?.length ? v.topProblem.join(', ') : ''],
+  ];
+  const signoff: Array<[string, string]> = [
+    ['Work is complete when', trimOrSkip(v.signOff)],
+    ['Desk should settle', trimOrSkip(v.settlementNeed)],
+  ];
+
+  for (const group of [capacity, technical, money, signoff]) {
+    for (const [label, value] of group) {
+      if (value) lines.push(`${label}: ${value}`);
+    }
   }
 
   lines.push(
-    `Women-only assignments: ${v.womenOnly ? 'yes, I can take them' : 'not for now'}`
+    `Women-only assignments: ${v.womenOnlyCapable ? 'yes, I can take them' : 'not for now'}`,
   );
-
-  if (v.availability.length) {
-    lines.push(`Availability: ${v.availability.join(', ')}`);
-  }
-
-  if (v.archetype) {
-    const label =
-      v.archetype === 'studio'
-        ? 'Studio / firm owner'
-        : v.archetype === 'operator'
-          ? 'Senior lead DP / operator'
-          : 'Peer vendor / affiliated trade';
-    lines.push(`Applying as: ${label}`);
-  }
-  if (v.firmName?.trim()) lines.push(`Firm: ${v.firmName.trim()}`);
-  if (v.crewSize?.trim()) lines.push(`Crew size: ${v.crewSize.trim()}`);
-  if (v.seasonalCapacity?.trim()) lines.push(`Peak-season capacity: ${v.seasonalCapacity.trim()}`);
-  if (v.legacyArchiveEstimate?.trim()) {
-    lines.push(`Legacy archives held (tape/DVD/drive): ${v.legacyArchiveEstimate.trim()}`);
-  }
-  if (v.referrals?.trim()) {
-    lines.push(`Recommends: ${v.referrals.trim()}`);
-  }
+  const portfolio = trimOrSkip(v.links);
+  if (portfolio) lines.push(`Portfolio: ${portfolio}`);
+  const recommends = trimOrSkip(v.referrals);
+  if (recommends) lines.push(`Recommends: ${recommends}`);
+  const referredBy = trimOrSkip(v.referredBy);
+  if (referredBy) lines.push(`Referred by: ${referredBy}`);
 
   lines.push('', 'Sent from photo-studio.online/join-guild');
   return lines.join('\n');
+}
+
+/** Urdu twin of buildTalentBrief — same §8 sections, conversational register. */
+function buildTalentBriefUrdu(v: TalentBriefInput): string {
+  const allied = v.work_mode === 'allied_trade';
+  const lines: string[] = [
+    allied
+      ? 'سلام — میں اپنا کام فوٹو اسٹوڈیو نیٹ ورک میں پہلے رجسٹر کروانا چاہتا یا چاہتی ہوں۔'
+      : 'سلام — میں فوٹو اسٹوڈیو نیٹ ورک کی رجسٹریشن کے لیے درخواست بھیج رہا یا رہی ہوں۔',
+    '',
+    `درخواست: ${allied ? 'کام کی پہلے رجسٹریشن' : 'میڈیا رجسٹریشن'}`,
+    `راستہ: ${PATH_LABEL[v.work_mode].ur}`,
+    `کام: ${v.craft}`,
+    'زبان: اردو',
+    '',
+    `نام: ${v.name.trim()}`,
+    `شہر: ${v.homeCity.trim()} — کام کے شہر: ${v.workCities.join(', ')}`,
+    `واٹس ایپ: ${v.phone.trim()}`,
+  ];
+
+  const capacity: Array<[string, string]> = [
+    ['فرم', trimOrSkip(v.firmName)],
+    ['ٹیم', trimOrSkip(v.crewSize)],
+    ['تنہا یا ٹیم', trimOrSkip(v.teamSize)],
+    ['کام کا سائز', trimOrSkip(v.jobSize)],
+    ['دستیابی', v.availability?.length ? v.availability.join(', ') : ''],
+    ['اس کام کے سال', trimOrSkip(v.years)],
+    ['چارجز کی بنیاد', trimOrSkip(v.chargeUnit)],
+  ];
+  const technical: Array<[string, string]> = [
+    ['کیمرہ اور سامان', trimOrSkip(v.kit)],
+    ['کردار', trimOrSkip(v.role)],
+    ['راؤ کارڈ کا ہینڈ اوور', trimOrSkip(v.rawHandoff)],
+    ['کام کی قسم', trimOrSkip(v.postWorkType)],
+    ['سافٹ ویئر', trimOrSkip(v.software)],
+    ['ورک اسٹیشن اور اسٹوریج', trimOrSkip(v.workstation)],
+    ['مہانہ کیپیسٹی', trimOrSkip(v.monthlyCapacity)],
+    ['عام وقت', trimOrSkip(v.turnaround)],
+    ['ریویژن راؤنڈ', trimOrSkip(v.reviewRounds)],
+    ['فائل ٹرانسفر', trimOrSkip(v.fileTransfer)],
+    ['سامان اپنا یا کرایہ', trimOrSkip(v.kitOwnership)],
+    ['سیٹ اپ اور لپیٹ', trimOrSkip(v.setupStrike)],
+    ['اوور ٹائم کا اصول', trimOrSkip(v.overtimeRule)],
+    ['بجلی کا انحصار', trimOrSkip(v.powerNeeds)],
+    ['گاڑی یا ڈسپیچ کا کام', trimOrSkip(v.vehicle)],
+    ['لائسنس / تصدیق', trimOrSkip(v.licenceStatus)],
+    ['آؤٹ سٹیشن روٹ', trimOrSkip(v.outstationRoutes)],
+    ['رات رکنا', trimOrSkip(v.overnightAvailability)],
+    ['پٹرول، ٹول اور انتظار', trimOrSkip(v.fuelTollNeeds)],
+    ['کام کی تفصیل', trimOrSkip(v.craftNotes)],
+  ];
+  const money: Array<[string, string]> = [
+    ['دس کاموں میں پیسے کتنوں میں پھنسے', trimOrSkip(v.stuckMoney)],
+    ['کام سے پہلے خرچ', v.preWorkCosts?.length ? v.preWorkCosts.join(', ') : ''],
+    ['ایڈوانس کب', v.advanceTiming?.length ? v.advanceTiming.join(', ') : ''],
+    ['سب سے بڑا مسئلہ', v.topProblem?.length ? v.topProblem.join(', ') : ''],
+  ];
+  const signoff: Array<[string, string]> = [
+    ['کام مکمل کب سمجھیں', trimOrSkip(v.signOff)],
+    ['ڈیسک کیا طے کرے', trimOrSkip(v.settlementNeed)],
+  ];
+
+  for (const group of [capacity, technical, money, signoff]) {
+    for (const [label, value] of group) {
+      if (value) lines.push(`${label}: ${value}`);
+    }
+  }
+
+  lines.push(
+    `صرف خواتین والا کام: ${v.womenOnlyCapable ? 'جی ہاں، کر سکتا یا سکتی ہوں' : 'ابھی نہیں'}`,
+  );
+  const portfolio = trimOrSkip(v.links);
+  if (portfolio) lines.push(`کام کا لنک: ${portfolio}`);
+  const recommends = trimOrSkip(v.referrals);
+  if (recommends) lines.push(`تجویز: ${recommends}`);
+  const referredBy = trimOrSkip(v.referredBy);
+  if (referredBy) lines.push(`تعارف کا کوڈ: ${referredBy}`);
+
+  lines.push('', 'photo-studio.online/join-guild سے بھیجا گیا');
+  return lines.join('\n');
+}
+
+/* ------------------------------------------------------------------ */
+/* Voice-note prefill (docs/02 §8): the prefill identifies the selected */
+/* path and craft BEFORE the applicant records the voice note — wa.me   */
+/* can carry text only, so the recording happens inside WhatsApp.       */
+/* ------------------------------------------------------------------ */
+
+export interface VoiceNotePrefillInput {
+  pathLabel: string;
+  craftLabel: string;
+  lang: BriefLang;
+}
+
+export function buildVoiceNotePrefill(v: VoiceNotePrefillInput): string {
+  if (v.lang === 'ur') {
+    return [
+      `سلام — photo-studio.online/join-guild سے۔ راستہ: ${v.pathLabel}؛ کام: ${v.craftLabel}۔`,
+      'فارم مشکل لگ رہا ہے؟ میں 60 سیکنڈ کا وائس نوٹ بھیج رہا یا رہی ہوں: اپنا نام، کام اور شہر بتاتے ہوئے۔',
+    ].join('\n');
+  }
+  return [
+    `Hello — from photo-studio.online/join-guild. Path: ${v.pathLabel}; Craft: ${v.craftLabel}.`,
+    'Form difficult? I will send a 60-second voice note with my name, work and city.',
+  ].join('\n');
 }
 
 /* ------------------------------------------------------------------ */

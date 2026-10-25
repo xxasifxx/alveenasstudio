@@ -9,6 +9,7 @@ import LedgerItem from "@/components/home/LedgerItem";
 import IntakeBar from "@/components/home/IntakeBar";
 import { spotlightStudios } from "@/data/suppliers";
 import { lookupVisitorCity, nearbyCities } from "@/lib/visitorCity";
+import { buildWhatsAppHref } from "@/lib/whatsapp";
 import { copy } from "@/i18n";
 
 
@@ -87,10 +88,15 @@ const T = copy({
         linkLabel: "The Heritage Vault",
       },
     ],
+    vaultEyebrow: "The Heritage Vault",
+    vaultH2: "Your film does not expire with a download link.",
+    vaultBody:
+      "Your event film and photographs are kept permanently — beyond a temporary transfer link — and the family's old tapes and DVDs can be digitized into the same archive.",
+    vaultLink: "How the vault works",
     bridgeH2: "One desk for the whole event.",
     bridgeBody:
-      "Venues, decor, catering and hospitality run through Dignitas Events, our event arm. Tell the desk what you're planning and it coordinates the lot.",
-    bridgeCta: "Tell the desk about your event",
+      "Venues, decor, catering and hospitality can run through the desk too. Tell the desk what you're planning and it coordinates the lot.",
+    bridgeCta: "Tell the desk about my event",
   },
   ur: {
     seoTitle: "Photo Studio Network | پاکستان بھر کے منظور شدہ ویڈنگ سٹوڈیو",
@@ -165,9 +171,14 @@ const T = copy({
         linkLabel: "ہیریٹیج والٹ",
       },
     ],
+    vaultEyebrow: "ہیریٹیج والٹ",
+    vaultH2: "آپ کی فلم کسی لنک کی میعاد پر ختم نہیں ہوتی۔",
+    vaultBody:
+      "تقریب کی فلم اور تصویریں مستقل محفوظ رہتی ہیں — عارضی لنک سے آگے — اور فیملی کی پرانی ٹیپیں اور DVDs بھی اسی آرکائیو میں ڈیجیٹل ہو سکتی ہیں۔",
+    vaultLink: "والٹ کیسے کام کرتی ہے",
     bridgeH2: "پوری تقریب کے لیے ایک ہی ڈیسک۔",
     bridgeBody:
-      "ہال، ڈیکور، کھانا اور مہمان نوازی ہماری ایونٹ کمپنی Dignitas Events کے ذریعے ہوتی ہے۔ ڈیسک کو بتائیں کیا کرنا ہے، باقی وہی سنبھالے گا۔",
+      "ہال، ڈیکور، کھانا اور مہمان نوازی بھی ڈیسک کے ذریعے ہو سکتے ہیں۔ ڈیسک کو بتائیں کیا کرنا ہے، باقی وہی سنبھالے گا۔",
     bridgeCta: "ڈیسک کو اپنی تقریب بتائیں",
   },
 });
@@ -256,6 +267,46 @@ const Index: React.FC = () => {
         </div>
       </section>
 
+      {/* §2 beat 5 — the Heritage Vault, explained in its own beat */}
+      <section className="mx-auto max-w-6xl px-6 py-24">
+        <p className="text-sm uppercase tracking-[0.12em] text-muted-foreground">
+          {T.vaultEyebrow}
+        </p>
+        <h2 className="mt-3 max-w-2xl font-newsreader text-[1.9rem] leading-[1.1] md:text-4xl">
+          {T.vaultH2}
+        </h2>
+        <p className="mt-4 max-w-xl text-[15px] text-muted-foreground">
+          {T.vaultBody}
+        </p>
+        <Link
+          to="/trust"
+          className="mt-5 inline-flex items-center gap-1 text-sm text-bronze hover:underline"
+        >
+          {T.vaultLink}
+        </Link>
+      </section>
+
+      {/* §2 beat 6 — the slim bridge: one quiet line, one prepared WhatsApp message */}
+      <section className="border-y border-sand bg-sand/40">
+        <div className="mx-auto max-w-6xl px-6 py-16">
+          <h2 className="max-w-2xl font-newsreader text-[1.9rem] leading-[1.1] md:text-4xl">
+            {T.bridgeH2}
+          </h2>
+          <p className="mt-4 max-w-xl text-[15px] text-muted-foreground">
+            {T.bridgeBody}
+          </p>
+          <a
+            href={buildWhatsAppHref(
+              "Hello — I want more than photography for my event. Can the desk coordinate the hall, decor, food and guest arrangements?",
+            )}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-2 bg-ink px-6 py-3 text-sm text-background hover:bg-bronze transition-colors"
+          >
+            {T.bridgeCta}
+          </a>
+        </div>
+      </section>
 
       <IntakeBar />
 

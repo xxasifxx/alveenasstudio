@@ -914,3 +914,65 @@ h1:lang(ur), h2:lang(ur), h3:lang(ur) { line-height: 1.9 !important; }
 [dir="rtl"] .rtl-flip { transform: scaleX(-1); }
 /* Tailwind text-* sizes set tight line-heights that clip Nastaliq descenders. */
 p:lang(ur), li:lang(ur), label:lang(ur), dd:lang(ur), dt:lang(ur), span:lang(ur), a:lang(ur), button:lang(ur) { line-height: 2; }
+
+/* Package builder: scoped surface theming and motion tokens. */
+.pb-root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --pb-ink: #1c1814;
+  --pb-stone: #6b6359;
+  --pb-surface: #f4f2ee;
+  --pb-hover: #ece9e1;
+  --pb-sel: #f0ead9;
+  --pb-rule: #ddd8cf;
+  --pb-gold: #bf961c;
+  --pb-gold-deep: #8a6a12;
+  --pb-paper: #fbfaf7;
+  background: var(--pb-surface);
+  color: var(--pb-ink);
+  caret-color: var(--pb-gold-deep);
+  accent-color: var(--pb-gold-deep);
+  scrollbar-color: var(--pb-rule) transparent;
+}
+.pb-root ::selection { background: #ecdcae; color: var(--pb-ink); }
+.pb-root a { text-underline-offset: 3px; }
+.pb-root :focus-visible { outline: 2px solid var(--pb-gold-deep); outline-offset: 2px; }
+.pb-root input[type="checkbox"],
+.pb-root input[type="radio"] { width: 1.125rem; height: 1.125rem; flex: none; }
+
+/* Ledger selection mark: a rotated square that fills gold when checked. */
+.pb-mark {
+  border: 1px solid var(--pb-stone);
+  transform: rotate(45deg);
+  transition: background-color 140ms var(--ease-out), border-color 140ms var(--ease-out), box-shadow 140ms var(--ease-out);
+}
+.pb-opt input:checked ~ .pb-mark { background: var(--pb-gold-deep); border-color: var(--pb-gold-deep); }
+.pb-opt input:focus-visible ~ .pb-mark { outline: 2px solid var(--pb-gold-deep); outline-offset: 3px; }
+.pb-opt input:disabled ~ .pb-mark { border-color: var(--pb-rule); }
+.pb-opt-on { background: var(--pb-sel); }
+.pb-opt-on .pb-mark { border-color: var(--pb-gold-deep); }
+.pb-num, .pb-dl dd { font-family: Newsreader, "Cormorant Garamond", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+.pb-dl dd { font-size: 1rem; }
+.pb-scroll { scrollbar-width: thin; scrollbar-color: var(--pb-rule) transparent; }
+.pb-scroll::-webkit-scrollbar { width: 6px; }
+.pb-scroll::-webkit-scrollbar-thumb { background: var(--pb-rule); border-radius: 3px; }
+.pb-scroll:focus-visible { outline-offset: 4px; }
+.pb-press { transition: transform 140ms var(--ease-out), background-color 160ms var(--ease-out), border-color 160ms var(--ease-out); }
+.pb-press:active:not(:disabled) { transform: scale(0.97); }
+.pb-drawer { transition: transform 320ms var(--ease-drawer); }
+.pb-route-dot { transition: transform 400ms var(--ease-in-out), opacity 200ms var(--ease-out); }
+/* Category fold: entrance only, opacity plus a small translate. Height never animates. */
+@keyframes pb-fold-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+@keyframes pb-fade-in {
+  from { opacity: 0; }
+}
+.pb-fold-body { animation: pb-fold-in 200ms var(--ease-out); }
+@media (prefers-reduced-motion: reduce) {
+  .pb-press:active:not(:disabled) { transform: none; }
+  .pb-drawer { transition: opacity 200ms var(--ease-out); }
+  .pb-route-dot { transition: opacity 200ms var(--ease-out); }
+  .pb-fold-body { animation: pb-fade-in 150ms var(--ease-out); }
+}

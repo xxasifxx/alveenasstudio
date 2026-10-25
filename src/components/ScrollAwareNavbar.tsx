@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { Menu, X, Aperture, MessageCircle } from 'lucide-react';
 import { buildWhatsAppHref, WHATSAPP_DISPLAY, CHROME_WHATSAPP_PREFILLS } from '@/lib/whatsapp';
 import { LANG, copy, otherLangHref } from '@/i18n';
+import PreviewNotice from '@/components/PreviewNotice';
 
 // Routes with a full-bleed photo hero — the navbar starts transparent over them
 // and turns solid once scrolled. Everywhere else it is solid from the top.
@@ -25,7 +26,7 @@ const T = copy({
       { to: '/talent', label: 'نیٹ ورک' },
       { to: '/join-guild', label: 'نیٹ ورک میں شامل ہوں' },
     ],
-    cta: 'اپنی تاریخ بتائیں ←',
+    cta: 'ڈیسک کو تفصیل بھیجیں ←',
     open: 'مینو کھولیں',
     close: 'مینو بند کریں',
     switchLabel: 'English',
@@ -79,6 +80,7 @@ const ScrollAwareNavbar = () => {
           : 'bg-ink/80 backdrop-blur-sm py-4'
       }`}
     >
+      <PreviewNotice />
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex items-center justify-between">
           {/* Wordmark */}
@@ -89,7 +91,7 @@ const ScrollAwareNavbar = () => {
               strokeWidth={1.75}
             />
             <span lang="en" className={`font-newsreader text-xl tracking-wide whitespace-nowrap ${textColor}`}>
-              Photo Studio Network
+              Dignitas
             </span>
           </Link>
 

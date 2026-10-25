@@ -75,9 +75,13 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
   const rowRef = useRef<HTMLDivElement>(null);
   const wasOpen = useRef(false);
 
+  const openBtnRef = useRef<HTMLButtonElement>(null);
+
   useLayoutEffect(() => {
     if (albumOpen === wasOpen.current) return;
     wasOpen.current = albumOpen;
+    // Closing returns focus to the studio that opened the album.
+    if (!albumOpen) openBtnRef.current?.focus();
     const el = rowRef.current;
     if (!el || window.innerWidth < 768) return;
     // Bring the expanded row (or the restored cover) into view.
@@ -273,6 +277,7 @@ const StudioSuite: React.FC<StudioSuiteProps> = ({
                   </div>
                 ) : (
                   <button
+                    ref={openBtnRef}
                     onClick={() => setAlbumOpen(true)}
                     className="group relative block h-full w-full overflow-hidden bg-ink p-7 text-start lg:p-9"
                   >

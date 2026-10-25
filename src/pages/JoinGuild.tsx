@@ -1,28 +1,7 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useForm } from 'react-hook-form';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { z } from 'zod';
-import {
-  BadgeCheck,
-  ArrowRight,
-  MessageCircle,
-  CheckCircle2,
-  Camera,
-  Aperture,
-  Wallet,
-  Users,
-  TrendingUp,
-  Clapperboard,
-  Video,
-  HardDrive,
-  ShieldCheck,
-  Landmark,
-  Archive,
-  Handshake,
-  Building2,
-  UserCheck,
-  Link2,
-} from 'lucide-react';
+import { useSearchParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight, CheckCircle2, MessageCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -37,519 +16,1114 @@ import {
 } from '@/components/ui/select';
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
-import { WHATSAPP_DISPLAY } from '@/lib/whatsapp';
+import { WHATSAPP_DISPLAY, buildVoiceNotePrefill, buildWhatsAppHref } from '@/lib/whatsapp';
 import { submitTalentApplication } from '@/lib/talent/gateway';
+import type { WorkMode } from '@/lib/talent/gateway';
 import { LANG, urPath } from '@/i18n';
-import { JT } from '@/i18n/join';
+import {
+  JT, FAMILIES, FAMILY_LABEL, AVAILABILITY, CHARGE_UNITS,
+  PREWORK_COSTS, ADVANCE_TIMING, TOP_PROBLEMS,
+  modeCrafts, craftById, CITY_LABEL, AVAIL_LABEL, CHARGE_LABEL,
+  PREWORK_LABEL, ADVANCE_LABEL, PROBLEM_LABEL,
+} from '@/i18n/join';
 
 /* ------------------------------------------------------------------ */
-/* Options                                                             */
+/* docs/02 §7: a 10-step wizard over the unified talent gateway.       */
+/* Back preserves answers; changing the path clears fields that no     */
+/* longer apply; no default path; WhatsApp opens only on Send.         */
 /* ------------------------------------------------------------------ */
 
 const PAKISTAN_CITIES = [
-  'Sialkot',
-  'Lahore',
-  'Islamabad',
-  'Rawalpindi',
-  'Gujranwala',
-  'Faisalabad',
-  'Multan',
-  'Sargodha',
-  'Bahawalpur',
-  'Karachi',
-  'Peshawar',
-  'Hyderabad',
+  'Sialkot', 'Lahore', 'Islamabad', 'Rawalpindi', 'Gujranwala', 'Faisalabad',
+  'Multan', 'Sargodha', 'Bahawalpur', 'Karachi', 'Peshawar', 'Hyderabad', 'Beyond',
 ];
 
-const WORK_TERRITORIES = [
-  'Sialkot',
-  'Lahore',
-  'Islamabad',
-  'Rawalpindi',
-  'Gujranwala',
-  'Faisalabad',
-  'Multan',
-  'Karachi',
-  'Beyond',
-];
+type Step = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
 
-const CRAFTS = [
-  'Wedding Photography',
-  'Wedding Film & Cinema',
-  'Portrait & Heritage',
-  'Events & Corporate',
-  'Commercial & Brand',
-  'Drone & Aerial',
-  'Lighting & Camera Assisting',
-  'Other',
-];
+interface FormValues {
+  workMode: WorkMode | '';
+  craftFamily: string;
+  craft: string; // catalog id, 'other' or 'not_sure'
+  otherCraft: string;
+  name: string;
+  homeCity: string;
+  phone: string;
+  workCities: string[];
+  availability: string[];
+  years: string;
+  chargeUnit: string;
+  links: string;
+  womenOnlyCapable: boolean;
+  /* Path A business */
+  firmName: string;
+  crewSize: string;
+  /* shoot crew */
+  kit: string;
+  role: string;
+  rawHandoffYes: boolean;
+  /* post-production */
+  postWorkType: string;
+  software: string;
+  workstation: string;
+  monthlyCapacity: string;
+  turnaround: string;
+  reviewRounds: string;
+  fileTransfer: string;
+  /* technical crew */
+  kitOwnership: string;
+  setupStrike: string;
+  overtimeRule: string;
+  powerNeeds: string;
+  /* drivers and dispatch individuals */
+  vehicle: string;
+  licenceStatus: string;
+  outstationRoutes: string;
+  overnightYes: boolean;
+  fuelTollNeeds: string;
+  /* allied universal questions */
+  teamSize: string;
+  jobSize: string;
+  craftNotes: string;
+  signOff: string;
+  settlementNeed: string;
+  /* money + referrals */
+  stuckMoney: string;
+  preWorkCosts: string[];
+  advanceTiming: string[];
+  topProblem: string[];
+  referrals: string;
+}
 
-const AVAILABILITY_OPTIONS = [
-  'Full-time',
-  'Freelance / Per Booking',
-  'Peak Weekends Only',
-  'Selective Dates',
-];
+const EMPTY: FormValues = {
+  workMode: '',
+  craftFamily: '',
+  craft: '',
+  otherCraft: '',
+  name: '',
+  homeCity: '',
+  phone: '',
+  workCities: [],
+  availability: [],
+  years: '',
+  chargeUnit: '',
+  links: '',
+  womenOnlyCapable: false,
+  firmName: '',
+  crewSize: '',
+  kit: '',
+  role: '',
+  rawHandoffYes: false,
+  postWorkType: '',
+  software: '',
+  workstation: '',
+  monthlyCapacity: '',
+  turnaround: '',
+  reviewRounds: '',
+  fileTransfer: '',
+  kitOwnership: '',
+  setupStrike: '',
+  overtimeRule: '',
+  powerNeeds: '',
+  vehicle: '',
+  licenceStatus: '',
+  outstationRoutes: '',
+  overnightYes: false,
+  fuelTollNeeds: '',
+  teamSize: '',
+  jobSize: '',
+  craftNotes: '',
+  signOff: '',
+  settlementNeed: '',
+  stuckMoney: '',
+  preWorkCosts: [],
+  advanceTiming: [],
+  topProblem: [],
+  referrals: '',
+};
 
-type Archetype = 'studio' | 'operator' | 'vendor';
+/** Fields only meaningful for one path — cleared when the path changes (§7). */
+const MODE_SPECIFIC_KEYS = [
+  'craftFamily', 'craft', 'otherCraft', 'firmName', 'crewSize',
+  'kit', 'role', 'rawHandoffYes', 'postWorkType', 'software', 'workstation',
+  'monthlyCapacity', 'turnaround', 'reviewRounds', 'fileTransfer',
+  'kitOwnership', 'setupStrike', 'overtimeRule', 'powerNeeds',
+  'vehicle', 'licenceStatus', 'outstationRoutes', 'overnightYes', 'fuelTollNeeds',
+  'teamSize', 'jobSize', 'craftNotes', 'signOff', 'settlementNeed',
+  'stuckMoney', 'preWorkCosts', 'advanceTiming', 'topProblem', 'chargeUnit', 'years',
+] as const;
 
-const ARCHETYPES: { id: Archetype; icon: typeof Building2 }[] = [
-  { id: 'studio', icon: Building2 },
-  { id: 'operator', icon: UserCheck },
-  { id: 'vendor', icon: Handshake },
-];
-
-const REASON_ICONS = [ShieldCheck, Wallet, Users, Landmark, Archive, TrendingUp];
-const MEMBER_ICONS = [BadgeCheck, Wallet, TrendingUp, Clapperboard];
-
-const guildFormSchema = z.object({
-  name: z.string().min(2, JT.err.name),
-  homeCity: z.string().min(1, JT.err.homeCity),
-  workCities: z.array(z.string()).min(1, JT.err.workCities),
-  phone: z.string().min(7, JT.err.phone),
-  craft: z.string().min(1, JT.err.craft),
-  otherCraft: z.string().optional(),
-  experience: z.string().min(20, JT.err.experience),
-  links: z.string().optional(),
-  leadDp: z.string().optional(),
-  cameraSystems: z.string().optional(),
-  womenOnlyCapable: z.boolean(),
-  availability: z.array(z.string()).min(1, JT.err.availability),
-  firmName: z.string().optional(),
-  crewSize: z.string().optional(),
-  seasonalCapacity: z.string().optional(),
-  legacyArchiveEstimate: z.string().optional(),
-  referrals: z.string().optional(),
-});
-
-type GuildFormValues = z.infer<typeof guildFormSchema>;
+interface Submission {
+  brief: string;
+  whatsappHref: string;
+}
 
 const JoinGuild = () => {
-  const [archetype, setArchetype] = useState<Archetype | null>(null);
-  const vendor = archetype === 'vendor';
-  const [submittedHref, setSubmittedHref] = useState<string | null>(null);
-  const [submittedBrief, setSubmittedBrief] = useState<string>('');
-  const [referralLink, setReferralLink] = useState<string>('');
-  const [referralShare, setReferralShare] = useState<string>('');
+  const [params] = useSearchParams();
+  const referredBy = (params.get('ref') ?? '').trim();
+  const [step, setStep] = useState<Step>(0);
+  const [submission, setSubmission] = useState<Submission | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [shareLink, setShareLink] = useState<string>('');
 
-  const {
-    register,
-    handleSubmit,
-    setValue,
-    watch,
-    formState: { errors },
-  } = useForm<GuildFormValues>({
-    resolver: zodResolver(guildFormSchema),
-    defaultValues: {
-      name: '',
-      homeCity: '',
-      workCities: [],
-      phone: '',
-      craft: '',
-      otherCraft: '',
-      experience: '',
-      links: '',
-      leadDp: '',
-      cameraSystems: '',
-      womenOnlyCapable: false,
-      availability: [],
-      firmName: '',
-      crewSize: '',
-      seasonalCapacity: '',
-      legacyArchiveEstimate: '',
-      referrals: '',
-    },
-  });
+  // Manual validation (docs/02 §7) — no zodResolver; z.infer is banned here.
+  const { setValue, watch, getValues } = useForm<FormValues>({ defaultValues: { ...EMPTY } });
 
-  const watchCraft = watch('craft');
-  const watchWorkCities = watch('workCities');
-  const watchAvailability = watch('availability');
-  const watchWomenOnly = watch('womenOnlyCapable');
-
-  const pick = (id: Archetype) => {
-    setArchetype(id);
-    setValue('craft', id === 'vendor' ? 'Other' : '');
-    requestAnimationFrame(() => document.getElementById('why')?.scrollIntoView({ behavior: 'smooth' }));
-  };
-
-  const toggleArrayValue = (field: 'workCities' | 'availability', value: string) => {
-    const current = watch(field);
-    setValue(
-      field,
-      current.includes(value) ? current.filter((v) => v !== value) : [...current, value],
-      { shouldValidate: true }
-    );
-  };
-
-  const onSubmit = (values: GuildFormValues) => {
-    const { brief, whatsappHref } = submitTalentApplication({
-      name: values.name,
-      homeCity: values.homeCity,
-      workCities: values.workCities,
-      phone: values.phone,
-      craft: values.craft,
-      otherCraft: values.otherCraft,
-      experience: values.experience,
-      links: values.links,
-      leadDp: values.leadDp,
-      cameraSystems: values.cameraSystems,
-      womenOnlyCapable: values.womenOnlyCapable,
-      availability: values.availability,
-      archetype,
-      firmName: values.firmName,
-      crewSize: values.crewSize,
-      seasonalCapacity: values.seasonalCapacity,
-      legacyArchiveEstimate: values.legacyArchiveEstimate,
-      referrals: values.referrals,
-    });
-
-    const slug = values.name.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 10) || 'member';
-    const code = slug + Math.random().toString(36).slice(2, 6);
-    const path = LANG === 'ur' ? urPath('/join-guild') : '/join-guild';
-    const link = `https://photo-studio.online${path}?ref=${code}`;
-    setReferralLink(link);
-    setReferralShare(JT.refShare(values.name.trim(), link));
-    setSubmittedBrief(brief);
-    setSubmittedHref(whatsappHref);
-  };
-
-  const card = (item: { title: string; body: string }, Icon?: typeof Building2) => (
-    <Card key={item.title} className="bg-white border-stone-200 shadow-sm">
-      <CardContent className="p-6">
-        {Icon && <Icon className="h-6 w-6 text-yellow-700 mb-3" strokeWidth={1.75} />}
-        <h3 className="font-playfair text-xl font-semibold text-stone-900">{item.title}</h3>
-        <p className="mt-2 text-stone-600 leading-relaxed">{item.body}</p>
-      </CardContent>
-    </Card>
-  );
-  const h2 = 'font-playfair text-3xl sm:text-4xl font-semibold text-stone-900 text-center';
+  const mode = watch('workMode');
+  const craftId = watch('craft');
+  const craftOpt = craftId ? craftById(craftId) : undefined;
+  const group = craftOpt?.group;
+  const localError = (m?: string) => (m ? <p className="text-sm text-red-600">{m}</p> : null);
   const chip = (active: boolean) =>
     `px-3.5 py-1.5 rounded-full text-sm border transition-colors ${
       active ? 'bg-yellow-700 border-yellow-700 text-white' : 'bg-white border-stone-300 text-stone-600 hover:border-yellow-700'
     }`;
-  const Err = ({ m }: { m?: string }) => (m ? <p className="text-sm text-red-600">{m}</p> : null);
+
+  const modeCraftList = useMemo(() => (mode ? modeCrafts(mode) : []), [mode]);
+  const familyCraftList = useMemo(
+    () => (mode === 'allied_trade' && watch('craftFamily')
+      ? modeCrafts('allied_trade').filter((c) => c.family === watch('craftFamily'))
+      : []),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [mode, watch('craftFamily')],
+  );
+
+  const scrollToForm = () => {
+    requestAnimationFrame(() => document.getElementById('wizard')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  };
+
+  /** §7: changing the top-level path clears fields that no longer apply. */
+  const pickMode = (m: WorkMode) => {
+    if (m === mode) return;
+    setValue('workMode', m);
+    MODE_SPECIFIC_KEYS.forEach((k) => {
+      setValue(k, (EMPTY as unknown as Record<string, unknown>)[k] as never);
+    });
+    scrollToForm();
+  };
+
+  const pickCraft = (id: string) => {
+    setValue('craft', id);
+    const c = craftById(id);
+    if (mode === 'allied_trade') setValue('craftFamily', c?.family ?? 'other');
+    if (id !== 'other' && id !== 'not_sure') setValue('otherCraft', '');
+    scrollToForm();
+  };
+
+  const toggleArrayValue = (field: 'workCities' | 'availability' | 'preWorkCosts' | 'advanceTiming' | 'topProblem', value: string) => {
+    const current = watch(field);
+    setValue(
+      field,
+      current.includes(value) ? current.filter((v) => v !== value) : [...current, value],
+    );
+  };
+
+  const go = (s: Step) => {
+    setFormError(null);
+    setStep(s);
+    scrollToForm();
+  };
+
+  const stepValue = (label: string, value?: string | string[] | boolean): string => {
+    if (typeof value === 'boolean') return value ? '✓' : '—';
+    const v = Array.isArray(value) ? value.filter(Boolean).join(', ') : (value ?? '').trim();
+    return v ? `${label}: ${v}` : '';
+  };
+
+  const submit = () => {
+    const v = getValues();
+    if (!v.workMode) return setFormError(JT.errors.mode);
+    if (!v.craft) return setFormError(JT.errors.craft);
+    if (v.craft === 'other' && !v.otherCraft.trim()) return setFormError(JT.errors.otherCraft);
+    if (v.name.trim().length < 2) return setFormError(JT.errors.name);
+    if (!v.homeCity) return setFormError(JT.errors.city);
+    if (v.phone.trim().length < 7) return setFormError(JT.errors.whatsapp);
+    if (v.workCities.length === 0) return setFormError(JT.errors.area);
+
+    const opt = craftById(v.craft);
+    const craftValue =
+      v.craft === 'other' ? 'other'
+        : v.craft === 'not_sure' ? 'other'
+          : (opt?.en ?? v.craft);
+    const otherCraftValue =
+      v.craft === 'other' ? v.otherCraft
+        : v.craft === 'not_sure' ? JT.craft.notSure
+          : undefined;
+
+    try {
+      const { brief, whatsappHref } = submitTalentApplication(
+        {
+          work_mode: v.workMode,
+          craft_family: opt?.family ?? 'other',
+          craft: craftValue,
+          otherCraft: otherCraftValue,
+          name: v.name,
+          homeCity: v.homeCity,
+          workCities: v.workCities,
+          phone: v.phone,
+          womenOnlyCapable: v.womenOnlyCapable,
+          availability: v.availability.length ? v.availability : undefined,
+          years: v.years || undefined,
+          chargeUnit: v.chargeUnit || undefined,
+          teamSize: v.teamSize || undefined,
+          jobSize: v.jobSize || undefined,
+          firmName: v.firmName || undefined,
+          crewSize: v.crewSize || undefined,
+          kit: v.kit || undefined,
+          role: v.role || undefined,
+          rawHandoff: v.rawHandoffYes ? 'yes' : undefined,
+          postWorkType: v.postWorkType || undefined,
+          software: v.software || undefined,
+          workstation: v.workstation || undefined,
+          monthlyCapacity: v.monthlyCapacity || undefined,
+          turnaround: v.turnaround || undefined,
+          reviewRounds: v.reviewRounds || undefined,
+          fileTransfer: v.fileTransfer || undefined,
+          kitOwnership: v.kitOwnership || undefined,
+          setupStrike: v.setupStrike || undefined,
+          overtimeRule: v.overtimeRule || undefined,
+          powerNeeds: v.powerNeeds || undefined,
+          vehicle: v.vehicle || undefined,
+          licenceStatus: v.licenceStatus || undefined,
+          outstationRoutes: v.outstationRoutes || undefined,
+          overnightAvailability: v.overnightYes ? 'yes' : undefined,
+          fuelTollNeeds: v.fuelTollNeeds || undefined,
+          craftNotes: v.craftNotes || undefined,
+          stuckMoney: v.stuckMoney || undefined,
+          preWorkCosts: v.preWorkCosts.length ? v.preWorkCosts : undefined,
+          advanceTiming: v.advanceTiming.length ? v.advanceTiming : undefined,
+          topProblem: v.topProblem.length ? v.topProblem : undefined,
+          signOff: v.signOff || undefined,
+          settlementNeed: v.settlementNeed || undefined,
+          links: v.links || undefined,
+          referrals: v.referrals || undefined,
+          referredBy: referredBy || undefined,
+        },
+        LANG === 'ur' ? 'ur' : 'en',
+      );
+      const slug = v.name.toLowerCase().replace(/[^a-z0-9]+/g, '').slice(0, 10) || 'member';
+      const path = LANG === 'ur' ? urPath('/join-guild') : '/join-guild';
+      setShareLink(`https://photo-studio.online${path}?ref=${slug}${Math.random().toString(36).slice(2, 6)}`);
+      setSubmission({ brief, whatsappHref });
+      go(9);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : String(err));
+    }
+  };
+
+  const modeLabel = mode ? JT.mode.cards[mode].label : '';
+  const craftLabel = craftOpt
+    ? (LANG === 'ur' ? craftOpt.ur : craftOpt.en)
+    : (watch('otherCraft') || '—');
+  const voiceHref = buildWhatsAppHref(
+    buildVoiceNotePrefill({
+      pathLabel: modeLabel || (LANG === 'ur' ? 'پتہ نہیں' : 'Not chosen yet'),
+      craftLabel,
+      lang: LANG === 'ur' ? 'ur' : 'en',
+    }),
+  );
 
   return (
-    <div className="min-h-screen bg-[#faf9f7] text-stone-800">
-      <SEO
-        title={JT.seoTitle}
-        description={JT.seoDesc}
-        canonical="https://photo-studio.online/join-guild"
-        keywords="join photographer guild Pakistan, wedding photography equipment protection Lahore, camera gear cover Sialkot, studio accreditation Islamabad"
-      />
+    <div className="min-h-screen bg-stone-50 text-stone-800">
+      <SEO title={JT.seoTitle} description={JT.seoDesc} />
 
-      <section className="relative min-h-[70vh] flex items-center">
-        <div className="absolute inset-0 bg-cover bg-center" style={{ backgroundImage: "url('/generated/alveena-three-generations.jpg')" }} />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/75" />
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
-          <p className="text-yellow-500 text-sm font-medium tracking-[0.12em] uppercase mb-4">{JT.eyebrow}</p>
-          <h1 className="font-playfair text-4xl sm:text-5xl lg:text-6xl text-white font-semibold leading-tight">{JT.h1}</h1>
-          <p className="mt-6 text-lg sm:text-xl text-stone-200 max-w-2xl mx-auto leading-relaxed">{JT.intro}</p>
-          <p className="mt-10 text-sm uppercase tracking-[0.12em] text-stone-300">{JT.which}</p>
-          <div className="mt-4 grid sm:grid-cols-3 gap-3 text-start">
-            {ARCHETYPES.map((a) => {
-              const active = archetype === a.id;
-              return (
-                <button
-                  key={a.id}
-                  type="button"
-                  onClick={() => pick(a.id)}
-                  aria-pressed={active}
-                  className={`border px-5 py-4 transition-colors ${
-                    active ? 'border-yellow-500 bg-yellow-500/10 text-white' : 'border-white/25 text-stone-300 hover:border-yellow-500/60'
+      {/* §2 first screen — no path is pre-selected */}
+      <header className="bg-gradient-to-b from-stone-900 to-stone-800 text-stone-100 py-16 px-4">
+        <div className="max-w-3xl mx-auto text-center">
+          <p className="text-yellow-400 text-sm font-semibold tracking-wide uppercase">{JT.hero.eyebrow}</p>
+          <h1 className="font-playfair text-4xl md:text-5xl font-bold mt-3">{JT.hero.headline}</h1>
+          <p className="mt-4 text-stone-300 text-lg">{JT.hero.sentence}</p>
+        </div>
+      </header>
+
+      <main id="wizard" className="max-w-3xl mx-auto px-4 py-10">
+        {submission ? (
+          /* ---------- step 9: honest WhatsApp result (docs/02 §8) ---------- */
+          <section className="space-y-6" data-testid="join-result">
+            <div className="flex items-center gap-3">
+              <CheckCircle2 className="text-green-600" size={28} />
+              <h2 className="text-2xl font-semibold">{JT.review.result}</h2>
+            </div>
+            <a
+              href={submission.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid="send-whatsapp"
+            >
+              <Button size="lg" className="w-full bg-green-600 hover:bg-green-700 text-white">
+                <MessageCircle size={18} />
+                {mode === 'allied_trade' ? JT.review.submitPreregistration : JT.review.submitAccreditation}
+              </Button>
+            </a>
+            <div>
+              <p className="text-sm text-stone-500 mb-2">WhatsApp — {WHATSAPP_DISPLAY}</p>
+              <pre className="whitespace-pre-wrap bg-white border border-stone-200 rounded-lg p-4 text-sm overflow-x-auto">{submission.brief}</pre>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-lg p-4 space-y-3">
+              <p>{JT.review.voiceNote.line}</p>
+              <a href={voiceHref} target="_blank" rel="noopener noreferrer">
+                <Button variant="outline" size="sm">
+                  <MessageCircle size={16} />
+                  {JT.review.voiceNote.button}
+                </Button>
+              </a>
+            </div>
+            <div className="bg-white border border-stone-200 rounded-lg p-4 space-y-3">
+              <Label htmlFor="share-link">{JT.referrals.label}</Label>
+              <Input id="share-link" readOnly dir="ltr" value={shareLink} />
+              <p className="text-sm text-stone-500">{JT.referrals.honesty}</p>
+            </div>
+          </section>
+        ) : (
+          <>
+            {/* step rail (§7 ten steps) */}
+            <ol className="flex flex-wrap gap-1.5 mb-8 text-xs">
+              {JT.steps.slice(0, 9).map((label, i) => (
+                <li
+                  key={label}
+                  className={`px-2.5 py-1 rounded-full border ${
+                    i === step ? 'bg-yellow-700 border-yellow-700 text-white' : 'bg-white border-stone-200 text-stone-500'
                   }`}
                 >
-                  <a.icon className="h-5 w-5 mb-2 text-yellow-500" strokeWidth={1.75} />
-                  <span className="block font-semibold">{JT.arche[a.id].label}</span>
-                  <span className="mt-1 block text-sm opacity-80">{JT.arche[a.id].hint}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {archetype && (<>
-      <section id="why" className="py-16 sm:py-20 scroll-mt-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          {archetype === 'studio' && (
-            <>
-              <h2 className={h2}>{JT.studioH2}</h2>
-              <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {JT.studioReasons.map((r, i) => card(r, REASON_ICONS[i]))}
-              </div>
-            </>
-          )}
-          {archetype === 'operator' && (
-            <>
-              <h2 className={h2}>{JT.operatorH2}</h2>
-              <div className="mt-10 grid md:grid-cols-3 gap-5">{JT.operatorItems.map((r) => card(r))}</div>
-            </>
-          )}
-          {vendor && (
-            <>
-              <h2 className={h2}>{JT.vendorH2}</h2>
-              <p className="mt-4 text-center text-stone-600 max-w-2xl mx-auto">{JT.vendorSub}</p>
-              <div className="mt-10 grid md:grid-cols-3 gap-5">{JT.vendorItems.map((r) => card(r))}</div>
-              <div className="mt-8 max-w-3xl mx-auto border border-stone-200 bg-stone-50 px-6 py-5 text-sm text-stone-600 leading-relaxed">
-                <p className="font-medium text-stone-900">{JT.vendorMoneyH}</p>
-                <p className="mt-2">{JT.vendorMoneyBody}</p>
-              </div>
-            </>
-          )}
-        </div>
-      </section>
-
-      {archetype === 'studio' && (<>
-        <section className="py-16 sm:py-20 bg-white border-y border-stone-200">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6">
-            <h2 className={h2}>{JT.clientsH2}</h2>
-            <p className="mt-4 text-center text-stone-600">{JT.clientsSub}</p>
-            <div className="mt-8 space-y-3">
-              {JT.clientLines.map((line) => (
-                <blockquote key={line} className="border-s-2 border-yellow-700 bg-stone-50 px-5 py-3 text-stone-700">{line}</blockquote>
+                  {i + 1}. {label}
+                </li>
               ))}
-            </div>
-            <p className="mt-5 text-center text-sm text-stone-600">{JT.clientsNote}</p>
-          </div>
-        </section>
+            </ol>
 
-      <section id="tracks" className="py-16 sm:py-20 scroll-mt-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className={h2}>{JT.tracksH2}</h2>
-          <p className="mt-4 text-center text-stone-600">{JT.tracksSub}</p>
-          <div className="mt-10 grid md:grid-cols-2 gap-5">
-            {[{ t: JT.full, Icon: Video }, { t: JT.prod, Icon: HardDrive }].map(({ t, Icon }) => (
-              <Card key={t.title} className="bg-white border-stone-200">
-                <CardContent className="p-6">
-                  <Icon className="h-6 w-6 text-yellow-700 mb-3" strokeWidth={1.75} />
-                  <h3 className="font-playfair text-2xl font-semibold text-stone-900">{t.title}</h3>
-                  <p className="mt-2 text-stone-600 leading-relaxed">{t.body}</p>
-                  <ul className="mt-4 space-y-1.5 text-sm text-stone-700">{t.points.map((p) => <li key={p}>{p}</li>)}</ul>
-                  <p className="mt-4 text-sm text-stone-700">{t.risk}</p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-          <div className="mt-8 grid md:grid-cols-3 gap-5 text-sm text-stone-600">
-            {JT.trackNotes.map((n) => (
-              <p key={n.lead}><span className="font-medium text-stone-900">{n.lead}</span> {n.body}</p>
-            ))}
-          </div>
-          <Card className="mt-8 bg-white border-stone-200">
-            <CardContent className="p-6">
-              <h3 className="font-playfair text-xl font-semibold text-stone-900">{JT.x90.title}</h3>
-              <p className="mt-2 text-stone-600 leading-relaxed">{JT.x90.body}</p>
-              <p className="mt-2 text-sm text-stone-600">{JT.x90.services}</p>
-            </CardContent>
-          </Card>
-        </div>
-      </section>
+            {step === 0 && (
+              <section className="space-y-4">
+                <h2 className="text-xl font-semibold">{JT.mode.legend}</h2>
+                {(Object.keys(JT.mode.cards) as WorkMode[]).map((m) => (
+                  <Card
+                    key={m}
+                    data-testid={`mode-${m}`}
+                    onClick={() => pickMode(m)}
+                    className={`cursor-pointer transition-colors ${mode === m ? 'border-yellow-700 ring-1 ring-yellow-700' : 'hover:border-yellow-600'}`}
+                  >
+                    <CardContent className="p-5">
+                      <p className="font-semibold text-lg">{JT.mode.cards[m].label}</p>
+                      <p className="text-sm text-stone-500 mt-1">{JT.mode.cards[m].hint}</p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </section>
+            )}
 
-      <section className="py-16 sm:py-20 bg-white border-y border-stone-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <h2 className={h2}>{JT.memberH2}</h2>
-          <div className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {JT.memberItems.map((r, i) => card(r, MEMBER_ICONS[i]))}
-          </div>
-          <div className="mt-8 border border-stone-200 bg-stone-50 px-6 py-5 text-sm text-stone-600 leading-relaxed">
-            <p className="font-medium text-stone-900">{JT.plainTitle}</p>
-            <ul className="mt-2 list-disc ps-5 space-y-1">{JT.plainItems.map((t) => <li key={t}>{t}</li>)}</ul>
-          </div>
-          <div className="mt-6 text-center">
-            <a href="/vendor-terms" className="text-sm text-yellow-800 underline underline-offset-4">{JT.termsLink}</a>
-          </div>
-        </div>
-      </section>
-      </>)}
-
-      <section id="apply" className="py-16 sm:py-20 scroll-mt-16">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6">
-          <h2 className={h2}>{JT.applyH2}</h2>
-          <p className="mt-4 text-center text-stone-600">
-            {JT.applyingAs} <span className="font-medium text-stone-900">{JT.arche[archetype].label}</span>. {JT.briefNote}
-          </p>
-
-          {submittedHref ? (
-            <Card className="mt-10 bg-white border-stone-200">
-              <CardContent className="p-7 sm:p-9">
-                <CheckCircle2 className="h-10 w-10 text-green-700 mb-4" strokeWidth={1.75} />
-                <h3 className="font-playfair text-2xl font-semibold text-stone-900">{JT.readyH}</h3>
-                <p className="mt-3 text-stone-600 leading-relaxed">{JT.readyBody}</p>
-                <pre dir="ltr" className="mt-5 bg-stone-50 border border-stone-200 rounded-lg p-4 text-sm text-stone-700 whitespace-pre-wrap font-sans text-left">{submittedBrief}</pre>
-                <div className="mt-6 flex flex-col sm:flex-row gap-3">
-                  <a href={submittedHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 px-7 py-3.5 rounded-full font-semibold hover:from-yellow-600 hover:to-yellow-700 transition-all">
-                    <MessageCircle className="h-4 w-4" /> {JT.sendWa}
-                  </a>
-                  <Button variant="outline" onClick={() => { setSubmittedHref(null); setSubmittedBrief(''); }} className="border-stone-300 text-stone-700">
-                    {JT.edit}
-                  </Button>
-                </div>
-                <div className="mt-8 border-t border-stone-200 pt-6">
-                  <div className="flex items-center gap-2">
-                    <Link2 className="h-5 w-5 text-yellow-700" strokeWidth={1.75} />
-                    <h4 className="font-playfair text-lg font-semibold text-stone-900">{JT.refH}</h4>
+            {step === 1 && (
+              <section className="space-y-5">
+                <h2 className="text-xl font-semibold">{JT.craft.legend}</h2>
+                {mode === 'allied_trade' && (
+                  <div>
+                    <div className="flex flex-wrap gap-2">
+                      {FAMILIES.map((f) => (
+                        <button
+                          key={f}
+                          type="button"
+                          className={chip(watch('craftFamily') === f)}
+                          onClick={() => {
+                            setValue('craftFamily', f);
+                            setValue('craft', '');
+                            scrollToForm();
+                          }}
+                        >
+                          {LANG === 'ur' ? FAMILY_LABEL[f].ur : FAMILY_LABEL[f].en}
+                        </button>
+                      ))}
+                    </div>
+                    {watch('craftFamily') && (
+                      <div className="flex flex-wrap gap-2 mt-4">
+                        {familyCraftList.map((c) => (
+                          <button
+                            key={c.id}
+                            type="button"
+                            data-testid={`craft-${c.id}`}
+                            className={chip(craftId === c.id)}
+                            onClick={() => pickCraft(c.id)}
+                          >
+                            {LANG === 'ur' ? c.ur : c.en}
+                          </button>
+                        ))}
+                      </div>
+                    )}
                   </div>
-                  <p className="mt-2 text-sm text-stone-600 leading-relaxed">{JT.refBody}</p>
-                  <p dir="ltr" className="mt-3 break-all rounded-lg bg-stone-50 border border-stone-200 px-4 py-3 text-sm text-stone-800">{referralLink}</p>
-                  <a href={`https://wa.me/?text=${encodeURIComponent(referralShare)}`} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex items-center gap-2 text-sm text-yellow-800 underline underline-offset-4">
-                    <MessageCircle className="h-4 w-4" /> {JT.shareWa}
-                  </a>
-                </div>
-              </CardContent>
-            </Card>
-          ) : (
-            <form onSubmit={handleSubmit(onSubmit)} className="mt-10 space-y-6">
-              <div className="bg-white border border-stone-200 rounded-xl p-6 sm:p-8 space-y-6 shadow-sm">
-                <div className="grid sm:grid-cols-2 gap-5">
-                  <div className="space-y-2">
-                    <Label htmlFor="name">{JT.f.name}</Label>
-                    <Input id="name" autoComplete="name" placeholder={JT.f.namePh} {...register('name')} />
-                    <Err m={errors.name?.message} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label>{JT.f.homeCity}</Label>
-                    <Select value={watch('homeCity')} onValueChange={(v) => setValue('homeCity', v, { shouldValidate: true })}>
-                      <SelectTrigger aria-label={JT.f.homeCity}><SelectValue placeholder={JT.f.homeCityPh} /></SelectTrigger>
-                      <SelectContent>
-                        {PAKISTAN_CITIES.map((c) => <SelectItem key={c} value={c}>{JT.city(c)}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                    <Err m={errors.homeCity?.message} />
-                  </div>
-                </div>
-
-                <div className="space-y-2">
-                  <Label>{JT.f.territory}</Label>
-                  <p className="text-sm text-stone-700">{JT.f.territoryHint}</p>
+                )}
+                {(mode === 'media_business' || mode === 'individual_crew') && (
                   <div className="flex flex-wrap gap-2">
-                    {WORK_TERRITORIES.map((t) => (
-                      <button key={t} type="button" onClick={() => toggleArrayValue('workCities', t)} className={chip(watchWorkCities.includes(t))}>
-                        {JT.city(t)}
+                    {modeCraftList.map((c) => (
+                      <button
+                        key={c.id}
+                        type="button"
+                        data-testid={`craft-${c.id}`}
+                        className={chip(craftId === c.id)}
+                        onClick={() => pickCraft(c.id)}
+                      >
+                        {LANG === 'ur' ? c.ur : c.en}
                       </button>
                     ))}
                   </div>
-                  <Err m={errors.workCities?.message} />
-                </div>
-
-                <div className="grid sm:grid-cols-2 gap-5">
+                )}
+                {!mode && localError(JT.errors.mode)}
+                {craftId === 'other' && (
                   <div className="space-y-2">
-                    <Label htmlFor="phone">{JT.f.phone}</Label>
-                    <Input id="phone" dir="ltr" autoComplete="tel" placeholder="03xx xxxxxxx" inputMode="tel" {...register('phone')} />
-                    <Err m={errors.phone?.message} />
+                    <Label htmlFor="otherCraft">{JT.craft.otherPlaceholder}</Label>
+                    <Input
+                      id="otherCraft"
+                      value={watch('otherCraft')}
+                      onChange={(e) => setValue('otherCraft', e.target.value)}
+                      placeholder={JT.craft.otherPlaceholder}
+                    />
                   </div>
-                  {vendor ? (
-                    <div className="space-y-2">
-                      <Label htmlFor="otherCraft">{JT.f.trade}</Label>
-                      <Input id="otherCraft" placeholder={JT.f.tradePh} {...register('otherCraft')} />
+                )}
+              </section>
+            )}
+
+            {step === 2 && (
+              <section className="space-y-4">
+                <h2 className="text-xl font-semibold">{JT.promise.heading}</h2>
+                {mode === 'media_business' && (
+                  (() => {
+                    const branch =
+                      craftId === 'post_production_house' ? 'post'
+                        : craftId === 'equipment_rental' ? 'equipment'
+                          : (craftId === 'production_dispatch_agency' || craftId === 'media_transport_logistics') ? 'dispatch'
+                            : 'studioFilm';
+                    const p = JT.promise.media_business[branch];
+                    return (
+                      <div className="bg-white border border-stone-200 rounded-lg p-5 space-y-3">
+                        <p className="font-semibold text-lg">{p.headline}</p>
+                        <p className="text-stone-600">{p.sentence}</p>
+                        <ul className="list-disc pl-5 space-y-1 text-stone-600">
+                          {p.points.map((pt) => <li key={pt}>{pt}</li>)}
+                        </ul>
+                      </div>
+                    );
+                  })()
+                )}
+                {mode === 'individual_crew' && (
+                  <div className="bg-white border border-stone-200 rounded-lg p-5 space-y-3">
+                    <p className="font-semibold text-lg">{JT.promise.individual_crew.core.headline}</p>
+                    <p className="text-stone-600">{JT.promise.individual_crew.core.sentence}</p>
+                    <p className="text-sm text-yellow-800 bg-yellow-50 border border-yellow-200 rounded p-3">
+                      {JT.promise.individual_crew.groups[group ?? 'generic']}
+                    </p>
+                  </div>
+                )}
+                {mode === 'allied_trade' && (
+                  <p className="text-yellow-900 bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                    {JT.promise.allied_trade.banner}
+                  </p>
+                )}
+                {!mode && localError(JT.errors.mode)}
+              </section>
+            )}
+
+            {step === 3 && (
+              <section className="space-y-5">
+                <h2 className="text-xl font-semibold">{JT.essentials.heading}</h2>
+                <div className="space-y-2">
+                  <Label htmlFor="name">{JT.essentials.name.label}</Label>
+                  <Input
+                    id="name"
+                    value={watch('name')}
+                    onChange={(e) => setValue('name', e.target.value)}
+                    placeholder={JT.essentials.name.placeholder}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>{JT.essentials.city.label}</Label>
+                  <Select value={watch('homeCity')} onValueChange={(v) => setValue('homeCity', v)}>
+                    <SelectTrigger aria-label={JT.essentials.city.label} className="w-full"><SelectValue placeholder={JT.essentials.city.label} /></SelectTrigger>
+                    <SelectContent>
+                      {PAKISTAN_CITIES.map((c) => (
+                        <SelectItem key={c} value={c}>{CITY_LABEL(c)}</SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="space-y-2">
+                  <Label htmlFor="phone">{JT.essentials.whatsapp.label}</Label>
+                  <Input
+                    id="phone"
+                    type="tel"
+                    dir="ltr"
+                    value={watch('phone')}
+                    onChange={(e) => setValue('phone', e.target.value)}
+                    placeholder="03xx xxxxxxx"
+                  />
+                  <p className="text-sm text-stone-500">{JT.essentials.whatsapp.hint}</p>
+                </div>
+              </section>
+            )}
+
+            {step === 4 && (
+              <section className="space-y-5">
+                <h2 className="text-xl font-semibold">{JT.capacity.heading}</h2>
+                <div className="space-y-2">
+                  <Label>{JT.capacity.area.label}</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {PAKISTAN_CITIES.map((c) => (
+                      <button
+                        key={c}
+                        type="button"
+                        className={chip(watch('workCities').includes(c))}
+                        onClick={() => toggleArrayValue('workCities', c)}
+                      >
+                        {CITY_LABEL(c)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label>{JT.capacity.availability.label}</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {AVAILABILITY.map((a) => (
+                      <button
+                        key={a}
+                        type="button"
+                        className={chip(watch('availability').includes(a))}
+                        onClick={() => toggleArrayValue('availability', a)}
+                      >
+                        {AVAIL_LABEL(a)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="space-y-2">
+                    <Label htmlFor="years">{JT.capacity.years.label}</Label>
+                    <Input
+                      id="years"
+                      value={watch('years')}
+                      onChange={(e) => setValue('years', e.target.value)}
+                      placeholder={JT.capacity.years.placeholder}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="links">{JT.capacity.links.label}</Label>
+                    <Input
+                      id="links"
+                      dir="ltr"
+                      value={watch('links')}
+                      onChange={(e) => setValue('links', e.target.value)}
+                      placeholder={JT.capacity.links.placeholder}
+                    />
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label>{JT.capacity.unit.label}</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {CHARGE_UNITS.map((u) => (
+                      <button
+                        key={u}
+                        type="button"
+                        className={chip(watch('chargeUnit') === u)}
+                        onClick={() => setValue('chargeUnit', watch('chargeUnit') === u ? '' : u)}
+                      >
+                        {CHARGE_LABEL(u)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {step === 5 && (
+              <section className="space-y-5">
+                <h2 className="text-xl font-semibold">{JT.steps[5]}</h2>
+                {mode === 'media_business' && (
+                  <>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="firmName">{JT.essentials.name.label}</Label>
+                        <Input
+                          id="firmName"
+                          value={watch('firmName')}
+                          onChange={(e) => setValue('firmName', e.target.value)}
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="crewSize">{JT.alliedQ.team.label}</Label>
+                        <Input
+                          id="crewSize"
+                          value={watch('crewSize')}
+                          onChange={(e) => setValue('crewSize', e.target.value)}
+                          placeholder={JT.alliedQ.team.placeholder}
+                        />
+                      </div>
                     </div>
-                  ) : (
+                    {craftId === 'post_production_house' && (
+                      <div className="space-y-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="postWorkType">{JT.craftFields.post.workType.label}</Label>
+                          <Input id="postWorkType" value={watch('postWorkType')} onChange={(e) => setValue('postWorkType', e.target.value)} />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="software">{JT.craftFields.post.software.label}</Label>
+                          <Input id="software" value={watch('software')} onChange={(e) => setValue('software', e.target.value)} placeholder={JT.craftFields.post.software.placeholder} />
+                        </div>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <div className="space-y-2">
+                            <Label htmlFor="workstation">{JT.craftFields.post.workstation.label}</Label>
+                            <Input id="workstation" value={watch('workstation')} onChange={(e) => setValue('workstation', e.target.value)} />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="monthlyCapacity">{JT.craftFields.post.monthly.label}</Label>
+                            <Input id="monthlyCapacity" value={watch('monthlyCapacity')} onChange={(e) => setValue('monthlyCapacity', e.target.value)} />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="turnaround">{JT.craftFields.post.turnaround.label}</Label>
+                            <Input id="turnaround" value={watch('turnaround')} onChange={(e) => setValue('turnaround', e.target.value)} />
+                          </div>
+                          <div className="space-y-2">
+                            <Label htmlFor="reviewRounds">{JT.craftFields.post.rounds.label}</Label>
+                            <Input id="reviewRounds" value={watch('reviewRounds')} onChange={(e) => setValue('reviewRounds', e.target.value)} />
+                          </div>
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="fileTransfer">{JT.craftFields.post.transfer.label}</Label>
+                          <Input id="fileTransfer" value={watch('fileTransfer')} onChange={(e) => setValue('fileTransfer', e.target.value)} placeholder={JT.craftFields.post.transfer.hint} />
+                        </div>
+                      </div>
+                    )}
+                    {(craftId === 'equipment_rental' || craftId === 'production_dispatch_agency' || craftId === 'media_transport_logistics') && (
+                      <div className="space-y-2">
+                        <Label htmlFor="craftNotes">{JT.notes.label}</Label>
+                        <Textarea
+                          id="craftNotes"
+                          rows={3}
+                          value={watch('craftNotes')}
+                          onChange={(e) => setValue('craftNotes', e.target.value)}
+                          placeholder={JT.notes.placeholder}
+                        />
+                      </div>
+                    )}
+                  </>
+                )}
+                {mode === 'individual_crew' && group === 'shoot' && (
+                  <div className="space-y-4">
                     <div className="space-y-2">
-                      <Label>{JT.f.craft}</Label>
-                      <Select value={watchCraft} onValueChange={(v) => setValue('craft', v, { shouldValidate: true })}>
-                        <SelectTrigger aria-label={JT.f.craft}><SelectValue placeholder={JT.f.craftPh} /></SelectTrigger>
-                        <SelectContent>
-                          {CRAFTS.map((c) => <SelectItem key={c} value={c}>{JT.craftLabel(c)}</SelectItem>)}
-                        </SelectContent>
-                      </Select>
-                      <Err m={errors.craft?.message} />
+                      <Label htmlFor="kit">{JT.craftFields.camera.kit.label}</Label>
+                      <Input id="kit" value={watch('kit')} onChange={(e) => setValue('kit', e.target.value)} placeholder={JT.craftFields.camera.kit.placeholder} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="role">{JT.craftFields.camera.role.label}</Label>
+                      <Input id="role" value={watch('role')} onChange={(e) => setValue('role', e.target.value)} placeholder={JT.craftFields.camera.role.hint} />
+                    </div>
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4"
+                        checked={watch('womenOnlyCapable')}
+                        onChange={(e) => setValue('womenOnlyCapable', e.target.checked)}
+                      />
+                      {JT.craftFields.camera.womenOnly}
+                    </label>
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4"
+                        checked={watch('rawHandoffYes')}
+                        onChange={(e) => setValue('rawHandoffYes', e.target.checked)}
+                      />
+                      {JT.craftFields.camera.rawHandoff}
+                    </label>
+                  </div>
+                )}
+                {mode === 'individual_crew' && group === 'post' && (
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="postWorkType">{JT.craftFields.post.workType.label}</Label>
+                      <Input id="postWorkType" value={watch('postWorkType')} onChange={(e) => setValue('postWorkType', e.target.value)} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="software">{JT.craftFields.post.software.label}</Label>
+                      <Input id="software" value={watch('software')} onChange={(e) => setValue('software', e.target.value)} placeholder={JT.craftFields.post.software.placeholder} />
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="workstation">{JT.craftFields.post.workstation.label}</Label>
+                        <Input id="workstation" value={watch('workstation')} onChange={(e) => setValue('workstation', e.target.value)} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="monthlyCapacity">{JT.craftFields.post.monthly.label}</Label>
+                        <Input id="monthlyCapacity" value={watch('monthlyCapacity')} onChange={(e) => setValue('monthlyCapacity', e.target.value)} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="turnaround">{JT.craftFields.post.turnaround.label}</Label>
+                        <Input id="turnaround" value={watch('turnaround')} onChange={(e) => setValue('turnaround', e.target.value)} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="reviewRounds">{JT.craftFields.post.rounds.label}</Label>
+                        <Input id="reviewRounds" value={watch('reviewRounds')} onChange={(e) => setValue('reviewRounds', e.target.value)} />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="fileTransfer">{JT.craftFields.post.transfer.label}</Label>
+                      <Input id="fileTransfer" value={watch('fileTransfer')} onChange={(e) => setValue('fileTransfer', e.target.value)} placeholder={JT.craftFields.post.transfer.hint} />
+                    </div>
+                  </div>
+                )}
+                {mode === 'individual_crew' && group === 'technical' && (
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="kitOwnership">{JT.craftFields.technical.kit.label}</Label>
+                      <Input id="kitOwnership" value={watch('kitOwnership')} onChange={(e) => setValue('kitOwnership', e.target.value)} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="setupStrike">{JT.craftFields.technical.setup.label}</Label>
+                      <Input id="setupStrike" value={watch('setupStrike')} onChange={(e) => setValue('setupStrike', e.target.value)} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="overtimeRule">{JT.craftFields.technical.overtime.label}</Label>
+                      <Input id="overtimeRule" value={watch('overtimeRule')} onChange={(e) => setValue('overtimeRule', e.target.value)} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="powerNeeds">{JT.craftFields.technical.power.label}</Label>
+                      <Input id="powerNeeds" value={watch('powerNeeds')} onChange={(e) => setValue('powerNeeds', e.target.value)} />
+                    </div>
+                  </div>
+                )}
+                {mode === 'individual_crew' && group === 'driver' && (
+                  <div className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="vehicle">{JT.craftFields.driver.vehicle.label}</Label>
+                      <Input id="vehicle" value={watch('vehicle')} onChange={(e) => setValue('vehicle', e.target.value)} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="licenceStatus">{JT.craftFields.driver.licence.label}</Label>
+                      <Input id="licenceStatus" value={watch('licenceStatus')} onChange={(e) => setValue('licenceStatus', e.target.value)} />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="outstationRoutes">{JT.craftFields.driver.routes.label}</Label>
+                      <Input id="outstationRoutes" value={watch('outstationRoutes')} onChange={(e) => setValue('outstationRoutes', e.target.value)} />
+                    </div>
+                    <label className="flex items-center gap-2 text-sm">
+                      <input
+                        type="checkbox"
+                        className="h-4 w-4"
+                        checked={watch('overnightYes')}
+                        onChange={(e) => setValue('overnightYes', e.target.checked)}
+                      />
+                      {JT.craftFields.driver.overnight}
+                    </label>
+                    <div className="space-y-2">
+                      <Label htmlFor="fuelTollNeeds">{JT.craftFields.driver.costs.label}</Label>
+                      <Input id="fuelTollNeeds" value={watch('fuelTollNeeds')} onChange={(e) => setValue('fuelTollNeeds', e.target.value)} />
+                    </div>
+                  </div>
+                )}
+                {mode === 'individual_crew' && (group === 'dispatch' || group === 'generic') && (
+                  <p className="text-sm text-yellow-800 bg-yellow-50 border border-yellow-200 rounded p-3">
+                    {JT.promise.individual_crew.groups[group]}
+                  </p>
+                )}
+                {mode === 'allied_trade' && (
+                  <div className="space-y-4">
+                    {craftId && JT.prompts[craftId as keyof typeof JT.prompts] && (
+                      <p className="text-sm text-yellow-800 bg-yellow-50 border border-yellow-200 rounded p-3">
+                        {JT.prompts[craftId as keyof typeof JT.prompts]}
+                      </p>
+                    )}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="teamSize">{JT.alliedQ.team.label}</Label>
+                        <Input id="teamSize" value={watch('teamSize')} onChange={(e) => setValue('teamSize', e.target.value)} placeholder={JT.alliedQ.team.placeholder} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="jobSize">{JT.alliedQ.jobSize.label}</Label>
+                        <Input id="jobSize" value={watch('jobSize')} onChange={(e) => setValue('jobSize', e.target.value)} placeholder={JT.alliedQ.jobSize.placeholder} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="signOff">{JT.alliedQ.complete.label}</Label>
+                        <Input id="signOff" value={watch('signOff')} onChange={(e) => setValue('signOff', e.target.value)} placeholder={JT.alliedQ.complete.placeholder} />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="settlementNeed">{JT.alliedQ.deskSettle.label}</Label>
+                        <Input id="settlementNeed" value={watch('settlementNeed')} onChange={(e) => setValue('settlementNeed', e.target.value)} placeholder={JT.alliedQ.deskSettle.placeholder} />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="craftNotes">{JT.notes.label}</Label>
+                      <Textarea
+                        id="craftNotes"
+                        rows={3}
+                        value={watch('craftNotes')}
+                        onChange={(e) => setValue('craftNotes', e.target.value)}
+                        placeholder={JT.notes.placeholder}
+                      />
+                    </div>
+                  </div>
+                )}
+                {!mode && localError(JT.errors.mode)}
+              </section>
+            )}
+
+            {step === 6 && (
+              <section className="space-y-5">
+                <h2 className="text-xl font-semibold">{JT.money.heading}</h2>
+                <div className="space-y-2">
+                  <Label htmlFor="stuckMoney">{JT.money.stuck}</Label>
+                  <Input
+                    id="stuckMoney"
+                    inputMode="numeric"
+                    value={watch('stuckMoney')}
+                    onChange={(e) => setValue('stuckMoney', e.target.value)}
+                    placeholder="0 / 10"
+                  />
+                </div>
+                <div className="space-y-2">
+                  <Label>{JT.money.prework}</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {PREWORK_COSTS.map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        className={chip(watch('preWorkCosts').includes(p))}
+                        onClick={() => toggleArrayValue('preWorkCosts', p)}
+                      >
+                        {PREWORK_LABEL(p)}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                <div className="space-y-2">
+                  <Label>{JT.money.advance}</Label>
+                  <div className="flex flex-wrap gap-2">
+                    {ADVANCE_TIMING.map((a) => (
+                      <button
+                        key={a}
+                        type="button"
+                        className={chip(watch('advanceTiming').includes(a))}
+                        onClick={() => toggleArrayValue('advanceTiming', a)}
+                      >
+                        {ADVANCE_LABEL(a)}
+                      </button>
+                    ))}
+                  </div>
+                  {watch('advanceTiming').includes('Other') && (
+                    <div className="space-y-2 pt-1">
+                      <Label htmlFor="advanceCustom">{JT.money.advanceCustom}</Label>
+                      <Input
+                        id="advanceCustom"
+                        value={watch('advanceTiming').filter((v) => !ADVANCE_TIMING.includes(v)).join('')}
+                        onChange={(e) => {
+                          const kept = watch('advanceTiming').filter((v) => ADVANCE_TIMING.includes(v));
+                          setValue('advanceTiming', e.target.value.trim() ? [...kept, e.target.value.trim()] : kept);
+                        }}
+                      />
                     </div>
                   )}
                 </div>
-
-                {!vendor && watchCraft === 'Other' && (
-                  <div className="space-y-2">
-                    <Label htmlFor="otherCraft">{JT.f.otherCraft}</Label>
-                    <Input id="otherCraft" placeholder={JT.f.otherCraftPh} {...register('otherCraft')} />
-                  </div>
-                )}
-
-                {archetype === 'studio' && (
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    <div className="space-y-2">
-                      <Label htmlFor="firmName">{JT.f.firmName}</Label>
-                      <Input id="firmName" placeholder={JT.f.firmPh} {...register('firmName')} />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="crewSize">{JT.f.crewSize}</Label>
-                      <Input id="crewSize" placeholder={JT.f.crewPh} {...register('crewSize')} />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="seasonalCapacity">{JT.f.capacity}</Label>
-                      <Input id="seasonalCapacity" placeholder={JT.f.capacityPh} {...register('seasonalCapacity')} />
-                    </div>
-                    <div className="space-y-2">
-                      <Label htmlFor="legacyArchiveEstimate">{JT.f.archives}</Label>
-                      <Input id="legacyArchiveEstimate" placeholder={JT.f.archivesPh} {...register('legacyArchiveEstimate')} />
-                      <p className="text-sm text-stone-700">{JT.f.archivesHint}</p>
-                    </div>
-                  </div>
-                )}
-
                 <div className="space-y-2">
-                  <Label htmlFor="experience">{JT.f.experience}</Label>
-                  <Textarea id="experience" rows={4} placeholder={vendor ? JT.f.experiencePhVendor : JT.f.experiencePh} {...register('experience')} />
-                  <Err m={errors.experience?.message} />
-                </div>
-
-                {!vendor && (
-                  <div className="grid sm:grid-cols-2 gap-5">
-                    {archetype === 'operator' && (
-                      <div className="space-y-2">
-                        <Label htmlFor="leadDp">{JT.f.leadDp}</Label>
-                        <Input id="leadDp" placeholder={JT.f.leadDpPh} {...register('leadDp')} />
-                      </div>
-                    )}
-                    <div className="space-y-2">
-                      <Label htmlFor="cameraSystems">{JT.f.cameras}</Label>
-                      <Input id="cameraSystems" dir="ltr" placeholder="Sony FX3, Canon R5, DJI Mini" {...register('cameraSystems')} />
-                    </div>
-                  </div>
-                )}
-
-                <div className="space-y-2">
-                  <Label htmlFor="links">{JT.f.links}</Label>
-                  <Input id="links" placeholder={JT.f.linksPh} {...register('links')} />
-                  <p className="text-sm text-stone-700">{JT.f.linksHint}</p>
-                </div>
-
-                <div className="space-y-2">
-                  <Label>{JT.f.availability}</Label>
+                  <Label>{JT.money.problem}</Label>
+                  <p className="text-sm text-stone-500">{JT.money.problemLow}</p>
                   <div className="flex flex-wrap gap-2">
-                    {AVAILABILITY_OPTIONS.map((o) => (
-                      <button key={o} type="button" onClick={() => toggleArrayValue('availability', o)} className={chip(watchAvailability.includes(o))}>
-                        {JT.availLabel(o)}
+                    {TOP_PROBLEMS.map((p) => (
+                      <button
+                        key={p}
+                        type="button"
+                        className={chip(watch('topProblem').includes(p))}
+                        onClick={() => toggleArrayValue('topProblem', p)}
+                      >
+                        {PROBLEM_LABEL(p)}
                       </button>
                     ))}
                   </div>
-                  <Err m={errors.availability?.message} />
+                  {watch('topProblem').includes('Other') && (
+                    <div className="space-y-2 pt-1">
+                      <Label htmlFor="problemCustom">{JT.money.problemCustom}</Label>
+                      <Input
+                        id="problemCustom"
+                        value={watch('topProblem').filter((v) => !TOP_PROBLEMS.includes(v)).join('')}
+                        onChange={(e) => {
+                          const kept = watch('topProblem').filter((v) => TOP_PROBLEMS.includes(v));
+                          setValue('topProblem', e.target.value.trim() ? [...kept, e.target.value.trim()] : kept);
+                        }}
+                      />
+                    </div>
+                  )}
                 </div>
+              </section>
+            )}
 
-                {!vendor && (
-                  <div className="flex items-start gap-3 bg-stone-50 border border-stone-200 rounded-lg p-4">
-                    <input id="womenOnlyCapable" type="checkbox" checked={watchWomenOnly} onChange={(e) => setValue('womenOnlyCapable', e.target.checked)} className="mt-1 h-4 w-4 accent-yellow-700" />
-                    <Label htmlFor="womenOnlyCapable" className="font-normal cursor-pointer">
-                      <span className="font-medium">{JT.f.womenTitle}</span> <span className="text-stone-700">{JT.f.womenBody}</span>
-                    </Label>
-                  </div>
+            {step === 7 && (
+              <section className="space-y-4">
+                <h2 className="text-xl font-semibold">{JT.steps[7]}</h2>
+                <div className="space-y-2">
+                  <Label htmlFor="referrals">{JT.referrals.label}</Label>
+                  <Textarea
+                    id="referrals"
+                    rows={3}
+                    value={watch('referrals')}
+                    onChange={(e) => setValue('referrals', e.target.value)}
+                    placeholder={JT.referrals.placeholder}
+                  />
+                  <p className="text-sm text-stone-500">{JT.referrals.honesty}</p>
+                </div>
+                {referredBy && (
+                  <p className="text-sm text-stone-500">
+                    {LANG === 'ur' ? `تعارف: ${referredBy}` : `Introduced by: ${referredBy}`}
+                  </p>
                 )}
+              </section>
+            )}
 
-                <div className="space-y-2 border-t border-stone-200 pt-6">
-                  <Label htmlFor="referrals">{JT.f.referrals}</Label>
-                  <Textarea id="referrals" rows={3} placeholder={JT.f.referralsPh} {...register('referrals')} />
-                  <p className="text-sm text-stone-700">{JT.f.referralsHint}</p>
-                </div>
-              </div>
+            {step === 8 && (
+              <section className="space-y-5">
+                <h2 className="text-xl font-semibold">{JT.review.heading}</h2>
+                {(() => {
+                  const v = getValues();
+                  const c = craftById(v.craft);
+                  const craftLine = c
+                    ? (LANG === 'ur' ? c.ur : c.en)
+                    : (v.craft === 'other' ? v.otherCraft : JT.craft.notSure);
+                  const groups: { step: Step; lines: string[] }[] = [
+                    { step: 0, lines: [stepValue(JT.steps[0], v.workMode ? JT.mode.cards[v.workMode].label : '')] },
+                    { step: 1, lines: [stepValue(JT.steps[1], craftLine)] },
+                    {
+                      step: 3,
+                      lines: [
+                        stepValue(JT.essentials.name.label, v.name),
+                        stepValue(JT.essentials.city.label, v.homeCity && CITY_LABEL(v.homeCity)),
+                        stepValue(JT.essentials.whatsapp.label, v.phone),
+                      ],
+                    },
+                    {
+                      step: 4,
+                      lines: [
+                        stepValue(JT.capacity.area.label, v.workCities.map(CITY_LABEL)),
+                        stepValue(JT.capacity.availability.label, v.availability.map(AVAIL_LABEL)),
+                        stepValue(JT.capacity.years.label, v.years),
+                        stepValue(JT.capacity.unit.label, v.chargeUnit && CHARGE_LABEL(v.chargeUnit)),
+                        stepValue(JT.capacity.links.label, v.links),
+                      ],
+                    },
+                    {
+                      step: 6,
+                      lines: [
+                        stepValue(JT.money.stuck, v.stuckMoney),
+                        stepValue(JT.money.prework, v.preWorkCosts.map(PREWORK_LABEL)),
+                        stepValue(JT.money.advance, v.advanceTiming.map(ADVANCE_LABEL)),
+                        stepValue(JT.money.problem, v.topProblem.map(PROBLEM_LABEL)),
+                      ],
+                    },
+                    { step: 7, lines: [stepValue(JT.referrals.label, v.referrals)] },
+                  ];
+                  if (mode === 'media_business') {
+                    groups.splice(2, 0, {
+                      step: 5,
+                      lines: [
+                        stepValue(JT.essentials.name.label, v.firmName),
+                        stepValue(JT.alliedQ.team.label, v.crewSize),
+                        ...(v.craft === 'post_production_house'
+                          ? [
+                              stepValue(JT.craftFields.post.workType.label, v.postWorkType),
+                              stepValue(JT.craftFields.post.software.label, v.software),
+                              stepValue(JT.craftFields.post.workstation.label, v.workstation),
+                              stepValue(JT.craftFields.post.monthly.label, v.monthlyCapacity),
+                              stepValue(JT.craftFields.post.turnaround.label, v.turnaround),
+                              stepValue(JT.craftFields.post.rounds.label, v.reviewRounds),
+                              stepValue(JT.craftFields.post.transfer.label, v.fileTransfer),
+                            ]
+                          : [stepValue(JT.notes.label, v.craftNotes)]),
+                      ],
+                    });
+                  }
+                  if (mode === 'individual_crew') {
+                    const lines =
+                      group === 'shoot'
+                        ? [
+                            stepValue(JT.craftFields.camera.kit.label, v.kit),
+                            stepValue(JT.craftFields.camera.role.label, v.role),
+                            stepValue(JT.craftFields.camera.womenOnly, v.womenOnlyCapable),
+                            stepValue(JT.craftFields.camera.rawHandoff, v.rawHandoffYes),
+                          ]
+                        : group === 'post'
+                          ? [
+                              stepValue(JT.craftFields.post.workType.label, v.postWorkType),
+                              stepValue(JT.craftFields.post.software.label, v.software),
+                              stepValue(JT.craftFields.post.workstation.label, v.workstation),
+                              stepValue(JT.craftFields.post.monthly.label, v.monthlyCapacity),
+                              stepValue(JT.craftFields.post.turnaround.label, v.turnaround),
+                              stepValue(JT.craftFields.post.rounds.label, v.reviewRounds),
+                              stepValue(JT.craftFields.post.transfer.label, v.fileTransfer),
+                            ]
+                          : group === 'technical'
+                            ? [
+                                stepValue(JT.craftFields.technical.kit.label, v.kitOwnership),
+                                stepValue(JT.craftFields.technical.setup.label, v.setupStrike),
+                                stepValue(JT.craftFields.technical.overtime.label, v.overtimeRule),
+                                stepValue(JT.craftFields.technical.power.label, v.powerNeeds),
+                              ]
+                            : group === 'driver'
+                              ? [
+                                  stepValue(JT.craftFields.driver.vehicle.label, v.vehicle),
+                                  stepValue(JT.craftFields.driver.licence.label, v.licenceStatus),
+                                  stepValue(JT.craftFields.driver.routes.label, v.outstationRoutes),
+                                  stepValue(JT.craftFields.driver.overnight, v.overnightYes),
+                                  stepValue(JT.craftFields.driver.costs.label, v.fuelTollNeeds),
+                                ]
+                              : [];
+                    groups.splice(2, 0, { step: 5, lines });
+                  }
+                  if (mode === 'allied_trade') {
+                    groups.splice(2, 0, {
+                      step: 5,
+                      lines: [
+                        stepValue(JT.alliedQ.team.label, v.teamSize),
+                        stepValue(JT.alliedQ.jobSize.label, v.jobSize),
+                        stepValue(JT.alliedQ.complete.label, v.signOff),
+                        stepValue(JT.alliedQ.deskSettle.label, v.settlementNeed),
+                        stepValue(JT.notes.label, v.craftNotes),
+                      ],
+                    });
+                  }
+                  return groups.map(({ step: s, lines }) => (
+                    <div key={s} className="bg-white border border-stone-200 rounded-lg p-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <p className="font-semibold">{s + 1}. {JT.steps[s]}</p>
+                        <Button variant="ghost" size="sm" onClick={() => go(s)}>{JT.review.edit}</Button>
+                      </div>
+                      <ul className="space-y-1 text-sm text-stone-600">
+                        {lines.filter(Boolean).map((line) => <li key={line}>{line}</li>)}
+                      </ul>
+                    </div>
+                  ));
+                })()}
+              </section>
+            )}
 
-              <Button type="submit" className="w-full bg-gradient-to-r from-yellow-500 to-yellow-600 text-stone-950 hover:from-yellow-600 hover:to-yellow-700 font-semibold text-base py-6 rounded-full">
-                {JT.f.submit}
+            {/* navigation — Back preserves answers; no default path; WhatsApp opens only on Send */}
+            <div className="flex items-center justify-between gap-3 mt-10">
+              <Button
+                variant="outline"
+                disabled={step === 0}
+                onClick={() => go((step - 1) as Step)}
+              >
+                <ArrowLeft size={16} />
+                {JT.mode.back}
               </Button>
-              <p className="text-center text-sm text-stone-700">{JT.f.foot(WHATSAPP_DISPLAY)}</p>
-            </form>
-          )}
-        </div>
-      </section>
-      </>)}
+              {localError(formError ?? undefined)}
+              {step < 8 && (
+                <Button onClick={() => go((step + 1) as Step)}>
+                  {JT.mode.next}
+                  <ArrowRight size={16} />
+                </Button>
+              )}
+              {step === 8 && (
+                <Button
+                  size="lg"
+                  onClick={submit}
+                  data-testid="join-submit"
+                  className="bg-green-600 hover:bg-green-700 text-white"
+                >
+                  <MessageCircle size={18} />
+                  {mode === 'allied_trade' ? JT.review.submitPreregistration : JT.review.submitAccreditation}
+                </Button>
+              )}
+            </div>
+          </>
+        )}
+      </main>
 
       <SiteFooter />
     </div>

@@ -52,8 +52,8 @@ import {
 } from '../../src/lib/eiTriggers';
 import {
   WHATSAPP_NUMBER,
-  buildGuildBrief,
   buildMatchBrief,
+  buildTalentBrief,
   buildWhatsAppHref,
   toDayTable,
   type MatcherIntake,
@@ -489,24 +489,25 @@ check('MATCH-011 (rev. C-14): the client message carries no machine block — hu
   assert(brief.includes('Sent from photo-studio.online'), 'footer missing');
 });
 
-check('MATCH-011: desk rails preserved — number, href and guild brief unchanged', () => {
+check('MATCH-011: desk rails preserved — number, href and the ONE talent brief unchanged', () => {
   assert(WHATSAPP_NUMBER === '923275324081', 'the desk WhatsApp number changed');
   const href = buildWhatsAppHref('hello');
   assert(
     href.startsWith('https://wa.me/923275324081?text=') && href.includes('hello'),
     'WhatsApp href shape wrong',
   );
-  const guild = buildGuildBrief({
+  const brief = buildTalentBrief({
+    work_mode: 'individual_crew',
+    craft_family: 'capture',
+    craft: 'Lead photographer',
     name: 'A',
     homeCity: 'Sialkot',
     workCities: ['Sialkot'],
     phone: 'x',
-    craft: 'wedding-photography',
-    experience: 'y',
-    womenOnly: true,
-    availability: ['2026-06'],
+    womenOnlyCapable: true,
   });
-  assert(guild.includes('studio accreditation with Photo Studio Network'), 'guild brief lost');
+  assert(brief.includes("Hello — I'd like to apply for accreditation with Photo Studio Network."), 'accreditation rail lost');
+  assert(brief.includes('Craft: Lead photographer'), 'brief lost the exact craft line');
 });
 
 console.log('\n[6] MATCH-007/008 — floor registry + association-set routing (R-27 sample fill; refusals kept via injection)');

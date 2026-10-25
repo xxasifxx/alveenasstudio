@@ -303,7 +303,7 @@ export const TRIGGER_PANELS: Record<EiTriggerId, TriggerPanel> = {
     body:
       'If an unverified photographer has let your family down before, our structural guarantees eliminate that risk. ' +
       "Your date is locked on the lead artist's calendar, your deposit is held by the network under the Secured Milestone Protocol, " +
-      'and master raw files are secured in our central vault within 24–48 hours of wrap — released only when finished films and albums are in your hands.',
+      'and master raw files are secured in our central vault within 48 hours of wrap — released only when finished films and albums are in your hands.',
   },
   women_only_reassurance: {
     eyebrow: 'Privacy & Cultural Protocol',

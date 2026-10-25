@@ -383,7 +383,7 @@ const StreetMath = () => (
               {[
                 {
                   label: "Raw Files Freely Ingested",
-                  note: "Ingested to central vault in 24–48h",
+                  note: "Ingested to central vault within 48h of wrap",
                 },
                 {
                   label: "Lay-Flat Archival Album",
@@ -436,7 +436,7 @@ const GUILD_CARDS = [
   {
     icon: Banknote,
     title: "100% Cash Realization",
-    body: "In Pakistan, studios lose 30% of income to unpaid balances. Through protected milestone payments, studios receive shooting pay within 24–48 hours upon raw card ingest—ending ghosted edits.",
+    body: "In Pakistan, studios lose 30% of income to unpaid balances. Through protected milestone payments, studios receive shooting pay within 48 hours of verified raw-card ingest—ending ghosted edits.",
   },
   {
     icon: Camera,
@@ -494,20 +494,20 @@ const MilestoneStepper = () => (
           {
             icon: CalendarCheck,
             step: "Step 1",
-            title: `${DEPOSIT_TARGET_FLOOR_PERCENT}% Date Lock`,
-            body: "Secures the lead artist\u2019s calendar exclusively against an estimated quote. Zero equipment or crew funds spent.",
+            title: `${DEPOSIT_TARGET_FLOOR_PERCENT}% at Booking`,
+            body: "Secures the lead artist\u2019s calendar against an estimated quote. The fee sits in desk custody until T-14 — zero equipment or crew funds are spent at this stage.",
           },
           {
             icon: Lock,
             step: "Step 2",
-            title: `${DEPOSIT_TARGET_CEILING_PERCENT}% Prep Lock (At T-14)`,
-            body: "Exact quote locked 14 days out. Funds second cameras, cinema gear leases, and transport logistics.",
+            title: `${DEPOSIT_TARGET_CEILING_PERCENT}% of the Exact Quote (By T-14)`,
+            body: "The exact quote is locked 14 days before your first event. The top-up funds second cameras, cinema gear leases, and transport logistics.",
           },
           {
             icon: FileCheck,
             step: "Step 3",
-            title: "Final 30% on the First Shooting Day",
-            body: "Requested before the first day of shooting. Where agreed, the balance can be paid in cash to the desk's liaison at wrap. Raw files are released at 90% and editing starts at 100%.",
+            title: "Final 30% Before First Call Time",
+            body: "Due before first call time on the first shooting day. Raw files are released at 90% and editing starts at 100% — crew payouts stay gated behind verified media ingest, never the other way around.",
           },
         ].map((s) => (
           <div key={s.step} className="relative text-center">
@@ -541,11 +541,15 @@ const FAQS = [
   },
   {
     q: "Are raw unedited files really free?",
-    a: "Yes. All uncompressed raw stills and video files are backed up to our central vault within 24–48 hours of wrap and handed over freely upon request. We never charge file ransoms.",
+    a: "Yes. All uncompressed raw stills and video files are backed up to our central vault within 48 hours of wrap and handed over freely upon request. We never charge file ransoms.",
   },
   {
     q: "What happens if our dates shift or an emergency occurs?",
-    a: "Up to 14 days before your event (T-14), 50% of your initial deposit is refunded and excess funds are returned in full. Any retained funds convert to 50% transferable platform credit for friends or family.",
+    a: "Up to 14 days before your event (T-14), half of your 25% booking fee is refunded and every amount above it comes back in full. Inside T-14, balances are non-refundable but may transfer as desk-issued credit, subject to studio availability.",
+  },
+  {
+    q: "Can the desk also handle venue, decor, catering and hospitality?",
+    a: "Yes — optional event coordination is arranged by the desk separately from your media coverage. It is quoted on its own, and your photography and film booking never depends on it.",
   },
 ];
 

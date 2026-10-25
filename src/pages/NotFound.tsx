@@ -14,13 +14,13 @@ const NotFound = () => {
   return (
     <>
       <SEO
-        title="Page Not Found — Photo Studio Network"
+        title="Page Not Found — Dignitas"
         description="This frame is unlisted or has moved. Explore the Visual Archive, accredited studios, or brief the desk directly."
         noindex
       />
       <div className="flex min-h-screen flex-col items-center justify-center bg-[#faf9f7] px-6 py-24 text-center">
         <p className="text-sm uppercase tracking-[0.12em] text-stone-700">
-          Photo Studio Network
+          Dignitas
         </p>
         <h1 className="mt-4 font-playfair text-7xl md:text-8xl text-stone-900">404</h1>
         <h2 className="mt-4 font-playfair text-2xl text-stone-800">

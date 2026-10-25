@@ -28,7 +28,7 @@ export const MT = copy({
     readyEyebrow: "Production Brief Ready",
     readyH2: "Your brief is ready for the senior desk.",
     readyBody: (wa: string, sla: string) =>
-      `Submit your brief directly to our human desk on WhatsApp (${wa}). A senior coordinator will review crew availability, calibrate gear requirements, and reply ${sla}.`,
+      `WhatsApp will open with your brief already filled in — press Send there and it reaches the human desk (${wa}). A senior coordinator reviews crew availability, calibrates gear requirements, and replies ${sla}.`,
     summary: "Structured Brief Summary (Compiled for WhatsApp)",
     depositNote: "Your deposit is held by the network — released only as the work is delivered and you accept it.",
     slaTitle: "Response SLA",
@@ -36,13 +36,13 @@ export const MT = copy({
       `Guaranteed reply ${sla} (${open}–${close}). Active deputy continuity 7 days a week — deputy coordinator ${deputy}.`,
     billingTitle: "Billing Structure",
     billingBody: (fee: string) =>
-      `Simple billing — ${fee} to lock the date, top up to 70% at T-14, remaining balance on the first day of shooting. Zero surprise invoices.`,
+      `Simple billing — ${fee} at booking to lock the date (held in desk custody), top up to 70% of the exact quote by T-14, final 30% due before first call time on the first shooting day. Zero surprise invoices.`,
     pricingTitle: "Pricing Transparency",
     pricingFrom: (n: string) => `From PKR ${n} against published city day-rate floors. `,
     pricingBody: "No artificial markups; full equipment underwrite included.",
     securityTitle: "Production Security",
     securityBody:
-      "Raw media ingested into the network vault within 24–48 hours of wrap. Balance held under the Secured Milestone Protocol until finished films are delivered.",
+      "Raw media ingested into the network vault within 48 hours of wrap. Balance held under the Secured Milestone Protocol until finished films are delivered.",
     send: "Send Brief to the Desk on WhatsApp",
     sentTitle: "Opened in WhatsApp",
     sentBody: (sla: string) =>
@@ -123,7 +123,7 @@ export const MT = copy({
     readyEyebrow: "تفصیل تیار ہے",
     readyH2: "آپ کی تفصیل ڈیسک کو بھیجنے کے لیے تیار ہے۔",
     readyBody: (wa: string, sla: string) =>
-      `یہ تفصیل واٹس ایپ پر ہمارے ڈیسک کو بھیجیں (${wa})۔ یہاں انسان جواب دیتے ہیں، کوئی بوٹ نہیں۔ سینئر کوآرڈینیٹر ٹیم اور سامان دیکھ کر ${sla} جواب دے گا۔`,
+      `واٹس ایپ آپ کی تفصیل بھری ہوئی کھلے گی — وہاں بھیجیں دبا دیں، یہ سیدھا ڈیسک کے انسان تک پہنچے گی (${wa})۔ یہاں انسان جواب دیتے ہیں، کوئی بوٹ نہیں۔ سینئر کوآرڈینیٹر ${sla} جواب دے گا۔`,
     summary: "واٹس ایپ پر جانے والی تفصیل",
     depositNote: "آپ کا ایڈوانس نیٹ ورک کے پاس رہتا ہے، اور اسی حساب سے آگے جاتا ہے جیسے کام ڈیلیور ہو اور آپ اسے قبول کریں۔",
     slaTitle: "جواب کب ملے گا",

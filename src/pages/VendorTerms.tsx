@@ -103,7 +103,8 @@ const VendorTerms: React.FC = () => (
 
       <Section id="payouts" title="Cards, backup and payout">
         <p>
-          The liaison backs up your cards on site at wrap. The network then holds custody of the
+          The liaison backs up your cards on site at wrap with checksum verification. The network
+          then holds custody of the
           footage, and you get your files back within 48 hours. Day-shift pay is released after
           that first backup, within 48 hours of wrap. The window allows a basic quality check;
           pay is held while a check is open.

@@ -182,7 +182,7 @@ const CHARTERS = [
     tag: "The Central Vault",
     principle: "Your wedding footage belongs to your family, forever.",
     operation:
-      "Within 24–48 hours of shooting wrap, master uncompressed raw files are backed up to our central physical and cloud vaults. We never charge \"raw file ransoms.\" Once your heirloom albums and films are approved, you have complete sovereignty over your archive.",
+      "Within 48 hours of shooting wrap, master uncompressed raw files are backed up to our central physical and cloud vaults. We never charge \"raw file ransoms.\" Once your heirloom albums and films are approved, you have complete sovereignty over your archive.",
   },
 ];
 
@@ -236,7 +236,7 @@ const ACCREDITATION = [
   {
     icon: Database,
     standard: "Vault Ingest Window",
-    criteria: "Uncompressed master files transferred to central vault within 24–48h.",
+    criteria: "Uncompressed master files transferred to central vault within 48h of wrap.",
     benefit: "Field shooting payout unlocked; file safety guaranteed.",
   },
   {

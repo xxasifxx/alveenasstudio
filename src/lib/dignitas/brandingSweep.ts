@@ -3,9 +3,12 @@
  *
  * "Asset/branding sweep finds no shared premium marks in standard surfaces."
  *
- * The §1.8 seam is client-blind: standard surfaces (the rendered copy a
- * network client actually sees) must carry ZERO Dignitas channel marks —
- * not the channel name, not its product branding ("Digital Heritage OS").
+ * Current law: Dignitas Media Group is the ONLY brand and is openly named
+ * on every surface (Prime Contractor, Merchant of Record). The corporate
+ * name ("Dignitas", "Dignitas Media Group") and the one quiet Dignitas
+ * Events bridge line are therefore lawful everywhere and are NOT marks.
+ * What stays banned is retired product branding that must never return:
+ * the old "Digital Heritage OS" mark.
  *
  * Scans operate on RENDERED source (comments stripped) — prose in dead
  * code paths does not reach a client, but rendered strings do.
@@ -25,7 +28,6 @@
  * records nothing.
  */
 export const PREMIUM_MARKS: readonly { mark: string; pattern: RegExp }[] = [
-  { mark: 'dignitas', pattern: /dignitas/i },
   { mark: 'digital-heritage-os', pattern: /digital\s+heritage\s+os/i },
 ];
 

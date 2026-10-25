@@ -1292,25 +1292,26 @@ check('TN-001: §A1.1 candidate machine — open/round-trip, legal walk, tvc-gat
 
 check('TN-002: unified gateway — strict schema refuses B8 probes; one submission path compiles the desk brief', () => {
   const app = {
+    work_mode: 'individual_crew',
+    craft_family: 'capture',
+    craft: 'Lead photographer',
     name: 'Ayesha Khan',
     homeCity: 'Sialkot',
     workCities: ['Sialkot', 'Lahore'],
     phone: '+92 300 1234567',
-    craft: 'Photography',
-    experience: 'Five years of wedding and event photography across Sialkot and Lahore.',
-    links: 'https://example.com/ayesha',
     womenOnlyCapable: true,
     availability: ['weekends'],
+    links: 'https://example.com/ayesha',
   };
   assertThrows(() => parseTalentApplication({ ...app, budget: 5000 }), 'B8 probe key refused by the strict schema (§5.8)');
   assertThrows(() => submitTalentApplication({ ...app, guests: 250 }), 'B8 probe key refused on the submission path too');
   const sub = submitTalentApplication(app);
-  assert(sub.brief.includes("Hello — I'd like to apply for studio accreditation with Photo Studio Network."), 'the ONE desk brief builder compiles the guild brief (MATCH-011 rail)');
-  assert(sub.brief.includes('Name: Ayesha Khan') && sub.brief.includes('Home city: Sialkot'), 'brief carries the application verbatim');
+  assert(sub.brief.includes("Hello — I'd like to apply for accreditation with Photo Studio Network."), 'the ONE desk brief builder compiles the talent brief (MATCH-011 rail)');
+  assert(sub.brief.includes('Name: Ayesha Khan') && sub.brief.includes('City: Sialkot — works in Sialkot, Lahore'), 'brief carries the application verbatim');
   assert(sub.brief.includes('Women-only assignments: yes, I can take them'), '§1.6 portion-level attestation rides the brief');
   assert(sub.whatsappHref.startsWith('https://wa.me/'), 'single desk line — the wa.me href (wave-1 rail)');
-  const other = submitTalentApplication({ ...app, craft: 'Other', otherCraft: '  Cinematography  ' });
-  assert(other.brief.includes('Craft: Cinematography'), 'craft resolution: Other + otherCraft is trimmed and used');
+  const other = submitTalentApplication({ ...app, craft: 'other', otherCraft: '  Cinematography  ' });
+  assert(other.brief.includes('Craft: Cinematography'), 'craft resolution: other + otherCraft is trimmed and used');
   // B8 source audit over the talent pages (mechanical, comment-stripped)
   const B8 = [/budget/i, /guests/i, /venue/i, /coverage/i, /deliverables/i, /motivation/i, /second[\s-]?shooter/i];
   for (const rel of TALENT_PAGES) {
@@ -1817,7 +1818,7 @@ check('PW-003: interim top-ups cap at the 70% pool; the §1.4 invariant holds on
 });
 
 check('DIGN-002: the eight rendered page surfaces carry zero premium marks', () => {
-  assert(PREMIUM_MARKS.length === 2, 'two premium marks: the channel name + its product branding');
+  assert(PREMIUM_MARKS.length === 1, 'one premium mark: the retired product branding; the corporate name is lawful everywhere');
   const sweep = sweepStandardSurfaces(standardPageSources());
   assert(sweep.scanned.length === 8, `all eight pages scanned, got ${sweep.scanned.length}`);
   assert(sweep.clean && sweep.hits.length === 0, `standard surfaces must be mark-free: ${JSON.stringify(sweep.hits)}`);

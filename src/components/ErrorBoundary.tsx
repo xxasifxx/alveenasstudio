@@ -25,7 +25,7 @@ class ErrorBoundary extends React.Component<{ children: React.ReactNode }, State
         <div className="flex min-h-screen items-center justify-center bg-[#faf9f7] px-6 text-stone-900">
           <div className="w-full max-w-lg rounded-xl border border-stone-200 bg-white p-8 text-center shadow-sm">
             <p className="text-sm uppercase tracking-[0.12em] text-stone-700">
-              Photo Studio Network &middot; Desk Notice
+              Dignitas &middot; Desk Notice
             </p>
             <h1 className="mt-4 font-playfair text-4xl md:text-5xl">
               An unexpected disruption occurred

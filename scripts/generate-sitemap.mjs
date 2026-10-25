@@ -133,6 +133,7 @@ async function main() {
     'User-agent: *',
     'Allow: /',
     'Disallow: /admin',
+    'Disallow: /package-builder',
     'Disallow: /package-builder-demo',
     '',
     '# Sitemap',

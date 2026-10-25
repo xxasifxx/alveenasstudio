@@ -37,12 +37,12 @@ const STRUCTURAL_GUARANTEES = [
   {
     icon: Archive,
     title: 'Secure Media Vault',
-    body: "The biggest shaadi worry isn't the shoot—it's waiting months while an editor ghosts you. Raw cards hit our network vault within 24–48h of wrap.",
+    body: "The biggest shaadi worry isn't the shoot—it's waiting months while an editor ghosts you. Raw cards hit our network vault within 48h of wrap.",
   },
   {
     icon: ShieldCheck,
     title: 'Protected Milestone Payments',
-    body: 'Simple, predictable billing: 25% date lock on estimate, top up to 70% at T-14, the remaining 30% before the first day of shooting. Raw files release at 90%, editing starts at 100%. Funds release to the studio only as milestones pass.',
+    body: 'Simple, predictable billing: 25% at booking (held in desk custody), top up to 70% of the exact quote by T-14, the final 30% due before first call time. Raw files release at 90%, editing starts at 100%. Funds release to the studio only as milestones pass.',
   },
 ];
 

@@ -295,7 +295,7 @@ crossChecks.push({
 });
 
 // (B) Internal routes blocked
-for (const internal of ['/admin', '/package-builder-demo']) {
+for (const internal of ['/admin', '/package-builder', '/package-builder-demo']) {
   const blocked = robotsDisallow.some((d) => internal === d || internal.startsWith(d + '/'));
   const inSm = sitemapUrls.has(`${DOMAIN}${internal}`);
   crossChecks.push({

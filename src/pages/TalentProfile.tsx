@@ -302,7 +302,7 @@ export default function TalentProfile() {
                     <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-700" aria-hidden="true" />
                     <span>
                       <span className="font-medium text-stone-800">Secure Media Vault:</span> raw
-                      files backed up centrally within 24–48h of wrap.
+                      files backed up centrally within 48h of wrap.
                     </span>
                   </li>
                   <li className="flex items-start gap-2 text-sm leading-relaxed text-stone-600">
@@ -517,6 +517,36 @@ export default function TalentProfile() {
           </div>
         </section>
       )}
+
+      {/* §5 — the human collaborator question: answered by the desk, never a bot */}
+      <section className="border-t border-stone-200 bg-white">
+        <div className="container mx-auto px-4 py-12 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.12em] text-yellow-700">
+              Worked well with
+            </p>
+            <h2 className="mt-1 font-playfair text-2xl font-bold text-stone-900">
+              Ask the desk who this studio has worked well with.
+      </h2>
+            <p className="mt-3 text-sm leading-relaxed text-stone-700">
+              Collaborators are confirmed by the desk from the booking record — not scraped from
+              social tags. Tell the desk your date and it will name the crews, event teams and
+              planners this studio delivers well alongside.
+            </p>
+            <a
+              href={buildWhatsAppHref(
+                `Hello — I'm looking at ${supplier.name}. Who have they worked well with?`,
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-5 inline-flex items-center gap-2 rounded-md bg-yellow-700 px-5 py-3 text-sm font-medium text-white hover:bg-yellow-800"
+            >
+              <MessageCircle className="h-4 w-4" aria-hidden="true" />
+              Ask the desk
+            </a>
+          </div>
+        </div>
+      </section>
 
       {/* Other members */}
       {others.length > 0 && (

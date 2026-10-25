@@ -1,0 +1,333 @@
+Dignitas Media Group & photo-studio.online: Complete Master System Scope
+1. Executive Platform Architecture & Core Mandate
+Dignitas Media Group (Pvt) Ltd is an SECP-registered independent commercial clearinghouse, Merchant of Record, and production infrastructure utility operating the digital surface photo-studio.online.
+The platform is engineered to resolve the structural information failure of Punjab's creative corridor: informal, verbal contracting that conceals production specifications, depresses pricing power, traps craftsmen in lowest-bidder price wars, and exposes creative teams and bridal families to unbuffered wedding-night financial and operational friction.
++----------------------------------------------------------------------------------------------------+
+|                                    MASTER OPERATIONAL TOPOLOGY                                     |
++----------------------------------------------------------------------------------------------------+
+
+  [TOP-OF-FUNNEL DEMAND]   ──► Regional Broadcast TV, Meta/Google Digital Search, Paris Road Hub,
+                               and Cross-Border Diaspora Inquiries (UK, UAE, North America).
+               │
+               ▼
+  [DUAL-CHANNEL INTAKE]    ──► Channel 1: 100/0 Sovereign Direct Routing (Zero platform commission)
+                               Channel 2: The Managed Commercial Desk (Prime Contractor of Record)
+               │
+               ▼
+  [OPERATIONAL CLEARING]   ──► Enforces 5 Liquidity Gates (T-14 Capital Floor, T-7 Crew Paymaster,
+                               3-minute Venue Wrap Ingest, 90/100 Delivery Gates, Boundary Covenants).
+               │
+               ▼
+  [REVENUE & AMORTIZATION] ──► Disbursal across Tracks A (75/25), B (60/40), and C (90/10).
+                               Surplus margin credits back to member studios via the Rebate Flywheel.
+               │
+               ▼
+  [EXTENDED MOATS & VAULT] ──► Cantonment Drone Clearances, Decoupled Lab Accounts, Wholesale Bench,
+                               Bait-ul-Maal Relief, and The Heritage Vault (Permanent Cloud Streaming).
+
+
+2. Digital Surface & Technical Proof-Engine (photo-studio.online)
+photo-studio.online operates not as a discount gig marketplace or classified ad board, but as a Technical Specification Proof-Engine that replaces arbitrary verbal quotes with verifiable production budgets.
+A. Core Site Architecture
+Curated Authority Homepage (1.0): Explains production tiers, transparent specifications, and verified network credentials to high-intent families.
+The Heritage Vault (2.0): Secure, private cloud-streaming interface accessible on mobile and smart TVs, hosting permanent client archives.
+Studio Accreditation & Audit Portal (3.0): Intake terminal for studio fleet inspection, serial registry cataloging, and working group calibration.
+B. Specification Visibility Framework
+To break the lowest-bidder trap, public profiles convert vague promises into audited production scopes:
+Sensor & Hardware Tier: Distinguishes full-frame cinema bodies (e.g., Sony FX3, FX6) and prime optical glass from consumer mirrorless kit zooms.
+Recording Redundancy Standards: Verified dual-card simultaneous recording on set or automated Field Ingest Node backups.
+Acoustic Standards: Dedicated 32-bit float audio recorders, isolated wireless lavaliers, and transformer-decoupled venue taps, eliminating hall echo.
+Verified Crew Scale: Explicit on-set roles (Lead Cinematographer, Secondary B-Cam, Gimbal Specialist, Lighting Technicians, Field Audio Engineer).
+Finishing & Archival Allocations: Explicit post-production finishing allocations, master 4K color grading, and archival physical deliverables (custom-bound heirloom leather albums).
+3. The Dual Commercial Channels
+To preserve independent studio sovereignty while offering corporate infrastructure, the platform operates two parallel commercial channels:
++----------------------------------------------------------------------------------------------------+
+|                               THE DUAL COMMERCIAL ROUTING PIPELINE                                 |
++----------------------------------------------------------------------------------------------------+
+
+  ORGANIC TRAFFIC / INTAKE ──► [photo-studio.online / Showroom Terminal]
+                                           │
+         ┌─────────────────────────────────┴─────────────────────────────────┐
+         ▼                                                                   ▼
+  [CHANNEL 1: SOVEREIGN DIRECT]                                       [CHANNEL 2: MANAGED COMMERCIAL DESK]
+  • 100/0 Direct WhatsApp / Phone link                                • Prime Contractor of Record
+  • 0% Platform Commission / Fee                                      • Corporate master contracting
+  • Studio sets custom rates and terms                                • 25% Upfront Booking Deposit secured
+  • Builds independent domain authority                               • 5 Pre-shoot liquidity gates enforced
+  • 100% Studio Cash Take-Home                                        • Disbursed across 75/25, 60/40, or 90/10
+
+
+Channel 1: Sovereign Direct Discovery (100 / 0 Routing)
+Zero Platform Tax: When an organic client browses the directory and clicks the studio's WhatsApp or call button, that lead routes straight to the studio.
+Complete Independence: The studio quotes its own rates, manages its own dates, uses its own paperwork, and keeps 100% of the money. The platform never taxes direct client discovery.
+Channel 2: The Managed Commercial Desk
+Target Audience: Corporate clients, industrialist families, and overseas diaspora bookings (UK, UAE, US, Canada) demanding formal contracts, commercial invoices, milestone security, and delivery guarantees.
+Role: Dignitas acts as the Prime Contractor of Record:
+Executes the master corporate contract.
+Locks a mandatory 25% upfront booking deposit into corporate banking before reserving capacity.
+Subcontracts the production to the accredited studio under defined technical scopes.
+Absorbs all client-facing administrative, contracting, and payment friction.
+4. Physical Architecture: The Paris Road Creative Commerce Hub
+The physical facility on Paris Road is an Integrated Creative Commerce Hub built around three synchronized functional zones:
++----------------------------------------------------------------------------------------------------+
+|                               THE THREE-ZONE PHYSICAL HUB ARCHITECTURE                             |
++----------------------------------------------------------------------------------------------------+
+
+  [ZONE 1: ACTIVE PRODUCTION BAY]     ──► Rentable indoor cyclorama wall, portrait backdrops, and
+                                          lighting grid. Rented hourly by network creators, generating
+                                          daily cash flow that offsets master building rent.
+                 │
+                 ▼
+  [ZONE 2: INTAKE & SHOWCASE GALLERY]  ──► Top-of-funnel reception gallery. Displays vertical 4K
+                                          screens, physical heirloom albums, and verified equipment
+                                          specs across accredited studio brands.
+                 │
+                 ▼
+  [ZONE 3: PRIVATE CONSULTATION SUITES]──► Sound-insulated bridal consultation lounges with 4K displays
+                                          and hospitality. Where multi-tier proposals are closed in
+                                          complete privacy without lobby interference.
+
+
+The Pure-Commission Sales Brokerage Framework
+PKR 0 Desk Rent: Sales agents and studio representatives pay zero desk rent or hourly fees to work the showroom floor.
+Pure Commission Compensation: Agents earn generous referral cuts (5\%\text{ to }8\% of gross contract value, or 30\%\text{ to }50\% of platform retained spread) strictly on closed bookings.
+Authorized Multi-Brand Pitch Roster: Studio heads (Ustads) authorize showroom agents to pitch specific tiers from their brand roster:
+Tier 1: Flagship Luxury Boutique Label (High-Ticket Marquee dates).
+Tier 2: Accessible Volume Brand (Mid-tier dates deployed off associate crews and idle fleets).
+Tier 3: Commercial / Fashion Label.
+Consultative Matching: Agents act as neutral bridal consultants, qualifying dates, budgets, and aesthetics, matching the family to the right accredited studio tier without awkward bias.
+Zero Payroll Drag: The platform incurs zero fixed salary overhead during quiet months while incentivizing top-tier closers.
+5. The Five Inflexible Liquidity & Operational Clearing Gates
+The core of the Commercial Desk is its strict, unemotional enforcement of five operational gates that eliminate wedding-night financial confrontations:
++----------------------------------------------------------------------------------------------------+
+|                                THE FIVE OPERATIONAL CLEARING GATES                                 |
++----------------------------------------------------------------------------------------------------+
+
+  1. THE T-14 CAPITAL FLOOR (70%)
+     70% of gross contract value must clear corporate accounts 14 days prior to call time.
+     • Failure grants the subcontractor unilateral freedom to CANCEL and rebook open dates.
+     • Subcontractor retains drawn mobilization advances up to actual incurred costs.
+     • Eliminates the midnight "Salaami Gamble" before equipment leaves the shop.
+
+  2. THE T-7 SUPPORT CREW PAYMASTER
+     Secondary crew line-items (B-cam, drone pilot, lighting assistant, van transport) are locked.
+     • Desk disburses crew advances DIRECTLY 7 days before call time via Raast or cash vouchers.
+     • Eliminates wage anxiety and crew scheduling conflicts; guarantees on-set loyalty.
+
+  3. THE VENUE INGEST GATE & 3-MINUTE NVMe DUMP
+     At wrap (1:30 AM), media cards dock into the on-set Field Ingest Node.
+     • Dedicated NVMe and USB 3.2 Gen 2 channels copy and cryptographically verify data via
+       xxHash64 at 800+ MB/s in under 3 minutes per 128GB card.
+     • Ingest tranche dispatches; physical cards return to operators same night, formatted for next day.
+     • Legal custody transfers to the corporate record; single-slot camera risk neutralized.
+
+  4. THE 90 / 100 DECOUPLED DELIVERABLE GATES
+     • At 90% Cleared Payment: Uncompressed master RAW archives release immediately to client.
+       (Family secures complete photographic heritage; eliminates fears of being ghosted).
+     • Under 100% Payment: Creative color grading, highlight teasers, full documentary cinema cuts,
+       and leather album printing remain 100% FROZEN until final settlement clears. Zero credit work.
+
+  5. THE CORPORATE BOUNDARY & CULTURAL RIDER
+     Strict contractual zoning for female cinematographers and private bridal suites.
+     • Female shooters are legally prohibited from uncontracted male banquet hall crossings.
+     • Forced crossing voids coverage; Desk absorbs 100% of client pressure, insulating the creator.
+     • Mandates hot crew meals within 4 hours of call time and secure equipment staging zones.
+
+
+6. Commercial Model, Managed Tracks & Rate Pot Parity
+The platform bifurcates the market into two distinct economic realities, preventing margin collapse across both:
++----------------------------------------------------------------------------------------------------+
+|                         THE BIFURCATION OF REGIONAL WEDDING RATE POTS                              |
++----------------------------------------------------------------------------------------------------+
+
+  [BUDGET VOLUME POT: PKR 35,000 - 85,000]        [LUXURY ANCHOR POT: PKR 250,000 - 1,500,000+]
+  ┌────────────────────────────────────────┐      ┌────────────────────────────────────────┐
+  │ Hard COGS & On-Set Labor: ~45% - 50%   │      │ Hard COGS & On-Set Crew: ~15% - 20%    │
+  ├────────────────────────────────────────┤      ├────────────────────────────────────────┤
+  │ Studio Net Take-Home:     ~35% - 40%   │      │ Studio Net Cash Take-Home: ~60% - 65%  │
+  ├────────────────────────────────────────┤      ├────────────────────────────────────────┤
+  │ Commercial Desk Buffer:   ~10% - 15%   │      │ Platform Underwriting Floor: ~5% - 8%  │
+  │ (Modest handling; tight margin)        │      ├────────────────────────────────────────┤
+  └────────────────────────────────────────┘      │ Surplus Ad Rebate Pot:   ~10% - 15%    │
+                                                  │ (Massive billboard amortization fat!)  │
+                                                  └────────────────────────────────────────┘
+
+
+The Three Managed Operational Tracks
+Track A: Full-Service Studio (75 / 25 Split):
+Fit: Established studios with in-house editing teams.
+Mechanics: Studio shoots and completes post-production; retains 75\% of gross contract value.
+Parity Formula: To earn the exact same net cash as a direct booking: P_{\text{desk}} = 1.33 \times P_{\text{direct}} (Example: PKR 45,000 direct booking \rightarrow PKR 60,000 managed package yields the exact same PKR 26,000 net cash to the studio, while the Desk absorbs payment and contract friction).
+Track B: Production-Only Overflow (60 / 40 Split):
+Fit: Freelancers, solo operators, and backlogged studios during peak January.
+Mechanics: Studio executes the shoot on set and docks media at wrap; retains 60\% of gross contract value. The platform editing bench absorbs all culling, editing, and album manufacturing costs (C_{\text{post}} = 0).
+Hourly Arbitrage: Studio labor drops from 38 hours to 6 hours for the exact same PKR 26,200 net cash profit, multiplying effective hourly earnings from PKR 684/hr to PKR 4,366/hr.
+Track C: Institutional Luxury Anchor (90 / 10 Split):
+Fit: Multi-day elite weddings (>\text{PKR } 1,000,000).
+Mechanics: Studio executes full production and retains 90\% of contract value. The platform's 10\% fee covers bounded administrative costs and generates massive rebate surpluses that clear the studio's annual marketing dues.
+Platform Margin Concession Engine
+If a client defaults and the studio voluntarily edits a teaser to protect its reputation, the Desk compresses its commission to an absolute 10% floor (D_{\text{floor}} = 0.10 \times P_{\text{actual}}), ensuring the studio captures up to 90% of their contracted gross cut from collected funds.
+7. Media Buying, Promotional Tiers & The Rebate Amortization Flywheel
+The platform operates an integrated promotional engine where booking volume amortizes annual advertising commitments:
++----------------------------------------------------------------------------------------------------+
+|                               THE DESK MACRO CASH VELOCITY FLYWHEEL                                |
++----------------------------------------------------------------------------------------------------+
+
+  [COMMERCIAL DESK GROSS RETENTION (D_gross)]
+                        │
+                        ▼
+  [SUBTRACT: PLATFORM OPERATING FLOOR (R_floor)]
+  • Direct Administrative Overhead
+  • Unrecovered Wholesale Variance Float
+  • Baseline Real Profit Spread
+                        │
+                        ▼
+  [SURPLUS MARGIN SPREAD (Δ_rebate)]
+            │                               │
+            ▼                               ▼
+  [REBATE TO STUDIO LEDGER]       [CENTRAL AD BUDGET RECAPITALIZATION]
+  • Amortizes Annual Marketing    • Replenishes central media budget
+    tab (Billboards, DOOH, Reels) • Funds Paris Road master boards, DOOH loops,
+  • Rolls forward into 100% free    Google/Meta search ads, and broadcast spots
+    advertising in off-season     • Drives next season's high-ticket bridal inquiries!
+    (March through October)
+
+
+Promotional Inventory Tiers
+Level 0 (Verified Directory): PKR 10,000/year (100% kit audit credit; amortizable via Desk).
+Level 1A (Category Featured & Regional TV): PKR 90,000/year (Paced density: 120 peak days + 245 ambient; rotational satellite TV spots).
+Level 1B (Targeted Digital Search & Meta): PKR 240,000/year (Meta/Google campaigns + 4 bespoke cinematic ad reels bundled free).
+Level 2A (DOOH Multi-Screen Network): PKR 360,000/year (15s spots synchronized across Sialkot screen networks; instant digital asset swaps).
+Level 2B (Prime Standalone Mega-SMD Unipole): PKR 650,000/year (High-impact solo visual presence).
+Level 3 (Corridor Static Billboard): PKR 480,000/year (120 peak daily days + 60 off-peak pulse days; 2 vinyl skin swaps bundled and forgiven).
+Level 4 (Dedicated Flagship Unipole): PKR 980,000/year (365 days solo Paris Road presence; 3 full vinyl swaps + crane rigging bundled and forgiven).
+Weekly Bursts vs. Annual Density Amortization
+Weekly Bursts: Standalone short flights (7–14 days) incur upfront flex printing and crane rigging surcharges.
+Annual Density Plans: The platform bundles and absorbs physical vinyl replacements and digital reel edits directly into the rate. Peak season booking rebates systematically erase the tab:
+\Delta_{\text{rebate}} = D_{\text{gross}} - R_{\text{floor}}
+Once the peak tab is cleared, surplus credits roll forward, granting the studio 100% free advertising throughout the dry off-season (March–October).
+8. Technical Engineering Roadmap & Edge Infrastructure
+The technical foundation prioritizes transparent development lifecycles and verified field media integrity:
++----------------------------------------------------------------------------------------------------+
+|                                  PHASED ENGINEERING CAPABILITY ROLLOUT                             |
++----------------------------------------------------------------------------------------------------+
+
+  [PHASE 0: OPERATIONAL NOW]  ──► photo-studio.online intake engine, Commercial Desk contracting,
+                                  5 liquidity clearing gates, and the on-set Field Ingest Node.
+               │
+               ▼
+  [PHASE 1: MULTI-WEEK PMP]   ──► • Milestone 1 (Weeks 2–4): Standard project directory templates,
+                                    camera profile LUT baselines, multi-cam audio sync presets.
+                                  • Milestone 2 (Months 2–3): Automated proxy editing pipelines and
+                                    Laplacian sharpness pre-culling to resolve the January backlog.
+               │
+               ▼
+  [PHASE 2: ENTERPRISE SCALE] ──► The Heritage Vault permanent streaming infrastructure, turnkey decor
+                                  originator overrides (2-3%), and enterprise business equity valuation.
+
+
+The Field Ingest Node (Edge Hardware)
+Architecture: Dedicated on-set field ingest station equipped with high-speed internal NVMe drives and dedicated USB 3.2 Gen 2 buses.
+Ingest Performance: Copies and verifies camera cards at 800+\text{ MB/s} using cryptographic xxHash64 bit verification in under 3 minutes per 128GB card.
+On-Set Culling Assist: Computes Laplacian sharpness scores, flagging focus issues, closed eyes, and camera blurs before files reach in-house editors.
+Immediate Release: Clears the freelancer's physical CFexpress/SD media cards on set, ending the 2:30 AM USB waiting vigil.
+9. Legal, Regulatory & Statutory Compliance Framework
+Dignitas operates under a verified legal framework, preventing both civil disputes and criminal exposure:
++----------------------------------------------------------------------------------------------------+
+|                               THE STATUTORY COMPLIANCE ARCHITECTURE                                |
++----------------------------------------------------------------------------------------------------+
+
+  STATUTORY VECTOR              GOVERNING STATUTE                   PLATFORM COMPLIANCE MECHANISM
+  ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Corporate Structure           Companies Act, 2017                 SECP Private Limited Company standing
+                                                                    insulates studios from liability.
+
+  Equipment Bailment            Contract Act, 1872 (Sec. 148)       Pre-logged serial registries & condition
+  & Rental Defense              Pakistan Penal Code (Sec. 405/406)  sheets; conversion prosecuted criminally.
+
+  Advance Payment Defense       Pakistan Penal Code (Sec. 405/420)  Advances structured as Earmarked Mobilization
+                                                                    Capital; misappropriation constitutes fraud.
+
+  Day-of-Event Ambush Defense   Contract Act, 1872 (Sec. 62/73)     Post-performance downpackaging voided; client
+                                Pakistan Penal Code (Sec. 415/420)  liable for 100% of gross contract value.
+
+  Broadcast Media Placement     PEMRA Ordinance, 2002               Purchases licensed satellite commercial slots;
+                                PRA Act, 2012                       strictly prohibits illegal cable crawls.
+
+  Shared Showroom Licensing     Punjab Rented Premises Act, 2009    Structured as Revocable Facility License
+                                Income Tax Ordinance, 2001          (PRPA Sec. 15); Sec. 233 withholding applied.
+
+
+Key Legal Firewalls
+Entrusted Mobilization Capital: Advance payments are contractually designated for specific operational costs (crew wages, transport, materials) under Section 405 PPC, preventing advance leakage.
+Statutory Equipment Bailment: Peer-shared gear operates under formal bailment agreements. Failure to return or component swapping triggers Section 406 (Breach of Trust), Section 427 (Mischief), and Section 411 PPC (Pawnshop possession of stolen property).
+The 30-Day Evaluation Trial: The audit fee is ring-fenced in a dedicated cash reserve, guaranteeing a 100% liquid cash refund within 24 hours upon request, dismantling Section 415/420 PPC cheating allegations.
+Non-Insurance Lexicon: The platform explicitly avoids insurance terminology, operating as a commercial utility and guild clearinghouse to remain fully compliant with Section 156 of the Insurance Ordinance 2000.
+10. Extended Ecosystem Moats & Industry Pathology Cures
+Dignitas systematically resolves the 40 structural pathologies identified across the regional wedding trade:
++----------------------------------------------------------------------------------------------------+
+|                         EXTENDED ECOSYSTEM INSTITUTIONAL CAPABILITIES                              |
++----------------------------------------------------------------------------------------------------+
+
+  [CANTONMENT DRONE CLEARANCES]   ──► Pre-filed corporate flight manifests with Station HQ,
+                                      Cantonment Boards, and DPO, preventing Sec. 144 CrPC seizures.
+
+  [DECOUPLED PRINT LAB ACCOUNTS]  ──► Direct-settled corporate press accounts with premier Lahore labs,
+                                      ensuring new albums are never held hostage to past studio debt.
+
+  [STANDBY NETWORK LOANERS]       ──► Friday emergency sensor/lens failures replaced from network slack
+                                      capacity before call time at wholesale trade rates.
+
+  [BENEVOLENT REPAIR RELIEF]      ──► Threshold-triggered surplus reserve (Bait-ul-Maal) absorbing
+                                      50% to 100% of master repair bills on Nisbat Road / Karachi.
+
+  [ON-SET SALON DELAY TRIAGE]     ──► Upstream makeup delays triage into pre-lit alcoves and signed
+                                      change manifests, legally shielding the studio from blame.
+
+  [TECHNICAL AUDIO/VIDEO RELIEF]  ──► Transformer-isolated DI boxes eliminate 50Hz marquee hum;
+                                      shutter calibration protocols neutralize LED wall banding.
+
+  [THE HERITAGE VAULT]            ──► Permanent private cloud streaming transforms single weddings into
+                                      multi-decade family lineage custody and durable enterprise equity.
+
+
+Summary of Systemic Pathology Cures Across 10 Layers
+Layer I (Labor & Gender): Neutralizes predatory gatekeeping via objective kit accreditation; protects female creators via enforceable site zoning; guarantees crew wages at T-7; eliminates cold-plate humiliation.
+Layer II (Financial Starvation): Eliminates the midnight Salaami Gamble via the T-14 floor; ends 40% balance withholding via decoupled 90/100 gates; stops off-season starvation through the rebate flywheel.
+Layer III (Hardware & Operations): Unlocks cupboard graveyards through bailment rental contracts; ends CFexpress card hostage standoffs via 3-minute wrap dumps; validates single-slot cameras.
+Layer IV (Post-Production & Quality): Eliminates the 4-month January backlog via automated proxy pipelines and pre-culling; freezes finishing until 100% settlement; builds generational enterprise equity.
+Layer V (Legal & Judicial): Replaces toothless chai-and-sulha mediation with statutory Prime Contractor agreements and the 48-Hour Evidentiary Thana Brief.
+Layer VI (Client & Lineage): Insulates bridal privacy through secure cloud vault streaming; mitigates solo DP points-of-failure with standby loaners and associate benches.
+Layer VII (Venue & Logistics): Eliminates curfew overtime blame shifts via standardized threshold hours; guarantees bit-perfect media integrity via xxHash64.
+Layer VIII (Trade Equity): Neutralizes freelancer ghost resumes through verified platform project manifests; reverses regional creative brain drain.
+Layer IX (Cash & Upstream Dominos): Protects drone operators via Cantonment NOCs; triages 3-hour salon delays; decouples lab debt khatas; provides physical cash envelopes for unbanked day labor.
+Layer X (Stage Warfare & Tech): Enforces two-crew stage sharing protocols; manages smartphone guest interference; scrubs 50Hz marquee mixer hum and LED wall flicker.
+11. Governance, Onboarding & Founding Pilot Economics
+The platform avoids broad, unvetted rollouts in favor of a disciplined, collaborative founding pilot cohort:
++----------------------------------------------------------------------------------------------------+
+|                               FOUNDING COHORT FINANCIAL ALLOCATION MODEL                           |
++----------------------------------------------------------------------------------------------------+
+
+  8 to 10 ENROLLED ANCHOR STUDIOS (@ PKR 10,000) ──► TOTAL INTAKE POOL: PKR 80,000 – 100,000
+                                                               │
+                       ┌───────────────────────────────────────┴───────────────────────────────────────┐
+                       ▼                                                                               ▼
+  [ALLOCATION A: EXECUTIVE RECEPTION RESERVE]                     [ALLOCATION B: STOREFRONT & KIT AUDIT FUND]
+  • PKR ~3,500 per studio (~PKR 30,000 – 35,000 total)            • PKR ~6,500 per studio (~PKR 50,000 – 65,000 total)
+  • Underwrites the private post-event celebratory dinner.        • Directly funds the physical technical audit visit:
+  • Hosts 18–20 attendees (Founding Studios, Dais Elders,           - On-site retail storefront & client intake review
+    Women's Wing leadership, Platform core team).                   - Camera sensor bench testing & dead pixel mapping
+  • Transforms dinner into an immediate tangible benefit           - Optical alignment, glass clarity & serial registry
+    delivered to the studio on Night 1.                            - Network profile activation on photo-studio.online
+
+
+The Founding Pilot Framework
+Pilot Scope: Enrolling 6 to 10 established anchor studios across Sialkot to form the Founding Winter Pilot Working Group.
+On-Site Storefront & Fleet Audit Protocol:
+Storefront Presentation Review: Evaluates client consultation lounges, physical album displays, and digital playback screens against network standards.
+Sensor & Optical Bench Inspection: Physical sensor cleaning check, optical mount alignment, and serial logging into the corporate registry.
+Power & Data Infrastructure Readiness: Assesses battery charging setups, backup inverter reliability, and card offload stations.
+Verified Profile Activation: Finalizes accredited profiles on photo-studio.online and locks priority calendar status for winter event dispatches.
+The 30-Day Evaluation Guarantee: The PKR 10,000 audit fee is backed by an unconditional 30-day liquid cash refund if the participating studio evaluates the pilot and finds insufficient practical utility.
+Full Dues Credit: The entire PKR 10,000 audit fee credits 100% toward future Level 0 directory dues, making ongoing network verification essentially free.
+Collaborative Refinement: If a contract rider creates friction on the floor, it is revised; if an operational split requires tuning, it is calibrated in consultation with the founding working group.

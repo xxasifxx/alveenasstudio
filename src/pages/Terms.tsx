@@ -78,14 +78,18 @@ const Terms: React.FC = () => (
             calendar. Below 70%, the studio releases the date.
           </li>
           <li>
-            <span className="font-medium text-ink">3. The remaining 30% before the first day of shooting.</span>{" "}
-            We ask every family to clear 100% before the first shooting day. Where it suits a family,
-            the desk can agree in advance that the balance is paid in cash at wrap, handed to our
-            on-site liaison against an instant receipt.
+            <span className="font-medium text-ink">3. The remaining 30% before first call time.</span>{" "}
+            The final 30% is due before first call time on the first shooting day — settlement is
+            complete before any shooting begins.
           </li>
           <li>
             <span className="font-medium text-ink">4. Deliverables follow payment.</span> Raw files
             are released to you once 90% has cleared. Editing starts once 100% has cleared.
+          </li>
+          <li>
+            <span className="font-medium text-ink">5. Desk services are billed separately.</span>{" "}
+            Coordination or other services you request from the desk beyond the media booking are
+            quoted and invoiced on their own.
           </li>
         </ol>
       </Section>
@@ -122,7 +126,8 @@ const Terms: React.FC = () => (
             <span className="font-medium text-ink">Inside 14 days of the event.</span> The studio
             claims its itemised committed costs, such as crew deposits and equipment rental, and is
             paid for them. The rest of your balance becomes Family Credit, valid for 24 months and
-            transferable to immediate family for another wedding or event.
+            transferable to immediate family for another wedding or event, subject to studio
+            availability.
           </li>
         </ul>
         <p>

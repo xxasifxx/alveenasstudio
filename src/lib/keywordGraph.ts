@@ -320,7 +320,7 @@ export const INTENT_MODIFIERS: IntentModifier[] = [
     slugToken: 'best',
     phrasing: 'Accredited Lead',
     reassurance:
-      'Vetted studio heads, lead calendar lock (no date swapping), and Secure Media Vault ingest within 24–48h.',
+      'Vetted studio heads, lead calendar lock (no date swapping), and Secure Media Vault ingest within 48h of wrap.',
     keywords: ['best', 'top', 'top rated', 'verified', 'accredited', 'vetted'],
   },
   {
