@@ -21,8 +21,12 @@
     "verify:wave4": "npm run verify:wave4-operator && npm run verify:wave4-supplier && npm run verify:wave4-postevent",
     "verify:wave5": "node node_modules/esbuild/bin/esbuild scripts/verify/wave5-clearing.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave5-clearing.cjs && node node_modules/.cache/wave5-clearing.cjs",
     "verify:package-builder": "node node_modules/esbuild/bin/esbuild scripts/verify/package-builder.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/package-builder.cjs && node node_modules/.cache/package-builder.cjs",
+    "verify:commercial": "node node_modules/esbuild/bin/esbuild scripts/verify/commercial.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/commercial.cjs && node node_modules/.cache/commercial.cjs",
+    "verify:recipes": "node node_modules/esbuild/bin/esbuild scripts/verify/recipes.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/recipes.cjs && node node_modules/.cache/recipes.cjs",
+    "verify:eligibility": "node node_modules/esbuild/bin/esbuild scripts/verify/eligibility.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/eligibility.cjs && node node_modules/.cache/eligibility.cjs",
+    "verify:costing": "node node_modules/esbuild/bin/esbuild scripts/verify/costing.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/costing.cjs && node node_modules/.cache/costing.cjs",
     "verify:urdu": "node scripts/validate-urdu.mjs",
-    "verify:all": "npm run verify:urdu && npm run verify:desk && npm run verify:matcher && npm run verify:wave2 && npm run verify:wave4 && npm run verify:wave5 && npm run verify:package-builder",
+    "verify:all": "npm run verify:urdu && npm run verify:desk && npm run verify:matcher && npm run verify:wave2 && npm run verify:wave4 && npm run verify:wave5 && npm run verify:package-builder && npm run verify:commercial && npm run verify:recipes && npm run verify:eligibility && npm run verify:costing",
     "e2e": "node scripts/e2e/run.mjs",
     "exercise:desk": "node node_modules/esbuild/bin/esbuild scripts/exercises/wave1-desk-exercises.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave1-desk-exercises.cjs && node node_modules/.cache/wave1-desk-exercises.cjs",
     "exercise:ops": "node node_modules/esbuild/bin/esbuild scripts/exercises/wave3-ops-drills.ts --bundle --platform=node --format=cjs --outfile=node_modules/.cache/wave3-ops-drills.cjs && node node_modules/.cache/wave3-ops-drills.cjs"

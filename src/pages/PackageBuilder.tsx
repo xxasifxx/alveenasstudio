@@ -1,352 +1,341 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence } from "framer-motion";
-import { RotateCcw } from "lucide-react";
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { MessageCircle, ShieldCheck } from "lucide-react";
 import SEO from "@/components/SEO";
 import SiteFooter from "@/components/SiteFooter";
-import { Invitation } from "@/components/packageBuilder/Invitation";
-import { QuickBuilder } from "@/components/packageBuilder/QuickBuilder";
-import { Drawer } from "@/components/packageBuilder/controls";
-import { DayBlock } from "@/components/packageBuilder/DayBlock";
-import { TravelChoice } from "@/components/packageBuilder/TravelChoice";
-import { QuoteSummary } from "@/components/packageBuilder/QuoteSummary";
-import { MobileQuote } from "@/components/packageBuilder/MobileQuote";
+import { Switch } from "@/components/ui/switch";
 import {
-  AlbumsBody,
-  DeliverablesBody,
-  LensBody,
-  LightingBody,
-  PrivacyBody,
-} from "@/components/packageBuilder/OptionsSections";
-import { BUILDER_PATH, DEFAULT_PACKAGE, getPackage } from "@/lib/packageBuilder/catalog";
-import { decodeState, encodeState } from "@/lib/packageBuilder/code";
-import { computeQuickQuote, computeQuote, LINE_GROUPS, travelOf, type LineCategory, type Quote } from "@/lib/packageBuilder/pricing";
-import { blankState, normalize, type BuilderState } from "@/lib/packageBuilder/state";
+  APPROACH_ORDER,
+  inquiryHref,
+  previewComparison,
+  previewSpec,
+  type PreviewAdjustments,
+  type PreviewApproachId,
+  type PreviewSpec,
+} from "@/lib/productionPreview";
 
-// The URL is an input, not a record. A desk link names the package (?p=)
-// and may carry a shared configuration (?c=); both are read once on load,
-// validated against the package registry, then stripped from the address
-// bar, which never changes again. Work in progress lives in a per-tab
-// draft; a share link is minted only when the family copies one or sends
-// the booking brief.
-const pkg = resolvePackage();
-const BLANK_CODE = encodeState(pkg, blankState(pkg));
-const DRAFT_KEY = `dignitas:builder:${pkg.id}`;
-const SHARE_CODE = typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("c");
-/** A share link that decodes is a family invitation: the page opens with a
- *  greeting card before the builder. Blank opens and drafts never show it. */
-const INVITED = !!(SHARE_CODE && decodeState(pkg, SHARE_CODE));
+/**
+ * Production Preview: a pre-launch, interactive demonstration of Dignitas
+ * production planning on the /package-builder route. One illustrative
+ * one-day wedding, three canonical production approaches (each resolved from
+ * the published Slice 2 recipes), and one real, engine-validated adjustment
+ * set. It is an inquiry surface, not a booking workflow: no prices, no
+ * availability, no roster claims.
+ */
 
-/** Resolves the package named by the desk link; unknown ids fall back to
- *  the default rather than trusting link data over the registry. */
-function resolvePackage() {
-  if (typeof window === "undefined") return DEFAULT_PACKAGE;
-  const p = new URLSearchParams(window.location.search).get("p");
-  return (p && getPackage(p)) || DEFAULT_PACKAGE;
-}
+const BUILDER_PATH = "/package-builder";
 
-function readDraft(): BuilderState | null {
-  try {
-    const raw = window.sessionStorage.getItem(DRAFT_KEY);
-    return raw ? decodeState(pkg, raw) : null;
-  } catch {
-    return null;
-  }
-}
+// Localization note: /package-builder is not in URDU_READY, so under /ur the
+// app renders this page in English with the pending notice and noindex. All
+// visible strings live in this one object so they lift into copy({ en, ur })
+// verbatim when the page joins URDU_READY. (New Urdu strings will need native
+// review at that point.)
+const T = {
+  chip: "Illustrative example",
+  title: "What a wedding production really requires",
+  sub: "One illustrative wedding day. Three production approaches. The exact crew, equipment and rules behind each.",
+  briefHeading: "The example brief",
+  briefLines: [
+    "One day, one venue in Sialkot. A Baraat: daylight preparations, an evening ceremony, coverage until rukhsati.",
+    "The couple wants the day covered in full, in photo and film: directed portraits, guests and details, and an album to keep.",
+    "Shown with our first example studio, Alveena's Studio. Every booking is contracted and managed by Dignitas.",
+  ],
+  approachLabel: "Production approach",
+  objective: "Production objective",
+  crew: "Crew on site",
+  equipment: "Equipment that changes the outcome",
+  after: "After the event",
+  eligible: "Crew and equipment rules: all checks pass.",
+  ineligible: "This combination is not eligible under the production rules.",
+  adjustHeading: "Make one change",
+  adjustIntro:
+    "The Standard approach carries two published options. Switch one on to see exactly what it adds to the day.",
+  fixedScope: "This approach is a fixed scope for the example brief, so there is nothing to switch.",
+  compareHeading: "What your change adds",
+  crewInsteadOf: (after: number, before: number) => `Crew on site: ${after} instead of ${before}.`,
+  priceNote:
+    "No price appears in this preview. Dignitas prepares your quote after reviewing your scope and the sourcing path.",
+  cta: "Discuss Your Event",
+  ctaNote:
+    "Opens WhatsApp with your example configuration. Nothing is booked, no price is quoted, and no crew is confirmed.",
+  endNote:
+    "This page demonstrates Dignitas production planning with an illustrative example. Crew shown is required scope, not a confirmed roster.",
+} as const;
 
-function initialState(): BuilderState {
-  if (typeof window === "undefined") return blankState(pkg);
-  if (SHARE_CODE) {
-    const loaded = decodeState(pkg, SHARE_CODE);
-    if (loaded) return loaded;
-  }
-  return readDraft() ?? blankState(pkg);
-}
+const APPROACH_COPY: Record<PreviewApproachId, { name: string; oneLiner: string; objective: string }> = {
+  budget: {
+    name: "Budget",
+    oneLiner: "Essential coverage by one experienced hybrid operator.",
+    objective:
+      "Cover the day faithfully. One hybrid operator with modern bodies and an edited, digitally delivered gallery.",
+  },
+  standard: {
+    name: "Standard",
+    oneLiner: "The full wedding crew: dedicated photo and video, portraits, controlled light, printed delivery.",
+    objective:
+      "Cover the day completely. Dedicated photographers and a video operator, a portrait specialist for the couple, controlled light, and a printed album.",
+  },
+  cinematic: {
+    name: "Cinematic",
+    oneLiner: "A senior-led film unit making a directed wedding film.",
+    objective:
+      "Produce a directed wedding film. Senior crew, cinema cameras, recorded sound, aerial cinematography, and a graded, scored deliverable set.",
+  },
+};
 
-/** Drawer titles come from the same source as the summary rail groups, so a
- *  category reads identically in both places. */
-const GROUP_LABEL = Object.fromEntries(LINE_GROUPS.map((g) => [g.category, g.label])) as Record<LineCategory, string>;
+const ADJUSTMENTS_COPY: { key: keyof PreviewAdjustments; id: string; label: string; desc: string }[] = [
+  {
+    key: "secondPhotographer",
+    id: "pp-adjust-second-photographer",
+    label: "Second photographer",
+    desc: "One more associate photographer for the whole day.",
+  },
+  {
+    key: "drone",
+    id: "pp-adjust-drone",
+    label: "Drone coverage with licensed operator",
+    desc: "Adds the commercial drone and its own licensed operator for the day.",
+  },
+];
 
-const textBtn =
-  "pb-press inline-flex min-h-[44px] items-center gap-2 rounded-sm text-sm text-[color:var(--pb-ink)] underline decoration-[color:var(--pb-rule)] underline-offset-[3px] [@media(hover:hover)_and_(pointer:fine)]:hover:decoration-[color:var(--pb-gold-deep)]";
+const rule = "border-[color:var(--pb-rule)]";
+const stoneText = "text-[color:var(--pb-stone)]";
 
-const modeBtn = (active: boolean) =>
-  `pb-press inline-flex h-11 w-full items-center justify-center whitespace-nowrap rounded-sm border px-4 text-sm ${
+const approachBtn = (active: boolean) =>
+  `pb-press flex min-h-[44px] flex-col items-start gap-1 rounded-sm border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--pb-gold)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--pb-surface)] ${
     active
-      ? "border-[color:var(--pb-ink)] bg-[color:var(--pb-paper)] font-medium text-[color:var(--pb-ink)]"
-      : "border-[color:var(--pb-rule)] text-[color:var(--pb-stone)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[color:var(--pb-stone)]"
+      ? `border-[color:var(--pb-ink)] bg-[color:var(--pb-paper)]`
+      : `border-[color:var(--pb-rule)] text-[color:var(--pb-stone)] [@media(hover:hover)_and_(pointer:fine)]:hover:border-[color:var(--pb-stone)]`
   }`;
 
-export default function PackageBuilder() {
-  const [s, setS] = useState<BuilderState>(initialState);
-  const [undo, setUndo] = useState<BuilderState | null>(null);
-  // Which drawers are open. Days and travel start open; the rest carry
-  // their live subtotal in the header until the family opens them.
-  const [open, setOpen] = useState<Record<string, boolean>>({ days: true, travel: true });
-  const undoTimer = useRef<number>();
-  const headingRef = useRef<HTMLHeadingElement>(null);
-  // A family link opens on the invitation card; "Open the plan" reveals
-  // the builder and hands focus to its heading.
-  const [greeting, setGreeting] = useState(INVITED);
-  const set = (fn: (p: BuilderState) => BuilderState) => setS((p) => normalize(fn(p), pkg));
-
-  const q = useMemo(() => (s.mode === "quick" ? computeQuickQuote(pkg, s) : computeQuote(pkg, s)), [s]);
-  const quotes = useMemo<Record<string, Quote>>(
-    () => Object.fromEntries((pkg.travel?.alternatives ?? []).map((a) => [a.id, computeQuote(pkg, { ...s, travel: a.id })])),
-    [s],
+function SpecList({ rows }: { rows: PreviewSpec["crew"] }) {
+  return (
+    <ul>
+      {rows.map((row) => (
+        <li key={row.label} className={`flex items-baseline justify-between gap-4 border-b py-2 last:border-0 ${rule}`}>
+          <span className="text-[15px] text-[color:var(--pb-ink)]">
+            <span className="mr-2 inline-block min-w-[1.5rem] font-medium tabular-nums">{row.quantity}</span>
+            {row.label}
+            {row.note ? <span className={`block pl-10 text-sm ${stoneText}`}>{row.note}</span> : null}
+          </span>
+        </li>
+      ))}
+    </ul>
   );
-  const selected = travelOf(pkg, s);
-  const code = useMemo(() => encodeState(pkg, s), [s]);
-  const blank = code === BLANK_CODE;
-  const link = `${typeof window === "undefined" ? "" : window.location.origin}${BUILDER_PATH}?p=${pkg.id}&c=${code}`;
+}
 
-  const drawerIds = LINE_GROUPS.filter((g) => g.category !== "travel" || pkg.travel).map((g) => g.category);
-  const allOpen = drawerIds.every((id) => open[id]);
-  const toggle = (id: string) => setOpen((p) => ({ ...p, [id]: !p[id] }));
-  const setAll = (v: boolean) => setOpen(Object.fromEntries(drawerIds.map((id) => [id, v])));
-  const catTotal = (cat: LineCategory) => q.lines.filter((l) => l.category === cat).reduce((n, l) => n + l.amount, 0);
+function SpecSection({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section>
+      <h3 className="mb-2 text-sm font-semibold uppercase tracking-wide text-[color:var(--pb-ink)]">{title}</h3>
+      {children}
+    </section>
+  );
+}
 
-  // Ingest once, then leave the address bar alone.
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (!params.has("p") && !params.has("c")) return;
-    params.delete("p");
-    params.delete("c");
-    const qs = params.toString();
-    window.history.replaceState(
-      window.history.state,
-      "",
-      window.location.pathname + (qs ? `?${qs}` : "") + window.location.hash,
-    );
-  }, []);
+export default function PackageBuilder() {
+  const [approach, setApproach] = useState<PreviewApproachId>("standard");
+  const [adjust, setAdjust] = useState<PreviewAdjustments>({ secondPhotographer: false, drone: false });
+  const reduceMotion = useReducedMotion();
 
-  // Best-effort draft: with the URL no longer recording selections, a
-  // refresh restores the tab's work in progress.
-  useEffect(() => {
-    try {
-      window.sessionStorage.setItem(DRAFT_KEY, code);
-    } catch {
-      /* storage unavailable; the minted share link still carries the state */
-    }
-  }, [code]);
-
-  useEffect(() => () => window.clearTimeout(undoTimer.current), []);
-
-  useEffect(() => {
-    if (!greeting) headingRef.current?.focus();
-  }, [greeting]);
-
-  const startOver = () => {
-    setUndo(s);
-    setS(blankState(pkg));
-    window.clearTimeout(undoTimer.current);
-    undoTimer.current = window.setTimeout(() => setUndo(null), 8000);
-  };
-  const restore = () => {
-    if (undo) setS(undo);
-    setUndo(null);
-    window.clearTimeout(undoTimer.current);
-  };
+  const spec = useMemo(() => previewSpec(approach, adjust), [approach, adjust]);
+  const comparison = useMemo(() => previewComparison(approach, adjust), [approach, adjust]);
 
   return (
-    <div className="pb-root min-h-[100dvh] pb-16 lg:pb-0">
+    <div className="pb-root min-h-[100dvh]">
       <SEO
-        title="Wedding package builder | Dignitas"
-        description="Build a live quote for your wedding coverage. Tick the moments to cover, compare travel options and book through Dignitas."
+        title="Production Preview | Dignitas Media Group"
+        description="An interactive look at what a wedding production requires: one illustrative day, three production approaches, and the crew and equipment rules behind each. Discuss your event with Dignitas."
         canonical={BUILDER_PATH}
         noindex
       />
 
-      <AnimatePresence>
-        {greeting && <Invitation key="invitation" q={q} onOpen={() => setGreeting(false)} />}
-      </AnimatePresence>
-
-      {!greeting && (
-        <>
-        <div className="mx-auto max-w-6xl px-5 pb-16 pt-24 sm:px-6 lg:pb-24">
-        <header className="max-w-[65ch] pt-6">
-          <h1 ref={headingRef} tabIndex={-1} className="font-newsreader text-[2rem] leading-[1.1] tracking-[-0.01em] text-[color:var(--pb-ink)] outline-none sm:text-5xl">
-            Your wedding, priced moment by moment
-          </h1>
-          <p className="mt-4 text-lg leading-relaxed text-[color:var(--pb-stone)]">
-            {s.mode === "quick"
-              ? "Count the crew you need and the days they work. The quote updates as you go."
-              : "Tick the moments you want covered and the quote updates as you go."}
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-24 sm:px-6 lg:pb-24">
+        <div className="mx-auto max-w-3xl">
+          {/* Hero: chip, heading, sub. Nothing else above the fold. */}
+          <p
+            className={`mb-5 inline-flex items-center rounded-sm border px-2.5 py-1 text-xs font-medium tracking-wide ${rule} text-[color:var(--pb-ink)]`}
+          >
+            {T.chip}
           </p>
-          <div className="mt-4 flex flex-wrap items-center gap-x-6" aria-live="polite">
-            {undo ? (
-              <>
-                <span className="text-sm text-[color:var(--pb-stone)]">Everything was cleared.</span>
-                <button type="button" onClick={restore} className={textBtn}>
-                  Undo
-                </button>
-              </>
-            ) : (
-              !blank && (
-                <button type="button" onClick={startOver} className={textBtn}>
-                  <RotateCcw className="h-4 w-4 rtl:-scale-x-100" strokeWidth={1.5} aria-hidden />
-                  Start over
-                </button>
-              )
-            )}
-          </div>
-        </header>
+          <h1 className="font-newsreader text-3xl leading-tight text-[color:var(--pb-ink)] sm:text-4xl">
+            {T.title}
+          </h1>
+          <p className={`mt-4 text-lg leading-relaxed ${stoneText}`}>{T.sub}</p>
 
-        <div className="mt-10 grid gap-12 lg:grid-cols-12">
-          <div className="min-w-0 lg:col-span-8">
-            <div role="group" aria-label="How to build" className="grid max-w-md grid-cols-2">
-              <button
-                type="button"
-                aria-pressed={s.mode === "ritual"}
-                onClick={() => set((p) => ({ ...p, mode: "ritual" }))}
-                className={modeBtn(s.mode === "ritual")}
-              >
-                Tick by moment
-              </button>
-              <button
-                type="button"
-                aria-pressed={s.mode === "quick"}
-                onClick={() => set((p) => ({ ...p, mode: "quick" }))}
-                className={`${modeBtn(s.mode === "quick")} -ms-px`}
-              >
-                Count the crew
-              </button>
+          {/* The example brief */}
+          <section aria-labelledby="pp-brief" className={`mt-10 rounded-sm border bg-[color:var(--pb-paper)] p-5 sm:p-6 ${rule}`}>
+            <h2 id="pp-brief" className="font-newsreader text-xl text-[color:var(--pb-ink)]">
+              {T.briefHeading}
+            </h2>
+            <div className="mt-3 space-y-2">
+              {T.briefLines.map((line) => (
+                <p key={line.slice(0, 24)} className={`text-[15px] leading-relaxed ${stoneText}`}>
+                  {line}
+                </p>
+              ))}
             </div>
+          </section>
 
-            {s.mode === "ritual" ? (
-              <>
-            <div className="mt-10 flex justify-end">
-              <button type="button" onClick={() => setAll(!allOpen)} className={textBtn}>
-                {allOpen ? "Collapse all" : "Expand all"}
-              </button>
+          {/* Primary choice: production approach */}
+          <section aria-labelledby="pp-approach" className="mt-10">
+            <h2 id="pp-approach" className="sr-only">
+              {T.approachLabel}
+            </h2>
+            <div role="group" aria-label={T.approachLabel} className="grid gap-3 sm:grid-cols-3">
+              {APPROACH_ORDER.map((id) => (
+                <button
+                  key={id}
+                  type="button"
+                  aria-pressed={approach === id}
+                  onClick={() => setApproach(id)}
+                  className={approachBtn(approach === id)}
+                >
+                  <span className={`text-base font-semibold ${approach === id ? "text-[color:var(--pb-ink)]" : ""}`}>
+                    {APPROACH_COPY[id].name}
+                  </span>
+                  <span className={`text-sm leading-snug ${approach === id ? stoneText : ""}`}>
+                    {APPROACH_COPY[id].oneLiner}
+                  </span>
+                </button>
+              ))}
             </div>
+          </section>
 
-            <Drawer
-              id="days"
-              title="Your days"
-              intro="Times follow your plan. Change them if a day moves. Optional functions can be added once you have a date."
-              summary={q.coveredCount ? `${q.coveredCount} of ${q.days.length} days covered` : undefined}
-              subtotal={catTotal("days")}
-              open={!!open.days}
-              onToggle={() => toggle("days")}
+          {/* Live announcement of the essentials, for screen readers */}
+          <p aria-live="polite" className="sr-only">
+            {APPROACH_COPY[approach].name} approach, {spec.crewTotal} people on site.
+          </p>
+
+          {/* Specification panel: the one authored motion moment (approach crossfade) */}
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={approach}
+              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+              transition={{ duration: 0.18, ease: "easeOut" }}
+              className={`mt-8 rounded-sm border p-5 sm:p-6 ${rule}`}
             >
-              <div className="border-t border-[color:var(--pb-rule)]">
-                {q.days.map((d) => (
-                  <DayBlock key={d.day.key} pkg={pkg} q={d} s={s} drive={!!selected?.commutes} set={set} />
-                ))}
-              </div>
-            </Drawer>
+              <h2 className="font-newsreader text-2xl text-[color:var(--pb-ink)]">
+                {APPROACH_COPY[approach].name} production
+              </h2>
 
-            {pkg.travel && selected && (
-              <Drawer
-                id="travel"
-                title={pkg.travel.heading}
-                intro={pkg.travel.intro}
-                summary={selected.title}
-                subtotal={catTotal("travel")}
-                open={!!open.travel}
-                onToggle={() => toggle("travel")}
-              >
-                {pkg.travel.advisory && q.advisory && (
-                  <p className="mb-6 max-w-[65ch] rounded-sm border border-[color:var(--pb-rule)] bg-[color:var(--pb-paper)] px-4 py-3 text-sm leading-relaxed text-[color:var(--pb-ink)]">
-                    {pkg.travel.advisory.text}
+              <div className="mt-5 space-y-6">
+                <SpecSection title={T.objective}>
+                  <p className="text-[15px] leading-relaxed text-[color:var(--pb-ink)]">
+                    {APPROACH_COPY[approach].objective}
+                  </p>
+                </SpecSection>
+
+                <div className="grid gap-6 sm:grid-cols-2">
+                  <SpecSection title={T.crew}>
+                    <SpecList rows={spec.crew} />
+                    <p className={`mt-2 text-sm tabular-nums ${stoneText}`}>{spec.crewTotal} people on site</p>
+                  </SpecSection>
+                  <SpecSection title={T.equipment}>
+                    <SpecList rows={spec.equipment} />
+                  </SpecSection>
+                </div>
+
+                <SpecSection title={T.after}>
+                  <SpecList rows={spec.services} />
+                </SpecSection>
+
+                {/* Engine-verified status: rendered from the Slice 2 resolver */}
+                {spec.eligible ? (
+                  <p className="flex items-center gap-2 text-sm text-[color:var(--pb-ink)]">
+                    <ShieldCheck size={18} strokeWidth={1.5} aria-hidden className="text-[color:var(--pb-gold-deep)]" />
+                    {T.eligible}
+                  </p>
+                ) : (
+                  <p role="status" className={`flex items-start gap-2 text-sm ${stoneText}`}>
+                    <ShieldCheck size={18} strokeWidth={1.5} aria-hidden />
+                    {T.ineligible}
                   </p>
                 )}
-                <TravelChoice
-                  plan={pkg.travel}
-                  selected={selected}
-                  quotes={quotes}
-                  onChange={(t) => set((p) => ({ ...p, travel: t }))}
-                />
-              </Drawer>
-            )}
 
-            <Drawer
-              id="lighting"
-              title={GROUP_LABEL.lighting}
-              intro="Lighting rides on the days you set it for. A ticked moment that needs it switches its day on by itself."
-              subtotal={catTotal("lighting")}
-              open={!!open.lighting}
-              onToggle={() => toggle("lighting")}
-            >
-              <LightingBody pkg={pkg} s={s} q={q} set={set} />
-            </Drawer>
+                {/* The one meaningful adjustment, backed by the recipes */}
+                {approach === "standard" ? (
+                  <div className={`border-t pt-5 ${rule}`}>
+                    <h3 className="font-newsreader text-xl text-[color:var(--pb-ink)]">{T.adjustHeading}</h3>
+                    <p className={`mt-1 text-sm leading-relaxed ${stoneText}`}>{T.adjustIntro}</p>
+                    <div className="mt-2">
+                      {ADJUSTMENTS_COPY.map((item) => (
+                        <div key={item.key} className={`flex items-start justify-between gap-4 border-b py-4 last:border-0 ${rule}`}>
+                          <div>
+                            <label htmlFor={item.id} className="text-[15px] font-medium text-[color:var(--pb-ink)]">
+                              {item.label}
+                            </label>
+                            <p className={`mt-0.5 text-sm leading-snug ${stoneText}`}>{item.desc}</p>
+                          </div>
+                          <Switch
+                            id={item.id}
+                            aria-label={item.label}
+                            checked={adjust[item.key]}
+                            onCheckedChange={(v) => setAdjust((p) => ({ ...p, [item.key]: v }))}
+                            className="mt-1 data-[state=checked]:bg-[color:var(--pb-gold-deep)] data-[state=unchecked]:border-[color:var(--pb-rule)] data-[state=unchecked]:bg-[color:var(--pb-surface)]"
+                          />
+                        </div>
+                      ))}
+                    </div>
 
-            <Drawer
-              id="lenses"
-              title={GROUP_LABEL.lenses}
-              intro={pkg.cameraPolicy}
-              subtotal={catTotal("lenses")}
-              open={!!open.lenses}
-              onToggle={() => toggle("lenses")}
-            >
-              <LensBody pkg={pkg} s={s} q={q} set={set} />
-            </Drawer>
+                    {/* Concise comparison against the unchanged approach */}
+                    {comparison ? (
+                      <div className="mt-4 rounded-sm bg-[color:var(--pb-hover)] p-4">
+                        <h4 className="text-sm font-semibold uppercase tracking-wide text-[color:var(--pb-ink)]">
+                          {T.compareHeading}
+                        </h4>
+                        <p className={`mt-2 text-sm tabular-nums ${stoneText}`}>
+                          {T.crewInsteadOf(comparison.crewAfter, comparison.crewBefore)}
+                        </p>
+                        <ul className="mt-2 space-y-1">
+                          {[...comparison.addedCrew, ...comparison.addedEquipment].map((row) => (
+                            <li key={row.label} className="text-[15px] text-[color:var(--pb-ink)]">
+                              <span className="mr-2 font-medium tabular-nums">+{row.quantity}</span>
+                              {row.label}
+                            </li>
+                          ))}
+                        </ul>
+                        <ul className="mt-3 space-y-2">
+                          {comparison.notes.map((note) => (
+                            <li key={note.title}>
+                              <span className="text-sm font-medium text-[color:var(--pb-ink)]">{note.title}</span>
+                              <span className={`block text-sm leading-snug ${stoneText}`}>{note.body}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ) : null}
+                  </div>
+                ) : (
+                  <p className={`border-t pt-5 text-sm ${rule} ${stoneText}`}>{T.fixedScope}</p>
+                )}
+              </div>
+            </motion.div>
+          </AnimatePresence>
 
-            <Drawer
-              id="deliverables"
-              title={GROUP_LABEL.deliverables}
-              intro="The films and photographs you receive, and how fast."
-              subtotal={catTotal("deliverables")}
-              open={!!open.deliverables}
-              onToggle={() => toggle("deliverables")}
-            >
-              <DeliverablesBody pkg={pkg} s={s} q={q} set={set} />
-            </Drawer>
+          {/* Commercial posture and handoff */}
+          <p className={`mt-8 text-[15px] leading-relaxed ${stoneText}`}>{T.priceNote}</p>
 
-            <Drawer
-              id="albums"
-              title={GROUP_LABEL.albums}
-              intro="Printed albums, in the counts and covers you choose."
-              subtotal={catTotal("albums")}
-              open={!!open.albums}
-              onToggle={() => toggle("albums")}
+          <div className="mt-6">
+            <a
+              href={inquiryHref(approach, adjust)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="pb-press inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-sm bg-[color:var(--pb-gold)] px-6 text-base font-semibold text-[color:var(--pb-ink)] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--pb-gold-deep)] focus-visible:ring-offset-2 focus-visible:ring-offset-[color:var(--pb-surface)] [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[#cfa62a]"
             >
-              <AlbumsBody pkg={pkg} s={s} q={q} set={set} />
-            </Drawer>
-
-            <Drawer
-              id="privacy"
-              title={GROUP_LABEL.privacy}
-              intro="Who holds your photographs and films."
-              subtotal={catTotal("privacy")}
-              open={!!open.privacy}
-              onToggle={() => toggle("privacy")}
-            >
-              <PrivacyBody pkg={pkg} s={s} q={q} set={set} />
-            </Drawer>
-              </>
-            ) : (
-              <>
-            <div className="mt-10">
-              <QuickBuilder pkg={pkg} s={s} q={q} set={set} />
-            </div>
-
-            <Drawer
-              id="albums"
-              title={GROUP_LABEL.albums}
-              intro="Printed albums, in the counts and covers you choose."
-              subtotal={catTotal("albums")}
-              open={!!open.albums}
-              onToggle={() => toggle("albums")}
-            >
-              <AlbumsBody pkg={pkg} s={s} q={q} set={set} />
-            </Drawer>
-              </>
-            )}
+              <MessageCircle size={18} strokeWidth={1.5} aria-hidden />
+              {T.cta}
+            </a>
+            <p className={`mt-3 text-sm leading-relaxed ${stoneText}`}>{T.ctaNote}</p>
           </div>
 
-          <aside aria-labelledby="pb-aside-h" className="hidden lg:col-span-4 lg:block">
-            <div className="sticky top-24 flex max-h-[calc(100dvh-7rem)] flex-col rounded-md border border-[color:var(--pb-rule)] bg-[color:var(--pb-paper)] p-6">
-              <QuoteSummary q={q} link={link} titleId="pb-aside-h" />
-            </div>
-          </aside>
+          <p className={`mt-12 border-t pt-5 text-sm leading-relaxed ${rule} ${stoneText}`}>{T.endNote}</p>
         </div>
       </div>
 
-      <MobileQuote q={q} link={link} />
-        <SiteFooter />
-        </>
-      )}
+      <SiteFooter />
     </div>
   );
 }

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { copy } from '@/i18n';
+import { useLaunchBannerGone } from '@/components/LaunchCountdownBanner';
 
 // Site-wide preview notice. No real client coverage is published yet
 // (AGENTS.md, imagery), so every surface says so until this notice is
@@ -27,8 +28,11 @@ export default function PreviewNotice() {
       return false;
     }
   });
+  // The launch banner carries this notice's message plus more, so only one
+  // strip shows at a time. This one returns when the banner is dismissed.
+  const launchBannerUp = !useLaunchBannerGone();
 
-  if (dismissed) return null;
+  if (dismissed || launchBannerUp) return null;
 
   const dismiss = () => {
     setDismissed(true);

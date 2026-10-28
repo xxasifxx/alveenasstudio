@@ -6,6 +6,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import { HelmetProvider } from "react-helmet-async";
 import ScrollAwareNavbar from "./components/ScrollAwareNavbar";
+import LaunchCountdownBanner from "./components/LaunchCountdownBanner";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import { PageLoader } from "./components/LoadingFallbacks";
@@ -62,6 +63,7 @@ const App = () => (
           <ErrorBoundary>
             <a href="#content" className="skip-link">{LANG === "ur" ? "مواد پر جائیں" : "Skip to content"}</a>
             <ScrollAwareNavbar />
+            <LaunchCountdownBanner />
             <main id="content" tabIndex={-1} className="outline-none">
             <UrduPending>
             <Suspense fallback={<PageLoader />}>
