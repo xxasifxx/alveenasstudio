@@ -11,6 +11,7 @@ import { spotlightStudios } from "@/data/suppliers";
 import { lookupVisitorCity, nearbyCities } from "@/lib/visitorCity";
 import { buildWhatsAppHref } from "@/lib/whatsapp";
 import { copy } from "@/i18n";
+import { DIGNITAS_EVENTS_URL, DIGNITAS_EVENTS_LABEL } from "@/lib/consortium";
 
 
 /** Plain-language reasons to book through the desk rather than a cheap ad. */
@@ -295,16 +296,26 @@ const Index: React.FC = () => {
           <p className="mt-4 max-w-xl text-[15px] text-muted-foreground">
             {T.bridgeBody}
           </p>
-          <a
-            href={buildWhatsAppHref(
-              "Hello — I want more than photography for my event. Can the desk coordinate the hall, decor, food and guest arrangements?",
-            )}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-6 inline-flex items-center gap-2 bg-ink px-6 py-3 text-sm text-background hover:bg-bronze transition-colors"
-          >
-            {T.bridgeCta}
-          </a>
+          <div className="mt-6 flex flex-wrap items-center gap-x-7 gap-y-3">
+            <a
+              href={buildWhatsAppHref(
+                "Hello — I want more than photography for my event. Can the desk coordinate the hall, decor, food and guest arrangements?",
+              )}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 bg-ink px-6 py-3 text-sm text-background hover:bg-bronze transition-colors"
+            >
+              {T.bridgeCta}
+            </a>
+            <a
+              href={DIGNITAS_EVENTS_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-sm text-ink underline underline-offset-4 hover:text-bronze"
+            >
+              {DIGNITAS_EVENTS_LABEL}
+            </a>
+          </div>
         </div>
       </section>
 
