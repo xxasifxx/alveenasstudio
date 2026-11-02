@@ -13,7 +13,7 @@ The old builder packs in `docs/` and the root-level spec files are not law. `doc
 
 - Dignitas Media Group (Pvt) Ltd is the only brand.
   - It is openly named as Prime Contractor and Merchant of Record.
-  - "Photo Studio Network" and "Collection Agent" are retired: remove them when touching a file, and never add them.
+  - "Photo Studio Network" is the public brand (ruled 2 Nov 2026): the site presents as "Photo Studio Network — a Dignitas project", with the founder's crest as the mark. "Collection Agent" stays retired: never add it.
 - What it is: a managed directory of Pakistani event studios.
   - Families browse studios, each with its own character.
   - Every booking runs through Dignitas: estimate, secured scope, reconciled final quote.

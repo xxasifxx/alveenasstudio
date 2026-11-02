@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Aperture } from 'lucide-react';
+import crestAsset from '@/assets/dignitas-crest.png.asset.json';
+import { BRAND_NAME } from '@/components/BrandLockup';
 
 /**
  * §4.1 Route Suspense fallback — understated editorial loader.
- * No script fonts, no sentimentality: geometric aperture mark,
+ * No script fonts, no sentimentality: the Dignitas crest,
  * monospaced metadata, institutional confidence line.
  */
 export const PageLoader = () => (
@@ -20,16 +21,18 @@ export const PageLoader = () => (
         style={{ animationDuration: '2.4s' }}
         aria-hidden="true"
       />
-      <Aperture
-        className="h-10 w-10 text-yellow-700/80 animate-spin"
-        style={{ animationDuration: '3.5s' }}
-        strokeWidth={1.5}
+      <img
+        src={crestAsset.url}
+        alt=""
         aria-hidden="true"
+        width={256}
+        height={256}
+        className="h-11 w-11 border border-bronze/40"
       />
     </motion.div>
 
     <p className="font-mono text-sm uppercase tracking-[0.12em] text-stone-700">
-      Dignitas
+      {BRAND_NAME}
     </p>
     <h2 className="mt-3 font-playfair text-xl text-stone-800">Loading Visual Archive&hellip;</h2>
     <p className="mt-2 font-mono text-sm tracking-wide text-stone-700">
