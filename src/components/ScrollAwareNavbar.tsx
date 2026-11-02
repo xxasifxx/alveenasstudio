@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, X, Aperture, MessageCircle } from 'lucide-react';
+import { Menu, X, MessageCircle } from 'lucide-react';
 import { buildWhatsAppHref, WHATSAPP_DISPLAY, CHROME_WHATSAPP_PREFILLS } from '@/lib/whatsapp';
 import { LANG, copy, otherLangHref } from '@/i18n';
 import PreviewNotice from '@/components/PreviewNotice';
+import BrandLockup from '@/components/BrandLockup';
 
 // Routes with a full-bleed photo hero — the navbar starts transparent over them
 // and turns solid once scrolled. Everywhere else it is solid from the top.
@@ -83,16 +84,13 @@ const ScrollAwareNavbar = () => {
       <PreviewNotice />
       <div className="max-w-6xl mx-auto px-6">
         <div className="flex items-center justify-between">
-          {/* Wordmark */}
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <Aperture
-              aria-hidden="true"
-              className="h-5 w-5 text-bronze-on-ink transition-transform duration-500 group-hover:rotate-45"
-              strokeWidth={1.75}
+          {/* Brand lockup — the founder's crest, the network name, the parentage */}
+          <Link to="/" className="group flex items-center">
+            <BrandLockup
+              chip="h-8 w-8 transition-transform duration-500 group-hover:scale-[1.04]"
+              name={`text-base sm:text-lg ${textColor}`}
+              sub={`text-[9px] sm:text-[10px] hidden sm:block ${textColor}`}
             />
-            <span lang="en" className={`font-newsreader text-xl tracking-wide whitespace-nowrap ${textColor}`}>
-              Dignitas
-            </span>
           </Link>
 
           {/* Desktop navigation */}
