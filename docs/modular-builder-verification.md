@@ -3,7 +3,7 @@
 ## Completed
 
 - Requirements before comparison: functions, custom functions, separate sessions, date, location, duration, photo/video, subjects, access, simultaneous coverage, gender, named professional, privacy and creative direction.
-- Independent component configuration across the existing nine production recipes. Finishing uses existing baselines and the three defined Silver upgrade paths. Necessary capture, gimbal and DIT additions are visible. Included finishing and album are not charged twice.
+- Independent component configuration across the existing nine production recipes. Finishing never drops below the included baseline. Upgrades are selectable on every band: the three defined Silver paths carry their catalogue deltas and capture prerequisites; other bands are desk-quoted with no implied price. Included finishing and album are not charged twice.
 - Reels, extra coverage, recipe-specific equipment/operator additions and Platinum attendance requests.
 - Itemized proposed MSRP references with MAP shown separately, authorised finishing upgrade deltas, included scope and qualification findings. No wholesale cost or margin output.
 - Versioned share links preserve all entered requirements, including Unicode. Existing brief/function query imports and old engine adapters remain available. No original encoded planner codec existed in this checkout; compatibility beyond these tested imports is not asserted.
