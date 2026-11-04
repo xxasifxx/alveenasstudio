@@ -14,7 +14,7 @@ const genderSchema = z.enum(genders);
 const areaSchema = z.object({ name: z.string().max(100), photo: z.boolean(), video: z.boolean(), womenOnly: z.boolean() });
 const componentSchema = z.object({
   id: z.string().max(100), kind: z.enum(['function', 'session']), name: z.string().max(100),
-  date: z.string().max(30), venue: z.string().max(200), hours: z.number().min(1).max(24),
+  date: z.string().max(30), start: z.string().max(10).default(''), venue: z.string().max(200), hours: z.number().min(1).max(24),
   photo: z.boolean(), video: z.boolean(), segregated: z.boolean(), simultaneous: z.boolean(),
   areas: z.array(areaSchema).min(1).max(6), photoGender: genderSchema, videoGender: genderSchema,
   professional: z.string().max(150), creative: z.enum(['Documentary', 'Posed portraits', 'Cinematic outdoor portraits']),
@@ -24,16 +24,16 @@ const componentSchema = z.object({
   album: z.boolean(), extraPhoto: z.number().int().min(0).max(10), extraVideo: z.number().int().min(0).max(10),
   options: z.record(z.boolean()), platinum: z.boolean(),
 });
-export const proposalSchema = z.object({ version: z.literal(1), region: z.enum(['lahore', 'twin-cities', 'sialkot']), components: z.array(componentSchema).min(1).max(12), notes: z.string().max(3000) });
+export const proposalSchema = z.object({ version: z.literal(1), region: z.enum(['lahore', 'twin-cities', 'sialkot']), studio: z.string().max(100).default(''), components: z.array(componentSchema).min(1).max(12), notes: z.string().max(3000) });
 export type CoverageComponent = z.infer<typeof componentSchema>;
 export type Proposal = z.infer<typeof proposalSchema>;
 export function newComponent(id: string, name = 'Baraat', kind: CoverageComponent['kind'] = 'function'): CoverageComponent {
-  return { id, kind, name, date: '', venue: '', hours: 5, photo: true, video: kind === 'function', segregated: false, simultaneous: true,
+  return { id, kind, name, date: '', start: '', venue: '', hours: 5, photo: true, video: kind === 'function', segregated: false, simultaneous: true,
     areas: [{ name: 'Main function', photo: true, video: true, womenOnly: false }], photoGender: 'Any', videoGender: 'Any', professional: '',
     creative: kind === 'session' ? 'Posed portraits' : 'Documentary', subjects: 'Couple, family and guests', privacy: '',
     objective: 'standard', band: 'bronze', finish: 'standard', reels: 0, album: false, extraPhoto: 0, extraVideo: 0, options: {}, platinum: false };
 }
-export const defaultProposal = (): Proposal => ({ version: 1, region: 'sialkot', components: [newComponent('baraat')], notes: '' });
+export const defaultProposal = (): Proposal => ({ version: 1, region: 'sialkot', studio: '', components: [newComponent('baraat')], notes: '' });
 
 /** Access constraints are separate from gender preference. Inaccessible roles never satisfy an area. */
 export function coverageCapacity(c: CoverageComponent) {
@@ -52,7 +52,41 @@ export function coverageCapacity(c: CoverageComponent) {
   return { photo: count('photo') + c.extraPhoto, video: count('video') + c.extraVideo, assignments };
 }
 
-export type PublicLine = { label: string; amount: number | null; map: number | null; note: string; included?: boolean };
+export type LineKind = 'package' | 'included' | 'addition' | 'quote';
+export type PublicLine = { label: string; amount: number | null; map: number | null; note: string; included?: boolean; kind?: LineKind };
+export const lineKind = (l: PublicLine, index: number): LineKind => l.included ? 'included' : l.amount === null ? 'quote' : index === 0 ? 'package' : 'addition';
+
+/** One person on the day. A person covers one area at a time: simultaneous areas get
+ *  separate people; sequential areas share a person when the access rule allows it. */
+export type StaffSlot = { media: 'photo' | 'video' | 'hybrid'; areas: string[]; gender: 'Any' | 'Female' | 'Male'; source: 'package' | 'addition'; reason: string };
+export function allocateCrew(c: CoverageComponent, base: { photo: number; video: number; hybrid: boolean }): StaffSlot[] {
+  const { assignments } = coverageCapacity(c);
+  const slotsFor = (media: 'photo' | 'video') => {
+    const own = assignments.filter(a => a.media === media);
+    const slots: { areas: string[]; gender: StaffSlot['gender'] }[] = [];
+    for (const a of own) {
+      const g = a.gender as StaffSlot['gender'];
+      const fit = c.simultaneous ? undefined : slots.find(s => s.gender === g || g === 'Any' || s.gender === 'Any');
+      if (fit) { fit.areas.push(a.area); if (fit.gender === 'Any') fit.gender = g; }
+      else slots.push({ areas: [a.area], gender: g });
+    }
+    const extra = media === 'photo' ? c.extraPhoto : c.extraVideo;
+    for (let i = 0; i < extra; i++) slots.push({ areas: ['Additional coverage'], gender: media === 'photo' ? c.photoGender : c.videoGender });
+    return slots;
+  };
+  const photo = slotsFor('photo'), video = slotsFor('video');
+  if (base.hybrid && photo.length === 1 && video.length === 1 && !c.simultaneous && (photo[0].gender === video[0].gender || photo[0].gender === 'Any' || video[0].gender === 'Any')) {
+    return [{ media: 'hybrid', areas: [...new Set([...photo[0].areas, ...video[0].areas])], gender: photo[0].gender === 'Any' ? video[0].gender : photo[0].gender, source: 'package', reason: 'One hybrid operator covers photo and video in sequence.' }];
+  }
+  const tag = (media: 'photo' | 'video', list: typeof photo, included: number): StaffSlot[] => list.map((s, i) => ({ media, ...s, source: i < included ? 'package' : 'addition',
+    reason: i < included ? 'Package operator.' : s.areas[0] === 'Additional coverage' ? 'Extra coverage you asked for.' : c.simultaneous ? 'Areas run at the same time; one person cannot cover both.' : 'Access rules need a different operator here.' }));
+  return [...tag('photo', photo, base.hybrid ? Math.min(1, base.photo) : base.photo), ...tag('video', video, base.hybrid ? 0 : base.video)];
+}
+/** Package minimums by resource class, from the recipe baseline only. */
+export function packageManifest(lines: { catalogId: string; quantity: number }[]) {
+  const pick = (re: RegExp) => lines.filter(l => re.test(l.catalogId)).map(l => ({ id: l.catalogId, label: named(l.catalogId), quantity: l.quantity }));
+  return { crew: pick(/^LAB-/), equipment: pick(/^EQ-/), finishing: pick(/^POST-FIN-/), deliverables: pick(/^PRN-/) };
+}
 const numeric = (v: unknown): number | null => typeof v === 'number' && Number.isFinite(v) ? v : null;
 export const money = (n: number | null) => n === null ? 'Awaiting quotation' : `PKR ${n.toLocaleString('en-PK')}`;
 // Current ladder: Junior, Associate, Senior, Lead, Master. Leads are seniors with a specialization.
@@ -148,7 +182,11 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
     const videoId = c.objective === 'cinematic' ? 'LAB-05-L4' : 'LAB-04-L2';
     const morePhoto = Math.max(0, capacity.photo - photoBase), moreVideo = Math.max(0, capacity.video - videoBase);
     addResource(photoId, morePhoto); addResource(videoId, moreVideo);
-    if (morePhoto + moreVideo > 0) pending.push('Additional camera kits and access-specific staffing need quotation.');
+    // Each added camera operator brings one body of the package's own capture tier (R-010: kit and labor stay separate lines).
+    const body = originalConfig.lines.find(l => /^EQ-CAM-/.test(l.catalogId))?.catalogId;
+    if (body && morePhoto + moreVideo > 0) addResource(body, morePhoto + moreVideo);
+    else if (morePhoto + moreVideo > 0) pending.push('Camera kits for the added operators need quotation.');
+    if (morePhoto + moreVideo > 0) notes.push('Added operators are priced at the package role level. The desk confirms access-specific staffing.');
   } else if (capacity.photo > 1 || capacity.video > 1) pending.push('One hybrid operator cannot cover these separate areas. Choose a larger configuration.');
   if (!c.photo || !c.video || c.kind === 'session') {
     pending.push('This is a tailored scope, not the full package. The desk must price the requested media or session; no automatic package discount is assumed.');
@@ -208,9 +246,12 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
   const base: PublicLine = { label: `${c.name}: ${c.objective} ${c.band}`, amount: baseAmount, map: baseAmount === null ? null : numeric(packageRow?.oneDayMap),
     note: baseAmount === null ? `Full-package comparison reference: ${money(numeric(packageRow?.oneDayMsrp))}. Not a price for this tailored scope.` : 'Proposed one-day MSRP reference. Included crew, kit, baseline finishing and physical delivery are not charged again.' };
   publicLines.unshift(base);
+  publicLines.forEach((l, i) => { l.kind = lineKind(l, i); });
+  const staff = allocateCrew(c, { photo: photoBase, video: videoBase, hybrid });
+  const manifest = packageManifest(originalConfig.lines);
   const knownSubtotal = publicLines.reduce((n,l) => n + (l.amount ?? 0), 0);
   const unresolved = pending.length > 0 || publicLines.some(l => l.amount === null);
-  return { component: c, recipe, config, capacity, conflicts, lines: publicLines, knownSubtotal, unresolved, notes, pending, outcome, finishScope: finishRow?.scope ?? '',
+  return { component: c, recipe, config, capacity, staff, manifest, conflicts, lines: publicLines, knownSubtotal, unresolved, notes, pending, outcome, finishScope: finishRow?.scope ?? '',
     crew: config.lines.filter(l => l.catalogId.startsWith('LAB-')).map(l => ({ label: named(l.catalogId), quantity: l.quantity })),
     included: config.lines.filter(l => !l.catalogId.startsWith('LAB-') && !l.catalogId.startsWith('POST-UP')).map(l => ({ label: named(l.catalogId), quantity: l.quantity })) };
 }
@@ -225,8 +266,20 @@ export function resolveProposal(p: Proposal) {
     const plat = components.filter(r => r.component.date === d && r.component.platinum);
     for (const r of plat.slice(1)) for (const l of r.lines) if (l.label.startsWith('Platinum')) { l.amount = 0; l.included = true; l.note = `Same attendance day as ${plat[0].component.name}; counted once.`; }
   }
+  // Same-date components share people only when their times do not overlap.
+  const window = (c: CoverageComponent) => { const m = /^(\d{1,2}):(\d{2})$/.exec(c.start); return m ? [Number(m[1]) * 60 + Number(m[2]), Number(m[1]) * 60 + Number(m[2]) + c.hours * 60] : null; };
+  const overlaps: string[] = [];
+  for (const d of sharedDates) {
+    const same = components.filter(r => r.component.date === d);
+    for (let i = 0; i < same.length; i++) for (let j = i + 1; j < same.length; j++) {
+      const a = window(same[i].component), b = window(same[j].component);
+      if (!a || !b) overlaps.push(`${same[i].component.name} and ${same[j].component.name} on ${d}: add start times so the desk can tell whether one crew can cover both.`);
+      else if (a[0] < b[1] && b[0] < a[1]) overlaps.push(`${same[i].component.name} and ${same[j].component.name} overlap on ${d}. They need separate crews; no person is counted in two places.`);
+      else overlaps.push(`${same[i].component.name} and ${same[j].component.name} do not overlap on ${d}. One crew can cover both, so shared people are not charged twice.`);
+    }
+  }
   for (const r of components) r.knownSubtotal = r.lines.reduce((n, l) => n + (l.amount ?? 0), 0);
-  const notes: string[] = [];
+  const notes: string[] = [...overlaps];
   if (sharedDates.length) notes.push(`Functions on ${sharedDates.join(', ')} share one attendance day. The desk consolidates shared crew and finishing; their package references are not added together.`);
   if (missingDate) notes.push('Add a date to every component so separate days can be totalled and shared days consolidated.');
   // Separate dates are separate production days: their references add. Shared or unknown dates do not.
@@ -238,10 +291,10 @@ export function resolveProposal(p: Proposal) {
 
 export function proposalMessage(p: Proposal) {
   const resolved = resolveProposal(p);
-  const lines = ['Hello Dignitas,', 'Please review my configured wedding proposal.', `Region: ${p.region}`, ''];
+  const lines = ['Hello Dignitas,', 'Please review my configured wedding proposal.', `Region: ${p.region}`, `Studio requested: ${p.studio || 'Any suitable network studio'}`, ''];
   for (const r of resolved.components) {
     const c = r.component;
-    lines.push(`${c.kind === 'session' ? 'Separate session' : 'Function'}: ${c.name}`, `Date: ${c.date || 'To confirm'}; venue: ${c.venue || 'To confirm'}; hours: ${c.hours}`,
+    lines.push(`${c.kind === 'session' ? 'Separate session' : 'Function'}: ${c.name}`, `Date: ${c.date || 'To confirm'}; start: ${c.start || 'To confirm'}; venue: ${c.venue || 'To confirm'}; hours: ${c.hours}`,
       `Media: ${[c.photo ? 'Photography' : '', c.video ? 'Videography' : ''].filter(Boolean).join(' + ') || 'None selected'}`,
       `Coverage: ${c.segregated ? 'Separate areas' : 'Shared area'}; ${c.simultaneous ? 'simultaneous' : 'sequential'}`,
       ...r.capacity.assignments.map(a => `${a.area}: ${a.media}, ${a.gender} operator${a.restricted ? ' (women-only access overrides male preference here)' : ''}`),
@@ -250,7 +303,9 @@ export function proposalMessage(p: Proposal) {
       `Subjects: ${c.subjects}`, `Creative outcome: ${c.creative}`, `Privacy: ${c.privacy || 'To confirm'}`,
       `Proposed production: ${c.objective} ${c.band}; finishing: ${c.finish}`, `Finishing scope: ${r.finishScope}`,
       `Required full-package crew: ${r.crew.map(l => `${l.quantity} ${l.label}`).join('; ')}`,
-      ...r.lines.map(l => `${l.label}: ${l.included ? 'Included' : money(l.amount)}. ${l.note}`),
+      `Crew plan: ${r.staff.map(s => `${s.gender === 'Any' ? '' : s.gender + ' '}${s.media} (${s.areas.join(', ')}; ${s.source})`).join('; ') || 'None'}`,
+      `Package includes: ${[...r.manifest.equipment, ...r.manifest.deliverables].map(l => `${l.quantity} ${l.label}`).join('; ')}`,
+      ...r.lines.map(l => `[${l.kind === 'quote' ? 'Awaiting quote' : l.kind === 'included' ? 'Included' : l.kind === 'package' ? 'Package' : 'Addition'}] ${l.label}: ${l.included ? 'Included' : money(l.amount)}. ${l.note}`),
       `Platinum requested: ${c.platinum ? 'Yes, named attendance to confirm' : 'No'}`,
       ...(r.conflicts.length ? [`Rate-card conflicts: ${r.conflicts.map(d => `${d.id} ${d.topic}`).join('; ')}`] : []),
       ...r.notes, ...r.pending, '');
@@ -287,5 +342,5 @@ export function proposalFromSearch(search: string): { proposal: Proposal; invali
     if (values.options && typeof values.options === 'object') c.options = z.record(z.boolean()).safeParse(values.options).success ? z.record(z.boolean()).parse(values.options) : {};
     return c;
   });
-  return { proposal: { version: 1, region, components: components.length ? components : [newComponent('baraat')], notes: values.arcDays === 3 ? 'Imported three-day wedding arc. Confirm dates and shared attendance with the desk.' : '' }, invalid: false };
+  return { proposal: { version: 1, region, studio: '', components: components.length ? components : [newComponent('baraat')], notes: values.arcDays === 3 ? 'Imported three-day wedding arc. Confirm dates and shared attendance with the desk.' : '' }, invalid: false };
 }
