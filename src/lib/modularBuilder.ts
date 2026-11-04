@@ -75,9 +75,10 @@ const finishUpgrade = (c: CoverageComponent): string | null => {
   if (c.objective === 'budget') return c.finish === 'standard' ? 'POST-UP-01' : c.finish === 'cinematic' ? 'POST-UP-02' : null;
   return c.objective === 'standard' && c.finish === 'cinematic' ? 'POST-UP-03' : null;
 };
+/** POST-RULE-01: finishing never falls below the included baseline. Upgrades are
+ *  selectable on every band; only the Silver paths carry a defined delta (R-035). */
 export function finishingAllowed(c: CoverageComponent, finish: BuilderObjective) {
-  if (finish === c.objective) return true;
-  return c.band === 'silver' && objectives.indexOf(finish) > objectives.indexOf(c.objective);
+  return objectives.indexOf(finish) >= objectives.indexOf(c.objective);
 }
 
 export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
@@ -138,7 +139,7 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
     pending.push('Outdoor light, location permission, travel and the portrait brief need confirmation.');
   }
   const upgrade = finishUpgrade(c);
-  if (!finishingAllowed(c, c.finish)) pending.push('Finishing cannot fall below the included baseline. Only the defined Silver upgrade paths are selectable.');
+  if (objectives.indexOf(c.finish) < objectives.indexOf(c.objective)) pending.push('Finishing cannot fall below the included baseline.');
   if (upgrade) {
     const row = catalog.post.find(p => p.id === upgrade);
     config.lines.push(lineFor(upgrade, c));
