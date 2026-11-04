@@ -151,6 +151,9 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
     if (upgrade === 'POST-UP-01' && !baselineIds.has('LAB-06-L4')) addResource('LAB-06-L4');
     if ((upgrade === 'POST-UP-02' || upgrade === 'POST-UP-03') && !config.lines.some(l => l.catalogId.startsWith('LAB-14-'))) addResource('LAB-14-L2');
     notes.push(upgrade === 'POST-UP-01' ? 'Standard finishing requires 4K/10-bit capture and a qualified cinema gimbal operator.' : 'Cinematic finishing requires suitable source capture, DIT handoff and Cinematic delivery obligations. Field kit is not included by implication.');
+  } else if (c.finish !== c.objective) {
+    // R-035: no defined delta outside the Managed Silver paths. Quote it, never imply one.
+    pending.push('This finishing upgrade has no defined catalogue delta on this configuration. The desk quotes the finishing scope and its capture prerequisites.');
   }
   const finishRow = catalog.post.find(p => p.id === `POST-FIN-0${objectives.indexOf(c.finish) + 1}`);
   if (c.reels > 0) publicLines.push({ label: `${c.reels} social reel${c.reels === 1 ? '' : 's'}`, amount: null, map: null, note: 'Reel duration, edit and aspect ratio need quotation. An included teaser is not charged again as a reel.' });
