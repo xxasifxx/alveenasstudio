@@ -83,7 +83,8 @@ export function allocateCrew(c: CoverageComponent, base: { photo: number; video:
   return [...tag('photo', photo, base.hybrid ? Math.min(1, base.photo) : base.photo), ...tag('video', video, base.hybrid ? 0 : base.video)];
 }
 /** Package minimums by resource class, from the recipe baseline only. */
-export function packageManifest(lines: { catalogId: string; quantity: number }[]) {
+export function packageManifest(raw: { catalogId?: string; quantity?: number }[]) {
+  const lines = raw.map(l => ({ catalogId: l.catalogId ?? "", quantity: l.quantity ?? 0 }));
   const pick = (re: RegExp) => lines.filter(l => re.test(l.catalogId)).map(l => ({ id: l.catalogId, label: named(l.catalogId), quantity: l.quantity }));
   return { crew: pick(/^LAB-/), equipment: pick(/^EQ-/), finishing: pick(/^POST-FIN-/), deliverables: pick(/^PRN-/) };
 }
