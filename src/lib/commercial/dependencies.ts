@@ -101,7 +101,7 @@ interface FinishingPrerequisite {
  *  source and workflow prerequisites are satisfied (POST-UP-01..03 dependency
  *  texts; R-035: finishing is upgraded when requirements are met, never
  *  downgraded below the package baseline). */
-const FINISHING_UPGRADE_PREREQUISITES: ReadonlyMap<string, FinishingPrerequisite> = new Map([
+export const FINISHING_UPGRADE_PREREQUISITES: ReadonlyMap<string, FinishingPrerequisite> = new Map([
   ['POST-UP-01', { equipment: ['EQ-CAM-03'], laborFamilies: ['LAB-06'], rules: ['R-035', 'R-020'] }],
   ['POST-UP-02', { equipment: ['EQ-CAM-03'], laborFamilies: ['LAB-14'], rules: ['R-035', 'R-021'] }],
   ['POST-UP-03', { equipment: [], laborFamilies: ['LAB-14'], rules: ['R-035', 'R-029'] }],

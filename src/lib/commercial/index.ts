@@ -63,7 +63,7 @@ export type {
 } from './eligibility'
 export { auditQualification } from './qualification'
 export type { EligibilityFinding, FindingSeverity } from './qualification'
-export { auditDependencies, auditGateOverrides, resolveEquipmentLaborGate } from './dependencies'
+export { auditDependencies, auditGateOverrides, resolveEquipmentLaborGate, FINISHING_UPGRADE_PREREQUISITES } from './dependencies'
 export type { EquipmentLaborGate, ResolvedEquipmentGate } from './dependencies'
 export { auditScheduling } from './scheduling'
 export {
