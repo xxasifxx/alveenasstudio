@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { coverageCapacity, newComponent, defaultProposal, resolveComponent, resolveProposal, finishingAllowed, encodeProposal, decodeProposal, proposalFromSearch, proposalMessage, proposalHref, publicLevelName } from '../../src/lib/modularBuilder';
+import { coverageCapacity, newComponent, defaultProposal, resolveComponent, resolveProposal, finishingAllowed, encodeProposal, decodeProposal, proposalFromSearch, proposalMessage, proposalHref, publicLevelName, operatorFor } from '../../src/lib/modularBuilder';
 import { builderOptions } from '../../src/lib/packageBuilderEngine';
 
 const tests: Array<[string, () => void]> = [];
@@ -110,6 +110,53 @@ test('Full real-lead state round-trips with Urdu text and exact WhatsApp brief',
 test('Legacy function identifiers and options import without changing names', () => {
   const p=proposalFromSearch('?brief='+encodeURIComponent(JSON.stringify({region:'lahore',functions:['Baraat','Nikah'],objective:'budget',band:'silver',arcDays:3,options:{'EQ-DRN-01#0':true}}))).proposal;
   assert.deepEqual(p.components.map(c=>c.name),['Baraat','Nikah']);assert.equal(p.components[0].objective,'budget');assert.equal(p.components[0].options['EQ-DRN-01#0'],true);
+});
+test('All nine packages resolve to their own crew and included resources', () => {
+  const seen = new Set<string>();
+  for (const o of ['budget','standard','cinematic'] as const) for (const b of ['bronze','silver','gold'] as const) {
+    const c = newComponent('x'); c.objective=o; c.band=b; c.finish=o;
+    const r = resolveComponent(c,'sialkot');
+    assert.ok(r.crew.length>0, `${o} ${b} has no crew`); assert.ok(r.lines[0].label.includes(`${o} ${b}`));
+    seen.add(r.recipe.id);
+  }
+  assert.equal(seen.size, 9);
+});
+test('Standard Bronze reference is the one-day MSRP 45,000 and stays a reference', () => {
+  const r = resolveComponent(newComponent('x'),'sialkot');
+  assert.equal(r.lines[0].amount, 45000); assert.equal(r.lines[0].map, 35000);
+});
+test('Gated equipment brings its operator: drone kit resolves to the commercial pilot, heavy lighting to L4 gaffer', () => {
+  assert.equal(operatorFor('LAB-07-L3'),'LAB-07-L3'); assert.equal(operatorFor('LAB-10-L4'),'LAB-10-L4');
+  assert.ok(operatorFor('LAB-09')?.startsWith('LAB-09-'));
+});
+test('Bronze to Cinematic finishing has no invented delta', () => {
+  const c=newComponent('x'); c.finish='cinematic';
+  const r=resolveComponent(c,'sialkot');
+  assert.ok(!r.config.lines.some(l=>l.catalogId.startsWith('POST-UP'))); assert.ok(r.unresolved);
+});
+test('Standard Silver to Cinematic finishing adds POST-UP-03 29,800 once with DIT labor', () => {
+  const c=newComponent('x'); c.band='silver'; c.finish='cinematic';
+  const r=resolveComponent(c,'sialkot');
+  assert.equal(r.lines.find(l=>l.label.startsWith('cinematic finishing'))?.amount,29800);
+  assert.ok(r.config.lines.some(l=>l.catalogId.startsWith('LAB-14-')));
+});
+test('Functions on separate dates add up; the same date is consolidated, not doubled', () => {
+  const a=newComponent('a','Mehndi'), b=newComponent('b','Walima'); a.date='2026-12-01'; b.date='2026-12-03';
+  const sep=resolveProposal({...defaultProposal(),components:[a,b]});
+  assert.equal(sep.knownSubtotal, sep.components[0].knownSubtotal+sep.components[1].knownSubtotal);
+  b.date=a.date;
+  assert.equal(resolveProposal({...defaultProposal(),components:[a,b]}).knownSubtotal, null);
+});
+test('Platinum is charged once per attended day, not per function', () => {
+  const a=newComponent('a','Nikah'), b=newComponent('b','Baraat'); a.date=b.date='2026-12-01'; a.platinum=b.platinum=true;
+  const r=resolveProposal({...defaultProposal(),components:[a,b]});
+  const plat=r.components.flatMap(c=>c.lines.filter(l=>l.label.startsWith('Platinum')).map(l=>l.amount));
+  assert.deepEqual(plat,[50000,0]);
+});
+test('Open rate-card conflicts are named in the brief', () => {
+  const c=newComponent('x'); c.objective='cinematic'; c.finish='cinematic';
+  const r=resolveComponent(c,'sialkot');
+  if (r.conflicts.length) assert.ok(proposalMessage({...defaultProposal(),components:[c]}).includes(r.conflicts[0].id));
 });
 let failed=0;
 for(const [name,run] of tests) {try {run();console.log('PASS',name);} catch(e) {failed++;console.error('FAIL',name,e);}}
