@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Plus, Trash2, ArrowRight, ArrowLeft, Share2, MessageCircle, Check, Copy } from 'lucide-react';
+import { Plus, Trash2, ArrowRight, ArrowLeft, Share2, MessageCircle, Check } from 'lucide-react';
 import SEO from '@/components/SEO';
 import SiteFooter from '@/components/SiteFooter';
 import { Button } from '@/components/ui/button';

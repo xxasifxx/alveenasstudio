@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { buildCatalog, buildRecipes, assembleConfigurationOutcome, recipeConfigurationSchema } from './commercial';
-import type { RecipeConfiguration, RecipeLine, PackageRecipe } from './commercial';
+import type { RecipeLine } from './commercial';
 import { builderConfiguration, builderRecipeId, type BuilderBand, type BuilderObjective, type BuilderRegion } from './packageBuilderEngine';
 import { buildWhatsAppHref } from './whatsapp';
 import { crewLabel, equipmentLabel, serviceLabel } from './productionPreview';
@@ -79,7 +79,8 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
   const recipe = recipes.find(r => r.id === builderRecipeId(c.objective, c.band));
   if (!recipe) throw new Error('Unknown production configuration');
   const config = builderConfiguration({ region, functions: [c.name], arcDays: 1, objective: c.objective, band: c.band, options: c.options });
-  const baselineIds = new Set(config.lines.map(l => l.catalogId));
+  const originalConfig = builderConfiguration({ region, functions: [c.name], arcDays: 1, objective: c.objective, band: c.band, options: {} });
+  const baselineIds = new Set(originalConfig.lines.map(l => l.catalogId));
   const capacity = coverageCapacity(c);
   const notes: string[] = [];
   const publicLines: PublicLine[] = [];
@@ -93,8 +94,17 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
     publicLines.push({ label: `${quantity} × ${named(id)}`, amount: numeric(row?.msrp) === null ? null : Number(row?.msrp) * quantity,
       map: numeric(row?.map) === null ? null : Number(row?.map) * quantity, note: 'Additional customer catalogue reference. Equipment and staffing remain subject to scope confirmation.' });
   };
-  const photoBase = config.lines.filter(l => /^LAB-0[12]-/.test(l.catalogId)).reduce((n,l) => n + l.quantity, 0);
-  const videoBase = config.lines.filter(l => /^LAB-0[456]-/.test(l.catalogId)).reduce((n,l) => n + l.quantity, 0);
+  for (const l of config.lines) {
+    const oldQuantity = originalConfig.lines.filter(b => b.catalogId === l.catalogId).reduce((n,b) => n+b.quantity,0);
+    const added = Math.max(0,l.quantity-oldQuantity);
+    if (!added) continue;
+    const row = catalog.entryById.get(l.catalogId);
+    publicLines.push({ label: `${added} × ${named(l.catalogId)}`, amount: numeric(row?.msrp) === null ? null : Number(row?.msrp)*added,
+      map: numeric(row?.map) === null ? null : Number(row?.map)*added, note: 'Selected addition and its required operator. Customer catalogue reference, not a confirmed price.' });
+  }
+  // Portrait and gimbal specialists retain their assignments; they are not spare general-coverage operators.
+  const photoBase = config.lines.filter(l => (c.objective === 'cinematic' ? /^LAB-0[12]-/ : /^LAB-01-/).test(l.catalogId)).reduce((n,l) => n + l.quantity, 0);
+  const videoBase = config.lines.filter(l => (c.objective === 'cinematic' ? /^LAB-05-/ : /^LAB-04-/).test(l.catalogId)).reduce((n,l) => n + l.quantity, 0);
   const hybrid = c.objective === 'budget' && c.band === 'bronze';
   if (hybrid && c.photo && c.video && (c.simultaneous || c.photoGender !== c.videoGender)) {
     pending.push('Budget Bronze uses one hybrid operator. Separate or simultaneous photo/video assignments need a different configuration.');
@@ -147,7 +157,12 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
   const outcome = assembleConfigurationOutcome(catalog, recipe, recipeConfigurationSchema.parse(config));
   if (outcome.outcome !== 'eligible') pending.push('The production qualification checks require desk review. See the qualification details.');
   if (config.provisional) pending.push('This package has provisional source counts. The desk confirms its final scope.');
-  if (c.platinum) pending.push('Platinum attendance needs a named leader, attendance dates and approved substitution terms.');
+  if (c.platinum) {
+    const id = `PROG-PLAT-0${objectives.indexOf(c.objective)+1}`;
+    const row = catalog.programs.find(p => p.id === id);
+    publicLines.push({ label: 'Platinum leadership attendance (one day)', amount: numeric(row?.priceLow), map: null, note: 'Attendance reference, counted once per applicable day. Named leader and substitution approval required.' });
+    pending.push('Platinum attendance needs a named leader, attendance dates and approved substitution terms.');
+  }
   const packageRow = catalog.packages.find(p => p.id === recipe.packageRef);
   const baseAmount = !c.photo || !c.video || c.kind === 'session' ? null : numeric(packageRow?.oneDayMsrp);
   const base: PublicLine = { label: `${c.name}: ${c.objective} ${c.band}`, amount: baseAmount, map: baseAmount === null ? null : numeric(packageRow?.oneDayMap),
@@ -194,12 +209,12 @@ export function proposalMessage(p: Proposal) {
 }
 export const proposalHref = (p: Proposal) => buildWhatsAppHref(proposalMessage(p));
 export function encodeProposal(p: Proposal) {
-  return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(proposalSchema.parse(p))))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+  return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(proposalSchema.parse(p))))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
 export function decodeProposal(encoded: string): Proposal | null {
   try {
     if (encoded.length > 60000) return null;
-    const text = new TextDecoder().decode(Uint8Array.from(atob(encoded.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0)));
+    const text = new TextDecoder().decode(Uint8Array.from(atob(encoded.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)));
     const parsed = proposalSchema.safeParse(JSON.parse(text));
     return parsed.success ? parsed.data : null;
   } catch { return null; }

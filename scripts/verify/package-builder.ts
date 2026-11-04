@@ -23,6 +23,7 @@ import {
   resolveConfigurationEligibility,
 } from '../../src/lib/commercial';
 import { buildWhatsAppHref } from '../../src/lib/whatsapp';
+import './modular-builder';
 
 let failed = 0;
 function check(name: string, ok: boolean, got?: unknown) {
