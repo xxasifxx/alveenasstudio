@@ -71,7 +71,7 @@ const SEO: React.FC<SEOProps> = ({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={path} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:site_name" content="Photo Studio" />
+      <meta property="og:site_name" content="Photo Studio Network" />
       <meta property="og:locale" content={LANG === "ur" ? "ur_PK" : "en_US"} />
       {hasUrdu ? <link rel="alternate" hrefLang="en" href={enUrl} /> : null}
       {hasUrdu ? <link rel="alternate" hrefLang="ur" href={urUrl} /> : null}

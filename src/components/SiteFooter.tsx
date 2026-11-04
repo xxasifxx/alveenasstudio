@@ -1,12 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Aperture, MessageCircle } from 'lucide-react';
+import { ArrowUpRight, MessageCircle } from 'lucide-react';
 import {
   buildWhatsAppHref,
   WHATSAPP_DISPLAY,
   CHROME_WHATSAPP_PREFILLS,
 } from '@/lib/whatsapp';
 import { copy } from '@/i18n';
+import BrandLockup from '@/components/BrandLockup';
+import { DIGNITAS_EVENTS_URL } from '@/lib/consortium';
 
 const T = copy({
   en: {
@@ -77,9 +79,8 @@ const SiteFooter: React.FC = () => (
   <footer aria-label="Site" className="bg-ink text-ink-foreground/90">
     <div className="max-w-6xl mx-auto px-6 py-14 grid gap-10 md:grid-cols-3">
       <div>
-        <Link to="/" className="inline-flex items-center gap-2 text-ink-foreground">
-          <Aperture className="h-5 w-5 text-bronze-on-ink" aria-hidden="true" />
-          <span lang="en" className="font-newsreader text-lg">Dignitas</span>
+        <Link to="/" className="inline-flex text-ink-foreground">
+          <BrandLockup chip="h-9 w-9" name="text-lg" sub="text-[10px]" />
         </Link>
         <p className="mt-4 text-sm leading-relaxed">
           {T.blurb}
@@ -104,6 +105,15 @@ const SiteFooter: React.FC = () => (
         >
           <MessageCircle className="h-4 w-4" aria-hidden="true" />
           {T.bridgeCta}
+        </a>
+        <a
+          href={DIGNITAS_EVENTS_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-2 flex items-center gap-1.5 text-sm text-bronze-on-ink hover:underline"
+        >
+          dignitas-events.com
+          <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </a>
       </div>
 
