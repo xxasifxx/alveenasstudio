@@ -59,7 +59,7 @@ export default function PackageBuilder() {
   const options = builderOptions(current.objective, current.band, 1);
   return <div className="pb-root min-h-[100dvh]">
     <SEO title="Wedding Package Builder | Photo Studio Network" description="Configure functions, separate sessions, crew preferences and finishing. Share your wedding coverage proposal with Dignitas for a confirmed quotation." canonical="/package-builder" noindex />
-    <main className="mx-auto max-w-6xl px-5 pb-24 pt-24 sm:px-6">
+    <div className="mx-auto max-w-6xl px-5 pb-24 pt-24 sm:px-6">
       <h1 id="builder-title" className="scroll-mt-24 font-newsreader text-3xl leading-tight sm:text-4xl">Build your wedding coverage</h1>
       <p className={`mt-3 max-w-2xl text-lg ${muted}`}>Tell us what you want covered. Compare production, then send your complete brief to the desk.</p>
       {initial.invalid && <p role="alert" className="mt-4">This shared proposal could not be read. Your new proposal is below.</p>}
@@ -154,6 +154,6 @@ export default function PackageBuilder() {
           {stage < 2 && <Button variant="outline" className={`mt-5 w-full ${control}`} onClick={() => setStage(2)}>Review proposal<ArrowRight strokeWidth={1.5} /></Button>}
         </aside>
       </div>
-    </main><SiteFooter />
+    </div><SiteFooter />
   </div>;
 }

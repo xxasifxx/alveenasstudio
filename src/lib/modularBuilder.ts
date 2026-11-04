@@ -55,7 +55,12 @@ export function coverageCapacity(c: CoverageComponent) {
 export type PublicLine = { label: string; amount: number | null; map: number | null; note: string; included?: boolean };
 const numeric = (v: unknown): number | null => typeof v === 'number' && Number.isFinite(v) ? v : null;
 export const money = (n: number | null) => n === null ? 'Awaiting quotation' : `PKR ${n.toLocaleString('en-PK')}`;
-const named = (id: string) => id.startsWith('LAB-') ? crewLabel(id) : id.startsWith('EQ-') ? equipmentLabel(id).label : serviceLabel(id).label;
+const named = (id: string) => {
+  const label = id.startsWith('LAB-') ? crewLabel(id) : id.startsWith('EQ-') ? equipmentLabel(id).label : serviceLabel(id).label;
+  if (label !== id) return label;
+  const role = catalog.laborMatrix.find(l => l.id === id);
+  return role ? `${role.levelName ?? 'Qualified'} ${role.roleFamily ?? 'operator'}` : catalog.entryById.get(id)?.item ?? 'Scoped service';
+};
 function lineFor(id: string, c: CoverageComponent, quantity = 1): RecipeLine {
   const row = catalog.entryById.get(id);
   if (!row?.billingUnit) throw new Error(`Resource missing: ${id}`);
@@ -183,9 +188,10 @@ export function resolveProposal(p: Proposal) {
   const sameDate = p.components.some((c,i) => c.date && p.components.some((d,j) => i !== j && d.date === c.date));
   const knownSubtotal = components.reduce((n,c) => n + c.knownSubtotal, 0);
   // Multiple functions on one attendance day are not two automatically billable shifts.
-  const unresolved = sameDate || components.some(c => c.unresolved);
-  return { components, knownSubtotal: sameDate ? null : knownSubtotal, unresolved, total: unresolved ? null : knownSubtotal,
-    notes: sameDate ? ['Components share an attendance date. The desk consolidates shared crew, finishing and attendance before quotation; no duplicate shift total is shown.'] : [] };
+  const sharedBooking = p.components.length > 1;
+  const unresolved = sharedBooking || components.some(c => c.unresolved);
+  return { components, knownSubtotal: sharedBooking ? null : knownSubtotal, unresolved, total: unresolved ? null : knownSubtotal,
+    notes: sharedBooking ? [sameDate ? 'Components share an attendance date. The desk consolidates shared crew, finishing and attendance before quotation; no duplicate shift total is shown.' : 'Component references are not added into a booking total. The desk consolidates shared attendance, finishing and included delivery before quotation.'] : [] };
 }
 
 export function proposalMessage(p: Proposal) {
