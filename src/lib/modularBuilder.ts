@@ -94,9 +94,12 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
     publicLines.push({ label: `${quantity} × ${named(id)}`, amount: numeric(row?.msrp) === null ? null : Number(row?.msrp) * quantity,
       map: numeric(row?.map) === null ? null : Number(row?.map) * quantity, note: 'Additional customer catalogue reference. Equipment and staffing remain subject to scope confirmation.' });
   };
+  const pricedIds = new Set<string>();
   for (const l of config.lines) {
+    if (pricedIds.has(l.catalogId)) continue;
+    pricedIds.add(l.catalogId);
     const oldQuantity = originalConfig.lines.filter(b => b.catalogId === l.catalogId).reduce((n,b) => n+b.quantity,0);
-    const added = Math.max(0,l.quantity-oldQuantity);
+    const added = Math.max(0,config.lines.filter(b => b.catalogId === l.catalogId).reduce((n,b) => n+b.quantity,0)-oldQuantity);
     if (!added) continue;
     const row = catalog.entryById.get(l.catalogId);
     publicLines.push({ label: `${added} × ${named(l.catalogId)}`, amount: numeric(row?.msrp) === null ? null : Number(row?.msrp)*added,
@@ -132,10 +135,10 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
   const upgrade = finishUpgrade(c);
   if (!finishingAllowed(c, c.finish)) pending.push('Finishing cannot fall below the included baseline. Only the defined Silver upgrade paths are selectable.');
   if (upgrade) {
-    const row = catalog.entryById.get(upgrade);
+    const row = catalog.post.find(p => p.id === upgrade);
     config.lines.push(lineFor(upgrade, c));
     // The baseline is already paid for. Only the authorised delta is added.
-    publicLines.push({ label: `${c.finish} finishing upgrade`, amount: numeric(row?.map), map: null, note: 'Defined per-booking upgrade delta; baseline finishing is already included.' });
+    publicLines.push({ label: `${c.finish} finishing upgrade`, amount: numeric(row?.benchmark), map: null, note: 'Defined per-booking upgrade delta; baseline finishing is already included.' });
     if (upgrade === 'POST-UP-01' || upgrade === 'POST-UP-02') {
       if (!baselineIds.has('EQ-CAM-03')) addResource('EQ-CAM-03');
     }
