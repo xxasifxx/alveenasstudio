@@ -58,6 +58,19 @@ test('Standard Silver Cinematic upgrade is 29800, with DIT but no implied field 
   assert.equal(r.lines.find(l=>l.label==='cinematic finishing upgrade')?.amount,29800);
   assert.ok(r.config.lines.some(l=>l.catalogId.startsWith('LAB-14-')));assert.equal(r.config.lines.some(l=>l.catalogId==='EQ-DIT-01'),false);
 });
+test('Budget Silver Cinematic finish adds only 51450 delta with capture and DIT prerequisites', () => {
+  const c={...newComponent('b'),objective:'budget' as const,band:'silver' as const,finish:'cinematic' as const};
+  const r=resolveComponent(c,'sialkot');
+  assert.equal(r.lines.find(l=>l.label==='cinematic finishing upgrade')?.amount,51450);
+  assert.ok(r.config.lines.some(l=>l.catalogId==='EQ-CAM-03'));
+  assert.ok(r.config.lines.some(l=>l.catalogId.startsWith('LAB-14-')));
+  assert.equal(r.config.lines.filter(l=>l.catalogId==='POST-FIN-01').length,1);
+});
+test('Separate roles cannot qualify as a Budget Bronze solo hybrid configuration', () => {
+  const c={...newComponent('b'),objective:'budget' as const,band:'bronze' as const,finish:'budget' as const,photoGender:'Female' as const,videoGender:'Male' as const};
+  assert.ok(resolveComponent(c,'sialkot').pending.some(n=>n.includes('hybrid operator')));
+  assert.equal(resolveProposal({...defaultProposal(),components:[c]}).total,null);
+});
 test('Included album is not charged twice', () => {
   const c={...newComponent('b'),album:true};const r=resolveComponent(c,'sialkot');
   assert.equal(r.lines.find(l=>l.label==='Album')?.amount,0);assert.equal(r.lines.find(l=>l.label==='Album')?.included,true);
