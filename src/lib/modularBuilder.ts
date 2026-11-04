@@ -1,0 +1,224 @@
+import { z } from 'zod';
+import { buildCatalog, buildRecipes, assembleConfigurationOutcome, recipeConfigurationSchema } from './commercial';
+import type { RecipeConfiguration, RecipeLine, PackageRecipe } from './commercial';
+import { builderConfiguration, builderRecipeId, type BuilderBand, type BuilderObjective, type BuilderRegion } from './packageBuilderEngine';
+import { buildWhatsAppHref } from './whatsapp';
+import { crewLabel, equipmentLabel, serviceLabel } from './productionPreview';
+
+const catalog = buildCatalog();
+const recipes = buildRecipes(catalog);
+export const objectives: BuilderObjective[] = ['budget', 'standard', 'cinematic'];
+export const bands: BuilderBand[] = ['bronze', 'silver', 'gold'];
+export const genders = ['Any', 'Female', 'Male'] as const;
+const genderSchema = z.enum(genders);
+const areaSchema = z.object({ name: z.string().max(100), photo: z.boolean(), video: z.boolean(), womenOnly: z.boolean() });
+const componentSchema = z.object({
+  id: z.string().max(100), kind: z.enum(['function', 'session']), name: z.string().max(100),
+  date: z.string().max(30), venue: z.string().max(200), hours: z.number().min(1).max(24),
+  photo: z.boolean(), video: z.boolean(), segregated: z.boolean(), simultaneous: z.boolean(),
+  areas: z.array(areaSchema).min(1).max(6), photoGender: genderSchema, videoGender: genderSchema,
+  professional: z.string().max(150), creative: z.enum(['Documentary', 'Posed portraits', 'Cinematic outdoor portraits']),
+  subjects: z.string().max(300), privacy: z.string().max(1000),
+  objective: z.enum(['budget', 'standard', 'cinematic']), band: z.enum(['bronze', 'silver', 'gold']),
+  finish: z.enum(['budget', 'standard', 'cinematic']), reels: z.number().int().min(0).max(20),
+  album: z.boolean(), extraPhoto: z.number().int().min(0).max(10), extraVideo: z.number().int().min(0).max(10),
+  options: z.record(z.boolean()), platinum: z.boolean(),
+});
+export const proposalSchema = z.object({ version: z.literal(1), region: z.enum(['lahore', 'twin-cities', 'sialkot']), components: z.array(componentSchema).min(1).max(12), notes: z.string().max(3000) });
+export type CoverageComponent = z.infer<typeof componentSchema>;
+export type Proposal = z.infer<typeof proposalSchema>;
+export function newComponent(id: string, name = 'Baraat', kind: CoverageComponent['kind'] = 'function'): CoverageComponent {
+  return { id, kind, name, date: '', venue: '', hours: 5, photo: true, video: kind === 'function', segregated: false, simultaneous: true,
+    areas: [{ name: 'Main function', photo: true, video: true, womenOnly: false }], photoGender: 'Any', videoGender: 'Any', professional: '',
+    creative: kind === 'session' ? 'Posed portraits' : 'Documentary', subjects: 'Couple, family and guests', privacy: '',
+    objective: 'standard', band: 'bronze', finish: 'standard', reels: 0, album: false, extraPhoto: 0, extraVideo: 0, options: {}, platinum: false };
+}
+export const defaultProposal = (): Proposal => ({ version: 1, region: 'sialkot', components: [newComponent('baraat')], notes: '' });
+
+/** Access constraints are separate from gender preference. Inaccessible roles never satisfy an area. */
+export function coverageCapacity(c: CoverageComponent) {
+  const areas = c.segregated ? c.areas : [{ name: 'Main function', photo: c.photo, video: c.video, womenOnly: false }];
+  const assignments = areas.flatMap(a => (['photo', 'video'] as const).flatMap(media => {
+    if (!c[media] || !a[media]) return [];
+    const preferred = media === 'photo' ? c.photoGender : c.videoGender;
+    return [{ area: a.name, media, gender: a.womenOnly ? 'Female' : preferred, restricted: a.womenOnly && preferred === 'Male' }];
+  }));
+  const count = (media: 'photo' | 'video') => {
+    const selected = assignments.filter(a => a.media === media);
+    if (c.simultaneous) return selected.length;
+    const specific = new Set(selected.map(a => a.gender).filter(g => g !== 'Any'));
+    return Math.max(selected.length ? 1 : 0, specific.size);
+  };
+  return { photo: count('photo') + c.extraPhoto, video: count('video') + c.extraVideo, assignments };
+}
+
+export type PublicLine = { label: string; amount: number | null; map: number | null; note: string; included?: boolean };
+const numeric = (v: unknown): number | null => typeof v === 'number' && Number.isFinite(v) ? v : null;
+export const money = (n: number | null) => n === null ? 'Awaiting quotation' : `PKR ${n.toLocaleString('en-PK')}`;
+const named = (id: string) => id.startsWith('LAB-') ? crewLabel(id) : id.startsWith('EQ-') ? equipmentLabel(id).label : serviceLabel(id).label;
+function lineFor(id: string, c: CoverageComponent, quantity = 1): RecipeLine {
+  const row = catalog.entryById.get(id);
+  if (!row?.billingUnit) throw new Error(`Resource missing: ${id}`);
+  const labor = catalog.laborMatrix.find(l => l.id === id);
+  return { catalogId: id, inclusion: 'included', quantity, billingUnit: row.billingUnit,
+    ...(labor ? { craft: labor.roleFamily ?? '', eventDays: 1 } : id.startsWith('EQ-') ? { rentalDays: 1 } : { serviceUnits: 1 }),
+    functions: [c.name], requires: [], provenance: { sources: [], rules: [], conflicts: [], rulings: [] } };
+}
+const finishUpgrade = (c: CoverageComponent): string | null => {
+  if (c.finish === c.objective) return null;
+  if (c.band !== 'silver') return null;
+  if (c.objective === 'budget') return c.finish === 'standard' ? 'POST-UP-01' : c.finish === 'cinematic' ? 'POST-UP-02' : null;
+  return c.objective === 'standard' && c.finish === 'cinematic' ? 'POST-UP-03' : null;
+};
+export function finishingAllowed(c: CoverageComponent, finish: BuilderObjective) {
+  if (finish === c.objective) return true;
+  return c.band === 'silver' && objectives.indexOf(finish) > objectives.indexOf(c.objective);
+}
+
+export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
+  const recipe = recipes.find(r => r.id === builderRecipeId(c.objective, c.band));
+  if (!recipe) throw new Error('Unknown production configuration');
+  const config = builderConfiguration({ region, functions: [c.name], arcDays: 1, objective: c.objective, band: c.band, options: c.options });
+  const baselineIds = new Set(config.lines.map(l => l.catalogId));
+  const capacity = coverageCapacity(c);
+  const notes: string[] = [];
+  const publicLines: PublicLine[] = [];
+  const pending: string[] = [];
+  const addResource = (id: string, quantity = 1) => {
+    if (quantity <= 0) return;
+    const existing = config.lines.find(l => l.catalogId === id);
+    if (existing) existing.quantity += quantity;
+    else config.lines.push(lineFor(id, c, quantity));
+    const row = catalog.entryById.get(id);
+    publicLines.push({ label: `${quantity} × ${named(id)}`, amount: numeric(row?.msrp) === null ? null : Number(row?.msrp) * quantity,
+      map: numeric(row?.map) === null ? null : Number(row?.map) * quantity, note: 'Additional customer catalogue reference. Equipment and staffing remain subject to scope confirmation.' });
+  };
+  const photoBase = config.lines.filter(l => /^LAB-0[12]-/.test(l.catalogId)).reduce((n,l) => n + l.quantity, 0);
+  const videoBase = config.lines.filter(l => /^LAB-0[456]-/.test(l.catalogId)).reduce((n,l) => n + l.quantity, 0);
+  const hybrid = c.objective === 'budget' && c.band === 'bronze';
+  if (hybrid && c.photo && c.video && (c.simultaneous || c.photoGender !== c.videoGender)) {
+    pending.push('Budget Bronze uses one hybrid operator. Separate or simultaneous photo/video assignments need a different configuration.');
+  }
+  if (!hybrid) {
+    const photoId = c.objective === 'cinematic' ? 'LAB-02-L4' : 'LAB-01-L2';
+    const videoId = c.objective === 'cinematic' ? 'LAB-05-L4' : 'LAB-04-L2';
+    const morePhoto = Math.max(0, capacity.photo - photoBase), moreVideo = Math.max(0, capacity.video - videoBase);
+    addResource(photoId, morePhoto); addResource(videoId, moreVideo);
+    if (morePhoto + moreVideo > 0) pending.push('Additional camera kits and access-specific staffing need quotation.');
+  } else if (capacity.photo > 1 || capacity.video > 1) pending.push('One hybrid operator cannot cover these separate areas. Choose a larger configuration.');
+  if (!c.photo || !c.video || c.kind === 'session') {
+    pending.push('This is a tailored scope, not the full package. The desk must price the requested media or session; no automatic package discount is assumed.');
+  }
+  if (!c.photo && !c.video) pending.push('Select photography or videography.');
+  if (capacity.assignments.length === 0) pending.push('Select media in at least one coverage area.');
+  if (capacity.assignments.some(a => a.restricted)) notes.push('Women-only access requires a female operator in that area. The male preference remains a request for accessible areas.');
+  if (c.professional.trim()) pending.push(`${c.professional.trim()} is a named-professional request. Individual acceptance, role, date and price need confirmation.`);
+  if (c.hours > 5) pending.push('Coverage exceeds the catalogue standard shift. Overtime or additional shifts need quotation.');
+  if (c.creative === 'Cinematic outdoor portraits') {
+    notes.push('Cinematic outdoor portraits describe the desired look, not a mandatory Cinematic production tier.');
+    if (!baselineIds.has('LAB-02-L4')) addResource('LAB-02-L4');
+    pending.push('Outdoor light, location permission, travel and the portrait brief need confirmation.');
+  }
+  const upgrade = finishUpgrade(c);
+  if (!finishingAllowed(c, c.finish)) pending.push('Finishing cannot fall below the included baseline. Only the defined Silver upgrade paths are selectable.');
+  if (upgrade) {
+    const row = catalog.entryById.get(upgrade);
+    config.lines.push(lineFor(upgrade, c));
+    // The baseline is already paid for. Only the authorised delta is added.
+    publicLines.push({ label: `${c.finish} finishing upgrade`, amount: numeric(row?.map), map: null, note: 'Defined per-booking upgrade delta; baseline finishing is already included.' });
+    if (upgrade === 'POST-UP-01' || upgrade === 'POST-UP-02') {
+      if (!baselineIds.has('EQ-CAM-03')) addResource('EQ-CAM-03');
+    }
+    if (upgrade === 'POST-UP-01' && !baselineIds.has('LAB-06-L4')) addResource('LAB-06-L4');
+    if ((upgrade === 'POST-UP-02' || upgrade === 'POST-UP-03') && !config.lines.some(l => l.catalogId.startsWith('LAB-14-'))) addResource('LAB-14-L2');
+    notes.push(upgrade === 'POST-UP-01' ? 'Standard finishing requires 4K/10-bit capture and a qualified cinema gimbal operator.' : 'Cinematic finishing requires suitable source capture, DIT handoff and Cinematic delivery obligations. Field kit is not included by implication.');
+  }
+  const finishRow = catalog.post.find(p => p.id === `POST-FIN-0${objectives.indexOf(c.finish) + 1}`);
+  if (c.reels > 0) publicLines.push({ label: `${c.reels} social reel${c.reels === 1 ? '' : 's'}`, amount: null, map: null, note: 'Reel duration, edit and aspect ratio need quotation. An included teaser is not charged again as a reel.' });
+  if (c.album) {
+    const included = config.lines.some(l => l.catalogId.startsWith('PRN-'));
+    if (included) publicLines.push({ label: 'Album', amount: 0, map: null, included: true, note: 'Physical delivery already included in this package. Changes to size or extra copies need quotation.' });
+    else {
+      const row = catalog.print.find(p => p.id === 'PRN-01');
+      publicLines.push({ label: row?.product ?? 'Album', amount: numeric(row?.msrp), map: numeric(row?.map), note: row?.specification ?? 'Specification to confirm' });
+      config.lines.push(lineFor('PRN-01', c));
+    }
+  }
+  const outcome = assembleConfigurationOutcome(catalog, recipe, recipeConfigurationSchema.parse(config));
+  if (outcome.outcome !== 'eligible') pending.push('The production qualification checks require desk review. See the qualification details.');
+  if (config.provisional) pending.push('This package has provisional source counts. The desk confirms its final scope.');
+  if (c.platinum) pending.push('Platinum attendance needs a named leader, attendance dates and approved substitution terms.');
+  const packageRow = catalog.packages.find(p => p.id === recipe.packageRef);
+  const baseAmount = !c.photo || !c.video || c.kind === 'session' ? null : numeric(packageRow?.oneDayMsrp);
+  const base: PublicLine = { label: `${c.name}: ${c.objective} ${c.band}`, amount: baseAmount, map: baseAmount === null ? null : numeric(packageRow?.oneDayMap),
+    note: baseAmount === null ? `Full-package comparison reference: ${money(numeric(packageRow?.oneDayMsrp))}. Not a price for this tailored scope.` : 'Proposed one-day MSRP reference. Included crew, kit, baseline finishing and physical delivery are not charged again.' };
+  publicLines.unshift(base);
+  const knownSubtotal = publicLines.reduce((n,l) => n + (l.amount ?? 0), 0);
+  const unresolved = pending.length > 0 || publicLines.some(l => l.amount === null);
+  return { component: c, recipe, config, capacity, lines: publicLines, knownSubtotal, unresolved, notes, pending, outcome, finishScope: finishRow?.scope ?? '',
+    crew: config.lines.filter(l => l.catalogId.startsWith('LAB-')).map(l => ({ label: named(l.catalogId), quantity: l.quantity })),
+    included: config.lines.filter(l => !l.catalogId.startsWith('LAB-') && !l.catalogId.startsWith('POST-UP')).map(l => ({ label: named(l.catalogId), quantity: l.quantity })) };
+}
+
+export function resolveProposal(p: Proposal) {
+  const components = p.components.map(c => resolveComponent(c, p.region));
+  const sameDate = p.components.some((c,i) => c.date && p.components.some((d,j) => i !== j && d.date === c.date));
+  const knownSubtotal = components.reduce((n,c) => n + c.knownSubtotal, 0);
+  // Multiple functions on one attendance day are not two automatically billable shifts.
+  const unresolved = sameDate || components.some(c => c.unresolved);
+  return { components, knownSubtotal: sameDate ? null : knownSubtotal, unresolved, total: unresolved ? null : knownSubtotal,
+    notes: sameDate ? ['Components share an attendance date. The desk consolidates shared crew, finishing and attendance before quotation; no duplicate shift total is shown.'] : [] };
+}
+
+export function proposalMessage(p: Proposal) {
+  const resolved = resolveProposal(p);
+  const lines = ['Hello Dignitas,', 'Please review my configured wedding proposal.', `Region: ${p.region}`, ''];
+  for (const r of resolved.components) {
+    const c = r.component;
+    lines.push(`${c.kind === 'session' ? 'Separate session' : 'Function'}: ${c.name}`, `Date: ${c.date || 'To confirm'}; venue: ${c.venue || 'To confirm'}; hours: ${c.hours}`,
+      `Media: ${[c.photo ? 'Photography' : '', c.video ? 'Videography' : ''].filter(Boolean).join(' + ') || 'None selected'}`,
+      `Coverage: ${c.segregated ? 'Separate areas' : 'Shared area'}; ${c.simultaneous ? 'simultaneous' : 'sequential'}`,
+      ...r.capacity.assignments.map(a => `${a.area}: ${a.media}, ${a.gender} operator${a.restricted ? ' (women-only access overrides male preference here)' : ''}`),
+      `Minimum area capacity: ${r.capacity.photo} photo, ${r.capacity.video} video assignments`,
+      `Personnel preferences: photographer ${c.photoGender}; videographer ${c.videoGender}; named professional ${c.professional || 'None'}`,
+      `Subjects: ${c.subjects}`, `Creative outcome: ${c.creative}`, `Privacy: ${c.privacy || 'To confirm'}`,
+      `Proposed production: ${c.objective} ${c.band}; finishing: ${c.finish}`, `Finishing scope: ${r.finishScope}`,
+      `Required full-package crew: ${r.crew.map(l => `${l.quantity} ${l.label}`).join('; ')}`,
+      ...r.lines.map(l => `${l.label}: ${l.included ? 'Included' : money(l.amount)}. ${l.note}`),
+      `Platinum requested: ${c.platinum ? 'Yes, named attendance to confirm' : 'No'}`,
+      ...r.notes, ...r.pending, '');
+  }
+  lines.push(...resolved.notes, `Known customer references: ${money(resolved.knownSubtotal)}`, `Indicative total: ${money(resolved.total)}`,
+    `Other requirements: ${p.notes || 'None'}`, 'Please confirm scope, suitable professionals and the final quotation. No availability or booking is confirmed.', 'Sent from photo-studio.online');
+  return lines.join('\n');
+}
+export const proposalHref = (p: Proposal) => buildWhatsAppHref(proposalMessage(p));
+export function encodeProposal(p: Proposal) {
+  return btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(proposalSchema.parse(p))))).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
+}
+export function decodeProposal(encoded: string): Proposal | null {
+  try {
+    if (encoded.length > 60000) return null;
+    const text = new TextDecoder().decode(Uint8Array.from(atob(encoded.replaceAll('-', '+').replaceAll('_', '/')), c => c.charCodeAt(0)));
+    const parsed = proposalSchema.safeParse(JSON.parse(text));
+    return parsed.success ? parsed.data : null;
+  } catch { return null; }
+}
+/** Legacy brief fields and function names keep their existing meanings. */
+export function proposalFromSearch(search: string): { proposal: Proposal; invalid: boolean } {
+  const q = new URLSearchParams(search), encoded = q.get('scope');
+  if (encoded) { const p = decodeProposal(encoded); return { proposal: p ?? defaultProposal(), invalid: !p }; }
+  const legacy = q.get('plan') || q.get('brief');
+  let values: Record<string, unknown> = Object.fromEntries(q);
+  if (legacy) { try { values = JSON.parse(legacy); } catch { return { proposal: defaultProposal(), invalid: true }; } }
+  const region = ['lahore','twin-cities','sialkot'].includes(String(values.region)) ? values.region as BuilderRegion : 'sialkot';
+  const functions = Array.isArray(values.functions) ? values.functions.filter((f): f is string => typeof f === 'string') : String(values.functions || values.function || 'Baraat').split(',');
+  const components = functions.slice(0,12).map((fn,i) => {
+    const c = newComponent(`legacy-${i}`, fn);
+    if (objectives.includes(values.objective as BuilderObjective)) { c.objective = values.objective as BuilderObjective; c.finish = c.objective; }
+    if (bands.includes(values.band as BuilderBand)) c.band = values.band as BuilderBand;
+    if (values.options && typeof values.options === 'object') c.options = z.record(z.boolean()).safeParse(values.options).success ? z.record(z.boolean()).parse(values.options) : {};
+    return c;
+  });
+  return { proposal: { version: 1, region, components: components.length ? components : [newComponent('baraat')], notes: values.arcDays === 3 ? 'Imported three-day wedding arc. Confirm dates and shared attendance with the desk.' : '' }, invalid: false };
+}
