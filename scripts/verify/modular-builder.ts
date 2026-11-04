@@ -38,14 +38,21 @@ test('Photo-only tailored price is unknown, never whole-package MSRP or wholesal
   const c=newComponent('b');c.video=false;const r=resolveComponent(c,'sialkot');
   assert.equal(r.lines[0].amount,null);assert.equal(resolveProposal({...defaultProposal(),components:[c]}).total,null);
 });
-test('Nine production cells keep baseline finish and Silver-only upgrades', () => {
+test('Finishing rises on any production cell and never falls below baseline', () => {
   for(const objective of ['budget','standard','cinematic'] as const) for(const band of ['bronze','silver','gold'] as const) {
     const c={...newComponent('b'),objective,band,finish:objective};
-    assert.ok(finishingAllowed(c,objective));
     for(const finish of ['budget','standard','cinematic'] as const) {
-      assert.equal(finishingAllowed(c,finish), finish===objective || (band==='silver' && ['budget','standard','cinematic'].indexOf(finish)>['budget','standard','cinematic'].indexOf(objective)));
+      assert.equal(finishingAllowed(c,finish), ['budget','standard','cinematic'].indexOf(finish) >= ['budget','standard','cinematic'].indexOf(objective));
     }
   }
+});
+test('Non-Silver finishing upgrade is selectable, unpriced and desk-quoted', () => {
+  const c={...newComponent('b'),objective:'standard' as const,band:'gold' as const,finish:'cinematic' as const};
+  const r=resolveComponent(c,'sialkot');
+  assert.equal(r.lines.some(l=>l.label.includes('finishing upgrade')),false);
+  assert.ok(r.pending.some(n=>n.includes('no defined catalogue delta')));
+  assert.ok(r.finishScope.includes('fine-art grading'));
+  assert.equal(resolveProposal({...defaultProposal(),components:[c]}).total,null);
 });
 test('Budget Silver Standard finish adds delta 21650 and qualified 10-bit capture/gimbal', () => {
   const c={...newComponent('b'),objective:'budget' as const,band:'silver' as const,finish:'standard' as const};
