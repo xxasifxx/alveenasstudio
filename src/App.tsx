@@ -139,7 +139,7 @@ const App = () => (
               <Route path="/hospitality-proposal" element={<Navigate to="/match" replace />} />
               <Route path="/partnership-proposal" element={<Navigate to="/match" replace />} />
               <Route path="/property-marketing-partnership" element={<Navigate to="/match" replace />} />
-              <Route path="/package-builder-demo" element={<Navigate to="/match" replace />} />
+              <Route path="/package-builder-demo" element={<Navigate to="/package-builder" replace />} />
               <Route path="/dignitas-luxury-adventures" element={<Navigate to="/" replace />} />
               <Route path="/dignitas-romantic-getaway" element={<Navigate to="/" replace />} />
               <Route path="/atelier" element={<Navigate to="/" replace />} />
