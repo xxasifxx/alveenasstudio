@@ -65,6 +65,8 @@ const named = (id: string) => {
   const role = catalog.laborMatrix.find(l => l.id === id);
   return role ? `${publicLevelName(role.levelCode)} ${role.roleFamily ?? 'operator'}` : catalog.entryById.get(id)?.item ?? 'Scoped service';
 };
+// R-020 names the level, not only the family: Budget Silver → Standard finishing needs a Lead Cinema Gimbal Operator.
+const UPGRADE_MIN_LEVEL: Record<string, Record<string, string>> = { 'POST-UP-01': { 'LAB-06': 'L4' } };
 /** Resolve a labor spec (family "LAB-09" or exact "LAB-10-L4") to an assignable row.
  *  A family resolves to its lowest level that carries a customer price. */
 export function operatorFor(spec: string): string | null {
@@ -73,8 +75,8 @@ export function operatorFor(spec: string): string | null {
     .sort((a, b) => (a.levelNumber ?? 9) - (b.levelNumber ?? 9));
   return rows[0]?.id ?? null;
 }
-const satisfies = (lines: { catalogId: string }[], spec: string) =>
-  lines.some(l => /-L\d$/.test(spec) ? l.catalogId === spec || (l.catalogId.slice(0, -1) === spec.slice(0, -1) && Number(l.catalogId.slice(-1)) >= Number(spec.slice(-1))) : l.catalogId.startsWith(`${spec}-`));
+const satisfies = (lines: { catalogId?: string }[], spec: string) =>
+  lines.map(l => ({ catalogId: l.catalogId ?? '' })).some(l => /-L\d$/.test(spec) ? l.catalogId === spec || (l.catalogId.slice(0, -1) === spec.slice(0, -1) && Number(l.catalogId.slice(-1)) >= Number(spec.slice(-1))) : l.catalogId.startsWith(`${spec}-`));
 function lineFor(id: string, c: CoverageComponent, quantity = 1): RecipeLine {
   const row = catalog.entryById.get(id);
   if (!row?.billingUnit) throw new Error(`Resource missing: ${id}`);
@@ -171,7 +173,7 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
     // Capture prerequisites come from the catalogue's upgrade matrix (R-035), not page logic.
     const prereq = FINISHING_UPGRADE_PREREQUISITES.get(upgrade);
     for (const eq of prereq?.equipment ?? []) if (!config.lines.some(l => l.catalogId === eq)) addResource(eq);
-    for (const fam of prereq?.laborFamilies ?? []) if (!satisfies(config.lines, fam)) { const op = operatorFor(fam); if (op) addResource(op); else pending.push(`Finishing upgrade needs ${fam} labor with no assignable rate.`); }
+    for (const family of prereq?.laborFamilies ?? []) { const fam = UPGRADE_MIN_LEVEL[upgrade]?.[family] ? `${family}-${UPGRADE_MIN_LEVEL[upgrade][family]}` : family; if (!satisfies(config.lines, fam)) { const op = operatorFor(fam); if (op) addResource(op); else pending.push(`Finishing upgrade needs ${fam} labor with no assignable rate.`); } }
     notes.push(upgrade === 'POST-UP-01' ? 'Standard finishing requires 4K/10-bit capture and a qualified cinema gimbal operator.' : 'Cinematic finishing requires suitable source capture, DIT handoff and Cinematic delivery obligations. Field kit is not included by implication.');
   } else if (c.finish !== c.objective) {
     // R-035: no defined delta outside the Managed Silver paths. Quote it, never imply one.
