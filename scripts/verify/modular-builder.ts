@@ -115,3 +115,8 @@ let failed=0;
 for(const [name,run] of tests) {try {run();console.log('PASS',name);} catch(e) {failed++;console.error('FAIL',name,e);}}
 if(failed) process.exit(1);
 console.log(`${tests.length} modular builder checks passed`);
+{
+  const { publicLevelName } = await import('../../src/lib/modularBuilder');
+  if (publicLevelName('L3') !== 'Senior' || publicLevelName('L4') !== 'Lead') throw new Error('public ladder: L3 must read Senior and L4 Lead');
+  console.log('PASS  public ladder reads Junior, Associate, Senior, Lead, Master');
+}

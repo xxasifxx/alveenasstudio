@@ -55,11 +55,15 @@ export function coverageCapacity(c: CoverageComponent) {
 export type PublicLine = { label: string; amount: number | null; map: number | null; note: string; included?: boolean };
 const numeric = (v: unknown): number | null => typeof v === 'number' && Number.isFinite(v) ? v : null;
 export const money = (n: number | null) => n === null ? 'Awaiting quotation' : `PKR ${n.toLocaleString('en-PK')}`;
+// Current ladder: Junior, Associate, Senior, Lead, Master. Leads are seniors with a specialization.
+// Source rows keep the workbook names; only the public label changes.
+export const PUBLIC_LEVEL_NAMES: Record<string, string> = { L1: 'Junior', L2: 'Associate', L3: 'Senior', L4: 'Lead', L5: 'Master' };
+export const publicLevelName = (code: string | null | undefined) => (code && PUBLIC_LEVEL_NAMES[code]) || 'Qualified';
 const named = (id: string) => {
   const label = id.startsWith('LAB-') ? crewLabel(id) : id.startsWith('EQ-') ? equipmentLabel(id).label : serviceLabel(id).label;
   if (label !== id) return label;
   const role = catalog.laborMatrix.find(l => l.id === id);
-  return role ? `${role.levelName ?? 'Qualified'} ${role.roleFamily ?? 'operator'}` : catalog.entryById.get(id)?.item ?? 'Scoped service';
+  return role ? `${publicLevelName(role.levelCode)} ${role.roleFamily ?? 'operator'}` : catalog.entryById.get(id)?.item ?? 'Scoped service';
 };
 function lineFor(id: string, c: CoverageComponent, quantity = 1): RecipeLine {
   const row = catalog.entryById.get(id);
