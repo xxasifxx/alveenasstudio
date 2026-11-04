@@ -1,3 +1,4 @@
+import { internalPackageCosts } from '../internal/package-costs';
 /* Commercial catalog foundation checks (Slice 1).
  * Seeds must match the workbook manifest exactly; catalog laws and governing
  * rulings must be traceable. Legacy package-builder pins are untouched and
@@ -26,7 +27,7 @@ function check(name: string, ok: boolean) {
 
 let catalog: ReturnType<typeof buildCatalog> | null = null;
 try {
-  catalog = buildCatalog();
+  catalog = buildCatalog({ internalCosts: internalPackageCosts });
   check('catalog builds without violations', true);
 } catch (err) {
   check('catalog builds without violations', false);

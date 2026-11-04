@@ -1,3 +1,4 @@
+import { internalPackageCosts } from '../internal/package-costs';
 // Slice 4 verification: resource costing and commercial viability (spec §8–§9).
 // Expectations are pinned from the published catalog and the costing engine.
 // Nothing here derives a resource cost from the historical package price.
@@ -52,7 +53,7 @@ const withLine = (c: RecipeConfiguration, line: Partial<RecipeLine> & { catalogI
   return n;
 };
 
-const catalog: CommercialCatalog = buildCatalog();
+const catalog: CommercialCatalog = buildCatalog({ internalCosts: internalPackageCosts });
 const recipes = buildRecipes(catalog);
 if (recipes.length !== 9) {
   console.error('Slice 4 suite requires the nine recipes; aborting.');
