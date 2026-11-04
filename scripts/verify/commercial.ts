@@ -100,7 +100,7 @@ if (catalog) {
   );
   check(
     'null money cells survive ingestion and the ruling merge',
-    moneyNullsPreserved(masterIndexRows as unknown as CatalogEntry[], entries).length === 0,
+    moneyNullsPreserved(masterIndexRows.map((r) => ({ ...r, ...(internalPackageCosts[r.id] ?? {}) })) as unknown as CatalogEntry[], entries).length === 0,
   );
 
   // Semantic correction A behavior: explicit zero vs unknown (null).
