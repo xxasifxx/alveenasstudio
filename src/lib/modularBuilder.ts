@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { buildCatalog, buildRecipes, assembleConfigurationOutcome, recipeConfigurationSchema } from './commercial';
+import { buildCatalog, buildRecipes, assembleConfigurationOutcome, recipeConfigurationSchema, resolveEquipmentLaborGate, FINISHING_UPGRADE_PREREQUISITES } from './commercial';
 import type { RecipeLine } from './commercial';
 import { builderConfiguration, builderRecipeId, type BuilderBand, type BuilderObjective, type BuilderRegion } from './packageBuilderEngine';
 import { buildWhatsAppHref } from './whatsapp';
@@ -65,6 +65,16 @@ const named = (id: string) => {
   const role = catalog.laborMatrix.find(l => l.id === id);
   return role ? `${publicLevelName(role.levelCode)} ${role.roleFamily ?? 'operator'}` : catalog.entryById.get(id)?.item ?? 'Scoped service';
 };
+/** Resolve a labor spec (family "LAB-09" or exact "LAB-10-L4") to an assignable row.
+ *  A family resolves to its lowest level that carries a customer price. */
+export function operatorFor(spec: string): string | null {
+  if (/-L\d$/.test(spec)) return catalog.entryById.has(spec) ? spec : null;
+  const rows = catalog.laborMatrix.filter(l => l.id.startsWith(`${spec}-`) && numeric(catalog.entryById.get(l.id)?.msrp) !== null)
+    .sort((a, b) => (a.levelNumber ?? 9) - (b.levelNumber ?? 9));
+  return rows[0]?.id ?? null;
+}
+const satisfies = (lines: { catalogId: string }[], spec: string) =>
+  lines.some(l => /-L\d$/.test(spec) ? l.catalogId === spec || (l.catalogId.slice(0, -1) === spec.slice(0, -1) && Number(l.catalogId.slice(-1)) >= Number(spec.slice(-1))) : l.catalogId.startsWith(`${spec}-`));
 function lineFor(id: string, c: CoverageComponent, quantity = 1): RecipeLine {
   const row = catalog.entryById.get(id);
   if (!row?.billingUnit) throw new Error(`Resource missing: ${id}`);
@@ -100,6 +110,15 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
     const existing = config.lines.find(l => l.catalogId === id);
     if (existing) existing.quantity += quantity;
     else config.lines.push(lineFor(id, c, quantity));
+    if (id.startsWith('EQ-')) {
+      const gate = resolveEquipmentLaborGate(catalog, id);
+      for (const spec of gate?.laborSpecs ?? []) {
+        if (satisfies(config.lines, spec)) continue;
+        const op = operatorFor(spec);
+        if (op) { addResource(op); notes.push(`${named(id)} needs ${gate?.expects}. The operator is added; a surcharge never replaces the operator.`); }
+        else pending.push(`${named(id)} needs ${gate?.expects}, which has no assignable catalogue rate.`);
+      }
+    }
     const row = catalog.entryById.get(id);
     publicLines.push({ label: `${quantity} × ${named(id)}`, amount: numeric(row?.msrp) === null ? null : Number(row?.msrp) * quantity,
       map: numeric(row?.map) === null ? null : Number(row?.map) * quantity, note: 'Additional customer catalogue reference. Equipment and staffing remain subject to scope confirmation.' });
@@ -149,11 +168,10 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
     config.lines.push(lineFor(upgrade, c));
     // The baseline is already paid for. Only the authorised delta is added.
     publicLines.push({ label: `${c.finish} finishing upgrade`, amount: numeric(row?.benchmark), map: null, note: 'Defined per-booking upgrade delta; baseline finishing is already included.' });
-    if (upgrade === 'POST-UP-01' || upgrade === 'POST-UP-02') {
-      if (!baselineIds.has('EQ-CAM-03')) addResource('EQ-CAM-03');
-    }
-    if (upgrade === 'POST-UP-01' && !baselineIds.has('LAB-06-L4')) addResource('LAB-06-L4');
-    if ((upgrade === 'POST-UP-02' || upgrade === 'POST-UP-03') && !config.lines.some(l => l.catalogId.startsWith('LAB-14-'))) addResource('LAB-14-L2');
+    // Capture prerequisites come from the catalogue's upgrade matrix (R-035), not page logic.
+    const prereq = FINISHING_UPGRADE_PREREQUISITES.get(upgrade);
+    for (const eq of prereq?.equipment ?? []) if (!config.lines.some(l => l.catalogId === eq)) addResource(eq);
+    for (const fam of prereq?.laborFamilies ?? []) if (!satisfies(config.lines, fam)) { const op = operatorFor(fam); if (op) addResource(op); else pending.push(`Finishing upgrade needs ${fam} labor with no assignable rate.`); }
     notes.push(upgrade === 'POST-UP-01' ? 'Standard finishing requires 4K/10-bit capture and a qualified cinema gimbal operator.' : 'Cinematic finishing requires suitable source capture, DIT handoff and Cinematic delivery obligations. Field kit is not included by implication.');
   } else if (c.finish !== c.objective) {
     // R-035: no defined delta outside the Managed Silver paths. Quote it, never imply one.
@@ -171,7 +189,11 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
     }
   }
   const outcome = assembleConfigurationOutcome(catalog, recipe, recipeConfigurationSchema.parse(config));
-  if (outcome.outcome !== 'eligible') pending.push('The production qualification checks require desk review. See the qualification details.');
+  const blocking = outcome.findings.filter(f => f.severity === 'ineligible');
+  for (const f of blocking.slice(0, 4)) pending.push(`Qualification gate: ${f.message}`);
+  if (outcome.outcome !== 'eligible' && blocking.length === 0) pending.push('The production qualification checks require desk review.');
+  const conflicts = outcome.dimensions.sourceConflicts.map(d => ({ id: d.conflictId, topic: d.topic ?? d.conflictId, bearing: d.bearing }));
+  if (conflicts.some(d => d.bearing === 'provisional-until-costing')) pending.push(`Open rate-card conflicts on this package (${conflicts.filter(d => d.bearing === 'provisional-until-costing').map(d => d.id).join(', ')}) need a desk decision before the final quote.`);
   if (config.provisional) pending.push('This package has provisional source counts. The desk confirms its final scope.');
   if (c.platinum) {
     const id = `PROG-PLAT-0${objectives.indexOf(c.objective)+1}`;
@@ -186,20 +208,30 @@ export function resolveComponent(c: CoverageComponent, region: BuilderRegion) {
   publicLines.unshift(base);
   const knownSubtotal = publicLines.reduce((n,l) => n + (l.amount ?? 0), 0);
   const unresolved = pending.length > 0 || publicLines.some(l => l.amount === null);
-  return { component: c, recipe, config, capacity, lines: publicLines, knownSubtotal, unresolved, notes, pending, outcome, finishScope: finishRow?.scope ?? '',
+  return { component: c, recipe, config, capacity, conflicts, lines: publicLines, knownSubtotal, unresolved, notes, pending, outcome, finishScope: finishRow?.scope ?? '',
     crew: config.lines.filter(l => l.catalogId.startsWith('LAB-')).map(l => ({ label: named(l.catalogId), quantity: l.quantity })),
     included: config.lines.filter(l => !l.catalogId.startsWith('LAB-') && !l.catalogId.startsWith('POST-UP')).map(l => ({ label: named(l.catalogId), quantity: l.quantity })) };
 }
 
 export function resolveProposal(p: Proposal) {
   const components = p.components.map(c => resolveComponent(c, p.region));
-  const sameDate = p.components.some((c,i) => c.date && p.components.some((d,j) => i !== j && d.date === c.date));
-  const knownSubtotal = components.reduce((n,c) => n + c.knownSubtotal, 0);
-  // Multiple functions on one attendance day are not two automatically billable shifts.
-  const sharedBooking = p.components.length > 1;
-  const unresolved = sharedBooking || components.some(c => c.unresolved);
-  return { components, knownSubtotal: sharedBooking ? null : knownSubtotal, unresolved, total: unresolved ? null : knownSubtotal,
-    notes: sharedBooking ? [sameDate ? 'Components share an attendance date. The desk consolidates shared crew, finishing and attendance before quotation; no duplicate shift total is shown.' : 'Component references are not added into a booking total. The desk consolidates shared attendance, finishing and included delivery before quotation.'] : [] };
+  const dates = p.components.map(c => c.date);
+  const missingDate = p.components.length > 1 && dates.some(d => !d);
+  const sharedDates = [...new Set(dates.filter((d, i) => d && dates.indexOf(d) !== i))];
+  // Platinum attendance is per distinct attended day (PROG-PLAT), not per function.
+  for (const d of sharedDates) {
+    const plat = components.filter(r => r.component.date === d && r.component.platinum);
+    for (const r of plat.slice(1)) for (const l of r.lines) if (l.label.startsWith('Platinum')) { l.amount = 0; l.included = true; l.note = `Same attendance day as ${plat[0].component.name}; counted once.`; }
+  }
+  for (const r of components) r.knownSubtotal = r.lines.reduce((n, l) => n + (l.amount ?? 0), 0);
+  const notes: string[] = [];
+  if (sharedDates.length) notes.push(`Functions on ${sharedDates.join(', ')} share one attendance day. The desk consolidates shared crew and finishing; their package references are not added together.`);
+  if (missingDate) notes.push('Add a date to every component so separate days can be totalled and shared days consolidated.');
+  // Separate dates are separate production days: their references add. Shared or unknown dates do not.
+  const additive = !missingDate && sharedDates.length === 0;
+  const knownSubtotal = additive ? components.reduce((n, c) => n + c.knownSubtotal, 0) : null;
+  const unresolved = !additive || components.some(c => c.unresolved);
+  return { components, knownSubtotal, unresolved, total: unresolved ? null : knownSubtotal, notes };
 }
 
 export function proposalMessage(p: Proposal) {
@@ -218,6 +250,7 @@ export function proposalMessage(p: Proposal) {
       `Required full-package crew: ${r.crew.map(l => `${l.quantity} ${l.label}`).join('; ')}`,
       ...r.lines.map(l => `${l.label}: ${l.included ? 'Included' : money(l.amount)}. ${l.note}`),
       `Platinum requested: ${c.platinum ? 'Yes, named attendance to confirm' : 'No'}`,
+      ...(r.conflicts.length ? [`Rate-card conflicts: ${r.conflicts.map(d => `${d.id} ${d.topic}`).join('; ')}`] : []),
       ...r.notes, ...r.pending, '');
   }
   lines.push(...resolved.notes, `Known customer references: ${money(resolved.knownSubtotal)}`, `Indicative total: ${money(resolved.total)}`,
