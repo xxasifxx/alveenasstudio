@@ -19,7 +19,7 @@ export {
   CatalogValidationError,
   EXPECTED_COUNTS,
 } from './ingest'
-export type { CommercialCatalog, CatalogIssue } from './ingest'
+export type { CommercialCatalog, CatalogIssue, InternalCosts } from './ingest'
 export {
   PACKAGE_OBJECTIVES,
   PACKAGE_BANDS,

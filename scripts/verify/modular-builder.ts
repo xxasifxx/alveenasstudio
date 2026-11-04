@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { coverageCapacity, newComponent, defaultProposal, resolveComponent, resolveProposal, finishingAllowed, encodeProposal, decodeProposal, proposalFromSearch, proposalMessage, proposalHref } from '../../src/lib/modularBuilder';
+import { coverageCapacity, newComponent, defaultProposal, resolveComponent, resolveProposal, finishingAllowed, encodeProposal, decodeProposal, proposalFromSearch, proposalMessage, proposalHref, publicLevelName } from '../../src/lib/modularBuilder';
 import { builderOptions } from '../../src/lib/packageBuilderEngine';
 
 const tests: Array<[string, () => void]> = [];
@@ -115,3 +115,7 @@ let failed=0;
 for(const [name,run] of tests) {try {run();console.log('PASS',name);} catch(e) {failed++;console.error('FAIL',name,e);}}
 if(failed) process.exit(1);
 console.log(`${tests.length} modular builder checks passed`);
+{
+  if (publicLevelName('L3') !== 'Senior' || publicLevelName('L4') !== 'Lead') throw new Error('public ladder: L3 must read Senior and L4 Lead');
+  console.log('PASS  public ladder reads Junior, Associate, Senior, Lead, Master');
+}

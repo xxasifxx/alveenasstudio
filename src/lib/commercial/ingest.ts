@@ -138,16 +138,22 @@ function requireSameSet(scope: string, detailIds: string[], masterIds: Set<strin
  * Throws CatalogValidationError listing every violation; it never silently
  * drops or invents records.
  */
-export function buildCatalog(): CommercialCatalog {
+export type InternalCosts = Record<string, Partial<Record<'oneDayHc' | 'oneDayManagedWholesale' | 'threeDayHc' | 'threeDayManagedWholesale', number>>>
+
+// Public builds carry no hard-cost or wholesale figures. Internal tooling may
+// pass them in from outside src/ so they never reach the browser bundle.
+export function buildCatalog(options: { internalCosts?: InternalCosts } = {}): CommercialCatalog {
   const issues: CatalogIssue[] = []
   const advisories: CatalogAdvisory[] = []
+  const withCosts = <T extends { id: string }>(rows: readonly T[]): T[] =>
+    rows.map((r) => (options.internalCosts?.[r.id] ? { ...r, ...options.internalCosts[r.id] } : r))
 
-  const entries = collectParseIssues('master-index', masterIndexRows, catalogEntrySchema, issues)
+  const entries = collectParseIssues('master-index', withCosts(masterIndexRows), catalogEntrySchema, issues)
   const laborMatrix = collectParseIssues('labor-matrix', laborMatrixRows, laborMatrixSchema, issues)
   const equipment = collectParseIssues('equipment-detail', equipmentDetailRows, equipmentDetailSchema, issues)
   const post = collectParseIssues('post-detail', postDetailRows, postDetailSchema, issues)
   const print = collectParseIssues('print-detail', printDetailRows, printDetailSchema, issues)
-  const packages = collectParseIssues('package-detail', packageDetailRows, packageDetailSchema, issues)
+  const packages = collectParseIssues('package-detail', withCosts(packageDetailRows), packageDetailSchema, issues)
   const programs = collectParseIssues('program-detail', programDetailRows, programDetailSchema, issues)
   const rules = collectParseIssues('rules', ruleRows, ruleSchema, issues)
   const rateModels = collectParseIssues('rate-models', rateModelRows, rateModelSchema, issues)
