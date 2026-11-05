@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
   FILMS, LEVELS_FOR_ROLE, LEVEL_HELP, LEVEL_LABELS, PRODUCTS, RETOUCH_HOURS_PER_DAY, RETOUCH_PER_DAY,
-  ROLE_LABELS, briefFromSearch, briefHref, crewQuoteLine, dayName, defaultBrief, encodeBrief,
+  ROLE_LABELS, briefFromSearch, briefHref, crewQuoteLine, dayName, encodeBrief,
   estimateBrief, money, newCrewMember, newDay,
   type Brief, type CrewLevel, type CrewMember, type CrewRole, type Deliverables, type Preferences,
 } from '@/lib/quoteBuilder';
