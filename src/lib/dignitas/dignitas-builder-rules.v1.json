@@ -1,0 +1,2129 @@
+{
+  "version": "2026-11-04.decisions-v1",
+  "status": "implementation_decisions_for_indicative_public_builder",
+  "qualification_labels": {
+    "L1": "Junior",
+    "L2": "Associate",
+    "L3": "Senior",
+    "L4": "Lead",
+    "L5": "Master"
+  },
+  "level_craft_specific": true,
+  "no_dual_card_requirement": true,
+  "package_rules": [
+    {
+      "id": "PKG-01",
+      "roles": [
+        {
+          "family": "LAB-01|LAB-04",
+          "min_level": 2,
+          "count": 1
+        }
+      ],
+      "equipment": [
+        {
+          "rate_id": "EQ-CAM-02",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-01",
+          "quantity": 1,
+          "min_days": 1
+        }
+      ],
+      "restrictions": [
+        "solo hybrid operator must qualify at L2+ in the actually assigned craft",
+        "single resource cannot guarantee simultaneous photo and video"
+      ],
+      "physical": [],
+      "finishing": "Budget",
+      "notes": [],
+      "tier": "Budget",
+      "band": "Bronze",
+      "pricing": {
+        "1_day_map": 18000,
+        "1_day_msrp": 22000,
+        "1_day_peak": 35000,
+        "3_day_map": 52000,
+        "3_day_msrp": 65000,
+        "3_day_peak": 95000
+      },
+      "commercial_status": "working_benchmark_not_provider_confirmed"
+    },
+    {
+      "id": "PKG-02",
+      "roles": [
+        {
+          "family": "LAB-01",
+          "min_level": 2,
+          "count": 1
+        },
+        {
+          "family": "LAB-04",
+          "min_level": 1,
+          "count": 1
+        },
+        {
+          "family": "LAB-08",
+          "min_level": 1,
+          "count": 1
+        }
+      ],
+      "equipment": [
+        {
+          "rate_id": "EQ-CAM-02",
+          "quantity": 2,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-01",
+          "quantity": 2,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-LGT-01",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-DRN-01",
+          "quantity": 1,
+          "min_days": 1
+        }
+      ],
+      "physical": [],
+      "finishing": "Budget",
+      "notes": [
+        "Latest package minimum includes one-day introductory drone and paired operator",
+        "Budget Silver digital-only according to later package decision; supersedes older Basic Hard Album note"
+      ],
+      "tier": "Budget",
+      "band": "Silver",
+      "pricing": {
+        "1_day_map": 55000,
+        "1_day_msrp": 68000,
+        "1_day_peak": 95000,
+        "3_day_map": 125000,
+        "3_day_msrp": 150000,
+        "3_day_peak": 240000
+      },
+      "commercial_status": "working_benchmark_not_provider_confirmed"
+    },
+    {
+      "id": "PKG-03",
+      "roles": [
+        {
+          "family": "LAB-01",
+          "min_level": 2,
+          "count": 2
+        },
+        {
+          "family": "LAB-04",
+          "min_level": 1,
+          "count": 2
+        },
+        {
+          "family": "LAB-09",
+          "min_level": 2,
+          "count": 1
+        }
+      ],
+      "equipment": [
+        {
+          "rate_id": "EQ-CAM-02",
+          "quantity": 4,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-02",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-LGT-02",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-DRN-01",
+          "quantity": 1,
+          "min_days": 2
+        }
+      ],
+      "physical": [
+        "PRN-02"
+      ],
+      "finishing": "Budget",
+      "notes": [
+        "Latest minimum: two photo operators, two video operators, grip and two-day introductory drone; role and equipment source benchmarks are not a confirmed bundled quote"
+      ],
+      "tier": "Budget",
+      "band": "Gold",
+      "pricing": {
+        "1_day_map": 88000,
+        "1_day_msrp": 110000,
+        "1_day_peak": 175000,
+        "3_day_map": 235000,
+        "3_day_msrp": 280000,
+        "3_day_peak": 495000
+      },
+      "commercial_status": "working_benchmark_not_provider_confirmed"
+    },
+    {
+      "id": "PKG-04",
+      "roles": [
+        {
+          "family": "LAB-02",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-06",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-09",
+          "min_level": 2,
+          "count": 1
+        }
+      ],
+      "equipment": [
+        {
+          "rate_id": "EQ-CAM-02",
+          "quantity": 2,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-02",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-04",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-LGT-02",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-AUD-01",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-STB-01",
+          "quantity": 1,
+          "min_days": 1
+        }
+      ],
+      "physical": [
+        "PRN-01"
+      ],
+      "finishing": "Standard",
+      "notes": [
+        "Includes USB and 30 matte prints",
+        "Catalogue PKR 45,000 MSRP contradicts even the standalone specialist labor MSRP of PKR 62,200: do not declare cost-reconciled"
+      ],
+      "tier": "Standard",
+      "band": "Bronze",
+      "pricing": {
+        "1_day_map": 35000,
+        "1_day_msrp": 45000,
+        "1_day_peak": 90000,
+        "3_day_map": 105000,
+        "3_day_msrp": 135000,
+        "3_day_peak": 260000
+      },
+      "commercial_status": "working_benchmark_not_provider_confirmed"
+    },
+    {
+      "id": "PKG-05",
+      "roles": [
+        {
+          "family": "LAB-02",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-06",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-01",
+          "min_level": 3,
+          "count": 1
+        },
+        {
+          "family": "LAB-09",
+          "min_level": 2,
+          "count": 1
+        }
+      ],
+      "equipment": [
+        {
+          "rate_id": "EQ-CAM-03",
+          "quantity": 2,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-02",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-04",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-03",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-LGT-02",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-AUD-01",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-STB-01",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-DRN-01",
+          "quantity": 1,
+          "min_days": 1
+        }
+      ],
+      "physical": [
+        "PRN-03"
+      ],
+      "finishing": "Standard",
+      "notes": [
+        "Latest minimum includes general photographer and one-day commercial drone",
+        "Commercial drone pilot and kit are distinct resources"
+      ],
+      "tier": "Standard",
+      "band": "Silver",
+      "pricing": {
+        "1_day_map": 79000,
+        "1_day_msrp": 98000,
+        "1_day_peak": 230000,
+        "3_day_map": 198000,
+        "3_day_msrp": 245000,
+        "3_day_peak": 595000
+      },
+      "commercial_status": "working_benchmark_not_provider_confirmed"
+    },
+    {
+      "id": "PKG-06",
+      "roles": [
+        {
+          "family": "LAB-02",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-06",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-01",
+          "min_level": 3,
+          "count": 1
+        },
+        {
+          "family": "LAB-04",
+          "min_level": 2,
+          "count": 1
+        },
+        {
+          "family": "LAB-09",
+          "min_level": 2,
+          "count": 1
+        },
+        {
+          "family": "LAB-10",
+          "min_level": 4,
+          "count": 1
+        }
+      ],
+      "equipment": [
+        {
+          "rate_id": "EQ-CAM-03",
+          "quantity": 2,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-02",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-04",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-03",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-05",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-LGT-02",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-LGT-03",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-AUD-01",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-STB-01",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-DRN-01",
+          "quantity": 1,
+          "min_days": 1
+        }
+      ],
+      "physical": [
+        "PRN-03"
+      ],
+      "finishing": "Standard",
+      "notes": [
+        "Senior gaffer and heavy lighting floor compulsory; additional qualified video operator",
+        "Special Cinematic resource gate needs three-day Standard Gold booking at MAP 295,000, not just this package label",
+        "Drone inclusion/duration beyond one day requires explicit scope"
+      ],
+      "tier": "Standard",
+      "band": "Gold",
+      "pricing": {
+        "1_day_map": 105000,
+        "1_day_msrp": 145000,
+        "1_day_peak": 400000,
+        "3_day_map": 295000,
+        "3_day_msrp": 385000,
+        "3_day_peak": 1200000
+      },
+      "commercial_status": "working_benchmark_not_provider_confirmed"
+    },
+    {
+      "id": "PKG-07",
+      "roles": [
+        {
+          "family": "LAB-02",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-05",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-13",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-10",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-09",
+          "min_level": 2,
+          "count": 1
+        }
+      ],
+      "equipment": [
+        {
+          "rate_id": "EQ-CAM-03",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-CAM-04",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-05",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-LGT-03",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-AUD-01",
+          "quantity": 1,
+          "min_days": 1
+        }
+      ],
+      "physical": [
+        "fine_art_prints_50",
+        "metal_usb_c"
+      ],
+      "finishing": "Cinematic",
+      "notes": [
+        "DIT recommended not included by implication",
+        "Senior-led: no junior in core crew",
+        "Published hard-cost benchmark is inconsistent with detailed BOM"
+      ],
+      "tier": "Cinematic",
+      "band": "Bronze",
+      "pricing": {
+        "1_day_map": 82000,
+        "1_day_msrp": 110000,
+        "1_day_peak": 320000,
+        "3_day_map": 245000,
+        "3_day_msrp": 260000,
+        "3_day_peak": 270000
+      },
+      "commercial_status": "working_benchmark_not_provider_confirmed"
+    },
+    {
+      "id": "PKG-08",
+      "roles": [
+        {
+          "family": "LAB-02",
+          "min_level": 4,
+          "count": 2
+        },
+        {
+          "family": "LAB-05",
+          "min_level": 4,
+          "count": 2
+        },
+        {
+          "family": "LAB-13",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-10",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-09",
+          "min_level": 2,
+          "count": 1
+        },
+        {
+          "family": "LAB-14",
+          "min_level": 3,
+          "count": 1
+        }
+      ],
+      "equipment": [
+        {
+          "rate_id": "EQ-CAM-04",
+          "quantity": 2,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-06",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-05",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-LGT-03",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-AUD-01",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-DRN-02",
+          "quantity": 1,
+          "min_days": 2
+        },
+        {
+          "rate_id": "EQ-DIT-01",
+          "quantity": 1,
+          "min_days": 1
+        }
+      ],
+      "physical": [
+        "master_layflat"
+      ],
+      "finishing": "Cinematic",
+      "notes": [
+        "Latest two-day master drone minimum supersedes older one-day source",
+        "Dedicated DIT and Field Ingest Kit both required",
+        "Co-principal photo team and two L4 DOPs",
+        "Transport requires actual destination quote"
+      ],
+      "tier": "Cinematic",
+      "band": "Silver",
+      "pricing": {
+        "1_day_map": 175000,
+        "1_day_msrp": 240000,
+        "1_day_peak": 830000,
+        "3_day_map": 495000,
+        "3_day_msrp": 568000,
+        "3_day_peak": 585000
+      },
+      "commercial_status": "working_benchmark_not_provider_confirmed"
+    },
+    {
+      "id": "PKG-09",
+      "roles": [
+        {
+          "family": "LAB-02",
+          "min_level": 5,
+          "count": 2
+        },
+        {
+          "family": "LAB-05",
+          "min_level": 4,
+          "count": 2
+        },
+        {
+          "family": "LAB-25",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-13",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-10",
+          "min_level": 4,
+          "count": 1
+        },
+        {
+          "family": "LAB-14",
+          "min_level": 3,
+          "count": 1
+        }
+      ],
+      "equipment": [
+        {
+          "rate_id": "EQ-CAM-05",
+          "quantity": 2,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-OPT-06",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-LGT-03",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-AUD-01",
+          "quantity": 1,
+          "min_days": 1
+        },
+        {
+          "rate_id": "EQ-DRN-02",
+          "quantity": 1,
+          "min_days": 3
+        },
+        {
+          "rate_id": "EQ-DIT-01",
+          "quantity": 1,
+          "min_days": 1
+        }
+      ],
+      "physical": [
+        "PRN-06"
+      ],
+      "finishing": "Cinematic",
+      "mandatory_sessions": [
+        "couple_lifestyle",
+        "getting_ready"
+      ],
+      "notes": [
+        "Master L5 is house delivered, no generic individual L5 shift price",
+        "Master drone 3 days",
+        "Creative direction and pre-event alignment mandatory",
+        "No hard Peak ceiling"
+      ],
+      "tier": "Cinematic",
+      "band": "Gold",
+      "pricing": {
+        "1_day_map": 235000,
+        "1_day_msrp": 350000,
+        "1_day_peak": 1380000,
+        "3_day_map": 695000,
+        "3_day_msrp": 798000,
+        "3_day_peak": 890000
+      },
+      "commercial_status": "working_benchmark_not_provider_confirmed"
+    }
+  ],
+  "public_labor_benchmarks": {
+    "LAB-01-L1": {
+      "family_id": "LAB-01",
+      "family": "Event & General Photography",
+      "level": 1,
+      "map_pkr": 4500,
+      "msrp_pkr": 6000,
+      "peak_pkr": 8000,
+      "unit": "per standard shift"
+    },
+    "LAB-01-L2": {
+      "family_id": "LAB-01",
+      "family": "Event & General Photography",
+      "level": 2,
+      "map_pkr": 8000,
+      "msrp_pkr": 10000,
+      "peak_pkr": 14000,
+      "unit": "per standard shift"
+    },
+    "LAB-01-L3": {
+      "family_id": "LAB-01",
+      "family": "Event & General Photography",
+      "level": 3,
+      "map_pkr": 11000,
+      "msrp_pkr": 15000,
+      "peak_pkr": 21000,
+      "unit": "per standard shift"
+    },
+    "LAB-01-L4": {
+      "family_id": "LAB-01",
+      "family": "Event & General Photography",
+      "level": 4,
+      "map_pkr": 16000,
+      "msrp_pkr": 22000,
+      "peak_pkr": 32000,
+      "unit": "per standard shift"
+    },
+    "LAB-02-L1": {
+      "family_id": "LAB-02",
+      "family": "Portrait / Bridal / Couple Photography",
+      "level": 1,
+      "map_pkr": 5000,
+      "msrp_pkr": 7000,
+      "peak_pkr": 10000,
+      "unit": "per standard shift"
+    },
+    "LAB-02-L2": {
+      "family_id": "LAB-02",
+      "family": "Portrait / Bridal / Couple Photography",
+      "level": 2,
+      "map_pkr": 8000,
+      "msrp_pkr": 12000,
+      "peak_pkr": 16000,
+      "unit": "per standard shift"
+    },
+    "LAB-02-L3": {
+      "family_id": "LAB-02",
+      "family": "Portrait / Bridal / Couple Photography",
+      "level": 3,
+      "map_pkr": 15000,
+      "msrp_pkr": 21000,
+      "peak_pkr": 30000,
+      "unit": "per standard shift"
+    },
+    "LAB-02-L4": {
+      "family_id": "LAB-02",
+      "family": "Portrait / Bridal / Couple Photography",
+      "level": 4,
+      "map_pkr": 25000,
+      "msrp_pkr": 32000,
+      "peak_pkr": 45000,
+      "unit": "per standard shift"
+    },
+    "LAB-03-L1": {
+      "family_id": "LAB-03",
+      "family": "Commercial / Product Photography",
+      "level": 1,
+      "map_pkr": 5000,
+      "msrp_pkr": 7000,
+      "peak_pkr": 10000,
+      "unit": "per standard shift"
+    },
+    "LAB-03-L2": {
+      "family_id": "LAB-03",
+      "family": "Commercial / Product Photography",
+      "level": 2,
+      "map_pkr": 8000,
+      "msrp_pkr": 12000,
+      "peak_pkr": 18000,
+      "unit": "per standard shift"
+    },
+    "LAB-03-L3": {
+      "family_id": "LAB-03",
+      "family": "Commercial / Product Photography",
+      "level": 3,
+      "map_pkr": 15000,
+      "msrp_pkr": 24000,
+      "peak_pkr": 35000,
+      "unit": "per standard shift"
+    },
+    "LAB-03-L4": {
+      "family_id": "LAB-03",
+      "family": "Commercial / Product Photography",
+      "level": 4,
+      "map_pkr": 25000,
+      "msrp_pkr": 38000,
+      "peak_pkr": 60000,
+      "unit": "per standard shift"
+    },
+    "LAB-04-L1": {
+      "family_id": "LAB-04",
+      "family": "Video Capture / Camera Operation",
+      "level": 1,
+      "map_pkr": 6000,
+      "msrp_pkr": 8000,
+      "peak_pkr": 10000,
+      "unit": "per standard shift"
+    },
+    "LAB-04-L2": {
+      "family_id": "LAB-04",
+      "family": "Video Capture / Camera Operation",
+      "level": 2,
+      "map_pkr": 8000,
+      "msrp_pkr": 11000,
+      "peak_pkr": 15000,
+      "unit": "per standard shift"
+    },
+    "LAB-04-L3": {
+      "family_id": "LAB-04",
+      "family": "Video Capture / Camera Operation",
+      "level": 3,
+      "map_pkr": 12000,
+      "msrp_pkr": 17000,
+      "peak_pkr": 24000,
+      "unit": "per standard shift"
+    },
+    "LAB-04-L4": {
+      "family_id": "LAB-04",
+      "family": "Video Capture / Camera Operation",
+      "level": 4,
+      "map_pkr": 18000,
+      "msrp_pkr": 25000,
+      "peak_pkr": 35000,
+      "unit": "per standard shift"
+    },
+    "LAB-05-L1": {
+      "family_id": "LAB-05",
+      "family": "Cinematography / Director of Photography",
+      "level": 1,
+      "map_pkr": 8000,
+      "msrp_pkr": 12000,
+      "peak_pkr": 16000,
+      "unit": "per standard shift"
+    },
+    "LAB-05-L2": {
+      "family_id": "LAB-05",
+      "family": "Cinematography / Director of Photography",
+      "level": 2,
+      "map_pkr": 14000,
+      "msrp_pkr": 20000,
+      "peak_pkr": 28000,
+      "unit": "per standard shift"
+    },
+    "LAB-05-L3": {
+      "family_id": "LAB-05",
+      "family": "Cinematography / Director of Photography",
+      "level": 3,
+      "map_pkr": 24000,
+      "msrp_pkr": 34000,
+      "peak_pkr": 50000,
+      "unit": "per standard shift"
+    },
+    "LAB-05-L4": {
+      "family_id": "LAB-05",
+      "family": "Cinematography / Director of Photography",
+      "level": 4,
+      "map_pkr": 35000,
+      "msrp_pkr": 45000,
+      "peak_pkr": 75000,
+      "unit": "per standard shift"
+    },
+    "LAB-06-L1": {
+      "family_id": "LAB-06",
+      "family": "Gimbal / Stabilized Camera Operation",
+      "level": 1,
+      "map_pkr": 5000,
+      "msrp_pkr": 7000,
+      "peak_pkr": 9000,
+      "unit": "per standard shift"
+    },
+    "LAB-06-L2": {
+      "family_id": "LAB-06",
+      "family": "Gimbal / Stabilized Camera Operation",
+      "level": 2,
+      "map_pkr": 10000,
+      "msrp_pkr": 13000,
+      "peak_pkr": 18000,
+      "unit": "per standard shift"
+    },
+    "LAB-06-L3": {
+      "family_id": "LAB-06",
+      "family": "Gimbal / Stabilized Camera Operation",
+      "level": 3,
+      "map_pkr": 15000,
+      "msrp_pkr": 20000,
+      "peak_pkr": 28000,
+      "unit": "per standard shift"
+    },
+    "LAB-06-L4": {
+      "family_id": "LAB-06",
+      "family": "Gimbal / Stabilized Camera Operation",
+      "level": 4,
+      "map_pkr": 20000,
+      "msrp_pkr": 26000,
+      "peak_pkr": 35000,
+      "unit": "per standard shift"
+    },
+    "LAB-07-L1": {
+      "family_id": "LAB-07",
+      "family": "Drone / Aerial Operations",
+      "level": 1,
+      "map_pkr": 3000,
+      "msrp_pkr": 4000,
+      "peak_pkr": 6000,
+      "unit": "per standard shift"
+    },
+    "LAB-07-L2": {
+      "family_id": "LAB-07",
+      "family": "Drone / Aerial Operations",
+      "level": 2,
+      "map_pkr": 8000,
+      "msrp_pkr": 10000,
+      "peak_pkr": 14000,
+      "unit": "per standard shift"
+    },
+    "LAB-07-L3": {
+      "family_id": "LAB-07",
+      "family": "Drone / Aerial Operations",
+      "level": 3,
+      "map_pkr": 12000,
+      "msrp_pkr": 15000,
+      "peak_pkr": 20000,
+      "unit": "per standard shift"
+    },
+    "LAB-07-L4": {
+      "family_id": "LAB-07",
+      "family": "Drone / Aerial Operations",
+      "level": 4,
+      "map_pkr": 25000,
+      "msrp_pkr": 32000,
+      "peak_pkr": 45000,
+      "unit": "per standard shift"
+    },
+    "LAB-08-L1": {
+      "family_id": "LAB-08",
+      "family": "Production Assistance / Runner / Grip Support",
+      "level": 1,
+      "map_pkr": 2500,
+      "msrp_pkr": 3000,
+      "peak_pkr": 3500,
+      "unit": "per standard shift"
+    },
+    "LAB-08-L2": {
+      "family_id": "LAB-08",
+      "family": "Production Assistance / Runner / Grip Support",
+      "level": 2,
+      "map_pkr": 3500,
+      "msrp_pkr": 4500,
+      "peak_pkr": 6000,
+      "unit": "per standard shift"
+    },
+    "LAB-08-L3": {
+      "family_id": "LAB-08",
+      "family": "Production Assistance / Runner / Grip Support",
+      "level": 3,
+      "map_pkr": 5000,
+      "msrp_pkr": 7000,
+      "peak_pkr": 10000,
+      "unit": "per standard shift"
+    },
+    "LAB-08-L4": {
+      "family_id": "LAB-08",
+      "family": "Production Assistance / Runner / Grip Support",
+      "level": 4,
+      "map_pkr": 6500,
+      "msrp_pkr": 8500,
+      "peak_pkr": 12000,
+      "unit": "per standard shift"
+    },
+    "LAB-09-L1": {
+      "family_id": "LAB-09",
+      "family": "Lighting Operations / Lighting Grip",
+      "level": 1,
+      "map_pkr": 2500,
+      "msrp_pkr": 3500,
+      "peak_pkr": 4500,
+      "unit": "per standard shift"
+    },
+    "LAB-09-L2": {
+      "family_id": "LAB-09",
+      "family": "Lighting Operations / Lighting Grip",
+      "level": 2,
+      "map_pkr": 3500,
+      "msrp_pkr": 4200,
+      "peak_pkr": 5000,
+      "unit": "per standard shift"
+    },
+    "LAB-09-L3": {
+      "family_id": "LAB-09",
+      "family": "Lighting Operations / Lighting Grip",
+      "level": 3,
+      "map_pkr": 5000,
+      "msrp_pkr": 7000,
+      "peak_pkr": 10000,
+      "unit": "per standard shift"
+    },
+    "LAB-09-L4": {
+      "family_id": "LAB-09",
+      "family": "Lighting Operations / Lighting Grip",
+      "level": 4,
+      "map_pkr": 8000,
+      "msrp_pkr": 10000,
+      "peak_pkr": 15000,
+      "unit": "per standard shift"
+    },
+    "LAB-10-L1": {
+      "family_id": "LAB-10",
+      "family": "Key Grip / Gaffer / Lighting Design",
+      "level": 1,
+      "map_pkr": 4000,
+      "msrp_pkr": 5000,
+      "peak_pkr": 7000,
+      "unit": "per standard shift"
+    },
+    "LAB-10-L2": {
+      "family_id": "LAB-10",
+      "family": "Key Grip / Gaffer / Lighting Design",
+      "level": 2,
+      "map_pkr": 5500,
+      "msrp_pkr": 7000,
+      "peak_pkr": 10000,
+      "unit": "per standard shift"
+    },
+    "LAB-10-L3": {
+      "family_id": "LAB-10",
+      "family": "Key Grip / Gaffer / Lighting Design",
+      "level": 3,
+      "map_pkr": 6500,
+      "msrp_pkr": 9000,
+      "peak_pkr": 13000,
+      "unit": "per standard shift"
+    },
+    "LAB-10-L4": {
+      "family_id": "LAB-10",
+      "family": "Key Grip / Gaffer / Lighting Design",
+      "level": 4,
+      "map_pkr": 8000,
+      "msrp_pkr": 10000,
+      "peak_pkr": 15000,
+      "unit": "per standard shift"
+    },
+    "LAB-11-L1": {
+      "family_id": "LAB-11",
+      "family": "Location Sound / Audio Recording",
+      "level": 1,
+      "map_pkr": 3000,
+      "msrp_pkr": 4000,
+      "peak_pkr": 6000,
+      "unit": "per standard shift"
+    },
+    "LAB-11-L2": {
+      "family_id": "LAB-11",
+      "family": "Location Sound / Audio Recording",
+      "level": 2,
+      "map_pkr": 6000,
+      "msrp_pkr": 8000,
+      "peak_pkr": 12000,
+      "unit": "per standard shift"
+    },
+    "LAB-11-L3": {
+      "family_id": "LAB-11",
+      "family": "Location Sound / Audio Recording",
+      "level": 3,
+      "map_pkr": 10000,
+      "msrp_pkr": 15000,
+      "peak_pkr": 22000,
+      "unit": "per standard shift"
+    },
+    "LAB-11-L4": {
+      "family_id": "LAB-11",
+      "family": "Location Sound / Audio Recording",
+      "level": 4,
+      "map_pkr": 18000,
+      "msrp_pkr": 25000,
+      "peak_pkr": 40000,
+      "unit": "per standard shift"
+    },
+    "LAB-12-L1": {
+      "family_id": "LAB-12",
+      "family": "Production Coordination / Floor Management",
+      "level": 1,
+      "map_pkr": 3000,
+      "msrp_pkr": 4000,
+      "peak_pkr": 6000,
+      "unit": "per standard shift"
+    },
+    "LAB-12-L2": {
+      "family_id": "LAB-12",
+      "family": "Production Coordination / Floor Management",
+      "level": 2,
+      "map_pkr": 5000,
+      "msrp_pkr": 8000,
+      "peak_pkr": 12000,
+      "unit": "per standard shift"
+    },
+    "LAB-12-L3": {
+      "family_id": "LAB-12",
+      "family": "Production Coordination / Floor Management",
+      "level": 3,
+      "map_pkr": 8000,
+      "msrp_pkr": 12000,
+      "peak_pkr": 18000,
+      "unit": "per standard shift"
+    },
+    "LAB-12-L4": {
+      "family_id": "LAB-12",
+      "family": "Production Coordination / Floor Management",
+      "level": 4,
+      "map_pkr": 12000,
+      "msrp_pkr": 18000,
+      "peak_pkr": 30000,
+      "unit": "per standard shift"
+    },
+    "LAB-13-L1": {
+      "family_id": "LAB-13",
+      "family": "VIP / Client Liaison Production",
+      "level": 1,
+      "map_pkr": 4000,
+      "msrp_pkr": 5000,
+      "peak_pkr": 7000,
+      "unit": "per standard shift"
+    },
+    "LAB-13-L2": {
+      "family_id": "LAB-13",
+      "family": "VIP / Client Liaison Production",
+      "level": 2,
+      "map_pkr": 6000,
+      "msrp_pkr": 8000,
+      "peak_pkr": 12000,
+      "unit": "per standard shift"
+    },
+    "LAB-13-L3": {
+      "family_id": "LAB-13",
+      "family": "VIP / Client Liaison Production",
+      "level": 3,
+      "map_pkr": 8000,
+      "msrp_pkr": 12000,
+      "peak_pkr": 18000,
+      "unit": "per standard shift"
+    },
+    "LAB-13-L4": {
+      "family_id": "LAB-13",
+      "family": "VIP / Client Liaison Production",
+      "level": 4,
+      "map_pkr": 10000,
+      "msrp_pkr": 15000,
+      "peak_pkr": 25000,
+      "unit": "per standard shift"
+    },
+    "LAB-14-L1": {
+      "family_id": "LAB-14",
+      "family": "DIT / Media Integrity",
+      "level": 1,
+      "map_pkr": 5000,
+      "msrp_pkr": 7000,
+      "peak_pkr": 10000,
+      "unit": "per standard shift"
+    },
+    "LAB-14-L2": {
+      "family_id": "LAB-14",
+      "family": "DIT / Media Integrity",
+      "level": 2,
+      "map_pkr": 8000,
+      "msrp_pkr": 12000,
+      "peak_pkr": 16000,
+      "unit": "per standard shift"
+    },
+    "LAB-14-L3": {
+      "family_id": "LAB-14",
+      "family": "DIT / Media Integrity",
+      "level": 3,
+      "map_pkr": 15000,
+      "msrp_pkr": 18000,
+      "peak_pkr": 25000,
+      "unit": "per standard shift"
+    },
+    "LAB-14-L4": {
+      "family_id": "LAB-14",
+      "family": "DIT / Media Integrity",
+      "level": 4,
+      "map_pkr": 20000,
+      "msrp_pkr": 30000,
+      "peak_pkr": 45000,
+      "unit": "per standard shift"
+    },
+    "LAB-15-L1": {
+      "family_id": "LAB-15",
+      "family": "Automated Culling / Tagging",
+      "level": 1,
+      "map_pkr": 600,
+      "msrp_pkr": 900,
+      "peak_pkr": 1200,
+      "unit": "per hour"
+    },
+    "LAB-15-L2": {
+      "family_id": "LAB-15",
+      "family": "Automated Culling / Tagging",
+      "level": 2,
+      "map_pkr": 800,
+      "msrp_pkr": 1200,
+      "peak_pkr": 1600,
+      "unit": "per hour"
+    },
+    "LAB-15-L3": {
+      "family_id": "LAB-15",
+      "family": "Automated Culling / Tagging",
+      "level": 3,
+      "map_pkr": 1200,
+      "msrp_pkr": 1600,
+      "peak_pkr": 2400,
+      "unit": "per hour"
+    },
+    "LAB-15-L4": {
+      "family_id": "LAB-15",
+      "family": "Automated Culling / Tagging",
+      "level": 4,
+      "map_pkr": 2000,
+      "msrp_pkr": 3000,
+      "peak_pkr": 4500,
+      "unit": "per hour"
+    },
+    "LAB-16-L1": {
+      "family_id": "LAB-16",
+      "family": "Photo Editing / Retouching",
+      "level": 1,
+      "map_pkr": 800,
+      "msrp_pkr": 1200,
+      "peak_pkr": 1600,
+      "unit": "per hour"
+    },
+    "LAB-16-L2": {
+      "family_id": "LAB-16",
+      "family": "Photo Editing / Retouching",
+      "level": 2,
+      "map_pkr": 1200,
+      "msrp_pkr": 1600,
+      "peak_pkr": 2200,
+      "unit": "per hour"
+    },
+    "LAB-16-L3": {
+      "family_id": "LAB-16",
+      "family": "Photo Editing / Retouching",
+      "level": 3,
+      "map_pkr": 1800,
+      "msrp_pkr": 2500,
+      "peak_pkr": 3500,
+      "unit": "per hour"
+    },
+    "LAB-16-L4": {
+      "family_id": "LAB-16",
+      "family": "Photo Editing / Retouching",
+      "level": 4,
+      "map_pkr": 3000,
+      "msrp_pkr": 4500,
+      "peak_pkr": 7000,
+      "unit": "per hour"
+    },
+    "LAB-17-L1": {
+      "family_id": "LAB-17",
+      "family": "Video Editing / Narrative Assembly",
+      "level": 1,
+      "map_pkr": 1200,
+      "msrp_pkr": 1600,
+      "peak_pkr": 2200,
+      "unit": "per hour"
+    },
+    "LAB-17-L2": {
+      "family_id": "LAB-17",
+      "family": "Video Editing / Narrative Assembly",
+      "level": 2,
+      "map_pkr": 1600,
+      "msrp_pkr": 2200,
+      "peak_pkr": 3000,
+      "unit": "per hour"
+    },
+    "LAB-17-L3": {
+      "family_id": "LAB-17",
+      "family": "Video Editing / Narrative Assembly",
+      "level": 3,
+      "map_pkr": 2500,
+      "msrp_pkr": 3500,
+      "peak_pkr": 5000,
+      "unit": "per hour"
+    },
+    "LAB-17-L4": {
+      "family_id": "LAB-17",
+      "family": "Video Editing / Narrative Assembly",
+      "level": 4,
+      "map_pkr": 4000,
+      "msrp_pkr": 6000,
+      "peak_pkr": 10000,
+      "unit": "per hour"
+    },
+    "LAB-18-L1": {
+      "family_id": "LAB-18",
+      "family": "Color Grading / Finishing",
+      "level": 1,
+      "map_pkr": 1200,
+      "msrp_pkr": 1600,
+      "peak_pkr": 2200,
+      "unit": "per hour"
+    },
+    "LAB-18-L2": {
+      "family_id": "LAB-18",
+      "family": "Color Grading / Finishing",
+      "level": 2,
+      "map_pkr": 2000,
+      "msrp_pkr": 3000,
+      "peak_pkr": 4500,
+      "unit": "per hour"
+    },
+    "LAB-18-L3": {
+      "family_id": "LAB-18",
+      "family": "Color Grading / Finishing",
+      "level": 3,
+      "map_pkr": 3500,
+      "msrp_pkr": 5000,
+      "peak_pkr": 7500,
+      "unit": "per hour"
+    },
+    "LAB-18-L4": {
+      "family_id": "LAB-18",
+      "family": "Color Grading / Finishing",
+      "level": 4,
+      "map_pkr": 6000,
+      "msrp_pkr": 9000,
+      "peak_pkr": 15000,
+      "unit": "per hour"
+    },
+    "LAB-19-L1": {
+      "family_id": "LAB-19",
+      "family": "Audio Post / Dialogue / Sound Design",
+      "level": 1,
+      "map_pkr": 1200,
+      "msrp_pkr": 1600,
+      "peak_pkr": 2200,
+      "unit": "per hour"
+    },
+    "LAB-19-L2": {
+      "family_id": "LAB-19",
+      "family": "Audio Post / Dialogue / Sound Design",
+      "level": 2,
+      "map_pkr": 2000,
+      "msrp_pkr": 3000,
+      "peak_pkr": 4500,
+      "unit": "per hour"
+    },
+    "LAB-19-L3": {
+      "family_id": "LAB-19",
+      "family": "Audio Post / Dialogue / Sound Design",
+      "level": 3,
+      "map_pkr": 3500,
+      "msrp_pkr": 5000,
+      "peak_pkr": 7500,
+      "unit": "per hour"
+    },
+    "LAB-19-L4": {
+      "family_id": "LAB-19",
+      "family": "Audio Post / Dialogue / Sound Design",
+      "level": 4,
+      "map_pkr": 5000,
+      "msrp_pkr": 8000,
+      "peak_pkr": 12000,
+      "unit": "per hour"
+    },
+    "LAB-20-L1": {
+      "family_id": "LAB-20",
+      "family": "Motion Graphics / Titles",
+      "level": 1,
+      "map_pkr": 2500,
+      "msrp_pkr": 4000,
+      "peak_pkr": 6000,
+      "unit": "per deliverable"
+    },
+    "LAB-20-L2": {
+      "family_id": "LAB-20",
+      "family": "Motion Graphics / Titles",
+      "level": 2,
+      "map_pkr": 5000,
+      "msrp_pkr": 8000,
+      "peak_pkr": 12000,
+      "unit": "per deliverable"
+    },
+    "LAB-20-L3": {
+      "family_id": "LAB-20",
+      "family": "Motion Graphics / Titles",
+      "level": 3,
+      "map_pkr": 10000,
+      "msrp_pkr": 16000,
+      "peak_pkr": 25000,
+      "unit": "per deliverable"
+    },
+    "LAB-20-L4": {
+      "family_id": "LAB-20",
+      "family": "Motion Graphics / Titles",
+      "level": 4,
+      "map_pkr": 25000,
+      "msrp_pkr": 40000,
+      "peak_pkr": 75000,
+      "unit": "per deliverable"
+    },
+    "LAB-21-L1": {
+      "family_id": "LAB-21",
+      "family": "Post-production Supervision / QC",
+      "level": 1,
+      "map_pkr": 4000,
+      "msrp_pkr": 6000,
+      "peak_pkr": 9000,
+      "unit": "per standard shift"
+    },
+    "LAB-21-L2": {
+      "family_id": "LAB-21",
+      "family": "Post-production Supervision / QC",
+      "level": 2,
+      "map_pkr": 7000,
+      "msrp_pkr": 10000,
+      "peak_pkr": 15000,
+      "unit": "per standard shift"
+    },
+    "LAB-21-L3": {
+      "family_id": "LAB-21",
+      "family": "Post-production Supervision / QC",
+      "level": 3,
+      "map_pkr": 12000,
+      "msrp_pkr": 18000,
+      "peak_pkr": 28000,
+      "unit": "per standard shift"
+    },
+    "LAB-21-L4": {
+      "family_id": "LAB-21",
+      "family": "Post-production Supervision / QC",
+      "level": 4,
+      "map_pkr": 25000,
+      "msrp_pkr": 35000,
+      "peak_pkr": 60000,
+      "unit": "per standard shift"
+    },
+    "LAB-22-L1": {
+      "family_id": "LAB-22",
+      "family": "Album Design / Print Preparation",
+      "level": 1,
+      "map_pkr": 1000,
+      "msrp_pkr": 1500,
+      "peak_pkr": 2500,
+      "unit": "per album"
+    },
+    "LAB-22-L2": {
+      "family_id": "LAB-22",
+      "family": "Album Design / Print Preparation",
+      "level": 2,
+      "map_pkr": 2000,
+      "msrp_pkr": 3000,
+      "peak_pkr": 5000,
+      "unit": "per album"
+    },
+    "LAB-22-L3": {
+      "family_id": "LAB-22",
+      "family": "Album Design / Print Preparation",
+      "level": 3,
+      "map_pkr": 4000,
+      "msrp_pkr": 6000,
+      "peak_pkr": 10000,
+      "unit": "per album"
+    },
+    "LAB-22-L4": {
+      "family_id": "LAB-22",
+      "family": "Album Design / Print Preparation",
+      "level": 4,
+      "map_pkr": 8000,
+      "msrp_pkr": 12000,
+      "peak_pkr": 20000,
+      "unit": "per album"
+    },
+    "LAB-23-L1": {
+      "family_id": "LAB-23",
+      "family": "Marketing / Campaign Content Production",
+      "level": 1,
+      "map_pkr": 5000,
+      "msrp_pkr": 8000,
+      "peak_pkr": 12000,
+      "unit": "per standard shift"
+    },
+    "LAB-23-L2": {
+      "family_id": "LAB-23",
+      "family": "Marketing / Campaign Content Production",
+      "level": 2,
+      "map_pkr": 10000,
+      "msrp_pkr": 15000,
+      "peak_pkr": 25000,
+      "unit": "per standard shift"
+    },
+    "LAB-23-L3": {
+      "family_id": "LAB-23",
+      "family": "Marketing / Campaign Content Production",
+      "level": 3,
+      "map_pkr": 20000,
+      "msrp_pkr": 30000,
+      "peak_pkr": 50000,
+      "unit": "per standard shift"
+    },
+    "LAB-23-L4": {
+      "family_id": "LAB-23",
+      "family": "Marketing / Campaign Content Production",
+      "level": 4,
+      "map_pkr": 35000,
+      "msrp_pkr": 50000,
+      "peak_pkr": 100000,
+      "unit": "per standard shift"
+    },
+    "LAB-24-L1": {
+      "family_id": "LAB-24",
+      "family": "Workshop / Technical Instruction",
+      "level": 1,
+      "map_pkr": 5000,
+      "msrp_pkr": 8000,
+      "peak_pkr": 12000,
+      "unit": "per half-day session"
+    },
+    "LAB-24-L2": {
+      "family_id": "LAB-24",
+      "family": "Workshop / Technical Instruction",
+      "level": 2,
+      "map_pkr": 10000,
+      "msrp_pkr": 15000,
+      "peak_pkr": 25000,
+      "unit": "per half-day session"
+    },
+    "LAB-24-L3": {
+      "family_id": "LAB-24",
+      "family": "Workshop / Technical Instruction",
+      "level": 3,
+      "map_pkr": 20000,
+      "msrp_pkr": 35000,
+      "peak_pkr": 50000,
+      "unit": "per half-day session"
+    },
+    "LAB-24-L4": {
+      "family_id": "LAB-24",
+      "family": "Workshop / Technical Instruction",
+      "level": 4,
+      "map_pkr": 35000,
+      "msrp_pkr": 60000,
+      "peak_pkr": 100000,
+      "unit": "per half-day session"
+    },
+    "LAB-25-L1": {
+      "family_id": "LAB-25",
+      "family": "Creative Direction / Directing",
+      "level": 1,
+      "map_pkr": 5000,
+      "msrp_pkr": 8000,
+      "peak_pkr": 12000,
+      "unit": "per standard shift"
+    },
+    "LAB-25-L2": {
+      "family_id": "LAB-25",
+      "family": "Creative Direction / Directing",
+      "level": 2,
+      "map_pkr": 10000,
+      "msrp_pkr": 15000,
+      "peak_pkr": 25000,
+      "unit": "per standard shift"
+    },
+    "LAB-25-L3": {
+      "family_id": "LAB-25",
+      "family": "Creative Direction / Directing",
+      "level": 3,
+      "map_pkr": 20000,
+      "msrp_pkr": 35000,
+      "peak_pkr": 60000,
+      "unit": "per standard shift"
+    },
+    "LAB-25-L4": {
+      "family_id": "LAB-25",
+      "family": "Creative Direction / Directing",
+      "level": 4,
+      "map_pkr": 50000,
+      "msrp_pkr": 75000,
+      "peak_pkr": 200000,
+      "unit": "per standard shift"
+    },
+    "LAB-26-L1": {
+      "family_id": "LAB-26",
+      "family": "Virtual Ingestion / Media Handoff",
+      "level": 1,
+      "map_pkr": 800,
+      "msrp_pkr": 1200,
+      "peak_pkr": 1800,
+      "unit": "per hour"
+    },
+    "LAB-26-L2": {
+      "family_id": "LAB-26",
+      "family": "Virtual Ingestion / Media Handoff",
+      "level": 2,
+      "map_pkr": 1200,
+      "msrp_pkr": 1800,
+      "peak_pkr": 2500,
+      "unit": "per hour"
+    },
+    "LAB-26-L3": {
+      "family_id": "LAB-26",
+      "family": "Virtual Ingestion / Media Handoff",
+      "level": 3,
+      "map_pkr": 2000,
+      "msrp_pkr": 3000,
+      "peak_pkr": 4500,
+      "unit": "per hour"
+    },
+    "LAB-26-L4": {
+      "family_id": "LAB-26",
+      "family": "Virtual Ingestion / Media Handoff",
+      "level": 4,
+      "map_pkr": 3500,
+      "msrp_pkr": 5000,
+      "peak_pkr": 8000,
+      "unit": "per hour"
+    },
+    "LAB-27-L1": {
+      "family_id": "LAB-27",
+      "family": "Set / Prop Styling",
+      "level": 1,
+      "map_pkr": 4000,
+      "msrp_pkr": 6000,
+      "peak_pkr": 8000,
+      "unit": "per standard shift"
+    },
+    "LAB-27-L2": {
+      "family_id": "LAB-27",
+      "family": "Set / Prop Styling",
+      "level": 2,
+      "map_pkr": 7000,
+      "msrp_pkr": 10000,
+      "peak_pkr": 15000,
+      "unit": "per standard shift"
+    },
+    "LAB-27-L3": {
+      "family_id": "LAB-27",
+      "family": "Set / Prop Styling",
+      "level": 3,
+      "map_pkr": 12000,
+      "msrp_pkr": 18000,
+      "peak_pkr": 28000,
+      "unit": "per standard shift"
+    },
+    "LAB-27-L4": {
+      "family_id": "LAB-27",
+      "family": "Set / Prop Styling",
+      "level": 4,
+      "map_pkr": 20000,
+      "msrp_pkr": 30000,
+      "peak_pkr": 50000,
+      "unit": "per standard shift"
+    }
+  },
+  "public_equipment_benchmarks": {
+    "EQ-CAM-01": {
+      "name": "Entry / Backup Camera Body",
+      "map_pkr": 2000,
+      "range_low_pkr": 2000,
+      "range_high_pkr": 3000,
+      "unit": "per rental day"
+    },
+    "EQ-CAM-02": {
+      "name": "Modern Hybrid Body",
+      "map_pkr": 3500,
+      "range_low_pkr": 3500,
+      "range_high_pkr": 5000,
+      "unit": "per rental day"
+    },
+    "EQ-CAM-03": {
+      "name": "Pro Hybrid / 4K 10-bit Body",
+      "map_pkr": 10000,
+      "range_low_pkr": 10000,
+      "range_high_pkr": 15000,
+      "unit": "per rental day"
+    },
+    "EQ-CAM-04": {
+      "name": "Cinema Body",
+      "map_pkr": 15000,
+      "range_low_pkr": 15000,
+      "range_high_pkr": 25000,
+      "unit": "per rental day"
+    },
+    "EQ-CAM-05": {
+      "name": "Flagship / Cinema Camera System",
+      "map_pkr": 80000,
+      "range_low_pkr": 80000,
+      "range_high_pkr": 120000,
+      "unit": "per rental day"
+    },
+    "EQ-OPT-01": {
+      "name": "Standard Zoom + Prime Kit",
+      "map_pkr": 1500,
+      "range_low_pkr": 1500,
+      "range_high_pkr": 2500,
+      "unit": "per rental day"
+    },
+    "EQ-OPT-02": {
+      "name": "Professional Standard Zoom",
+      "map_pkr": 5000,
+      "range_low_pkr": 5000,
+      "range_high_pkr": 8000,
+      "unit": "per rental day"
+    },
+    "EQ-OPT-03": {
+      "name": "Specialist Lens",
+      "map_pkr": 5000,
+      "range_low_pkr": 5000,
+      "range_high_pkr": 10000,
+      "unit": "per rental day"
+    },
+    "EQ-OPT-04": {
+      "name": "Video Zoom Pair",
+      "map_pkr": 5000,
+      "range_low_pkr": 5000,
+      "range_high_pkr": 7000,
+      "unit": "per rental day"
+    },
+    "EQ-OPT-05": {
+      "name": "Premium Lens Set",
+      "map_pkr": 12000,
+      "range_low_pkr": 12000,
+      "range_high_pkr": 15000,
+      "unit": "per rental day"
+    },
+    "EQ-OPT-06": {
+      "name": "Cinema Prime Set",
+      "map_pkr": 25000,
+      "range_low_pkr": 25000,
+      "range_high_pkr": 35000,
+      "unit": "per rental day"
+    },
+    "EQ-LGT-01": {
+      "name": "Godox V860III Flash",
+      "map_pkr": 500,
+      "range_low_pkr": 500,
+      "range_high_pkr": 800,
+      "unit": "per rental day"
+    },
+    "EQ-LGT-02": {
+      "name": "Godox Mobile Strobe Kit",
+      "map_pkr": 3000,
+      "range_low_pkr": 3000,
+      "range_high_pkr": 5000,
+      "unit": "per rental day"
+    },
+    "EQ-LGT-03": {
+      "name": "Heavy Strobe / LED Array",
+      "map_pkr": 5000,
+      "range_low_pkr": 5000,
+      "range_high_pkr": 10000,
+      "unit": "per rental day"
+    },
+    "EQ-LGT-04": {
+      "name": "Stands / Modifiers / Grip Accessories",
+      "map_pkr": 1500,
+      "range_low_pkr": 1500,
+      "range_high_pkr": 4000,
+      "unit": "per kit / rental day"
+    },
+    "EQ-LGT-05": {
+      "name": "Continuous LED Pair Kit",
+      "map_pkr": 2500,
+      "range_low_pkr": 2500,
+      "range_high_pkr": 7000,
+      "unit": "per kit / rental day"
+    },
+    "EQ-AUD-01": {
+      "name": "Multi-Source Audio Suite",
+      "map_pkr": 8000,
+      "range_low_pkr": 8000,
+      "range_high_pkr": 15000,
+      "unit": "per rental day"
+    },
+    "EQ-AUD-02": {
+      "name": "Wireless Lavalier / Mic Kit",
+      "map_pkr": 2000,
+      "range_low_pkr": 2000,
+      "range_high_pkr": 5500,
+      "unit": "per kit / rental day"
+    },
+    "EQ-AUD-03": {
+      "name": "Portable Recorder / Boom Kit",
+      "map_pkr": 1500,
+      "range_low_pkr": 1500,
+      "range_high_pkr": 4000,
+      "unit": "per kit / rental day"
+    },
+    "EQ-STB-01": {
+      "name": "Gimbal / Stabilization Kit",
+      "map_pkr": 3000,
+      "range_low_pkr": 3000,
+      "range_high_pkr": 7000,
+      "unit": "per kit / rental day"
+    },
+    "EQ-STB-02": {
+      "name": "External Monitor / Wireless Video Kit",
+      "map_pkr": 2000,
+      "range_low_pkr": 2000,
+      "range_high_pkr": 6000,
+      "unit": "per kit / rental day"
+    },
+    "EQ-STB-03": {
+      "name": "Tripod / Monopod Support Kit",
+      "map_pkr": 1000,
+      "range_low_pkr": 1000,
+      "range_high_pkr": 2500,
+      "unit": "per kit / rental day"
+    },
+    "EQ-DRN-01": {
+      "name": "Commercial Drone Kit",
+      "map_pkr": 7000,
+      "range_low_pkr": 7000,
+      "range_high_pkr": 10000,
+      "unit": "per rental day"
+    },
+    "EQ-DRN-02": {
+      "name": "Master Cinema Drone Kit",
+      "map_pkr": 15000,
+      "range_low_pkr": 15000,
+      "range_high_pkr": 25000,
+      "unit": "per rental day"
+    },
+    "EQ-DIT-01": {
+      "name": "Field Ingest Kit / Workstation",
+      "map_pkr": 3500,
+      "range_low_pkr": 3500,
+      "range_high_pkr": 6000,
+      "unit": "per rental day"
+    },
+    "EQ-DIT-02": {
+      "name": "Verified Backup Storage Set",
+      "map_pkr": 1500,
+      "range_low_pkr": 1500,
+      "range_high_pkr": 6000,
+      "unit": "per capacity-defined day"
+    },
+    "EQ-FAC-01": {
+      "name": "Editing Workstation Slot",
+      "map_pkr": 2000,
+      "range_low_pkr": 2000,
+      "range_high_pkr": 5500,
+      "unit": "per seat / day"
+    },
+    "EQ-FAC-02": {
+      "name": "Calibrated Color Review Display",
+      "map_pkr": 2500,
+      "range_low_pkr": 2500,
+      "range_high_pkr": 8000,
+      "unit": "per display / day"
+    },
+    "EQ-LOG-01": {
+      "name": "Equipment Delivery / Collection",
+      "map_pkr": null,
+      "range_low_pkr": null,
+      "range_high_pkr": null,
+      "unit": "per trip / route"
+    },
+    "EQ-LOG-02": {
+      "name": "Crew Transport / Production Movement",
+      "map_pkr": null,
+      "range_low_pkr": null,
+      "range_high_pkr": null,
+      "unit": "per route / day"
+    }
+  },
+  "physical_products": {
+    "PRN-01": {
+      "name": "Basic Hard Album",
+      "map_pkr": 10000,
+      "msrp_pkr": 12000
+    },
+    "PRN-02": {
+      "name": "Loose Print & USB Box",
+      "map_pkr": 9000,
+      "msrp_pkr": 12000
+    },
+    "PRN-03": {
+      "name": "Standard Layflat Album",
+      "map_pkr": 15000,
+      "msrp_pkr": 18000
+    },
+    "PRN-04": {
+      "name": "Traditional Wooden Box Edition",
+      "map_pkr": 22000,
+      "msrp_pkr": 26000
+    },
+    "PRN-05": {
+      "name": "Parent Mini-Book Pair",
+      "map_pkr": 12000,
+      "msrp_pkr": 15000
+    },
+    "PRN-06": {
+      "name": "Master Legacy Book Set",
+      "map_pkr": 35000,
+      "msrp_pkr": 45000
+    },
+    "PRN-07": {
+      "name": "Fine-Art Matte Print Set",
+      "map_pkr": 10000,
+      "msrp_pkr": 15000
+    },
+    "PRN-08": {
+      "name": "Metal USB-C Keepsake",
+      "map_pkr": 2000,
+      "msrp_pkr": 3000
+    },
+    "PRN-09": {
+      "name": "Single 6×9-inch Matte Print",
+      "map_pkr": 100,
+      "msrp_pkr": 150
+    },
+    "PRN-10": {
+      "name": "Custom print delivery / courier",
+      "map_pkr": null,
+      "msrp_pkr": null
+    }
+  },
+  "finishing_benchmarks": {
+    "Budget": {
+      "rate_id": "POST-FIN-01",
+      "map_pkr": 16750,
+      "msrp_pkr": 22250,
+      "included_outputs": "12 editorial hours; basic exposure/color, chronological montage, licensed music, scratch-audio treatment, JPEG/cloud gallery, 1080p MP4, 1 revision; 30-day target."
+    },
+    "Standard": {
+      "rate_id": "POST-FIN-02",
+      "map_pkr": 38400,
+      "msrp_pkr": 51700,
+      "included_outputs": "22 editorial hours; precision color/skin treatment, narrative edit, sound design, sync/audio cleanup, 4K highlight, 1080p documentary, protected gallery, USB, 2 revisions; 21-day target."
+    },
+    "Cinematic": {
+      "rate_id": "POST-FIN-03",
+      "map_pkr": 68200,
+      "msrp_pkr": 95100,
+      "included_outputs": "36 editorial hours; fine-art grading, 30-50 manually retouched hero frames, cinematic dialogue/custom score, advanced multitrack audio, private gallery, ProRes master, same-day teaser, concierge revisions; 14-day target."
+    }
+  },
+  "finishing_matrix": {
+    "Budget->Budget": {
+      "status": "included_baseline",
+      "indicative_delta_map_pkr": 0,
+      "confirmed_package_delta_only_for": null
+    },
+    "Budget->Standard": {
+      "status": "derived_indicative_delta_subject_to_capture_gates",
+      "indicative_delta_map_pkr": 21650,
+      "confirmed_package_delta_only_for": "PKG-02"
+    },
+    "Budget->Cinematic": {
+      "status": "derived_indicative_delta_subject_to_capture_gates",
+      "indicative_delta_map_pkr": 51450,
+      "confirmed_package_delta_only_for": "PKG-02"
+    },
+    "Standard->Budget": {
+      "status": "prohibited_downgrade",
+      "indicative_delta_map_pkr": null,
+      "confirmed_package_delta_only_for": null
+    },
+    "Standard->Standard": {
+      "status": "included_baseline",
+      "indicative_delta_map_pkr": 0,
+      "confirmed_package_delta_only_for": null
+    },
+    "Standard->Cinematic": {
+      "status": "derived_indicative_delta_subject_to_capture_gates",
+      "indicative_delta_map_pkr": 29800,
+      "confirmed_package_delta_only_for": "PKG-05"
+    },
+    "Cinematic->Budget": {
+      "status": "prohibited_downgrade",
+      "indicative_delta_map_pkr": null,
+      "confirmed_package_delta_only_for": null
+    },
+    "Cinematic->Standard": {
+      "status": "prohibited_downgrade",
+      "indicative_delta_map_pkr": null,
+      "confirmed_package_delta_only_for": null
+    },
+    "Cinematic->Cinematic": {
+      "status": "included_baseline",
+      "indicative_delta_map_pkr": 0,
+      "confirmed_package_delta_only_for": null
+    }
+  },
+  "resource_pairings": [
+    {
+      "equipment": "EQ-LGT-02",
+      "requires_role": {
+        "family": "LAB-09",
+        "min_level": 2,
+        "count": 1
+      }
+    },
+    {
+      "equipment": "EQ-LGT-03",
+      "requires_role": {
+        "family": "LAB-10",
+        "min_level": 4,
+        "count": 1
+      }
+    },
+    {
+      "equipment": "EQ-OPT-03",
+      "requires_role": {
+        "family": "LAB-02",
+        "min_level": 4,
+        "count": 1
+      },
+      "when": "specialist directed portraits"
+    },
+    {
+      "equipment": "EQ-AUD-01",
+      "requires_role": {
+        "family": "LAB-06",
+        "min_level": 4,
+        "count": 1
+      },
+      "when": "Budget / Standard use per detailed access matrix"
+    },
+    {
+      "equipment": "EQ-DRN-01",
+      "requires_role": {
+        "family": "LAB-07",
+        "min_level": 2,
+        "count": 1
+      },
+      "notes": "Site permission/weather/airspace checks still required"
+    },
+    {
+      "equipment": "EQ-DRN-02",
+      "requires_role": {
+        "family": "LAB-07",
+        "min_level": 4,
+        "count": 1
+      },
+      "notes": "Master drone capability and approved tier required"
+    },
+    {
+      "equipment": "EQ-DIT-01",
+      "requires_role": {
+        "family": "LAB-14",
+        "min_level": 3,
+        "count": 1
+      }
+    },
+    {
+      "equipment": "EQ-CAM-04",
+      "requires_role": {
+        "family": "LAB-05",
+        "min_level": 4,
+        "count": 1
+      },
+      "when": "Standard Gold cinema camera/prime exception only when special gate satisfied"
+    },
+    {
+      "equipment": "EQ-OPT-06",
+      "requires_role": {
+        "family": "LAB-05",
+        "min_level": 4,
+        "count": 1
+      },
+      "when": "Standard Gold exception only when special gate satisfied"
+    }
+  ],
+  "package_pricing_vs_resource_pricing": {
+    "package_selected_and_unmodified": "Package one-day or three-day MSRP reference applies only to explicitly included and validated BOM; confirm vendor offer.",
+    "custom_build": "Sum selected labor by one highest-paid assigned role per person per five-active-hour shift + equipment by rented asset/day + selected finishing + products + travel where known. Do not price custom build using a package label.",
+    "finishing_upgrade": "For a technically eligible build, show the difference between MAP finishing benchmarks as DERIVED INDICATIVE unless the source-approved managed Silver upgrade path matches. Charge missing gear and crew separately.",
+    "source_conflict": "Do not show PKG-04 MSRP 45,000 as a complete quote for its described specialist BOM. Its own three staff MSRP alone is 62,200. Package may reflect negotiated economics; no proof supplied.",
+    "unknown": "Undefined price yields known subtotal plus incomplete total, never 0 or included."
+  },
+  "constraints": {
+    "shift_active_hours": 5,
+    "same_person_same_shift": "Highest-paid required assigned role only once; multiple days separately",
+    "studio_tier": "Studio qualification needed independently of equipment or crew qualification",
+    "equipment_per_day": true,
+    "platinum_attendance_per_unique_calendar_day": {
+      "Budget": 20000,
+      "Standard": 50000,
+      "Cinematic": 200000
+    },
+    "no_hard_budget_resource_locks": [
+      "Senior Key Grip/Gaffer",
+      "Senior Cinematographer/DOP",
+      "Master Drone",
+      "Senior VIP Producer",
+      "on-site Creative Director",
+      "FX6/cinema bodies",
+      "heavy LED/strobe array"
+    ],
+    "junior_support_ratio": "Standard at most one junior helper per two professional camera operators",
+    "cinematic_core_no_juniors": true,
+    "platinum_not_tier": true,
+    "same_day_two_functions_platinum_days": 1,
+    "cinematic_gold_required_sessions": [
+      "couple_lifestyle",
+      "getting_ready"
+    ]
+  },
+  "sample_source_check": {
+    "standard_bronze_catalogue_1_day_msrp_pkr": 45000,
+    "lead_portrait_l4_msrp_pkr": 32000,
+    "lead_gimbal_l4_msrp_pkr": 26000,
+    "lighting_grip_l2_msrp_pkr": 4200,
+    "minimum_staff_individual_msrp_sum_pkr": 62200
+  },
+  "source_policy": "Latest founder decisions override older October 25 note where clarified. Original workbook remains unchanged; this rulepack is a decision overlay."
+}
