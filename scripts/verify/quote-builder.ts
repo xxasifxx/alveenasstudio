@@ -7,6 +7,7 @@
 import {
   CREW_RATES, FILMS, KIT_ALLOWANCE, PRODUCTS, RETOUCH_HOURS_PER_DAY, RETOUCH_PER_DAY,
   briefFromSearch, briefHref, briefMessage, briefSchema, crewMemberSchema, crewQuoteLine, crewRate, daySchema, decodeBrief,
+  juniorCapacity,
   defaultBrief, deliverableLines, encodeBrief, estimateBrief, money, newCrewMember, newDay,
   type Brief,
 } from '../../src/lib/quoteBuilder';
@@ -72,8 +73,28 @@ check('Lead videographer = LAB-04-L4 MSRP + lead video kit = 30,000',
 check('Drone operator = LAB-07-L3 MSRP + drone kit = 22,000',
   CREW_RATES.drone.senior === (laborBenchmarks['LAB-07-L3']?.msrp_pkr ?? 0) + KIT_ALLOWANCE.drone
   && CREW_RATES.drone.senior === 22000, CREW_RATES.drone.senior);
+check('Junior photographer = LAB-01-L1 MSRP + standard kit = 8,000',
+  CREW_RATES.photographer.junior === (laborBenchmarks['LAB-01-L1']?.msrp_pkr ?? 0) + KIT_ALLOWANCE.standard
+  && CREW_RATES.photographer.junior === 8000, CREW_RATES.photographer.junior);
+check('Junior videographer = LAB-04-L1 MSRP + video kit = 12,000',
+  CREW_RATES.videographer.junior === (laborBenchmarks['LAB-04-L1']?.msrp_pkr ?? 0) + KIT_ALLOWANCE.video
+  && CREW_RATES.videographer.junior === 12000, CREW_RATES.videographer.junior);
+check('Senior videographer = LAB-04-L3 MSRP + video kit = 21,000',
+  CREW_RATES.videographer.senior === (laborBenchmarks['LAB-04-L3']?.msrp_pkr ?? 0) + KIT_ALLOWANCE.video
+  && CREW_RATES.videographer.senior === 21000, CREW_RATES.videographer.senior);
+check('lighting operator is LAB-09 MSRP labor only: 3,500 / 4,200 / 7,000 / 10,000',
+  deepEqual(['L1', 'L2', 'L3', 'L4'].map(l => laborBenchmarks[`LAB-09-${l}`]?.msrp_pkr), [3500, 4200, 7000, 10000])
+  && deepEqual([CREW_RATES.lighting.junior, CREW_RATES.lighting.associate, CREW_RATES.lighting.senior, CREW_RATES.lighting.lead], [3500, 4200, 7000, 10000]));
+check('floor manager is LAB-12 MSRP labor only: 4,000 / 8,000 / 12,000 / 18,000',
+  deepEqual([CREW_RATES.coordinator.junior, CREW_RATES.coordinator.associate, CREW_RATES.coordinator.senior, CREW_RATES.coordinator.lead],
+    ['L1', 'L2', 'L3', 'L4'].map(l => laborBenchmarks[`LAB-12-${l}`]?.msrp_pkr))
+  && CREW_RATES.coordinator.lead === 18000);
+check('creative director is LAB-25 MSRP labor only: 8,000 / 15,000 / 35,000 / 75,000',
+  deepEqual([CREW_RATES.director.junior, CREW_RATES.director.associate, CREW_RATES.director.senior, CREW_RATES.director.lead],
+    ['L1', 'L2', 'L3', 'L4'].map(l => laborBenchmarks[`LAB-25-${l}`]?.msrp_pkr))
+  && CREW_RATES.director.lead === 75000);
 check('unlisted seniorities stay unpriced, never fabricated',
-  crewRate('videographer', 'senior') === null && crewRate('drone', 'associate') === null && crewRate('drone', 'lead') === null);
+  crewRate('drone', 'junior') === null && crewRate('drone', 'associate') === null && crewRate('drone', 'lead') === null);
 
 check('curated editing per day = LAB-16-L2 MSRP hour x 8 = 12,800',
   RETOUCH_PER_DAY === (laborBenchmarks['LAB-16-L2']?.msrp_pkr ?? 0) * RETOUCH_HOURS_PER_DAY
@@ -117,6 +138,33 @@ check('deliverables list excludes zero quantities', deliverableLines({
 }).length === 0);
 
 // ---------------------------------------------------------------------------
+section('Junior staffing rule: one junior per two camera professionals');
+
+const dayWith = (crew: Array<{ id: string; role: 'photographer' | 'videographer'; level: 'junior' | 'associate' | 'senior' | 'lead' }>) =>
+  ({ id: 'd', label: '', crew: crew.map(c => ({ ...c, gender: 'none' as const })) });
+check('a lone junior breaches the rule', juniorCapacity(dayWith([{ id: 'a', role: 'photographer', level: 'junior' }])).over === true);
+check('one professional cannot cover a junior', juniorCapacity(dayWith([
+  { id: 'a', role: 'photographer', level: 'associate' }, { id: 'b', role: 'videographer', level: 'junior' },
+])).over === true);
+check('two professionals cover one junior', juniorCapacity(dayWith([
+  { id: 'a', role: 'photographer', level: 'senior' }, { id: 'b', role: 'videographer', level: 'associate' }, { id: 'c', role: 'photographer', level: 'junior' },
+])).over === false);
+check('two professionals do not cover two juniors', juniorCapacity(dayWith([
+  { id: 'a', role: 'photographer', level: 'lead' }, { id: 'b', role: 'videographer', level: 'senior' },
+  { id: 'c', role: 'photographer', level: 'junior' }, { id: 'd', role: 'videographer', level: 'junior' },
+])).over === true);
+check('juniors in non-camera roles do not consume camera capacity', juniorCapacity({
+  id: 'd', label: '', crew: [{ id: 'a', role: 'lighting', level: 'junior', gender: 'none' }],
+}).juniors === 0);
+const juniorBrief = briefMessage({
+  ...acceptance,
+  days: [dayWith([{ id: 'a', role: 'photographer', level: 'junior' }])],
+  deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
+});
+check('the brief asks the desk to confirm junior staffing',
+  juniorBrief.includes('junior crew on Day 1 work under direction') && juniorBrief.includes('two independent camera professionals'));
+
+// ---------------------------------------------------------------------------
 section('The brief schema carries no package system');
 
 const briefKeys = Object.keys(briefSchema.shape);
@@ -154,7 +202,7 @@ section('Awaiting quotation, never a fabricated rate');
 check('money(null) renders Awaiting quotation', money(null) === 'Awaiting quotation');
 const unpricedBrief: Brief = {
   ...acceptance,
-  days: [{ id: 'd9', label: '', crew: [{ id: 'c9', role: 'videographer', level: 'senior', gender: 'none' }] }],
+  days: [{ id: 'd9', label: '', crew: [{ id: 'c9', role: 'drone', level: 'lead', gender: 'none' }] }],
   deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
 };
 const unpriced = estimateBrief(unpricedBrief);

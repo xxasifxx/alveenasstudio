@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import {
   FILMS, LEVELS_FOR_ROLE, LEVEL_HELP, LEVEL_LABELS, PRODUCTS, RETOUCH_HOURS_PER_DAY, RETOUCH_PER_DAY,
   ROLE_LABELS, briefFromSearch, briefHref, crewQuoteLine, dayName, encodeBrief,
-  estimateBrief, money, newCrewMember, newDay,
+  estimateBrief, juniorCapacity, money, newCrewMember, newDay,
   type Brief, type CrewLevel, type CrewMember, type CrewRole, type Deliverables, type Preferences,
 } from '@/lib/quoteBuilder';
 
@@ -25,7 +25,7 @@ const GENDERS = [
   { value: 'female', label: 'Female' },
   { value: 'male', label: 'Male' },
 ] as const;
-const ROLES: CrewRole[] = ['photographer', 'videographer', 'drone'];
+const ROLES: CrewRole[] = ['photographer', 'videographer', 'drone', 'lighting', 'coordinator', 'director'];
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return <label className="block min-w-0"><span className="mb-2 block text-base font-medium">{label}</span>{children}</label>;
@@ -159,7 +159,7 @@ export default function PackageBuilder() {
                         </select>
                       </Field>
                     </div>
-                    <p className={`mt-2 text-base ${muted}`}>{LEVEL_HELP[m.level]}</p>
+                    <p className={`mt-2 text-base ${muted}`}>{LEVEL_HELP[m.level]}{m.role === 'lighting' ? ' Extra lighting equipment is quoted by the desk.' : ''}</p>
                     <div className="mt-4">
                       <p className="mb-2 font-medium">Team preference</p>
                       <Segmented label="Team preference" value={m.gender} options={GENDERS} onChange={g => setCrew(day.id, m.id, { gender: g })} />
@@ -170,6 +170,9 @@ export default function PackageBuilder() {
                     </div>
                   </div>;
                 })}
+                {juniorCapacity(day).over && (
+                  <p role="alert" className="mt-4 text-base">Each junior needs two independent camera professionals on the same day. The desk will confirm this crew.</p>
+                )}
                 <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={`Add crew to day ${di + 1}`}>
                   {ROLES.map(r => (
                     <Button key={r} type="button" variant="ghost" className={control} disabled={day.crew.length >= 12} onClick={() => addCrew(day.id, r)}>

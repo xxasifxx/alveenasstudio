@@ -19,8 +19,8 @@ export const QUOTE_BUILDER_VERSION = 3;
 /* ---------- Brief schema ---------- */
 
 const genderSchema = z.enum(['none', 'female', 'male']);
-const crewRoleSchema = z.enum(['photographer', 'videographer', 'drone']);
-const crewLevelSchema = z.enum(['associate', 'senior', 'lead']);
+const crewRoleSchema = z.enum(['photographer', 'videographer', 'drone', 'lighting', 'coordinator', 'director']);
+const crewLevelSchema = z.enum(['junior', 'associate', 'senior', 'lead']);
 const filmSchema = z.enum(['none', 'highlight', 'full', 'cinematic']);
 
 export const crewMemberSchema = z.object({
@@ -87,22 +87,46 @@ export const KIT_ALLOWANCE = {
   drone: 7000,
 } as const;
 
-/** Turnkey shift rates: published MSRP labor plus the owner-operator allowance. */
+/** Turnkey shift rates: published MSRP labor plus the owner-operator allowance.
+ * Camera and drone roles carry a kit allowance; lighting, coordination and
+ * direction are labor-only — extra lighting equipment and production transport
+ * are quoted by the desk, never invented here. */
 export const CREW_RATES: Record<CrewRole, Record<CrewLevel, number | null>> = {
   photographer: {
+    junior: withKit(laborMsrp('LAB-01-L1'), KIT_ALLOWANCE.standard),
     associate: withKit(laborMsrp('LAB-01-L2'), KIT_ALLOWANCE.standard),
     senior: withKit(laborMsrp('LAB-01-L3'), KIT_ALLOWANCE.standard),
     lead: withKit(laborMsrp('LAB-01-L4'), KIT_ALLOWANCE.leadPhoto),
   },
   videographer: {
+    junior: withKit(laborMsrp('LAB-04-L1'), KIT_ALLOWANCE.video),
     associate: withKit(laborMsrp('LAB-04-L2'), KIT_ALLOWANCE.video),
-    senior: null,
+    senior: withKit(laborMsrp('LAB-04-L3'), KIT_ALLOWANCE.video),
     lead: withKit(laborMsrp('LAB-04-L4'), KIT_ALLOWANCE.leadVideo),
   },
   drone: {
+    junior: null,
     associate: null,
     senior: withKit(laborMsrp('LAB-07-L3'), KIT_ALLOWANCE.drone),
     lead: null,
+  },
+  lighting: {
+    junior: laborMsrp('LAB-09-L1'),
+    associate: laborMsrp('LAB-09-L2'),
+    senior: laborMsrp('LAB-09-L3'),
+    lead: laborMsrp('LAB-09-L4'),
+  },
+  coordinator: {
+    junior: laborMsrp('LAB-12-L1'),
+    associate: laborMsrp('LAB-12-L2'),
+    senior: laborMsrp('LAB-12-L3'),
+    lead: laborMsrp('LAB-12-L4'),
+  },
+  director: {
+    junior: laborMsrp('LAB-25-L1'),
+    associate: laborMsrp('LAB-25-L2'),
+    senior: laborMsrp('LAB-25-L3'),
+    lead: laborMsrp('LAB-25-L4'),
   },
 };
 
@@ -112,23 +136,41 @@ export const ROLE_LABELS: Record<CrewRole, string> = {
   photographer: 'Photographer',
   videographer: 'Videographer',
   drone: 'Drone operator',
+  lighting: 'Lighting operator',
+  coordinator: 'Floor manager',
+  director: 'Creative director',
 };
 export const LEVEL_LABELS: Record<CrewLevel, string> = {
+  junior: 'Junior',
   associate: 'Associate',
   senior: 'Senior',
   lead: 'Lead',
 };
 /** What each seniority means, in plain words. */
 export const LEVEL_HELP: Record<CrewLevel, string> = {
+  junior: 'Works under direction, never alone.',
   associate: 'Works independently.',
   senior: 'Can direct a junior teammate.',
   lead: 'Coordinates the crew and brings specialist kit.',
 };
-/** The seniorities offered per role. Juniors never work solo, so the ladder starts at Associate. */
+/** The seniorities offered per role. Drone work starts at Senior: a licensed
+ * commercial operator. */
 export const LEVELS_FOR_ROLE: Record<CrewRole, CrewLevel[]> = {
-  photographer: ['associate', 'senior', 'lead'],
-  videographer: ['associate', 'lead'],
+  photographer: ['junior', 'associate', 'senior', 'lead'],
+  videographer: ['junior', 'associate', 'senior', 'lead'],
   drone: ['senior'],
+  lighting: ['junior', 'associate', 'senior', 'lead'],
+  coordinator: ['junior', 'associate', 'senior', 'lead'],
+  director: ['junior', 'associate', 'senior', 'lead'],
+};
+
+/** Rate-card staffing rule: at most one camera junior per two independent
+ * camera professionals on the same day; a junior never shoots alone. */
+export const juniorCapacity = (day: Day): { pros: number; juniors: number; over: boolean } => {
+  const camera = day.crew.filter(m => m.role === 'photographer' || m.role === 'videographer');
+  const pros = camera.filter(m => m.level !== 'junior').length;
+  const juniors = camera.length - pros;
+  return { pros, juniors, over: juniors > Math.floor(pros / 2) };
 };
 
 /** Curated photo editing per event day: eight Associate editor hours at the published MSRP hour. */
@@ -290,6 +332,9 @@ export function briefMessage(b: Brief): string {
     const lines = e.crew.filter(l => l.day === dayName(i, day.label));
     out.push(lines.length ? `${dayName(i, day.label)}:` : `${dayName(i, day.label)}: no crew selected`);
     out.push(...lines.map(lineText));
+    if (juniorCapacity(day).over) {
+      out.push(`Note: junior crew on ${dayName(i, day.label)} work under direction. Please confirm staffing; each junior needs two independent camera professionals.`);
+    }
   });
   out.push('', e.deliverables.length ? 'Deliverables:' : 'Deliverables: none selected');
   out.push(...e.deliverables.map(lineText));
