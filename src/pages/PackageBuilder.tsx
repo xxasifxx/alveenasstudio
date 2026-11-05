@@ -229,16 +229,19 @@ export default function PackageBuilder() {
             </div>
             {brief.preferences.layout === 'segregated' && (
               <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                {([['areaA', 'womenOnlyA'], ['areaB', 'womenOnlyB']] as const).map(([areaKey, womenKey], i) => (
+                {([
+                  { areaKey: 'areaA', teamKey: 'womenOnlyA', side: "Family / ladies' side", restricted: 'Women-only team' },
+                  { areaKey: 'areaB', teamKey: 'menOnlyB', side: "Gents' side", restricted: 'Men-only team' },
+                ] as const).map(({ areaKey, teamKey, side, restricted }) => (
                   <div key={areaKey} className="rounded-sm border p-4 border-[color:var(--pb-rule)]">
-                    <Field label={`Side ${i + 1}`}>
+                    <Field label={side}>
                       <Input className={field} value={brief.preferences[areaKey]} maxLength={60}
                         onChange={e => setPreferences({ [areaKey]: e.target.value })} />
                     </Field>
                     <div className="mt-3">
-                      <Segmented label={`Team for side ${i + 1}`} value={brief.preferences[womenKey] ? 'women' : 'any'}
-                        options={[{ value: 'any', label: 'Any team' }, { value: 'women', label: 'Women-only team' }]}
-                        onChange={v => setPreferences({ [womenKey]: v === 'women' })} />
+                      <Segmented label={`Team for the ${side.toLowerCase()}`} value={brief.preferences[teamKey] ? 'restricted' : 'any'}
+                        options={[{ value: 'any', label: 'Any team' }, { value: 'restricted', label: restricted }]}
+                        onChange={v => setPreferences({ [teamKey]: v === 'restricted' })} />
                     </div>
                   </div>
                 ))}

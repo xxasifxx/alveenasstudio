@@ -47,8 +47,8 @@ const acceptance: Brief = {
   ],
   deliverables: { retouch: true, film: 'full', album: 1, woodenBox: 0, parentBooks: 0, usb: 2 },
   preferences: {
-    layout: 'segregated', areaA: "Women's side", areaB: 'Mixed side',
-    womenOnlyA: true, womenOnlyB: false, offSite: true, offSiteDetail: 'garden shoot next morning',
+    layout: 'segregated', areaA: "Family / ladies' side", areaB: "Gents' side",
+    womenOnlyA: true, menOnlyB: true, offSite: true, offSiteDetail: 'garden shoot next morning',
   },
 };
 
@@ -194,7 +194,7 @@ check('deliverables appear with quantities and totals',
   message.includes('Curated photo editing: 2 event days at PKR 12,800 per event day = PKR 25,600')
   && message.includes('Full film: 1 film at PKR 51,700 per film = PKR 51,700'));
 check('segregation and off-site requests reach the desk',
-  message.includes("Segregated coverage: Women's side (women-only team) and Mixed side")
+  message.includes("Segregated coverage: Family / ladies' side (women-only team) and Gents' side (men-only team)")
   && message.includes('Off-site shoot requested: garden shoot next morning'));
 check('totals close the brief', message.includes('Priced subtotal: PKR 185,300') && message.includes('Total: PKR 185,300'));
 check('the brief never mentions packages or tiers', !/\b(Budget|Standard|Cinematic|Bronze|Silver|Gold|package)\b/i.test(message.replace('Standard Layflat', 'Layflat')));

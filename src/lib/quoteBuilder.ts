@@ -44,10 +44,10 @@ export const deliverablesSchema = z.object({
 });
 export const preferencesSchema = z.object({
   layout: z.enum(['mixed', 'segregated']).default('mixed'),
-  areaA: z.string().max(60).default("Women's side"),
-  areaB: z.string().max(60).default('Mixed side'),
+  areaA: z.string().max(60).default("Family / ladies' side"),
+  areaB: z.string().max(60).default("Gents' side"),
   womenOnlyA: z.boolean().default(true),
-  womenOnlyB: z.boolean().default(false),
+  menOnlyB: z.boolean().default(true),
   offSite: z.boolean().default(false),
   offSiteDetail: z.string().max(200).default(''),
 });
@@ -310,8 +310,8 @@ const lineText = (l: QuoteLine): string => {
 const preferenceText = (p: Preferences): string[] => {
   const out: string[] = [];
   if (p.layout === 'segregated') {
-    const side = (name: string, womenOnly: boolean) => `${name.trim() || 'Unnamed side'}${womenOnly ? ' (women-only team)' : ''}`;
-    out.push(`Segregated coverage: ${side(p.areaA, p.womenOnlyA)} and ${side(p.areaB, p.womenOnlyB)}. Please staff each side to suit.`);
+    const side = (name: string, note: string) => `${name.trim() || 'Unnamed side'}${note}`;
+    out.push(`Segregated coverage: ${side(p.areaA, p.womenOnlyA ? ' (women-only team)' : '')} and ${side(p.areaB, p.menOnlyB ? ' (men-only team)' : '')}. Please staff each side to suit.`);
   } else {
     out.push('Mixed coverage: one team moves freely.');
   }
@@ -393,7 +393,7 @@ export const defaultBrief = (): Brief => briefSchema.parse({
   days: [newDay('d1')],
   deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
   preferences: {
-    layout: 'mixed', areaA: "Women's side", areaB: 'Mixed side',
-    womenOnlyA: true, womenOnlyB: false, offSite: false, offSiteDetail: '',
+    layout: 'mixed', areaA: "Family / ladies' side", areaB: "Gents' side",
+    womenOnlyA: true, menOnlyB: true, offSite: false, offSiteDetail: '',
   },
 });
