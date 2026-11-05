@@ -25,7 +25,12 @@ const GENDERS = [
   { value: 'female', label: 'Female' },
   { value: 'male', label: 'Male' },
 ] as const;
-const ROLES: CrewRole[] = ['photographer', 'videographer', 'drone', 'lighting', 'coordinator', 'director'];
+const ROLES: CrewRole[] = ['photographer', 'videographer', 'drone', 'lighting', 'coordinator', 'sound'];
+/** Roles whose extra kit the desk quotes separately. */
+const EQUIP_NOTE: Partial<Record<CrewRole, string>> = {
+  lighting: ' Extra lighting equipment is quoted by the desk.',
+  sound: ' Extra sound equipment is quoted by the desk.',
+};
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return <label className="block min-w-0"><span className="mb-2 block text-base font-medium">{label}</span>{children}</label>;
@@ -177,7 +182,7 @@ export default function PackageBuilder() {
                         </select>
                       </Field>
                     </div>
-                    <p className={`mt-2 text-base ${muted}`}>{LEVEL_HELP[m.level]}{m.role === 'lighting' ? ' Extra lighting equipment is quoted by the desk.' : ''}</p>
+                    <p className={`mt-2 text-base ${muted}`}>{LEVEL_HELP[m.level]}{EQUIP_NOTE[m.role] ?? ''}</p>
                     <div className="mt-4">
                       <p className="mb-2 font-medium">Team preference</p>
                       <Segmented label="Team preference" value={m.gender} options={GENDERS} onChange={g => setCrew(day.id, m.id, { gender: g })} />

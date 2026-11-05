@@ -19,7 +19,7 @@ export const QUOTE_BUILDER_VERSION = 3;
 /* ---------- Brief schema ---------- */
 
 const genderSchema = z.enum(['none', 'female', 'male']);
-const crewRoleSchema = z.enum(['photographer', 'videographer', 'drone', 'lighting', 'coordinator', 'director']);
+const crewRoleSchema = z.enum(['photographer', 'videographer', 'drone', 'lighting', 'coordinator', 'sound']);
 const crewLevelSchema = z.enum(['junior', 'associate', 'senior', 'lead']);
 const filmSchema = z.enum(['none', 'highlight', 'full', 'cinematic']);
 
@@ -89,8 +89,8 @@ export const KIT_ALLOWANCE = {
 
 /** Turnkey shift rates: published MSRP labor plus the owner-operator allowance.
  * Camera and drone roles carry a kit allowance; lighting, coordination and
- * direction are labor-only — extra lighting equipment and production transport
- * are quoted by the desk, never invented here. */
+ * sound are labor-only — extra lighting or sound equipment and production
+ * transport are quoted by the desk, never invented here. */
 export const CREW_RATES: Record<CrewRole, Record<CrewLevel, number | null>> = {
   photographer: {
     junior: withKit(laborMsrp('LAB-01-L1'), KIT_ALLOWANCE.standard),
@@ -122,11 +122,11 @@ export const CREW_RATES: Record<CrewRole, Record<CrewLevel, number | null>> = {
     senior: laborMsrp('LAB-12-L3'),
     lead: laborMsrp('LAB-12-L4'),
   },
-  director: {
-    junior: laborMsrp('LAB-25-L1'),
-    associate: laborMsrp('LAB-25-L2'),
-    senior: laborMsrp('LAB-25-L3'),
-    lead: laborMsrp('LAB-25-L4'),
+  sound: {
+    junior: laborMsrp('LAB-11-L1'),
+    associate: laborMsrp('LAB-11-L2'),
+    senior: laborMsrp('LAB-11-L3'),
+    lead: laborMsrp('LAB-11-L4'),
   },
 };
 
@@ -138,7 +138,7 @@ export const ROLE_LABELS: Record<CrewRole, string> = {
   drone: 'Drone operator',
   lighting: 'Lighting operator',
   coordinator: 'Floor manager',
-  director: 'Creative director',
+  sound: 'Sound technician',
 };
 export const LEVEL_LABELS: Record<CrewLevel, string> = {
   junior: 'Junior',
@@ -161,7 +161,7 @@ export const LEVELS_FOR_ROLE: Record<CrewRole, CrewLevel[]> = {
   drone: ['senior'],
   lighting: ['junior', 'associate', 'senior', 'lead'],
   coordinator: ['junior', 'associate', 'senior', 'lead'],
-  director: ['junior', 'associate', 'senior', 'lead'],
+  sound: ['junior', 'associate', 'senior', 'lead'],
 };
 
 /** Rate-card staffing rule: a camera junior works under direction. The day

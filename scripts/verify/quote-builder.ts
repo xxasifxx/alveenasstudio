@@ -89,10 +89,11 @@ check('floor manager is LAB-12 MSRP labor only: 4,000 / 8,000 / 12,000 / 18,000'
   deepEqual([CREW_RATES.coordinator.junior, CREW_RATES.coordinator.associate, CREW_RATES.coordinator.senior, CREW_RATES.coordinator.lead],
     ['L1', 'L2', 'L3', 'L4'].map(l => laborBenchmarks[`LAB-12-${l}`]?.msrp_pkr))
   && CREW_RATES.coordinator.lead === 18000);
-check('creative director is LAB-25 MSRP labor only: 8,000 / 15,000 / 35,000 / 75,000',
-  deepEqual([CREW_RATES.director.junior, CREW_RATES.director.associate, CREW_RATES.director.senior, CREW_RATES.director.lead],
-    ['L1', 'L2', 'L3', 'L4'].map(l => laborBenchmarks[`LAB-25-${l}`]?.msrp_pkr))
-  && CREW_RATES.director.lead === 75000);
+check('sound technician is LAB-11 MSRP labor only: 4,000 / 8,000 / 15,000 / 25,000',
+  deepEqual(['L1', 'L2', 'L3', 'L4'].map(l => laborBenchmarks[`LAB-11-${l}`]?.msrp_pkr), [4000, 8000, 15000, 25000])
+  && deepEqual([CREW_RATES.sound.junior, CREW_RATES.sound.associate, CREW_RATES.sound.senior, CREW_RATES.sound.lead], [4000, 8000, 15000, 25000]));
+check('creative director is no longer offered: the desk cannot source one',
+  crewMemberSchema.safeParse({ id: 'x', role: 'director', level: 'senior', gender: 'none' }).success === false);
 check('unlisted seniorities stay unpriced, never fabricated',
   crewRate('drone', 'junior') === null && crewRate('drone', 'associate') === null && crewRate('drone', 'lead') === null);
 
@@ -171,7 +172,10 @@ check('two professionals do not cover two juniors', juniorCapacity(dayWith([
   { id: 'c', role: 'photographer', level: 'junior' }, { id: 'd', role: 'videographer', level: 'junior' },
 ])).over === true);
 check('juniors in non-camera roles do not consume camera capacity', juniorCapacity({
-  id: 'd', label: '', crew: [{ id: 'a', role: 'lighting', level: 'junior', gender: 'none' }],
+  id: 'd', label: '', crew: [
+    { id: 'a', role: 'lighting', level: 'junior', gender: 'none' },
+    { id: 'b', role: 'sound', level: 'junior', gender: 'none' },
+  ],
 }).juniors === 0);
 const juniorBrief = briefMessage({
   ...acceptance,
