@@ -1,177 +1,235 @@
-/* Resource-based quote builder. The customer picks disciplines, quantities and
- * editing hours; published rate-card rows price every line. No packages, no tiers.
- * Confidential internal costs stay in scripts/internal/ and never reach this module.
+/* Day-by-day quote builder. The customer configures each day's crew, picks
+ * deliverables, and states how the day runs. Every price is grounded in the
+ * published rate card: crew lines are the card's MSRP labor shift plus a small
+ * owner-operator kit allowance (professionals bring their own gear), and
+ * deliverables are the card's MSRP product and finishing rows. Preferences
+ * (segregation, off-site shoots) shape staffing and the final quotation; they
+ * never change this indicative estimate. Confidential internal costs stay in
+ * scripts/internal/ and never reach this module.
  */
 import { z } from 'zod';
 import { buildWhatsAppHref } from './whatsapp';
-import { laborBenchmarks, physicalProducts } from './dignitas/rulepack';
-import { money, publicLevelName } from './modularBuilder';
+import { finishingBenchmarks, laborBenchmarks, physicalProducts } from './dignitas/rulepack';
+import { money } from './modularBuilder';
 
-export { money, publicLevelName };
+export { money };
 
-export const QUOTE_BUILDER_VERSION = 2;
+export const QUOTE_BUILDER_VERSION = 3;
 
-const levelSchema = z.enum(['L1', 'L2', 'L3', 'L4', 'L5']);
+/* ---------- Brief schema ---------- */
+
 const genderSchema = z.enum(['none', 'female', 'male']);
+const crewRoleSchema = z.enum(['photographer', 'videographer', 'drone']);
+const crewLevelSchema = z.enum(['associate', 'senior', 'lead']);
+const filmSchema = z.enum(['none', 'highlight', 'full', 'cinematic']);
 
-export const personnelLineSchema = z.object({
+export const crewMemberSchema = z.object({
   id: z.string().max(40),
-  familyId: z.string().max(20),
-  level: levelSchema,
-  people: z.number().int().min(1).max(12),
-  shifts: z.number().int().min(1).max(30),
+  role: crewRoleSchema,
+  level: crewLevelSchema,
   gender: genderSchema,
 });
-export const editingLineSchema = z.object({
+export const daySchema = z.object({
   id: z.string().max(40),
-  familyId: z.string().max(20),
-  level: levelSchema,
-  hours: z.number().int().min(1).max(500),
+  label: z.string().max(60).default(''),
+  crew: z.array(crewMemberSchema).max(12).default([]),
 });
-export const extraLineSchema = z.object({
-  token: z.string().max(20),
-  quantity: z.number().int().min(1).max(50),
+export const deliverablesSchema = z.object({
+  retouch: z.boolean().default(false),
+  film: filmSchema.default('none'),
+  album: z.number().int().min(0).max(6).default(0),
+  woodenBox: z.number().int().min(0).max(6).default(0),
+  parentBooks: z.number().int().min(0).max(6).default(0),
+  usb: z.number().int().min(0).max(10).default(0),
+});
+export const preferencesSchema = z.object({
+  layout: z.enum(['mixed', 'segregated']).default('mixed'),
+  areaA: z.string().max(60).default("Women's side"),
+  areaB: z.string().max(60).default('Mixed side'),
+  womenOnlyA: z.boolean().default(true),
+  womenOnlyB: z.boolean().default(false),
+  offSite: z.boolean().default(false),
+  offSiteDetail: z.string().max(200).default(''),
 });
 export const briefSchema = z.object({
-  version: z.literal(2),
+  version: z.literal(3),
   name: z.string().max(80).default(''),
   contact: z.string().max(120).default(''),
   eventDescription: z.string().max(1500).default(''),
   location: z.string().max(200).default(''),
-  technical: z.string().max(1000).default(''),
   notes: z.string().max(2000).default(''),
-  personnel: z.array(personnelLineSchema).max(24).default([]),
-  editing: z.array(editingLineSchema).max(12).default([]),
-  extras: z.array(extraLineSchema).max(12).default([]),
+  days: z.array(daySchema).min(1).max(14),
+  deliverables: deliverablesSchema,
+  preferences: preferencesSchema,
 });
-export type PersonnelLine = z.infer<typeof personnelLineSchema>;
-export type EditingLine = z.infer<typeof editingLineSchema>;
-export type ExtraLine = z.infer<typeof extraLineSchema>;
+export type CrewRole = z.infer<typeof crewRoleSchema>;
+export type CrewLevel = z.infer<typeof crewLevelSchema>;
+export type CrewMember = z.infer<typeof crewMemberSchema>;
+export type Day = z.infer<typeof daySchema>;
+export type Deliverables = z.infer<typeof deliverablesSchema>;
+export type Preferences = z.infer<typeof preferencesSchema>;
 export type Brief = z.infer<typeof briefSchema>;
 
-/* ---------- Catalogs, derived from the published rate card ---------- */
+/* ---------- Rates, derived from the published rate card ---------- */
 
-export type Discipline = { familyId: string; family: string; levels: string[]; unit: string };
+const laborMsrp = (id: string): number | null => laborBenchmarks[id]?.msrp_pkr ?? null;
+const withKit = (base: number | null, allowance: number): number | null =>
+  base === null ? null : base + allowance;
 
-const levelSort = (a: string, b: string) => parseInt(a.slice(1), 10) - parseInt(b.slice(1), 10);
+/** Owner-operator kit allowances. Professionals bring their own gear, so these
+ * are small wear-and-tear allowances, not rental-house rates. The lead
+ * photographer allowance covers stand lighting and a specialist portrait lens. */
+export const KIT_ALLOWANCE = {
+  standard: 2000,
+  video: 4000,
+  leadPhoto: 8000,
+  leadVideo: 5000,
+  drone: 7000,
+} as const;
 
-const disciplinesByUnit = (unit: string): Discipline[] => {
-  const order: string[] = [];
-  const byFamily = new Map<string, Discipline>();
-  for (const row of Object.values(laborBenchmarks)) {
-    if (row.unit !== unit) continue;
-    let d = byFamily.get(row.family_id);
-    if (!d) {
-      d = { familyId: row.family_id, family: row.family, levels: [], unit };
-      byFamily.set(row.family_id, d);
-      order.push(row.family_id);
-    }
-    d.levels.push(`L${row.level}`);
-  }
-  return order.map(id => {
-    const d = byFamily.get(id)!;
-    d.levels.sort(levelSort);
-    return d;
-  });
+/** Turnkey shift rates: published MSRP labor plus the owner-operator allowance. */
+export const CREW_RATES: Record<CrewRole, Record<CrewLevel, number | null>> = {
+  photographer: {
+    associate: withKit(laborMsrp('LAB-01-L2'), KIT_ALLOWANCE.standard),
+    senior: withKit(laborMsrp('LAB-01-L3'), KIT_ALLOWANCE.standard),
+    lead: withKit(laborMsrp('LAB-01-L4'), KIT_ALLOWANCE.leadPhoto),
+  },
+  videographer: {
+    associate: withKit(laborMsrp('LAB-04-L2'), KIT_ALLOWANCE.video),
+    senior: null,
+    lead: withKit(laborMsrp('LAB-04-L4'), KIT_ALLOWANCE.leadVideo),
+  },
+  drone: {
+    associate: null,
+    senior: withKit(laborMsrp('LAB-07-L3'), KIT_ALLOWANCE.drone),
+    lead: null,
+  },
 };
 
-/** Every discipline billed per standard shift. */
-export const personnelDisciplines = disciplinesByUnit('per standard shift');
-/** Every editing discipline billed per hour. */
-export const editingDisciplines = disciplinesByUnit('per hour');
-/** Physical deliverables with a published price. Unpriced products are excluded. */
-export const extraCatalog = Object.entries(physicalProducts)
-  .filter(([, p]) => p.map_pkr !== null)
-  .map(([token, p]) => ({ token, name: p.name, mapPkr: p.map_pkr as number }));
+export const crewRate = (role: CrewRole, level: CrewLevel): number | null => CREW_RATES[role][level];
 
-export const disciplineById = (familyId: string): Discipline | undefined =>
-  [...personnelDisciplines, ...editingDisciplines].find(d => d.familyId === familyId);
+export const ROLE_LABELS: Record<CrewRole, string> = {
+  photographer: 'Photographer',
+  videographer: 'Videographer',
+  drone: 'Drone operator',
+};
+export const LEVEL_LABELS: Record<CrewLevel, string> = {
+  associate: 'Associate',
+  senior: 'Senior',
+  lead: 'Lead',
+};
+/** What each seniority means, in plain words. */
+export const LEVEL_HELP: Record<CrewLevel, string> = {
+  associate: 'Works independently.',
+  senior: 'Can direct a junior teammate.',
+  lead: 'Coordinates the crew and brings specialist kit.',
+};
+/** The seniorities offered per role. Juniors never work solo, so the ladder starts at Associate. */
+export const LEVELS_FOR_ROLE: Record<CrewRole, CrewLevel[]> = {
+  photographer: ['associate', 'senior', 'lead'],
+  videographer: ['associate', 'lead'],
+  drone: ['senior'],
+};
 
-/** Only the seniorities that exist for the chosen discipline. */
-export const levelsForFamily = (familyId: string): string[] =>
-  Object.values(laborBenchmarks)
-    .filter(r => r.family_id === familyId)
-    .map(r => `L${r.level}`)
-    .sort(levelSort);
+/** Curated photo editing per event day: eight Associate editor hours at the published MSRP hour. */
+export const RETOUCH_HOURS_PER_DAY = 8;
+export const RETOUCH_PER_DAY: number | null = (() => {
+  const hour = laborMsrp('LAB-16-L2');
+  return hour === null ? null : hour * RETOUCH_HOURS_PER_DAY;
+})();
 
-/** Editing guidance from the published finishing benchmarks. Guides, not bundles. */
-export const EDITING_GUIDANCE = [
-  { hours: 12, text: 'Around 12 hours: basic selection and assembly.' },
-  { hours: 22, text: 'Around 22 hours: developed color and narrative.' },
-  { hours: 36, text: 'Around 36 hours: intensive finishing.' },
+export type FilmId = Exclude<z.infer<typeof filmSchema>, 'none'>;
+export const FILMS: Array<{ id: FilmId; label: string; price: number | null; blurb: string }> = [
+  { id: 'highlight', label: 'Highlight film', price: finishingBenchmarks.Budget?.msrp_pkr ?? null, blurb: 'A short montage with licensed music.' },
+  { id: 'full', label: 'Full film', price: finishingBenchmarks.Standard?.msrp_pkr ?? null, blurb: 'A narrative edit with sound design.' },
+  { id: 'cinematic', label: 'Cinematic film', price: finishingBenchmarks.Cinematic?.msrp_pkr ?? null, blurb: 'Fine-art grading with retouched hero frames.' },
 ];
 
-/* ---------- Live pricing ---------- */
+export type ProductKey = 'album' | 'woodenBox' | 'parentBooks' | 'usb';
+const product = (token: string) => ({
+  name: physicalProducts[token]?.name ?? 'Deliverable',
+  price: physicalProducts[token]?.msrp_pkr ?? null,
+});
+export const PRODUCTS: Array<{ key: ProductKey; name: string; price: number | null }> = [
+  { key: 'album', ...product('PRN-03') },
+  { key: 'woodenBox', ...product('PRN-04') },
+  { key: 'parentBooks', ...product('PRN-05') },
+  { key: 'usb', ...product('PRN-08') },
+];
 
-export type LineSection = 'personnel' | 'editing' | 'extras';
+/* ---------- Live estimate ---------- */
+
 export type QuoteLine = {
-  section: LineSection;
+  section: 'crew' | 'deliverables';
+  /** Grouping label such as "Day 2 (Walima)"; empty for deliverables. */
+  day: string;
   label: string;
   detail: string;
   quantity: number;
   unit: string;
   rate: number | null;
   total: number | null;
-  note: string;
 };
 
-const rateRow = (familyId: string, level: string) => laborBenchmarks[`${familyId}-${level}`] ?? null;
-const plural = (n: number, noun: string) => `${n} ${noun}${n === 1 ? '' : 's'}`;
+export const dayName = (index: number, label: string): string =>
+  `Day ${index + 1}${label.trim() ? ` (${label.trim()})` : ''}`;
 
-/** Gender preference is a staffing requirement and never changes the rate. */
-export function personnelQuoteLine(line: PersonnelLine): QuoteLine {
-  const row = rateRow(line.familyId, line.level);
-  const rate = row?.map_pkr ?? null;
-  const genderText = line.gender === 'none' ? '' : `, ${line.gender} professional${line.people > 1 ? 's' : ''} preferred`;
+const genderText = (g: CrewMember['gender']): string =>
+  g === 'none' ? '' : `${g} professional preferred`;
+
+export function crewQuoteLine(day: string, m: CrewMember): QuoteLine {
+  const rate = crewRate(m.role, m.level);
   return {
-    section: 'personnel',
-    label: `${publicLevelName(line.level)} ${row?.family ?? 'Selected discipline'}`,
-    detail: `at least ${plural(line.people, 'professional')}${genderText}`,
-    quantity: line.shifts,
+    section: 'crew',
+    day,
+    label: `${LEVEL_LABELS[m.level]} ${ROLE_LABELS[m.role].toLowerCase()}`,
+    detail: genderText(m.gender),
+    quantity: 1,
     unit: 'shift',
     rate,
-    total: rate === null ? null : rate * line.shifts,
-    note: line.people > line.shifts
-      ? `${line.people} professionals minimum across ${plural(line.shifts, 'shift')}; the desk confirms how the shifts split.`
-      : '',
+    total: rate,
   };
 }
 
-export function editingQuoteLine(line: EditingLine): QuoteLine {
-  const row = rateRow(line.familyId, line.level);
-  const rate = row?.map_pkr ?? null;
-  return {
-    section: 'editing',
-    label: `${publicLevelName(line.level)} ${row?.family ?? 'Editing discipline'}`,
-    detail: 'editing hours',
-    quantity: line.hours,
-    unit: 'hour',
-    rate,
-    total: rate === null ? null : rate * line.hours,
-    note: '',
-  };
-}
-
-export function extraQuoteLine(line: ExtraLine): QuoteLine {
-  const row = physicalProducts[line.token];
-  const rate = row?.map_pkr ?? null;
-  return {
-    section: 'extras',
-    label: row?.name ?? 'Selected deliverable',
-    detail: 'priced deliverable',
-    quantity: line.quantity,
-    unit: 'item',
-    rate,
-    total: rate === null ? null : rate * line.quantity,
-    note: '',
-  };
+export function deliverableLines(b: Brief): QuoteLine[] {
+  const lines: QuoteLine[] = [];
+  const d = b.deliverables;
+  if (d.retouch) {
+    lines.push({
+      section: 'deliverables', day: '',
+      label: 'Curated photo editing',
+      detail: `about ${RETOUCH_HOURS_PER_DAY} editor hours per event day`,
+      quantity: b.days.length, unit: 'event day',
+      rate: RETOUCH_PER_DAY,
+      total: RETOUCH_PER_DAY === null ? null : RETOUCH_PER_DAY * b.days.length,
+    });
+  }
+  const film = FILMS.find(f => f.id === d.film);
+  if (film) {
+    lines.push({
+      section: 'deliverables', day: '',
+      label: film.label, detail: film.blurb,
+      quantity: 1, unit: 'film', rate: film.price, total: film.price,
+    });
+  }
+  for (const p of PRODUCTS) {
+    const qty = d[p.key];
+    if (qty > 0) {
+      lines.push({
+        section: 'deliverables', day: '',
+        label: p.name, detail: '',
+        quantity: qty, unit: 'item', rate: p.price,
+        total: p.price === null ? null : p.price * qty,
+      });
+    }
+  }
+  return lines;
 }
 
 export type Estimate = {
   lines: QuoteLine[];
-  personnel: QuoteLine[];
-  editing: QuoteLine[];
-  extras: QuoteLine[];
+  crew: QuoteLine[];
+  deliverables: QuoteLine[];
   pricedSubtotal: number;
   hasLines: boolean;
   awaiting: boolean;
@@ -180,14 +238,13 @@ export type Estimate = {
 };
 
 export function estimateBrief(b: Brief): Estimate {
-  const personnel = b.personnel.map(personnelQuoteLine);
-  const editing = b.editing.map(editingQuoteLine);
-  const extras = b.extras.map(extraQuoteLine);
-  const lines = [...personnel, ...editing, ...extras];
+  const crew = b.days.flatMap((day, i) => day.crew.map(m => crewQuoteLine(dayName(i, day.label), m)));
+  const deliverables = deliverableLines(b);
+  const lines = [...crew, ...deliverables];
   const pricedSubtotal = lines.reduce((n, l) => n + (l.total ?? 0), 0);
   const awaiting = lines.some(l => l.total === null);
   return {
-    lines, personnel, editing, extras,
+    lines, crew, deliverables,
     pricedSubtotal,
     hasLines: lines.length > 0,
     awaiting,
@@ -201,29 +258,42 @@ const lineText = (l: QuoteLine): string => {
   const unit = l.quantity === 1 ? l.unit : `${l.unit}s`;
   const price = l.rate === null ? 'awaiting quotation' : `${money(l.rate)} per ${l.unit}`;
   const row = `${l.label}: ${l.quantity} ${unit} at ${price} = ${l.total === null ? 'awaiting quotation' : money(l.total)}`;
-  const extra = [l.detail, l.note].filter(Boolean).join('; ');
-  return extra ? `${row} (${extra})` : row;
+  return l.detail ? `${row} (${l.detail})` : row;
 };
 
-const sectionBlock = (title: string, lines: QuoteLine[]): string[] =>
-  lines.length ? [title, ...lines.map(lineText)] : [`${title}: none selected`];
+const preferenceText = (p: Preferences): string[] => {
+  const out: string[] = [];
+  if (p.layout === 'segregated') {
+    const side = (name: string, womenOnly: boolean) => `${name.trim() || 'Unnamed side'}${womenOnly ? ' (women-only team)' : ''}`;
+    out.push(`Segregated coverage: ${side(p.areaA, p.womenOnlyA)} and ${side(p.areaB, p.womenOnlyB)}. Please staff each side to suit.`);
+  } else {
+    out.push('Mixed coverage: one team moves freely.');
+  }
+  if (p.offSite) {
+    out.push(`Off-site shoot requested${p.offSiteDetail.trim() ? `: ${p.offSiteDetail.trim()}` : ''}. Timing and location to confirm with the desk.`);
+  }
+  return out;
+};
 
 export function briefMessage(b: Brief): string {
   const e = estimateBrief(b);
   const out = [
     'Hello Dignitas,',
-    'Please quote the production resources I have selected.',
+    'Please quote the coverage I have planned.',
     `Name: ${b.name.trim() || 'To share on reply'}`,
     `Contact: ${b.contact.trim() || 'To share on reply'}`,
     `Event or project: ${b.eventDescription.trim() || 'To describe on reply'}`,
     `Location: ${b.location.trim() || 'To confirm'}`,
+    '',
   ];
-  if (b.technical.trim()) out.push(`Technical requirements beyond the standard kit: ${b.technical.trim()}`);
-  out.push(
-    '', ...sectionBlock('Production personnel', e.personnel),
-    '', ...sectionBlock('Editing hours', e.editing),
-    '', ...sectionBlock('Additional deliverables', e.extras),
-  );
+  b.days.forEach((day, i) => {
+    const lines = e.crew.filter(l => l.day === dayName(i, day.label));
+    out.push(lines.length ? `${dayName(i, day.label)}:` : `${dayName(i, day.label)}: no crew selected`);
+    out.push(...lines.map(lineText));
+  });
+  out.push('', e.deliverables.length ? 'Deliverables:' : 'Deliverables: none selected');
+  out.push(...e.deliverables.map(lineText));
+  out.push('', 'How the day runs:', ...preferenceText(b.preferences));
   if (b.notes.trim()) out.push('', `Requests needing quotation: ${b.notes.trim()}`);
   out.push(
     '',
@@ -259,13 +329,22 @@ export function briefFromSearch(search: string): { brief: Brief; invalid: boolea
 
 /* ---------- Defaults ---------- */
 
-export const newPersonnelLine = (id: string): PersonnelLine => ({
-  id, familyId: personnelDisciplines[0]?.familyId ?? 'LAB-01', level: 'L3', people: 1, shifts: 1, gender: 'none',
+export const newCrewMember = (id: string, role: CrewRole = 'photographer'): CrewMember => ({
+  id,
+  role,
+  level: role === 'drone' ? 'senior' : 'associate',
+  gender: 'none',
 });
-export const newEditingLine = (id: string): EditingLine => ({
-  id, familyId: editingDisciplines[0]?.familyId ?? 'LAB-16', level: 'L2', hours: 12,
+export const newDay = (id: string): Day => ({
+  id, label: '', crew: [newCrewMember(`${id}-c1`)],
 });
 export const defaultBrief = (): Brief => briefSchema.parse({
-  version: 2, name: '', contact: '', eventDescription: '', location: '', technical: '', notes: '',
-  personnel: [newPersonnelLine('p1')], editing: [], extras: [],
+  version: 3,
+  name: '', contact: '', eventDescription: '', location: '', notes: '',
+  days: [newDay('d1')],
+  deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
+  preferences: {
+    layout: 'mixed', areaA: "Women's side", areaB: 'Mixed side',
+    womenOnlyA: true, womenOnlyB: false, offSite: false, offSiteDetail: '',
+  },
 });
