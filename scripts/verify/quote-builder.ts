@@ -138,7 +138,7 @@ check('deliverables list excludes zero quantities', deliverableLines({
 }).length === 0);
 
 // ---------------------------------------------------------------------------
-section('Junior staffing rule: one junior per two camera professionals');
+section('Junior staffing rule: a Senior or Lead plus another professional');
 
 const dayWith = (crew: Array<{ id: string; role: 'photographer' | 'videographer'; level: 'junior' | 'associate' | 'senior' | 'lead' }>) =>
   ({ id: 'd', label: '', crew: crew.map(c => ({ ...c, gender: 'none' as const })) });
@@ -146,8 +146,14 @@ check('a lone junior breaches the rule', juniorCapacity(dayWith([{ id: 'a', role
 check('one professional cannot cover a junior', juniorCapacity(dayWith([
   { id: 'a', role: 'photographer', level: 'associate' }, { id: 'b', role: 'videographer', level: 'junior' },
 ])).over === true);
-check('two professionals cover one junior', juniorCapacity(dayWith([
+check('two associates without a Senior or Lead cannot cover a junior', juniorCapacity(dayWith([
+  { id: 'a', role: 'photographer', level: 'associate' }, { id: 'b', role: 'videographer', level: 'associate' }, { id: 'c', role: 'photographer', level: 'junior' },
+])).over === true);
+check('a Senior plus an Associate covers one junior', juniorCapacity(dayWith([
   { id: 'a', role: 'photographer', level: 'senior' }, { id: 'b', role: 'videographer', level: 'associate' }, { id: 'c', role: 'photographer', level: 'junior' },
+])).over === false);
+check('a Lead plus an Associate covers one junior', juniorCapacity(dayWith([
+  { id: 'a', role: 'photographer', level: 'lead' }, { id: 'b', role: 'videographer', level: 'associate' }, { id: 'c', role: 'photographer', level: 'junior' },
 ])).over === false);
 check('two professionals do not cover two juniors', juniorCapacity(dayWith([
   { id: 'a', role: 'photographer', level: 'lead' }, { id: 'b', role: 'videographer', level: 'senior' },
@@ -162,7 +168,7 @@ const juniorBrief = briefMessage({
   deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
 });
 check('the brief asks the desk to confirm junior staffing',
-  juniorBrief.includes('junior crew on Day 1 work under direction') && juniorBrief.includes('two independent camera professionals'));
+  juniorBrief.includes('junior crew on Day 1 work under direction') && juniorBrief.includes('a Senior or Lead plus another independent professional'));
 
 // ---------------------------------------------------------------------------
 section('The brief schema carries no package system');

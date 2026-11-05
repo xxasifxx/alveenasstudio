@@ -171,7 +171,7 @@ export default function PackageBuilder() {
                   </div>;
                 })}
                 {juniorCapacity(day).over && (
-                  <p role="alert" className="mt-4 text-base">Each junior needs two independent camera professionals on the same day. The desk will confirm this crew.</p>
+                  <p role="alert" className="mt-4 text-base">Each junior needs a Senior or Lead plus another independent professional on the same day. The desk will confirm this crew.</p>
                 )}
                 <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label={`Add crew to day ${di + 1}`}>
                   {ROLES.map(r => (

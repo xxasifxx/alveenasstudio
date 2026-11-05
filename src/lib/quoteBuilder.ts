@@ -164,13 +164,17 @@ export const LEVELS_FOR_ROLE: Record<CrewRole, CrewLevel[]> = {
   director: ['junior', 'associate', 'senior', 'lead'],
 };
 
-/** Rate-card staffing rule: at most one camera junior per two independent
- * camera professionals on the same day; a junior never shoots alone. */
-export const juniorCapacity = (day: Day): { pros: number; juniors: number; over: boolean } => {
+/** Rate-card staffing rule: a camera junior works under direction. The day
+ * needs at least one Senior or Lead camera professional, plus another
+ * independent (Associate or higher) professional, per two professionals at
+ * most one junior. A junior never shoots alone. */
+export const juniorCapacity = (day: Day): { pros: number; directors: number; juniors: number; over: boolean } => {
   const camera = day.crew.filter(m => m.role === 'photographer' || m.role === 'videographer');
   const pros = camera.filter(m => m.level !== 'junior').length;
+  const directors = camera.filter(m => m.level === 'senior' || m.level === 'lead').length;
   const juniors = camera.length - pros;
-  return { pros, juniors, over: juniors > Math.floor(pros / 2) };
+  const over = juniors > 0 && (juniors > Math.floor(pros / 2) || directors === 0);
+  return { pros, directors, juniors, over };
 };
 
 /** Curated photo editing per event day: eight Associate editor hours at the published MSRP hour. */
@@ -333,7 +337,7 @@ export function briefMessage(b: Brief): string {
     out.push(lines.length ? `${dayName(i, day.label)}:` : `${dayName(i, day.label)}: no crew selected`);
     out.push(...lines.map(lineText));
     if (juniorCapacity(day).over) {
-      out.push(`Note: junior crew on ${dayName(i, day.label)} work under direction. Please confirm staffing; each junior needs two independent camera professionals.`);
+      out.push(`Note: junior crew on ${dayName(i, day.label)} work under direction. Please confirm staffing; each junior needs a Senior or Lead plus another independent professional.`);
     }
   });
   out.push('', e.deliverables.length ? 'Deliverables:' : 'Deliverables: none selected');
