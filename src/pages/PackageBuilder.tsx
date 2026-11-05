@@ -49,7 +49,9 @@ export default function PackageBuilder() {
   const [share, setShare] = useState('');
   const [feedback, setFeedback] = useState('');
   const [opened, setOpened] = useState(false);
+  const [activeDay, setActiveDay] = useState(() => initial.brief.days[0]?.id ?? '');
   const estimate = useMemo(() => estimateBrief(brief), [brief]);
+  const currentDay = brief.days.find(d => d.id === activeDay) ?? brief.days[0];
   const touch = () => { setShare(''); setOpened(false); };
 
   const setInfo = (changes: Partial<Brief>) => { setBrief(b => ({ ...b, ...changes })); touch(); };
@@ -62,7 +64,12 @@ export default function PackageBuilder() {
   const setDayLabel = (dayId: string, label: string) => {
     setBrief(b => ({ ...b, days: b.days.map(d => d.id === dayId ? { ...d, label } : d) })); touch();
   };
-  const addDay = () => { setBrief(b => ({ ...b, days: [...b.days, newDay(crypto.randomUUID())] })); touch(); };
+  const addDay = () => {
+    const id = crypto.randomUUID();
+    setBrief(b => ({ ...b, days: [...b.days, newDay(id)] }));
+    setActiveDay(id);
+    touch();
+  };
   const removeDay = (dayId: string) => {
     setBrief(b => b.days.length <= 1 ? b : { ...b, days: b.days.filter(d => d.id !== dayId) }); touch();
   };
@@ -129,9 +136,20 @@ export default function PackageBuilder() {
 
           <section aria-labelledby="days-heading">
             <h2 id="days-heading" className="font-newsreader text-2xl">Your days</h2>
-            <p className={`mt-2 text-base ${muted}`}>One card per day of coverage. A shift is up to five active hours. Each professional brings their own kit; the rate already includes it.</p>
-            {brief.days.map((day, di) => (
-              <div key={day.id} className={`mt-6 border-b pb-6 ${border}`}>
+            <p className={`mt-2 text-base ${muted}`}>One tab per day of coverage. A shift is up to five active hours. Each professional brings their own kit; the rate already includes it.</p>
+            <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label="Coverage days">
+              {brief.days.map((day, di) => (
+                <Button key={day.id} type="button" variant="outline" aria-pressed={day.id === currentDay.id}
+                  className={`${control} ${day.id === currentDay.id ? 'border-[color:var(--pb-ink)] bg-[color:var(--pb-sel)]' : ''}`}
+                  onClick={() => setActiveDay(day.id)}>{dayName(di, day.label)}</Button>
+              ))}
+              <Button variant="ghost" className={control} onClick={addDay} disabled={brief.days.length >= 14}><Plus strokeWidth={1.5} />Add a day</Button>
+            </div>
+            {(() => {
+              const day = currentDay;
+              const di = brief.days.findIndex(d => d.id === day.id);
+              return (
+              <div className={`mt-6 border-b pb-6 ${border}`}>
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <h3 className="font-newsreader text-xl">{dayName(di, day.label)}</h3>
                   {brief.days.length > 1 && (
@@ -181,8 +199,8 @@ export default function PackageBuilder() {
                   ))}
                 </div>
               </div>
-            ))}
-            <Button variant="ghost" className={`mt-5 ${control}`} onClick={addDay} disabled={brief.days.length >= 14}><Plus strokeWidth={1.5} />Add a day</Button>
+              );
+            })()}
           </section>
 
           <section className="mt-10" aria-labelledby="deliverables-heading">
@@ -296,7 +314,7 @@ export default function PackageBuilder() {
                 <p className={`text-sm font-medium ${muted}`}>{g.day}</p>
                 <ul className="mt-2 space-y-2">
                   {g.lines.map((l, i) => <li key={i} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-                    <span className="min-w-0">{l.label}{l.detail && <span className={`block text-sm ${muted}`}>{l.detail}</span>}</span>
+                    <span className="min-w-0">{l.label}{l.quantity > 1 && <span className={`block text-sm ${muted}`}>× {l.quantity}</span>}{l.detail && <span className={`block text-sm ${muted}`}>{l.detail}</span>}</span>
                     <span className="font-medium tabular-nums">{money(l.total)}</span>
                   </li>)}
                 </ul>

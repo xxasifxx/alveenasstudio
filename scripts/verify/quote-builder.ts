@@ -133,6 +133,17 @@ check('gender preference never changes the rate',
   && crewQuoteLine('Day 1', { id: 'x', role: 'photographer', level: 'lead', gender: 'none' }).total === 30000);
 const plain = estimateBrief({ ...acceptance, preferences: { ...acceptance.preferences, layout: 'mixed', offSite: false, offSiteDetail: '' } });
 check('segregation and off-site preferences never change the total', plain.total === estimate.total, plain.total);
+const twins = estimateBrief({
+  ...acceptance,
+  days: [{ id: 'd1', label: '', crew: [
+    { id: 'c1', role: 'photographer' as const, level: 'associate' as const, gender: 'none' as const },
+    { id: 'c2', role: 'photographer' as const, level: 'associate' as const, gender: 'none' as const },
+    { id: 'c3', role: 'photographer' as const, level: 'associate' as const, gender: 'female' as const },
+  ] }],
+});
+check('identical crew on a day collapse into one line with a quantity',
+  twins.crew.length === 2 && twins.crew[0].quantity === 2 && twins.crew[0].total === 24000
+  && twins.crew[1].quantity === 1 && twins.crew[1].detail === 'female professional preferred');
 check('deliverables list excludes zero quantities', deliverableLines({
   ...acceptance, deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
 }).length === 0);

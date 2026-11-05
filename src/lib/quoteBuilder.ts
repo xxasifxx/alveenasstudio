@@ -284,7 +284,24 @@ export type Estimate = {
 };
 
 export function estimateBrief(b: Brief): Estimate {
-  const crew = b.days.flatMap((day, i) => day.crew.map(m => crewQuoteLine(dayName(i, day.label), m)));
+  // Identical crew members on the same day (same role, seniority and gender
+  // preference) collapse into one line with a quantity, so two Associate
+  // photographers price as "2 shifts", not the same line twice.
+  const crew = b.days.flatMap((day, i) => {
+    const name = dayName(i, day.label);
+    const merged: QuoteLine[] = [];
+    for (const m of day.crew) {
+      const line = crewQuoteLine(name, m);
+      const same = merged.find(x => x.label === line.label && x.detail === line.detail && x.rate === line.rate);
+      if (same) {
+        same.quantity += 1;
+        same.total = same.rate === null ? null : same.rate * same.quantity;
+      } else {
+        merged.push(line);
+      }
+    }
+    return merged;
+  });
   const deliverables = deliverableLines(b);
   const lines = [...crew, ...deliverables];
   const pricedSubtotal = lines.reduce((n, l) => n + (l.total ?? 0), 0);
