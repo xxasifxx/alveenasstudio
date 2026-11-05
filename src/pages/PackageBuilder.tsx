@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import {
-  FILMS, LEVELS_FOR_ROLE, LEVEL_HELP, LEVEL_LABELS, PRODUCTS, RETOUCH_HOURS_PER_DAY, RETOUCH_PER_DAY,
+  FILMS, LEVELS_FOR_ROLE, LEVEL_HELP, LEVEL_LABELS, PRODUCTS, REELS_MAX, REELS_PRICE, RETOUCH_HOURS_PER_DAY, RETOUCH_PER_DAY,
   ROLE_LABELS, briefFromSearch, briefHref, crewQuoteLine, dayName, encodeBrief,
   estimateBrief, juniorCapacity, money, newCrewMember, newDay,
   type Brief, type CrewLevel, type CrewMember, type CrewRole, type Deliverables, type Preferences,
@@ -231,6 +231,11 @@ export default function PackageBuilder() {
               })()}
             </div>
             <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <Field label={`Short-form reels — ${money(REELS_PRICE)} each`}>
+                <Input type="number" min={0} max={REELS_MAX} className={field} value={brief.deliverables.reels}
+                  aria-label="Short-form reels quantity"
+                  onChange={e => setDeliverables({ reels: clamp(e.target.value, 0, REELS_MAX) })} />
+              </Field>
               {PRODUCTS.map(p => (
                 <Field key={p.key} label={`${p.name}${p.price !== null ? ` — ${money(p.price)}` : ''}`}>
                   <Input type="number" min={0} max={p.key === 'usb' ? 10 : 6} className={field} value={brief.deliverables[p.key]}

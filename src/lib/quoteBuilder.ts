@@ -37,6 +37,7 @@ export const daySchema = z.object({
 export const deliverablesSchema = z.object({
   retouch: z.boolean().default(false),
   film: filmSchema.default('none'),
+  reels: z.number().int().min(0).max(10).default(0),
   album: z.number().int().min(0).max(6).default(0),
   woodenBox: z.number().int().min(0).max(6).default(0),
   parentBooks: z.number().int().min(0).max(6).default(0),
@@ -191,6 +192,10 @@ export const FILMS: Array<{ id: FilmId; label: string; price: number | null; blu
   { id: 'cinematic', label: 'Cinematic film', price: finishingBenchmarks.Cinematic?.msrp_pkr ?? null, blurb: 'Fine-art grading with retouched hero frames.' },
 ];
 
+/** Short-form reels: half an hour of editing each, priced as a flat approved rate. */
+export const REELS_PRICE = 2000;
+export const REELS_MAX = 10;
+
 export type ProductKey = 'album' | 'woodenBox' | 'parentBooks' | 'usb';
 const product = (token: string) => ({
   name: physicalProducts[token]?.name ?? 'Deliverable',
@@ -256,6 +261,14 @@ export function deliverableLines(b: Brief): QuoteLine[] {
       section: 'deliverables', day: '',
       label: film.label, detail: film.blurb,
       quantity: 1, unit: 'film', rate: film.price, total: film.price,
+    });
+  }
+  if (d.reels > 0) {
+    lines.push({
+      section: 'deliverables', day: '',
+      label: 'Short-form reels', detail: 'vertical clips for sharing',
+      quantity: d.reels, unit: 'reel', rate: REELS_PRICE,
+      total: REELS_PRICE * d.reels,
     });
   }
   for (const p of PRODUCTS) {
@@ -408,7 +421,7 @@ export const defaultBrief = (): Brief => briefSchema.parse({
   version: 3,
   name: '', contact: '', eventDescription: '', location: '', notes: '',
   days: [newDay('d1')],
-  deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
+  deliverables: { retouch: false, film: 'none', reels: 0, album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
   preferences: {
     layout: 'mixed', areaA: "Family / ladies' side", areaB: "Gents' side",
     womenOnlyA: true, menOnlyB: true, offSite: false, offSiteDetail: '',

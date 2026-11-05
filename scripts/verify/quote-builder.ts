@@ -8,7 +8,7 @@ import {
   CREW_RATES, FILMS, KIT_ALLOWANCE, PRODUCTS, RETOUCH_HOURS_PER_DAY, RETOUCH_PER_DAY,
   briefFromSearch, briefHref, briefMessage, briefSchema, crewMemberSchema, crewQuoteLine, crewRate, daySchema, decodeBrief,
   juniorCapacity,
-  defaultBrief, deliverableLines, encodeBrief, estimateBrief, money, newCrewMember, newDay,
+  defaultBrief, deliverableLines, encodeBrief, estimateBrief, money, newCrewMember, newDay, REELS_MAX, REELS_PRICE,
   type Brief,
 } from '../../src/lib/quoteBuilder';
 import { finishingBenchmarks, laborBenchmarks, physicalProducts } from '../../src/lib/dignitas/rulepack';
@@ -45,7 +45,7 @@ const acceptance: Brief = {
       { id: 'c4', role: 'drone', level: 'senior', gender: 'none' },
     ] },
   ],
-  deliverables: { retouch: true, film: 'full', album: 1, woodenBox: 0, parentBooks: 0, usb: 2 },
+  deliverables: { retouch: true, film: 'full', reels: 0, album: 1, woodenBox: 0, parentBooks: 0, usb: 2 },
   preferences: {
     layout: 'segregated', areaA: "Family / ladies' side", areaB: "Gents' side",
     womenOnlyA: true, menOnlyB: true, offSite: true, offSiteDetail: 'garden shoot next morning',
@@ -103,6 +103,10 @@ check('curated editing per day = LAB-16-L2 MSRP hour x 8 = 12,800',
 check('film rows are the published finishing MSRPs',
   deepEqual(FILMS.map(f => f.price), [finishingBenchmarks.Budget?.msrp_pkr, finishingBenchmarks.Standard?.msrp_pkr, finishingBenchmarks.Cinematic?.msrp_pkr])
   && deepEqual(FILMS.map(f => f.price), [22250, 51700, 95100]), FILMS.map(f => f.price).join(','));
+check('short-form reels price flat at 2,000 each, capped at 10',
+  REELS_PRICE === 2000 && REELS_MAX === 10
+  && deepEqual(deliverableLines({ ...defaultBrief(), deliverables: { ...defaultBrief().deliverables, reels: 3 } })
+    .map(l => [l.quantity, l.rate, l.total]), [[3, 2000, 6000]]));
 check('product rows are the published product MSRPs',
   deepEqual(PRODUCTS.map(p => p.price), [physicalProducts['PRN-03']?.msrp_pkr, physicalProducts['PRN-04']?.msrp_pkr, physicalProducts['PRN-05']?.msrp_pkr, physicalProducts['PRN-08']?.msrp_pkr])
   && deepEqual(PRODUCTS.map(p => p.price), [18000, 26000, 15000, 3000]), PRODUCTS.map(p => p.price).join(','));
@@ -146,7 +150,7 @@ check('identical crew on a day collapse into one line with a quantity',
   twins.crew.length === 2 && twins.crew[0].quantity === 2 && twins.crew[0].total === 24000
   && twins.crew[1].quantity === 1 && twins.crew[1].detail === 'female professional preferred');
 check('deliverables list excludes zero quantities', deliverableLines({
-  ...acceptance, deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
+  ...acceptance, deliverables: { retouch: false, film: 'none', reels: 0, album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
 }).length === 0);
 
 // ---------------------------------------------------------------------------
@@ -180,7 +184,7 @@ check('juniors in non-camera roles do not consume camera capacity', juniorCapaci
 const juniorBrief = briefMessage({
   ...acceptance,
   days: [dayWith([{ id: 'a', role: 'photographer', level: 'junior' }])],
-  deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
+  deliverables: { retouch: false, film: 'none', reels: 0, album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
 });
 check('the brief asks the desk to confirm junior staffing',
   juniorBrief.includes('junior crew on Day 1 work under direction') && juniorBrief.includes('a Senior or Lead plus another independent professional'));
@@ -224,7 +228,7 @@ check('money(null) renders Awaiting quotation', money(null) === 'Awaiting quotat
 const unpricedBrief: Brief = {
   ...acceptance,
   days: [{ id: 'd9', label: '', crew: [{ id: 'c9', role: 'drone', level: 'lead', gender: 'none' }] }],
-  deliverables: { retouch: false, film: 'none', album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
+  deliverables: { retouch: false, film: 'none', reels: 0, album: 0, woodenBox: 0, parentBooks: 0, usb: 0 },
 };
 const unpriced = estimateBrief(unpricedBrief);
 check('an unlisted seniority prices as null', unpriced.crew[0].rate === null && unpriced.crew[0].total === null);
