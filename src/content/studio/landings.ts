@@ -17,8 +17,19 @@ export type Section =
   | { kind: 'faq'; items: { q: string; a: string }[] }
   | { kind: 'cta' };
 
+/**
+ * Each family is its own art-directed composition (see components/studio/families).
+ * Pages share brand chrome, not layout.
+ */
+export type Layout = 'showroom' | 'editorial' | 'story' | 'alveena' | 'showcase' | 'transform';
+
 export type Landing = {
   path: string;
+  layout: Layout;
+  /** Family-specific emphasis, e.g. which wedding day or commercial category leads. */
+  focus?: string;
+  /** Editorial family only: dusk palette instead of paper. */
+  dark?: boolean;
   index: boolean;
   /** Short name used in nav, related links and WhatsApp references. */
   name: string;
@@ -49,6 +60,7 @@ const WED = 'Hi, I’d like to discuss wedding photography with Dignitas Studio.
 
 export const HOME: Landing = {
   path: '/',
+  layout: 'showroom',
   index: true,
   name: 'Dignitas Studio',
   title: 'Dignitas Studio — Photography, film and post-production',
@@ -75,6 +87,7 @@ export const HOME: Landing = {
 export const LANDINGS: Landing[] = [
   {
     path: '/wedding-photography',
+    layout: 'story',
     index: true,
     name: 'Wedding photography',
     title: 'Wedding photography and film | Dignitas Studio',
@@ -99,6 +112,7 @@ export const LANDINGS: Landing[] = [
   },
   {
     path: '/bridal-portraiture',
+    layout: 'editorial',
     index: true,
     name: 'Bridal portraiture',
     title: 'Bridal portraiture | Dignitas Studio',
@@ -123,6 +137,7 @@ export const LANDINGS: Landing[] = [
   },
   {
     path: '/couple-shoots',
+    layout: 'editorial', dark: true,
     index: true,
     name: 'Couple shoots',
     title: 'Couple shoots | Dignitas Studio',
@@ -145,6 +160,7 @@ export const LANDINGS: Landing[] = [
   },
   {
     path: '/alveenas-studio',
+    layout: 'alveena',
     index: true,
     name: 'Alveena’s Studio',
     title: 'Alveena’s Studio — female-led wedding photography | Dignitas Studio',
@@ -174,15 +190,15 @@ export const LANDINGS: Landing[] = [
   },
   {
     path: '/commercial-photography',
+    layout: 'showcase',
     index: true,
     name: 'Commercial photography',
     title: 'Commercial photography for brands | Dignitas Studio',
     description: 'Product, fashion and food photography for brands, shops and restaurants.',
     h1: 'Visuals for modern brands',
     sub: 'Product, fashion and food photography.',
-    hero: 'products',
-    heroAlt: 'Leather goods styled on a stone plinth',
-    heroPos: '50% 50%',
+    hero: 'campaign',
+    heroAlt: 'Menswear model in a charcoal sherwani walking through hard shadows',
     intent: 'production',
     wa: 'Hi, I’d like to discuss commercial photography with Dignitas Studio.',
     sections: [
@@ -198,6 +214,7 @@ export const LANDINGS: Landing[] = [
   },
   {
     path: '/post-production',
+    layout: 'transform',
     index: true,
     name: 'Post-production',
     title: 'Post-production: editing, retouching and colour | Dignitas Studio',
@@ -230,6 +247,8 @@ export const LANDINGS: Landing[] = [
     ['/walima-photography', 'Walima photography', 'celebrations-06', 'Walima hall set for guests', ['couple', 'celebrations']],
   ] as const).map(([path, name, hero, heroAlt, ids]): Landing => ({
     path,
+    layout: 'story',
+    focus: path.slice(1).split('-')[0],
     index: false,
     name,
     title: `${name} | Dignitas Studio`,
@@ -245,11 +264,13 @@ export const LANDINGS: Landing[] = [
   })),
   ...([
     ['/product-photography', 'Product photography', 'products', 'Leather goods styled on a stone plinth'],
-    ['/fashion-photography', 'Fashion photography', 'fashion', 'Model in an ivory embroidered kurta in a sandstone courtyard'],
+    ['/fashion-photography', 'Fashion photography', 'campaign', 'Menswear model in a charcoal sherwani walking through hard shadows'],
     ['/food-photography', 'Food and hospitality photography', 'food', 'Karahi and naan on a dark restaurant table'],
-    ['/corporate-event-photography', 'Corporate and event photography', 'celebrations-04', 'Performers at an evening event'],
+    ['/corporate-event-photography', 'Corporate and event photography', 'hotel', 'Hotel lounge with brass lamps and green velvet chairs in morning light'],
   ] as const).map(([path, name, hero, heroAlt]): Landing => ({
     path,
+    layout: 'showcase',
+    focus: path.slice(1).split('-')[0],
     index: false,
     name,
     title: `${name} | Dignitas Studio`,
@@ -269,6 +290,8 @@ export const LANDINGS: Landing[] = [
     ['/video-editing-colour-grading', 'Video editing and colour grading', 'I have footage that needs editing and colour grading'],
   ] as const).map(([path, name, ask]): Landing => ({
     path,
+    layout: 'transform',
+    focus: path.slice(1).split('-')[0],
     index: false,
     name,
     title: `${name} | Dignitas Studio`,

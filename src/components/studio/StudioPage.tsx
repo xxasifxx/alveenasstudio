@@ -6,6 +6,11 @@ import { SITE_ORIGIN } from '@/lib/studio/contact';
 import WhatsAppLink from './WhatsAppLink';
 import StudioFooter from './StudioFooter';
 import { CHROME as C } from './chrome';
+import Editorial from './families/Editorial';
+import Story from './families/Story';
+import Alveena from './families/Alveena';
+import Showcase from './families/Showcase';
+import Transform from './families/Transform';
 import { AlveenaBand, Collections, CommercialBand, Faq, FinalCta, PostBand, Related, TextBlock, useHashScroll } from './Sections';
 
 const StudioPage = ({ page }: { page: Landing }) => {
@@ -32,6 +37,12 @@ const StudioPage = ({ page }: { page: Landing }) => {
         jsonLd={jsonLd}
         breadcrumbs={page.path === '/' ? undefined : [{ name: 'Dignitas Studio', path: '/' }, { name: page.name, path: page.path }]}
       />
+      {page.layout === 'editorial' && <Editorial page={page} />}
+      {page.layout === 'story' && <Story page={page} />}
+      {page.layout === 'alveena' && <Alveena page={page} />}
+      {page.layout === 'showcase' && <Showcase page={page} />}
+      {page.layout === 'transform' && <Transform page={page} />}
+      {page.layout === 'showroom' && (<>
       <section className="relative flex min-h-[560px] items-end overflow-hidden bg-ds-ink text-ds-ivory md:h-[64vh] md:min-h-[600px]">
         <img
           src={photoSrc(page.hero, 960)}
@@ -69,6 +80,7 @@ const StudioPage = ({ page }: { page: Landing }) => {
           case 'cta': return <FinalCta key={i} shootMessage={wa} />;
         }
       })}
+      </>)}
       {page.related && <Related paths={page.related} />}
       <StudioFooter />
     </div>

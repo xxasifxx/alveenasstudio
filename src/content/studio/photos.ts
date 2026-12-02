@@ -92,5 +92,10 @@ export const SINGLE = {
   fashion: { id: 'fashion', alt: 'Model in an ivory embroidered kurta in a sandstone courtyard' },
   food: { id: 'food', alt: 'Karahi and naan on a dark restaurant table' },
   alveena: { id: 'alveena', alt: 'Portrait of a woman photographer holding a camera' },
+  perfume: { id: 'perfume', alt: 'Amber perfume bottle on travertine in hard sunlight' },
+  jewel: { id: 'jewel', alt: 'Kundan necklace worn against a deep teal backdrop' },
+  hotel: { id: 'hotel', alt: 'Hotel lounge with brass lamps and green velvet chairs in morning light' },
+  dessert: { id: 'dessert', alt: 'Kheer in a brass bowl with pistachio and rose, from above' },
+  campaign: { id: 'campaign', alt: 'Menswear model in a charcoal sherwani walking through hard shadows' },
   alveenaDetail: { id: 'alveena-detail', alt: 'Hennaed hands, photographed close' },
 } as const;

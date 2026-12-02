@@ -9,7 +9,10 @@ import { CHROME as C } from './chrome';
 
 const StudioHeader = () => {
   const { pathname } = useLocation();
-  const overHero = Boolean(landingByPath(pathname));
+  const page = landingByPath(pathname);
+  const overHero = Boolean(page);
+  // Light-ground families start with ink text and no fade.
+  const light = page && (page.layout === 'alveena' || page.layout === 'showcase' || (page.layout === 'editorial' && !page.dark));
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -25,8 +28,8 @@ const StudioHeader = () => {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 text-ds-ivory transition-colors duration-300 ${
-        solid ? 'bg-ds-ink/95 backdrop-blur-sm' : 'bg-gradient-to-b from-ds-ink/70 to-transparent'
+      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
+        solid ? 'bg-ds-ink/95 text-ds-ivory backdrop-blur-sm' : light ? 'text-ds-ink' : 'bg-gradient-to-b from-ds-ink/70 to-transparent text-ds-ivory'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-6 px-5 md:h-20 md:px-10">
