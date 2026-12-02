@@ -3,6 +3,7 @@ import { WHATSAPP_DISPLAY } from '@/lib/contactNumber';
 import StudioMark from './StudioMark';
 import WhatsAppLink from './WhatsAppLink';
 import { CHROME as C } from './chrome';
+import ImageryNotice from './ImageryNotice';
 
 const StudioFooter = () => (
   <footer className="bg-ds-ink px-5 pb-24 pt-14 text-ds-ivory md:px-10 md:pb-14">
@@ -10,6 +11,7 @@ const StudioFooter = () => (
       <div className="max-w-sm">
         <StudioMark />
         <p className="mt-4 font-work text-sm text-ds-ivory/70">{C.illustrative}</p>
+        <ImageryNotice />
       </div>
       <nav aria-label="Footer" className="grid grid-cols-2 gap-x-10 gap-y-3 font-work text-sm">
         {C.nav.map(([label, to]) => (
