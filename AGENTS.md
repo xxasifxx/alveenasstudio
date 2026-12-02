@@ -3,7 +3,7 @@
 - One studio, Dignitas Studio; Alveena's Studio is its female-led team, not a separate booking path. No directory, guild or network publicly. Why: owner's brief.
 - Public conversion is WhatsApp only, via `src/lib/studio/contact.ts`; the number lives in `src/lib/contactNumber.ts`. No forms before contact. Why: no forced questionnaire.
 - Public pages are data in `src/content/studio/landings.ts`; `index: false` pages are noindex and out of the sitemap. Why: no thin doorway pages.
-- Landings pick a `layout` family in `src/components/studio/families/`; families share chrome and tokens, not composition. Why: each page is its own first page.
+- Landings pick a `layout` family (`studio/families/`), never one shared composition. Why: each is a first page.
 - The builder, matcher, guild and directory are not routed. `/package-builder` and `/desk/costing` render a closed notice. Why: no staff sign-in yet.
 - Never import `quoteBuilder`, `PackageBuilder` or rate data into a public route. Why: the SPA bundle is public.
 - Site photos are AI-generated; label them. Why: no implied client work.
