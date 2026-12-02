@@ -20,8 +20,8 @@ import {
 } from './desk/dayTable';
 import { assertStandardChannel } from './desk/dignitasSeam';
 
-export const WHATSAPP_NUMBER = '923275324081';
-export const WHATSAPP_DISPLAY = '+92 327 532 4081';
+import { WHATSAPP_NUMBER } from './contactNumber';
+export { WHATSAPP_NUMBER, WHATSAPP_DISPLAY } from './contactNumber';
 
 export function buildWhatsAppHref(message: string): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

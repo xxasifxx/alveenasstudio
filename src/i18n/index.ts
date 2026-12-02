@@ -17,7 +17,7 @@ const detect = (): Lang => {
 export const LANG: Lang = detect();
 
 /** Pages whose Urdu copy is written. Others render English under /ur with a notice and noindex. */
-export const URDU_READY: (string | RegExp)[] = ["/", "/match", "/join-guild"];
+export const URDU_READY: (string | RegExp)[] = ["/"];
 
 export const isUrduReady = (path: string) =>
   URDU_READY.some((r) => (typeof r === "string" ? r === path : r.test(path)));

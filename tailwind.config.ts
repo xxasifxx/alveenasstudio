@@ -19,6 +19,8 @@ export default {
 		},
 		extend: {
 			fontFamily: {
+				'display': ['Cormorant Garamond', 'Georgia', 'serif'],
+				'work': ['Work Sans', 'Inter', 'system-ui', 'sans-serif'],
 				'ballet': ['Atkinson Hyperlegible', 'system-ui', 'sans-serif'],
 				'script': ['Atkinson Hyperlegible', 'system-ui', 'sans-serif'],
 				/* Editorial serif — headlines everywhere. `playfair` kept as an
@@ -75,6 +77,14 @@ export default {
 					ring: 'hsl(var(--sidebar-ring))'
 				},
 				ink: 'hsl(var(--ink))',
+				ds: {
+					ink: 'hsl(var(--ds-ink))',
+					forest: 'hsl(var(--ds-forest))',
+					gold: 'hsl(var(--ds-gold))',
+					ivory: 'hsl(var(--ds-ivory))',
+					paper: 'hsl(var(--ds-paper))',
+					stone: 'hsl(var(--ds-stone))',
+				},
 				sand: 'hsl(var(--sand))',
 				bronze: 'hsl(var(--bronze-accent))',
 				'bronze-strong': 'hsl(var(--bronze-strong))',

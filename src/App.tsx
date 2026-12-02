@@ -5,9 +5,9 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { Suspense, lazy } from "react";
 import { HelmetProvider } from "react-helmet-async";
-import ScrollAwareNavbar from "./components/ScrollAwareNavbar";
-import LaunchCountdownBanner from "./components/LaunchCountdownBanner";
-import Index from "./pages/Index";
+import StudioHeader from "./components/studio/StudioHeader";
+import MobileWhatsApp from "./components/studio/MobileWhatsApp";
+import { ALL_PAGES } from "./content/studio/landings";
 import NotFound from "./pages/NotFound";
 import { PageLoader } from "./components/LoadingFallbacks";
 import ErrorBoundary from "./components/ErrorBoundary";
@@ -15,38 +15,11 @@ import { buildLongTailLandings } from "./lib/keywordGraph";
 import UrduPending from "./components/UrduPending";
 import { LANG, UR_PREFIX } from "./i18n";
 
-// Client path
-const Talent = lazy(() => import("./pages/Talent"));
-const TalentProfile = lazy(() => import("./pages/TalentProfile"));
-const Match = lazy(() => import("./pages/Match"));
-const PackageBuilder = lazy(() => import("./pages/PackageBuilder"));
+// Public site: one data-driven showroom (home + service landing pages)
+const StudioLanding = lazy(() => import("./pages/StudioLanding"));
+const DeskClosed = lazy(() => import("./pages/DeskClosed"));
 
-// Commercial — published rate card
-const Pricing = lazy(() => import("./pages/Pricing"));
-
-// Overseas diaspora desk
-const Overseas = lazy(() => import("./pages/Overseas"));
-
-// Venue & planner syndicate (B2B trade desk)
-const Partners = lazy(() => import("./pages/Partners"));
-
-// Institutional pedigree & governance
-const About = lazy(() => import("./pages/About"));
-
-// Guild path
-const JoinGuild = lazy(() => import("./pages/JoinGuild"));
-
-// City landing pages (SEO)
-const LahoreWedding = lazy(() => import("./pages/cities/LahoreWedding"));
-const IslamabadWedding = lazy(() => import("./pages/cities/IslamabadWedding"));
-const RawalpindiWedding = lazy(() => import("./pages/cities/RawalpindiWedding"));
-const SialkotWedding = lazy(() => import("./pages/cities/SialkotWedding"));
-
-// Programmatic long-tail landing (city × event × modifier)
-const LongTailLanding = lazy(() => import("./pages/LongTailLanding"));
-
-// Policy & trust
-const Trust = lazy(() => import("./pages/Trust"));
+// Legal pages (copy changes need the owner's approval; see AGENTS.md)
 const Terms = lazy(() => import("./pages/Terms"));
 const VendorTerms = lazy(() => import("./pages/VendorTerms"));
 const Privacy = lazy(() => import("./pages/Privacy"));
@@ -62,84 +35,82 @@ const App = () => (
         <BrowserRouter basename={LANG === "ur" ? UR_PREFIX : undefined}>
           <ErrorBoundary>
             <a href="#content" className="skip-link">{LANG === "ur" ? "مواد پر جائیں" : "Skip to content"}</a>
-            <ScrollAwareNavbar />
-            <LaunchCountdownBanner />
+            <StudioHeader />
+            <MobileWhatsApp />
             <main id="content" tabIndex={-1} className="outline-none">
             <UrduPending>
             <Suspense fallback={<PageLoader />}>
               <Routes>
-              <Route path="/" element={<Index />} />
+              {/* Public showroom: home and service pages share one data source */}
+              {ALL_PAGES.map((l) => (
+                <Route key={l.path} path={l.path} element={<StudioLanding />} />
+              ))}
 
-              {/* Client path */}
-              <Route path="/talent" element={<Talent />} />
-              <Route path="/talent/:slug" element={<TalentProfile />} />
-              <Route path="/match" element={<Match />} />
-              <Route path="/package-builder" element={<PackageBuilder />} />
-              <Route path="/work" element={<Navigate to="/talent" replace />} />
-              <Route path="/pricing" element={<Pricing />} />
-              <Route path="/rates" element={<Pricing />} />
-              <Route path="/overseas" element={<Overseas />} />
-              <Route path="/diaspora" element={<Overseas />} />
-              <Route path="/partners" element={<Partners />} />
-              <Route path="/venues" element={<Partners />} />
-              <Route path="/planners" element={<Partners />} />
+              {/* Staff costing desk: not served publicly until staff sign-in exists */}
+              <Route path="/desk/costing" element={<DeskClosed />} />
 
-              {/* Institutional pedigree & governance */}
-              <Route path="/about" element={<About />} />
-              <Route path="/collective" element={<About />} />
-              <Route path="/story" element={<About />} />
-
-              {/* Guild path */}
-              <Route path="/join-guild" element={<JoinGuild />} />
-
-              {/* Policy & trust */}
-              <Route path="/trust" element={<Trust />} />
               <Route path="/terms" element={<Terms />} />
               <Route path="/vendor-terms" element={<VendorTerms />} />
+              <Route path="/privacy" element={<Privacy />} />
+
+              {/* Retired network-era long-tail pages → the wedding service page */}
+              {buildLongTailLandings().map((d) => (
+                <Route key={d.slug} path={d.slug} element={<Navigate to="/wedding-photography" replace />} />
+              ))}
+
+              {/* Retired routes (directory, matcher, builder, guild, network pages) */}
+              <Route path="/talent" element={<Navigate to="/#collections" replace />} />
+              <Route path="/talent/:slug" element={<Navigate to="/#collections" replace />} />
+              <Route path="/work" element={<Navigate to="/#collections" replace />} />
+              <Route path="/match" element={<Navigate to="/" replace />} />
+              <Route path="/package-builder" element={<DeskClosed />} />
+              <Route path="/package-builder-demo" element={<Navigate to="/desk/costing" replace />} />
+              <Route path="/join-guild" element={<Navigate to="/" replace />} />
+              <Route path="/pricing" element={<Navigate to="/" replace />} />
+              <Route path="/rates" element={<Navigate to="/" replace />} />
+              <Route path="/overseas" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/diaspora" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/partners" element={<Navigate to="/" replace />} />
+              <Route path="/venues" element={<Navigate to="/" replace />} />
+              <Route path="/planners" element={<Navigate to="/" replace />} />
+              <Route path="/about" element={<Navigate to="/" replace />} />
+              <Route path="/collective" element={<Navigate to="/" replace />} />
+              <Route path="/story" element={<Navigate to="/" replace />} />
+              <Route path="/trust" element={<Navigate to="/terms" replace />} />
               <Route path="/supplier-terms" element={<Navigate to="/vendor-terms" replace />} />
               <Route path="/cancellation" element={<Navigate to="/terms#cancellation" replace />} />
               <Route path="/trust/cancellation" element={<Navigate to="/terms#cancellation" replace />} />
-              <Route path="/privacy" element={<Privacy />} />
               <Route path="/trust/privacy" element={<Navigate to="/privacy" replace />} />
-
-              {/* City SEO pages */}
-              <Route path="/lahore-wedding-photographer" element={<LahoreWedding />} />
-              <Route path="/islamabad-wedding-photographer" element={<IslamabadWedding />} />
-              <Route path="/rawalpindi-wedding-photographer" element={<RawalpindiWedding />} />
-              <Route path="/sialkot-wedding-photographer" element={<SialkotWedding />} />
-
-              {/* Programmatic long-tail landings — one Route per registry slug */}
-              {buildLongTailLandings().map((d) => (
-                <Route key={d.slug} path={d.slug} element={<LongTailLanding />} />
-              ))}
-
-              {/* Retired routes — 301s also live in vercel.json */}
-              <Route path="/join-dignitas" element={<Navigate to="/join-guild" replace />} />
-              <Route path="/institute" element={<Navigate to="/join-guild" replace />} />
-              <Route path="/pcp-certification" element={<Navigate to="/join-guild" replace />} />
-              <Route path="/dignitas-vision" element={<Navigate to="/join-guild" replace />} />
-              <Route path="/ladies-only-crews" element={<Navigate to="/talent?women-only=1" replace />} />
-              <Route path="/ladies-only-events" element={<Navigate to="/talent?women-only=1" replace />} />
-              <Route path="/premium-families" element={<Navigate to="/talent" replace />} />
-              <Route path="/professional-families" element={<Navigate to="/talent" replace />} />
-              <Route path="/doctor-families" element={<Navigate to="/talent" replace />} />
-              <Route path="/time-pressures" element={<Navigate to="/talent" replace />} />
-              <Route path="/family-photography" element={<Navigate to="/talent" replace />} />
-              <Route path="/family-photographer-lahore" element={<Navigate to="/match?city=Lahore" replace />} />
-              <Route path="/family-photographer-islamabad" element={<Navigate to="/match?city=Islamabad" replace />} />
-              <Route path="/real-estate-photography-islamabad" element={<Navigate to="/match?city=Islamabad" replace />} />
-              <Route path="/budget-conscious" element={<Navigate to="/match" replace />} />
-              <Route path="/family-loyalty" element={<Navigate to="/match" replace />} />
-              <Route path="/family-return" element={<Navigate to="/match" replace />} />
-              <Route path="/platinum-wedding-fit" element={<Navigate to="/match" replace />} />
-              <Route path="/bronze-dignity" element={<Navigate to="/match" replace />} />
-              <Route path="/property-photography" element={<Navigate to="/match" replace />} />
-              <Route path="/brand-commercial" element={<Navigate to="/match" replace />} />
-              <Route path="/events-institutional" element={<Navigate to="/match" replace />} />
-              <Route path="/hospitality-proposal" element={<Navigate to="/match" replace />} />
-              <Route path="/partnership-proposal" element={<Navigate to="/match" replace />} />
-              <Route path="/property-marketing-partnership" element={<Navigate to="/match" replace />} />
-              <Route path="/package-builder-demo" element={<Navigate to="/package-builder" replace />} />
+              <Route path="/lahore-wedding-photographer" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/islamabad-wedding-photographer" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/rawalpindi-wedding-photographer" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/sialkot-wedding-photographer" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/join-dignitas" element={<Navigate to="/" replace />} />
+              <Route path="/institute" element={<Navigate to="/" replace />} />
+              <Route path="/pcp-certification" element={<Navigate to="/" replace />} />
+              <Route path="/dignitas-vision" element={<Navigate to="/" replace />} />
+              <Route path="/ladies-only-crews" element={<Navigate to="/alveenas-studio" replace />} />
+              <Route path="/ladies-only-events" element={<Navigate to="/alveenas-studio" replace />} />
+              <Route path="/female-wedding-photographer" element={<Navigate to="/alveenas-studio" replace />} />
+              <Route path="/premium-families" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/professional-families" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/doctor-families" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/time-pressures" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/family-photography" element={<Navigate to="/" replace />} />
+              <Route path="/family-photographer-lahore" element={<Navigate to="/" replace />} />
+              <Route path="/family-photographer-islamabad" element={<Navigate to="/" replace />} />
+              <Route path="/real-estate-photography-islamabad" element={<Navigate to="/commercial-photography" replace />} />
+              <Route path="/budget-conscious" element={<Navigate to="/" replace />} />
+              <Route path="/family-loyalty" element={<Navigate to="/" replace />} />
+              <Route path="/family-return" element={<Navigate to="/" replace />} />
+              <Route path="/platinum-wedding-fit" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/bronze-dignity" element={<Navigate to="/wedding-photography" replace />} />
+              <Route path="/property-photography" element={<Navigate to="/commercial-photography" replace />} />
+              <Route path="/brand-commercial" element={<Navigate to="/commercial-photography" replace />} />
+              <Route path="/events-institutional" element={<Navigate to="/corporate-event-photography" replace />} />
+              <Route path="/hospitality-proposal" element={<Navigate to="/food-photography" replace />} />
+              <Route path="/partnership-proposal" element={<Navigate to="/" replace />} />
+              <Route path="/property-marketing-partnership" element={<Navigate to="/commercial-photography" replace />} />
               <Route path="/dignitas-luxury-adventures" element={<Navigate to="/" replace />} />
               <Route path="/dignitas-romantic-getaway" element={<Navigate to="/" replace />} />
               <Route path="/atelier" element={<Navigate to="/" replace />} />

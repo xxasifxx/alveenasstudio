@@ -1,3 +1,13 @@
+# Current model (2 Dec 2026, supersedes the network/guild sections below)
+
+- One studio, Dignitas Studio; Alveena's Studio is its female-led team, not a separate booking path. No directory, guild or network publicly. Why: owner's brief.
+- Public conversion is WhatsApp only, via `src/lib/studio/contact.ts`; the number lives in `src/lib/contactNumber.ts`. No forms before contact. Why: no forced questionnaire.
+- Public pages are data in `src/content/studio/landings.ts`; `index: false` pages are noindex and out of the sitemap. Why: no thin doorway pages.
+- The builder, matcher, guild and directory are not routed. `/package-builder` and `/desk/costing` render a closed notice. Why: no staff sign-in yet.
+- Never import `quoteBuilder`, `PackageBuilder` or rate data into a public route. Why: the SPA bundle is public.
+- Site photos are AI-generated; label them. Why: no implied client work.
+- Sections below headed "Product truth" and "Keynote demo path" are historical.
+
 # Architecture rules
 
 - Urdu lives at `/ur/...`: language is detected once per load in `src/i18n`, and the router mounts with basename `/ur`, so internal links need no changes. Why: one route table serves both languages.

@@ -1,8 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /package-builder
-Disallow: /package-builder-demo
+Disallow: /desk/
 
 # Sitemap
 Sitemap: https://photo-studio.online/sitemap.xml

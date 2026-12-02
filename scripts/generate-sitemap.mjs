@@ -30,26 +30,8 @@ const SITE = 'https://photo-studio.online';
 
 // Evergreen URLs — live static routes only.
 const EVERGREEN = [
-  { loc: '/', priority: '1.0', changefreq: 'weekly' },
-  // Institutional layer — the network desk
-  { loc: '/talent', priority: '1.0', changefreq: 'daily' },
-  { loc: '/join-guild', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/match', priority: '0.9', changefreq: 'weekly' },
-  // Strategic revenue & audience expansions
-  { loc: '/pricing', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/overseas', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/partners', priority: '0.8', changefreq: 'monthly' },
-  // Institutional charters & governance
-  { loc: '/about', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/trust', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/terms', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/vendor-terms', priority: '0.5', changefreq: 'monthly' },
-  { loc: '/privacy', priority: '0.7', changefreq: 'monthly' },
-  // City landing pages (static routes in App.tsx — kept out of the keyword graph)
-  { loc: '/lahore-wedding-photographer', priority: '0.9', changefreq: 'monthly' },
-  { loc: '/islamabad-wedding-photographer', priority: '0.9', changefreq: 'monthly' },
-  { loc: '/rawalpindi-wedding-photographer', priority: '0.9', changefreq: 'monthly' },
-  { loc: '/sialkot-wedding-photographer', priority: '0.9', changefreq: 'monthly' },
+  { loc: '/terms', priority: '0.3', changefreq: 'yearly' },
+  { loc: '/privacy', priority: '0.3', changefreq: 'yearly' },
 ];
 
 /** Bundle a TS module into a temp ESM file using esbuild, then import it. */
@@ -83,33 +65,19 @@ function urlEntry(loc, priority, changefreq) {
 }
 
 async function main() {
-  const [{ buildAllLandings }, { activeSuppliers }] = await Promise.all([
-    loadTsModule('src/lib/keywordGraph.ts'),
-    loadTsModule('src/data/suppliers.ts'),
-  ]);
-  const landings = buildAllLandings();
-
-  // Supplier profile pages — derived from the registry.
-  const profileEntries = activeSuppliers().map((s) => ({
-    loc: `/talent/${s.slug}`,
-    priority: '0.8',
-    changefreq: 'weekly',
-  }));
-
+  // Only indexable studio pages: placeholders (index: false) stay out.
+  const { ALL_PAGES } = await loadTsModule('src/content/studio/landings.ts');
+  const pages = ALL_PAGES.filter((l) => l.index);
   const seen = new Set();
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
                  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'];
-
-  for (const e of [...EVERGREEN, ...profileEntries]) {
-    if (seen.has(e.loc)) continue;
+  for (const l of pages) {
+    seen.add(l.path);
+    lines.push(urlEntry(l.path, l.path === '/' ? '1.0' : '0.8', 'monthly'));
+  }
+  for (const e of EVERGREEN) {
     seen.add(e.loc);
     lines.push(urlEntry(e.loc, e.priority, e.changefreq));
-  }
-
-  for (const d of landings) {
-    if (seen.has(d.slug)) continue;
-    seen.add(d.slug);
-    lines.push(urlEntry(d.slug, priorityFor(d), changefreqFor(d)));
   }
 
   // Urdu twins — only pages with written Urdu copy (mirrors URDU_READY in src/i18n).
@@ -125,7 +93,7 @@ async function main() {
 
   const outPath = join(ROOT, 'public/sitemap.xml');
   writeFileSync(outPath, lines.join('\n') + '\n', 'utf8');
-  console.log(`✓ sitemap.xml written with ${seen.size} URLs (${landings.length} programmatic, ${EVERGREEN.length} evergreen, ${profileEntries.length} supplier profiles)`);
+  console.log(`✓ sitemap.xml written with ${seen.size} URLs`);
 
   // Emit robots.txt from the same SITE base so the Sitemap: directive
   // can never drift away from the actual sitemap location.
@@ -133,8 +101,7 @@ async function main() {
     'User-agent: *',
     'Allow: /',
     'Disallow: /admin',
-    'Disallow: /package-builder',
-    'Disallow: /package-builder-demo',
+    'Disallow: /desk/',
     '',
     '# Sitemap',
     `Sitemap: ${SITE}/sitemap.xml`,

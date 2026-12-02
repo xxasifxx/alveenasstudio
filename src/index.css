@@ -73,6 +73,13 @@
     --ring: 39 49% 36%;
 
     /* Editorial surface tokens */
+    /* Dignitas Studio (dignitas.pk system) */
+    --ds-ink: 195 31% 5%;       /* #090F11 */
+    --ds-forest: 171 44% 14%;   /* #14332E */
+    --ds-gold: 40 34% 60%;      /* #BCA376 */
+    --ds-ivory: 44 48% 92%;     /* #F4EFE1 */
+    --ds-paper: 42 40% 96%;
+    --ds-stone: 195 10% 32%;
     --ink: 24 10% 10%;          /* #1C1917 */
     --bronze-accent: 36 55% 29%;/* #8A6A2F */
     --sand: 40 22% 92%;         /* #EFECE6 */

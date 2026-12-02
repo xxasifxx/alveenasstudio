@@ -6,7 +6,7 @@ import { copy, LANG } from '@/i18n';
  * Mark = the founder-supplied Dignitas crest (gold on ink), kept small.
  * Name = Photo Studio Network; the subline states the parentage.
  */
-export const BRAND_NAME = 'Photo Studio Network';
+export const BRAND_NAME = 'Dignitas Studio';
 
 const T = copy({
   en: { sub: 'a Dignitas project' },
@@ -29,7 +29,7 @@ const BrandLockup = ({
   chip = 'h-8 w-8',
   name = 'text-lg',
   sub = 'text-[10px]',
-  showSub = true,
+  showSub = false,
   className = '',
 }: Props) => (
   <span className={`flex items-center gap-2.5 ${className}`}>
