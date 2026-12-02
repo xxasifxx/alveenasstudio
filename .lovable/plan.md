@@ -9,14 +9,14 @@
 ## Family path after the change
 ```text
 Home → date + city + function → Package Builder (crew, days, finishing,
-       per-day "Female-only team (Alveena's Studio)") → WhatsApp brief to the desk
-Home → Alveena's Studio page → Builder with the female-only team preselected
+       Family side → "Women-only team (Alveena's Studio)") → WhatsApp brief to the desk
+Home → Alveena's Studio page → Builder with the Family side preselected for her team
 ```
 
 ## Pages
 1. **Home**: one studio story. Remove spotlights, the directory teaser and the studio suite. Keep the date-first form and the specification preview. Add a section for Alveena's Studio.
-2. **Alveena's Studio** (new, `/alveenas-studio`): her portrait, her own collages (Mehndi, Nikah, Baraat/Rukhsati, Walima), the album viewer, and the provenance line: founder, and President of the Women's Wing of the All Sialkot Photography and Movie Association. CTA: "Book Alveena's Studio" opens the builder with Day 1 set to the female-only team.
-3. **Package Builder**: the client always books Dignitas Studio. On each day they can switch on "Female-only team (Alveena's Studio)" for that day's activity, such as the ladies' mehndi or the bride's getting-ready. With it on, that day's crew is women-only. Other days keep the normal crew and the Family/Gents side toggles. Prices do not change. The estimate and brief show which days Alveena's team covers.
+2. **Alveena's Studio** (new, `/alveenas-studio`): her portrait, her own collages (Mehndi, Nikah, Baraat/Rukhsati, Walima), the album viewer, and the provenance line: founder, and President of the Women's Wing of the All Sialkot Photography and Movie Association. CTA: "Book Alveena's Studio" opens the builder with the Family side set to her women-only team.
+3. **Package Builder**: the client books Dignitas Studio for the event. Inside the same day, when the Family side is set to women-only, Dignitas staffs that side with Alveena's Studio, and the Gents side gets the regular crew. No new toggle: the existing Family-side choice gets relabelled "Women-only team (Alveena's Studio)". Any crew member marked female is also supplied by her team. Prices do not change. The estimate and brief say which coverage Alveena's team handles.
 4. **Match / brief**: drop studio matching and routing. The brief goes to the desk as now.
 5. **Join (`/join-guild`)** becomes "Work with Dignitas": photographer, videographer, editor, other crew. Short form to WhatsApp. Remove the studio-principal path, membership tiers, bond, Originator Override and the vendor referral flow.
 6. **About / Trust / Pricing / city and long-tail pages**: rewrite "network", "directory" and "studios" copy as one studio. Remove studio cards.
@@ -35,7 +35,7 @@ Home → Alveena's Studio page → Builder with the female-only team preselected
 ## Technical details
 - Delete fictional entries from `src/data/suppliers.ts`, plus `socialProfiles.ts`, the review data and their files in `public/generated`. Keep Alveena's record.
 - Remove `Talent.tsx`, `TalentProfile.tsx`, `TalentCard`, `StudioSuite`, `visitorCity` spotlights and `matcherRouting` studio selection. Keep `AlbumViewer` for her page.
-- `quoteBuilder.ts`: add `femaleTeam: boolean` to each day in the scope schema and codec (versioned; old links decode with false). Add verify checks: it makes that day's crew women-only, leaves other days unchanged, and doesn't change the total.
+- `quoteBuilder.ts`: no schema change. Derive "covered by Alveena's Studio" from the Family-side women-only setting and female-assigned crew. Show it in the estimate and the WhatsApp brief. Verify checks: Family women-only puts that coverage on her team, Gents coverage stays with the regular crew, and the totals don't change.
 - Update verify scripts that pin studio counts, reviews or the directory (`wave2-roots`, `wave1-matcher`, `validate-landings`, `generate-sitemap`). Rewrite retired pins to the new law; don't delete them.
 - `BrandLockup`: text "Dignitas Studio". Update the AGENTS.md product truth to drop the directory and network wording.
 - Gate chain: tsc, `verify:all`, build, `sitemap:generate`, then a browser pass at 360, 390 and 1280px in EN and UR.
