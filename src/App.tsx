@@ -1,3 +1,4 @@
+import PublicationPage from "./PublicationPage";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -41,6 +42,7 @@ const App = () => (
             <UrduPending>
             <Suspense fallback={<PageLoader />}>
               <Routes>
+              {import.meta.env.VITE_PUBLICATION === "1" && <Route path="/generated/*" element={<PublicationPage />} />}
               {/* Public showroom: home and service pages share one data source */}
               {ALL_PAGES.map((l) => (
                 <Route key={l.path} path={l.path} element={<StudioLanding />} />
